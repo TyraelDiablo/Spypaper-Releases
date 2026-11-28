@@ -785,7 +785,8 @@ class ContentPage(Page):
         if self.cur.get("voxels") and os.path.isfile(vp):
             vox = voxel.load(vp)
         dlg = TextureDesigner(self.cur["type"], 16, 16, self._current_image("texture"),
-                              cube=self.cur.get("model") or False, voxels=vox, parent=self)
+                              cube=self.cur.get("model") or False, voxels=vox, faces=self._current_image("faces"),
+                              parent=self)
         if not dlg.exec():
             return
         name = f"{cid}_item.png"
@@ -798,6 +799,9 @@ class ContentPage(Page):
             self.cur["model"] = "voxel"
         elif dlg.is_cube():
             self.cur["model"] = "cube"
+            fname = f"{cid}_faces.png"                  # altı yüz yan yana: up, down, north, south, east, west
+            dlg.result_faces().save(self._dest(fname), "PNG")
+            self.cur["faces"] = fname
         else:
             self.cur.pop("model", None)
         self._tex_preview(self._tex_box())
@@ -945,14 +949,20 @@ class ContentPage(Page):
             self.error((f"{e.item}: " if getattr(e, "item", None) else "") + text)
             return
         msg = [t("Veri paketi oluşturuldu: {path}", path=os.path.relpath(dp, self.app.config.server_path))]
+        live_rp = False
         if rp:
             msg.append(t("Kaynak paketi: {file}", file=os.path.basename(rp)))
             if (self.app.config.get("content_share") or {}).get("enabled"):
-                self.apply_share(quiet=True)
-        if self.app.server.is_running:
-            self.app.server.try_send("reload")
+                live_rp = bool(self.apply_share(quiet=True))
+        if self.app.server.is_running:                       # canlı ekleme: veri paketi hemen yeniden yüklenir
+            self.app.server.try_send("minecraft:reload")
             self.app.server.try_send('datapack enable "file/spypaper_content"')
-        msg.append(t("Tablo ve müzik diskleri sunucu yeniden başlatılınca görünür; aletler ve yiyecekler /reload ile gelir."))
+            msg.append(t("Canlı eklendi: aletler, yiyecekler, tarifler ve HUD sunucu kapanmadan geldi."))
+            if live_rp:
+                msg.append(t("Yeni kaynak paketi çevrimiçi oyunculara gönderildi; ekranlarında kabul etmeleri yeterli."))
+        has_registry = any(x.get("type") in ("painting", "disc") for x in items)
+        if has_registry:
+            msg.append(t("Tablolar ve müzik diskleri oyunun kayıt listesine eklendiği için yalnızca sunucu yeniden başlayınca görünür."))
         self.info("\n".join(msg))
         self._pack_status()
 
@@ -984,10 +994,21 @@ class ContentPage(Page):
         from core import modrinth as M
         from core import guard as G
         required = cfg["required"] or G.active(self.app.config, "captcha")   # Bot Doğrulaması paketi zorunlu kılar
-        M.set_resource_pack(self.app.properties, HOST.url(cfg["address"], self.app.id, sha), sha, required)
+        url = HOST.url(cfg["address"], self.app.id, sha)
+        M.set_resource_pack(self.app.properties, url, sha, required)
+        live = self._push_pack(url, sha, required)
         if not quiet:
-            self.info(t("Kaynak paketi paylaşılıyor: {url}", url=HOST.url(cfg["address"], self.app.id, sha)) + "\n" +
-                      t("Değişiklik sunucu yeniden başlatılınca geçerli olur."))
+            self.info(t("Kaynak paketi paylaşılıyor: {url}", url=url) + "\n" +
+                      (t("Çevrimiçi oyunculara paket hemen gönderildi.") if live else
+                       t("Değişiklik sunucu yeniden başlatılınca geçerli olur.")))
+        return live
+
+    def _push_pack(self, url, sha, required):
+        """Canlı ekleme: Paper'da SpypaperMessages ile çevrimiçi oyunculara kaynak paketini yeniden başlatmadan gönderir."""
+        from core import playermsg
+        if not (self.app.server.is_running and playermsg.plugin_installed(self.app.config.server_path)):
+            return False
+        return bool(self.app.server.try_send(f"spypaper-rp {url} {sha} {'true' if required else 'false'}"))
 
     def give(self):
         who = self.who.currentText().strip()
@@ -1016,8 +1037,11 @@ def rebuild_packs(app):
         except Exception:
             skipped.append(x.get("name") or x["id"])
     app.last_skipped_content = skipped
-    _, rp = C.build(sp, level_name(app.properties), version, items,
-                    SM.rp_files(app.config.get("spymods_rp") or []))
+    from core import playermsg
+    extra = SM.rp_files(app.config.get("spymods_rp") or [])
+    if items or extra or (app.config.get("content_share") or {}).get("enabled"):
+        extra.update(playermsg.lang_files())         # Spypaper'ın oyuncu mesajları oyuncunun kendi dilinde
+    _, rp = C.build(sp, level_name(app.properties), version, items, extra)
     cfg = app.config.get("content_share") or {}
     if not (rp and cfg.get("enabled") and cfg.get("address")):
         if not rp:

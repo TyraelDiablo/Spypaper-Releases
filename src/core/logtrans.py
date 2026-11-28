@@ -26,7 +26,7 @@ NAME_PREFIXES = ("entity.minecraft.", "item.minecraft.", "block.minecraft.", "ga
 ADMIN = re.compile(r"^\[([^\]:]+): (.+)\]$")          # chat.type.admin "[%s: %s]"
 LOGGER = re.compile(r"^\[([^\]]+)\] (.*)$")
 # satır başı: '[12:00:00] [Server thread/INFO]:', '[12:00:00 INFO]:', Forge/NeoForge'da üçüncü [logger/MARKER] parantezi
-PREFIX = re.compile(r"^((?:\[[^\]]*\]\s*)+:\s?)(.*)$")
+PREFIX = re.compile(r"^(\[\d{4}-\d{2}-\d{2} [^\]]+\]\s?|(?:\[[^\]]*\]\s*)+:\s?)(.*)$")   # ilk seçenek: Bedrock "[2026-11-26 22:48:52:003 INFO] "
 ARG = re.compile(r"%(?:(\d+)\$)?s")
 
 # Sık Paper/vanilla sunucu mesajları -> panel dili (t ile)
@@ -171,7 +171,11 @@ class LogTranslator:
             m = rx.match(msg)
             if m:
                 args = [self.message(g, depth + 1) if i in again else g for i, g in enumerate(m.groups())]
-                return self.ui_t(tpl).format(*args)
+                out = self.ui_t(tpl).format(*args)
+                if len(msg) > 2 and msg[0] == "#" and msg[-1] == "#":      # çerçeveli başlık: aynı genişlikte ortala
+                    inner = out.strip("#").strip()
+                    out = "#" + inner.center(len(msg) - 2) + "#"
+                return out
         return msg
 
     def line(self, raw):

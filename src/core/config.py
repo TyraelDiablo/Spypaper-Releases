@@ -31,6 +31,9 @@ SERVER_DEFAULTS = {
     "ram_min": "2G",
     "ram_max": "4G",
     "bluemap_url": "http://localhost:8100",
+    "map_structures": False,        # core.structures: oluşmuş yapıları BlueMap'te işaretle
+    "map_structure_groups": ["village", "outpost", "mansion", "stronghold", "ancient_city", "trial", "monument",
+                             "temple", "nether", "end_city"],
     "maintenance_schedule": {},   # core.maintenance.SCHEDULE_DEFAULTS
     "maintenance_state": {},
     "scheduled_tasks": [],     # core.scheduler: zamanlanmış görevler
@@ -131,6 +134,9 @@ def detect_jars(path):
 
 def detect_version(path):
     """latest.log'dan Minecraft sürümü ve yazılım (Paper/Purpur/Fabric/Forge/NeoForge/Vanilla...)."""
+    from . import bedrock
+    if bedrock.is_bedrock(path):
+        return bedrock.installed_version(path), ("Bedrock Preview" if bedrock.is_preview(path) else "Bedrock")
     log = os.path.join(path, "logs", "latest.log")
     ver, soft = "", ""
     if os.path.exists(log):
