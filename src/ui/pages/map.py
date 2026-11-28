@@ -5,7 +5,7 @@ import webbrowser
 from PySide6.QtCore import Qt, QTimer, QUrl, Signal
 from PySide6.QtWidgets import QLineEdit, QProgressBar, QStackedWidget, QVBoxLayout, QWidget
 
-from core import N_, bluemap, software, structures
+from core import N_, bedrock_map, bluemap, software, structures
 from core.config import detect_version
 from ..i18n import t
 from ..widgets import Card, Page, ask, button, label, row
@@ -27,6 +27,8 @@ class MapPage(Page):
     progress = Signal(int, int)
     installed = Signal(str, str)
     marked = Signal(object, str)
+    be_done = Signal(object, str)       # Bedrock haritası: (sonuç ya da hata, iş adı)
+    be_log = Signal(str)
 
     def __init__(self, app, bridge):
         super().__init__(app, bridge)
@@ -46,8 +48,10 @@ class MapPage(Page):
         self.btn_browser = button("Tarayıcıda Aç", "ghost", lambda: webbrowser.open(self.url()))
         self.btn_struct = button("Yapılar", "ghost", self._struct_menu,
                                  tooltip=t("Oluşmuş yapıları (köy, kale, antik şehir…) haritada işaretle"))
-        self.root.addLayout(row(self.state, None, self.addr, self.btn_struct, self.btn_reload, self.btn_browser,
-                                stretch_end=False))
+        self.btn_render = button("Haritayı Güncelle", "ghost", lambda: self.be_update(),
+                                 tooltip=t("Bedrock dünyasını yeniden çevirip haritayı çizer"))
+        self.root.addLayout(row(self.state, None, self.addr, self.btn_struct, self.btn_render, self.btn_reload,
+                                self.btn_browser, stretch_end=False))
 
         self.stack = QStackedWidget()
         self.root.addWidget(self.stack, 1)
@@ -90,12 +94,17 @@ class MapPage(Page):
         self.progress.connect(lambda a, b: (self.bar.setMaximum(max(b, 1)), self.bar.setValue(a)))
         self.installed.connect(self._on_installed)
         self.marked.connect(self._on_marked)
+        self.be_done.connect(self._be_finished)
+        self.be_log.connect(lambda line: self.be_busy and self.info_text.setText(line[-160:]))
+        self.be_busy = False
+        bridge.state.connect(lambda s: s == "stopped" and self._bedrock() and self.be_update(quiet=True))
         self.marking = False
         # yapı işaretleri: sunucu kapanınca (bölge dosyaları tam yazılmışken) ve açıkken yarım saatte bir yenilenir
         bridge.state.connect(lambda s: s == "stopped" and self.update_structures(quiet=True))
         self.struct_timer = QTimer(self)
         self.struct_timer.setInterval(30 * 60 * 1000)
-        self.struct_timer.timeout.connect(lambda: self.app.server.is_running and self.update_structures(quiet=True))
+        self.struct_timer.timeout.connect(lambda: self.app.server.is_running and (
+            self.be_update(quiet=True) if self._bedrock() else self.update_structures(quiet=True)))
         self.struct_timer.start()
         # sunucu açılınca BlueMap'in web sunucusu birkaç saniye sonra hazır olur: kısa aralıklarla tekrar dene
         self.retry = QTimer(self)
@@ -125,7 +134,16 @@ class MapPage(Page):
         self.retry.stop()
         super().hideEvent(e)
 
+    def _bedrock(self):
+        from core.bedrock import is_bedrock
+        return is_bedrock(self.app.config.server_path)
+
     def refresh(self):
+        be = self._bedrock()
+        self.btn_struct.setVisible(not be)
+        self.btn_render.setVisible(be)
+        if be:
+            return self._be_refresh()
         self.st = bluemap.status(self.app.config.server_path, self._modded())
         self.addr.setText(self.url())
         self.addr.setCursorPosition(0)
@@ -168,6 +186,8 @@ class MapPage(Page):
         self.btn_install.setVisible(install)
         self.btn_accept.setVisible(accept)
         self.btn_start.setVisible(start)
+        if not self._bedrock():
+            self.btn_start.setText(t("Sunucuyu Başlat"))
         self.stack.setCurrentIndex(0)
 
     def _probe(self):
@@ -270,8 +290,100 @@ class MapPage(Page):
             else:
                 self.info(t("{n} yapı işaretlendi.", n=sum(res.values())))
 
+    # ---------------------------------------------------------------- Bedrock haritası (Chunker + BlueMap CLI)
+    def _be_refresh(self):
+        sp = self.app.config.server_path
+        st = bedrock_map.status(sp)
+        self.st = {"port": st["port"]}
+        self.addr.setText(self.url())
+        self.btn_render.setEnabled(not self.be_busy and bool(st["chunker"] and st["bluemap"] and st["accepted"]))
+        if self.be_busy:
+            return
+        if not (st["chunker"] and st["bluemap"]) or not bedrock_map.java_path():
+            self._show_info(N_("Bedrock haritası"),
+                            t("BlueMap Bedrock dünyalarını okuyamaz. Spypaper dünyanın bir kopyasını Chunker (The Hive) ile "
+                              "Java biçimine çevirir, BlueMap de onu çizer. Harita canlı değildir: sunucu kapanınca ve "
+                              "açıkken yarım saatte bir yenilenir. Araçlar ve gerekirse Java 21 GitHub'dan indirilir."),
+                            install=True)
+            return
+        if not st["accepted"]:
+            self._show_info(N_("Bir adım kaldı"),
+                            t("BlueMap haritayı çizebilmek için Minecraft'ın doku dosyalarını Mojang'dan indirmek istiyor. "
+                              "Bunun için BlueMap ayarlarında izin verilmesi gerekiyor."), accept=True)
+            return
+        if not st["converted"]:
+            self._show_info(N_("Harita henüz çizilmedi"),
+                            t("İlk çizim dünyanın büyüklüğüne göre birkaç dakika sürebilir."))
+            self.btn_start.setText(t("Haritayı Oluştur"))
+            self.btn_start.setVisible(True)
+            return
+        bedrock_map.web.start(sp)
+        self._show_info(N_("Bağlanılıyor…"), t("{url} adresindeki haritaya bağlanılıyor.", url=self.url()))
+        self.retry.start()
+        self._probe()
+
+    def be_update(self, quiet=False):
+        sp = self.app.config.server_path
+        st = bedrock_map.status(sp)
+        if self.be_busy or not (st["chunker"] and st["bluemap"] and st["accepted"]):
+            return
+        if quiet and not st["converted"]:
+            return
+        self._be_job("update", lambda log: bedrock_map.update(sp, self.app.server, log), quiet)
+
+    def _be_job(self, name, fn, quiet=False):
+        self.be_busy = True
+        self.btn_render.setEnabled(False)
+        if not quiet:
+            self._show_info({"install": N_("Araçlar indiriliyor…"), "accept": N_("BlueMap hazırlanıyor…"),
+                             "update": N_("Harita çiziliyor…")}[name], "")
+
+        def work():
+            try:
+                self.be_done.emit(fn(self.be_log.emit), name + ("|quiet" if quiet else ""))
+            except Exception as e:
+                self.be_done.emit(e, name + ("|quiet" if quiet else ""))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _be_finished(self, res, name):
+        self.be_busy = False
+        name, _, quiet = name.partition("|")
+        if isinstance(res, Exception):
+            if not quiet:
+                msg = t(res.msg, **res.kw) if isinstance(res, bedrock_map.MapError) else str(res)
+                self.error(t("Bedrock haritası: {e}", e=msg))
+        elif name == "update" and res:
+            bedrock_map.web.start(self.app.config.server_path)
+            self.loaded_url = ""                     # yeni çizimi yeniden yükle
+        if self.isVisible() or not quiet:
+            self.refresh()
+
+    def _be_install(self):
+        sp = self.app.config.server_path
+        contact = self.app.config.settings.get("update_contact")
+
+        def fn(log):
+            if not bedrock_map.java_path():
+                from core import javamgr
+                log(t("Java 21 indiriliyor…"))
+                javamgr.download(21, contact or "")
+            bedrock_map.install_tools(sp, contact or "",
+                                      lambda k, a, b: log(f"{k}: {a // 1048576} / {max(b, 1) // 1048576} MB"))
+            bedrock_map.prepare_bluemap(sp, bedrock_map.java_path(), log=log)
+            return True
+        self._be_job("install", fn)
+
+    def _be_accept(self):
+        if not ask(self, t("BlueMap, Minecraft istemcisinin doku dosyalarını Mojang'ın sunucularından indirecek. "
+                           "Bu dosyalar Mojang'a aittir ve Minecraft EULA'sına tabidir.\n\nİzin verilsin mi?"), t("Onay")):
+            return
+        sp = self.app.config.server_path
+        self._be_job("accept", lambda log: bedrock_map.prepare_bluemap(sp, bedrock_map.java_path(), accept=True, log=log))
+
     # ---------------------------------------------------------------- işlemler
     def _start_server(self):
+        if self._bedrock():
+            return self.be_update()
         p = self.window()
         panel = getattr(p, "current_panel", lambda: None)()
         if panel:
@@ -281,6 +393,8 @@ class MapPage(Page):
     def accept(self):
         if self.read_only():
             return
+        if self._bedrock():
+            return self._be_accept()
         if not ask(self, t("BlueMap, Minecraft istemcisinin doku dosyalarını Mojang'ın sunucularından indirecek. "
                            "Bu dosyalar Mojang'a aittir ve Minecraft EULA'sına tabidir.\n\nİzin verilsin mi?"), t("Onay")):
             return
@@ -295,6 +409,8 @@ class MapPage(Page):
     def install(self):
         if self.read_only():
             return
+        if self._bedrock():
+            return self._be_install()
         key, ver, _ = software.current(self.app.config.server_path, self.app.config.get("jar_name"))
         ver = ver or detect_version(self.app.config.server_path)[0]
         self.btn_install.setEnabled(False)

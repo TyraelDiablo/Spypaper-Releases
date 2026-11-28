@@ -140,8 +140,8 @@ class ServerPanel(QWidget):
             self.hidden = set(self.hidden) | {PAGES.index(PluginsPage), PAGES.index(ModTransPage)}
         from core.bedrock import is_bedrock
         if is_bedrock(app.config.server_path):    # Bedrock (vanilla): Java dünyasına, eklentiye ve NBT'ye bağlı sayfalar yok
-            self.hidden = set(self.hidden) | {PAGES.index(c) for c in (
-                MapPage, PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,
+            self.hidden = set(self.hidden) | {PAGES.index(c) for c in (       # harita: Chunker + BlueMap CLI ile
+                PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,
                 PluginsPage, VelocityPage, ConfigsPage, GuardPage) if c in PAGES}
         elif is_proxy(app.config.server_path):      # proxy'de dünya, oyuncu verisi ve server.properties yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (
