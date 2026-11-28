@@ -132,7 +132,7 @@ def _set(path, key, value):
     txt = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
     line = f"{key}: {value}"
     if re.search(rf"^\s*#?\s*{re.escape(key)}\s*:", txt, re.M):
-        txt = re.sub(rf"^\s*#?\s*{re.escape(key)}\s*:.*$", line, txt, count=1, flags=re.M)
+        txt = re.sub(rf"^\s*#?\s*{re.escape(key)}\s*:.*$", lambda _m: line, txt, count=1, flags=re.M)
     else:
         txt = txt.rstrip("\n") + "\n" + line + "\n"
     open(path, "w", encoding="utf-8").write(txt)
@@ -155,7 +155,7 @@ def prepare_bluemap(server_path, java, accept=None, log=None):
     _set(os.path.join(cfg, "webserver.conf"), "port", str(PORT))
     world = os.path.join(base(server_path), "java_world").replace("\\", "/")
     for conf in glob.glob(os.path.join(cfg, "maps", "*.conf")):
-        _set(conf, "world", json.dumps(world))
+        _set(conf, "world", json.dumps(world, ensure_ascii=False))
     return cfg
 
 
