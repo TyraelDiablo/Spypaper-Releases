@@ -140,7 +140,6 @@ class MapPage(Page):
 
     def refresh(self):
         be = self._bedrock()
-        self.btn_struct.setVisible(not be)
         self.btn_render.setVisible(be)
         if be:
             return self._be_refresh()
@@ -262,7 +261,12 @@ class MapPage(Page):
         from core.bedrock import is_bedrock
         enabled = bool(c.get("map_structures"))
         sp = c.server_path
-        if self.marking or not sp or is_bedrock(sp) or not bluemap.config_dir(sp) or (quiet and not enabled):
+        if is_bedrock(sp or ""):
+            # Bedrock: işaretler çizimle birlikte yazılır; açık/kapalı değişince haritayı yeniden çiz
+            if not quiet:
+                self.be_update()
+            return
+        if self.marking or not sp or not bluemap.config_dir(sp) or (quiet and not enabled):
             return
         self.marking = True
         groups = set(c.get("map_structure_groups") or [])
@@ -334,7 +338,24 @@ class MapPage(Page):
             return
         if quiet and not st["converted"]:
             return
-        self._be_job("update", lambda log: bedrock_map.update(sp, self.app.server, log), quiet)
+        self._be_job("update", lambda log: bedrock_map.update(sp, self.app.server, log, self._be_structures(log)), quiet)
+
+    def _be_structures(self, log=None):
+        """Bedrock: açık sunucuda oyuncuların çevresindeki yapıları sorar; çizimden önce işaretleri yazar."""
+        from core import bedrock_structures as BS
+        c, sp, server = self.app.config, self.app.config.server_path, self.app.server
+        enabled = bool(c.get("map_structures"))
+        groups = set(c.get("map_structure_groups") or [])
+        players = self.app.real_players() if server.is_running else []
+        label_ = t("Yapılar")
+        if enabled and players:
+            if log:
+                log(t("Oyuncuların çevresindeki yapılar aranıyor…"))
+            BS.scan(server, sp, players, groups)
+
+        def write():
+            BS.write(sp, groups, t, label_, enabled)
+        return write
 
     def _be_job(self, name, fn, quiet=False):
         self.be_busy = True

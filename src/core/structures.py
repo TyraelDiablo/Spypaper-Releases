@@ -37,7 +37,7 @@ NAMES = {
     "swamp_hut": N_("Cadı kulübesi"), "igloo": N_("İglo"), "ocean_ruin": N_("Okyanus harabesi"),
     "shipwreck": N_("Gemi enkazı"), "buried_treasure": N_("Gömülü hazine"), "trail_ruins": N_("İz harabesi"),
     "mineshaft": N_("Maden şaftı"), "fortress": N_("Nether kalesi"), "bastion_remnant": N_("Burç kalıntısı"),
-    "end_city": N_("End şehri"), "ruined_portal": N_("Yıkık portal"), "abandoned_camp": N_("Terk edilmiş kamp"),
+    "end_city": N_("End şehri"), "ruined_portal": N_("Yıkık portal"), "temple": N_("Tapınak"), "ruins": N_("Harabe"), "abandoned_camp": N_("Terk edilmiş kamp"),
 }
 
 
@@ -177,11 +177,13 @@ def _q(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def _block(items, tr, set_label):
+def _block(items, tr, set_label, group=None):
     lines = [BEGIN, "marker-sets: {", f"  {SET_ID}: {{", f"    label: {_q(set_label)}",
              "    toggleable: true", "    default-hidden: false", "    sorting: 10", "    markers: {"]
     for i, (sid, x, y, z) in enumerate(sorted(items, key=lambda s: (s[0], s[1], s[3]))):
         base, _g = kind(sid)
+        if group:
+            _g = group(sid)
         name = tr(NAMES[base]) if base in NAMES else sid.split(":")[-1].replace("_", " ").title()
         lines += [f"      s{i}: {{", '        type: "poi"', f"        label: {_q(name)}",
                   f'        icon: "assets/spypaper/{_g}.svg"', "        anchor: { x: 16, y: 16 }",
@@ -191,11 +193,11 @@ def _block(items, tr, set_label):
     return "\n".join(lines) + "\n"
 
 
-def write_markers(conf, items, tr=lambda s: s, set_label="Yapılar"):
+def write_markers(conf, items, tr=lambda s: s, set_label="Yapılar", group=None):
     with open(conf, encoding="utf-8", errors="ignore") as f:
         txt = _strip_block(f.read())
     if items is not None:
-        txt = txt.rstrip("\n") + "\n\n" + _block(items, tr, set_label)
+        txt = txt.rstrip("\n") + "\n\n" + _block(items, tr, set_label, group)
     tmp = conf + ".spypaper.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(txt)
