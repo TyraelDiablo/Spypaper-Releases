@@ -33,7 +33,7 @@ SERVER_DEFAULTS = {
     "bluemap_url": "http://localhost:8100",
     "map_structures": False,        # core.structures: oluşmuş yapıları BlueMap'te işaretle
     "map_structure_groups": ["village", "outpost", "mansion", "stronghold", "ancient_city", "trial", "monument",
-                             "temple", "nether", "end_city"],
+                             "temple", "nether", "end_city", "camp"],
     "maintenance_schedule": {},   # core.maintenance.SCHEDULE_DEFAULTS
     "maintenance_state": {},
     "scheduled_tasks": [],     # core.scheduler: zamanlanmış görevler

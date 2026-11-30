@@ -266,6 +266,11 @@ class MapPage(Page):
             return
         self.marking = True
         groups = set(c.get("map_structure_groups") or [])
+        seen = set(c.get("map_structure_seen") or [])
+        if set(structures.NEW_GROUPS) - seen:       # yeni sürümle gelen gruplar (ör. 26.3 kampları) bir kez açılır
+            groups |= set(structures.NEW_GROUPS) - seen
+            c.set("map_structure_groups", sorted(groups))
+            c.set("map_structure_seen", sorted(seen | set(structures.NEW_GROUPS)))
         label_ = t("Yapılar")
 
         def work():

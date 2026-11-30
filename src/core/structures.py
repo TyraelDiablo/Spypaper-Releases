@@ -24,10 +24,11 @@ GROUPS = [
     ("trial", N_("Deneme odaları")), ("monument", N_("Okyanus anıtları")), ("temple", N_("Tapınaklar")),
     ("ruins", N_("Harabeler ve gemiler")), ("mineshaft", N_("Maden şaftları")),
     ("nether", N_("Nether kaleleri ve burçlar")), ("end_city", N_("End şehirleri")),
-    ("portal", N_("Yıkık portallar")), ("other", N_("Diğer")),
+    ("portal", N_("Yıkık portallar")), ("camp", N_("Terk edilmiş kamplar")), ("other", N_("Diğer")),
 ]
 DEFAULT_GROUPS = ["village", "outpost", "mansion", "stronghold", "ancient_city", "trial", "monument",
-                  "temple", "nether", "end_city"]
+                  "temple", "nether", "end_city", "camp"]
+NEW_GROUPS = {"camp": "26.3"}        # sonradan eklenen gruplar: eski ayarlarda bir kez açılır
 
 NAMES = {
     "village": N_("Köy"), "pillager_outpost": N_("Yağmacı karakolu"), "mansion": N_("Orman konağı"),
@@ -53,7 +54,7 @@ def kind(sid):
              "desert_pyramid": "temple", "jungle_pyramid": "temple", "swamp_hut": "temple", "igloo": "temple",
              "ocean_ruin": "ruins", "shipwreck": "ruins", "buried_treasure": "ruins", "trail_ruins": "ruins",
              "mineshaft": "mineshaft", "fortress": "nether", "bastion_remnant": "nether",
-             "end_city": "end_city", "ruined_portal": "portal"}.get(base, "other")
+             "end_city": "end_city", "ruined_portal": "portal", "abandoned_camp": "camp"}.get(base, "other")
     return base, group
 
 
