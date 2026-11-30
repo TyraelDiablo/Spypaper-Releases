@@ -184,6 +184,7 @@ def _block(items, tr, set_label):
         base, _g = kind(sid)
         name = tr(NAMES[base]) if base in NAMES else sid.split(":")[-1].replace("_", " ").title()
         lines += [f"      s{i}: {{", '        type: "poi"', f"        label: {_q(name)}",
+                  f'        icon: "assets/spypaper/{_g}.svg"', "        anchor: { x: 16, y: 16 }",
                   f"        detail: {_q(f'{name}<br>{x}, {y}, {z}')}",
                   f"        position: {{ x: {x}, y: {y}, z: {z} }}", "        max-distance: 100000", "      }"]
     lines += ["    }", "  }", "}", END]
@@ -201,9 +202,21 @@ def write_markers(conf, items, tr=lambda s: s, set_label="Yapılar"):
     os.replace(tmp, conf)
 
 
+def webroot(server_path):
+    """BlueMap'in web klasörü (webapp.conf → webroot)."""
+    from .bluemap import config_dir
+    cfg = config_dir(server_path)
+    w = _conf(os.path.join(cfg, "webapp.conf"), "webroot") if cfg else None
+    w = w or ("bluemap/web" if cfg and "plugins" in cfg else "bluemap/web")
+    return w if os.path.isabs(w) else os.path.join(server_path, w)
+
+
 def update(server_path, groups, tr=lambda s: s, set_label="Yapılar", enabled=True):
     """Tüm BlueMap haritalarındaki yapı işaretlerini yeniler. {harita adı: işaret sayısı} döner."""
     res = {}
+    if enabled:
+        from .structure_icons import write_all
+        write_all(os.path.join(webroot(server_path), "assets", "spypaper"))
     for conf, rd in maps(server_path):
         if not enabled:
             write_markers(conf, None)
