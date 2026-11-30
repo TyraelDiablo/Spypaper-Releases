@@ -24,10 +24,11 @@ GROUPS = [
     ("trial", N_("Deneme odaları")), ("monument", N_("Okyanus anıtları")), ("temple", N_("Tapınaklar")),
     ("ruins", N_("Harabeler ve gemiler")), ("mineshaft", N_("Maden şaftları")),
     ("nether", N_("Nether kaleleri ve burçlar")), ("end_city", N_("End şehirleri")),
-    ("portal", N_("Yıkık portallar")), ("other", N_("Diğer")),
+    ("portal", N_("Yıkık portallar")), ("camp", N_("Terk edilmiş kamplar")), ("other", N_("Diğer")),
 ]
 DEFAULT_GROUPS = ["village", "outpost", "mansion", "stronghold", "ancient_city", "trial", "monument",
-                  "temple", "nether", "end_city"]
+                  "temple", "nether", "end_city", "camp"]
+NEW_GROUPS = {"camp": "26.3"}        # sonradan eklenen gruplar: eski ayarlarda bir kez açılır
 
 NAMES = {
     "village": N_("Köy"), "pillager_outpost": N_("Yağmacı karakolu"), "mansion": N_("Orman konağı"),
@@ -36,7 +37,7 @@ NAMES = {
     "swamp_hut": N_("Cadı kulübesi"), "igloo": N_("İglo"), "ocean_ruin": N_("Okyanus harabesi"),
     "shipwreck": N_("Gemi enkazı"), "buried_treasure": N_("Gömülü hazine"), "trail_ruins": N_("İz harabesi"),
     "mineshaft": N_("Maden şaftı"), "fortress": N_("Nether kalesi"), "bastion_remnant": N_("Burç kalıntısı"),
-    "end_city": N_("End şehri"), "ruined_portal": N_("Yıkık portal"), "abandoned_camp": N_("Terk edilmiş kamp"),
+    "end_city": N_("End şehri"), "ruined_portal": N_("Yıkık portal"), "temple": N_("Tapınak"), "ruins": N_("Harabe"), "abandoned_camp": N_("Terk edilmiş kamp"),
 }
 
 
@@ -53,7 +54,7 @@ def kind(sid):
              "desert_pyramid": "temple", "jungle_pyramid": "temple", "swamp_hut": "temple", "igloo": "temple",
              "ocean_ruin": "ruins", "shipwreck": "ruins", "buried_treasure": "ruins", "trail_ruins": "ruins",
              "mineshaft": "mineshaft", "fortress": "nether", "bastion_remnant": "nether",
-             "end_city": "end_city", "ruined_portal": "portal"}.get(base, "other")
+             "end_city": "end_city", "ruined_portal": "portal", "abandoned_camp": "camp"}.get(base, "other")
     return base, group
 
 
@@ -176,33 +177,48 @@ def _q(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def _block(items, tr, set_label):
+def _block(items, tr, set_label, group=None):
     lines = [BEGIN, "marker-sets: {", f"  {SET_ID}: {{", f"    label: {_q(set_label)}",
              "    toggleable: true", "    default-hidden: false", "    sorting: 10", "    markers: {"]
     for i, (sid, x, y, z) in enumerate(sorted(items, key=lambda s: (s[0], s[1], s[3]))):
         base, _g = kind(sid)
+        if group:
+            _g = group(sid)
         name = tr(NAMES[base]) if base in NAMES else sid.split(":")[-1].replace("_", " ").title()
         lines += [f"      s{i}: {{", '        type: "poi"', f"        label: {_q(name)}",
+                  f'        icon: "assets/spypaper/{_g}.svg"', "        anchor: { x: 16, y: 16 }",
                   f"        detail: {_q(f'{name}<br>{x}, {y}, {z}')}",
                   f"        position: {{ x: {x}, y: {y}, z: {z} }}", "        max-distance: 100000", "      }"]
     lines += ["    }", "  }", "}", END]
     return "\n".join(lines) + "\n"
 
 
-def write_markers(conf, items, tr=lambda s: s, set_label="Yapılar"):
+def write_markers(conf, items, tr=lambda s: s, set_label="Yapılar", group=None):
     with open(conf, encoding="utf-8", errors="ignore") as f:
         txt = _strip_block(f.read())
     if items is not None:
-        txt = txt.rstrip("\n") + "\n\n" + _block(items, tr, set_label)
+        txt = txt.rstrip("\n") + "\n\n" + _block(items, tr, set_label, group)
     tmp = conf + ".spypaper.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(txt)
     os.replace(tmp, conf)
 
 
+def webroot(server_path):
+    """BlueMap'in web klasörü (webapp.conf → webroot)."""
+    from .bluemap import config_dir
+    cfg = config_dir(server_path)
+    w = _conf(os.path.join(cfg, "webapp.conf"), "webroot") if cfg else None
+    w = w or ("bluemap/web" if cfg and "plugins" in cfg else "bluemap/web")
+    return w if os.path.isabs(w) else os.path.join(server_path, w)
+
+
 def update(server_path, groups, tr=lambda s: s, set_label="Yapılar", enabled=True):
     """Tüm BlueMap haritalarındaki yapı işaretlerini yeniler. {harita adı: işaret sayısı} döner."""
     res = {}
+    if enabled:
+        from .structure_icons import write_all
+        write_all(os.path.join(webroot(server_path), "assets", "spypaper"))
     for conf, rd in maps(server_path):
         if not enabled:
             write_markers(conf, None)

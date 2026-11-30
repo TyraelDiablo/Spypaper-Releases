@@ -553,6 +553,9 @@ _RAW = [
     (r"^Running AutoCompaction\.\.\.$", N_("Otomatik sıkıştırma çalışıyor..."), ()),
     (r"^Unknown command: (.+?)\. Please check that the command exists and that you have permission to use it\.$",
      N_("Bilinmeyen komut: {0}. Komutun var olduğunu ve kullanma iznin olduğunu kontrol et."), ()),
+    (r'^Syntax error: Unexpected "": at "(.*)"$', N_("Söz dizimi hatası: komut eksik kaldı, şuradan sonra devamı bekleniyor: \"{0}\""), ()),
+    (r'^Syntax error: Unexpected "(.+?)": at "(.*)"$', N_("Söz dizimi hatası: \"{0}\" burada beklenmiyordu: \"{1}\""), ()),
+    (r"^No targets matched selector$", N_("Seçiciye uyan hedef bulunamadı (oyuncu sunucuda olmayabilir)"), ()),
 
 ]
 

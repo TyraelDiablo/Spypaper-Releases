@@ -179,7 +179,7 @@ def snapshot(server_path, server=None):
     return snap
 
 
-def update(server_path, server=None, log=None):
+def update(server_path, server=None, log=None, before_render=None):
     """Kopya al → Java'ya çevir → BlueMap ile çiz. Uzun sürebilir; iş parçacığında çağrılır."""
     if not _lock.acquire(blocking=False):
         return False
@@ -202,6 +202,8 @@ def update(server_path, server=None, log=None):
         shutil.rmtree(out, ignore_errors=True)
         os.replace(out_new, out)
         cfg = prepare_bluemap(server_path, java)
+        if before_render:
+            before_render()
         _run([java, "-jar", _tool(server_path, "bluemap"), "-c", cfg, "-r"], os.path.join(b, "bluemap"), log)
         json.dump({"time": time.time()}, open(os.path.join(b, "last.json"), "w", encoding="utf-8"))
         return True
