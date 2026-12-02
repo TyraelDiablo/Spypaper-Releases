@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "spypaper_nodeeplava",
+  "version": "1.0.0",
+  "name": "Spypaper No Deep Lava",
+  "description": "Turns deep cave lava (Y -55 and below) into air in newly generated chunks when the world floor is lowered.",
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {"main": ["dev.spypaper.nodeeplava.FabricEntry"]},
+  "depends": {"fabricloader": ">=0.16", "fabric-lifecycle-events-v1": "*"}
+}
