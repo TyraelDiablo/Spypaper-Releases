@@ -220,6 +220,7 @@ class ServerPanel(QWidget):
         self.title_lbl = label("", "PageTitle")
         tl.addSpacing(6)
         tl.addWidget(self.title_lbl)
+        tl.addWidget(icon_button("circle-help", "Bu sayfanın kılavuzu", self.open_guide))
         tl.addStretch(1)
         self.safe_btn = button("", "flat", self.safe_menu, tooltip="Güvenli mod seviyesi")
         tl.addWidget(self.safe_btn)
@@ -321,6 +322,10 @@ class ServerPanel(QWidget):
             self.collapsed.add(key)
         self.ctl.settings.set("nav_collapsed", sorted(self.collapsed))
         self._apply_groups()
+
+    def open_guide(self):
+        from .guide import GuideDialog
+        GuideDialog(self, PAGES[self.current].__name__ if self.current is not None else None).exec()
 
     def go(self, i):
         key = GROUP_OF[PAGES[i]]
@@ -474,6 +479,14 @@ class MainWindow(QMainWindow):
         self.maint_timer = QTimer(self)
         self.maint_timer.timeout.connect(self.maintenance_tick)
         self.maint_timer.start(1000)
+
+        from PySide6.QtWidgets import QApplication
+        if not settings.get("tour_done") and QApplication.platformName() != "offscreen":   # ilk açılış: tanıtım turu
+            def _tour():
+                from .guide import TourDialog
+                TourDialog(self).exec()
+                self.set_setting("tour_done", True)
+            QTimer.singleShot(600, _tour)
 
         last = settings.get("last_server")
         if settings.get("open_last_on_start") and settings.server(last):
