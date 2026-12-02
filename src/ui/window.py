@@ -35,6 +35,7 @@ from .pages.bots import BotsPage
 from .pages.bedrock_addons import BedrockAddonsPage
 from .pages.bedrock_players import BedrockPlayersPage
 from .pages.bedrock_settings import BedrockSettingsPage
+from .pages.geyser import GeyserPage
 
 from core import N_
 
@@ -43,7 +44,7 @@ GROUPS = [
     ("general", N_("Genel"), [DashboardPage, ConsolePage, LogsPage, MapPage, EsploraPage, NotesPage]),
     ("players", N_("Oyuncular"), [PlayersPage, BedrockPlayersPage, TeamsPage, AdminPage, BotsPage]),
     ("content", N_("İçerik"), [PluginsPage, BedrockAddonsPage, ModTransPage, ContentPage]),
-    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, ConfigsPage, FilesPage]),
+    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, GeyserPage, ConfigsPage, FilesPage]),
     ("automation", N_("Otomasyon"), [MaintenancePage, TasksPage, DiscordPage]),
     ("security", N_("Güvenlik"), [GuardPage, DangerPage]),
 ]
@@ -142,7 +143,7 @@ class ServerPanel(QWidget):
         if is_bedrock(app.config.server_path):    # Bedrock (vanilla): Java dünyasına, eklentiye ve NBT'ye bağlı sayfalar yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (       # harita: Chunker + BlueMap CLI ile
                 PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,
-                PluginsPage, VelocityPage, ConfigsPage, GuardPage) if c in PAGES}
+                PluginsPage, VelocityPage, ConfigsPage, GuardPage, GeyserPage) if c in PAGES}
         elif is_proxy(app.config.server_path):      # proxy'de dünya, oyuncu verisi ve server.properties yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (
                 MapPage, PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,

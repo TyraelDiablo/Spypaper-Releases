@@ -140,8 +140,9 @@ def _check_port(port):
 class Mapping:
     """Bir TCP port eşlemesi. add() modemi bulur ve eşler; remove() kaldırır."""
 
-    def __init__(self, port, locations=None):
+    def __init__(self, port, locations=None, protocol="TCP"):
         self.port = _check_port(port)
+        self.protocol = protocol if protocol in ("TCP", "UDP") else "TCP"
         self.locations = locations
         self.service = None          # (stype, control)
         self.external_ip = ""
@@ -153,7 +154,7 @@ class Mapping:
             try:
                 stype, control, lan = gateway_for(loc)
                 soap_call(stype, control, "AddPortMapping", [
-                    ("NewRemoteHost", ""), ("NewExternalPort", self.port), ("NewProtocol", "TCP"),
+                    ("NewRemoteHost", ""), ("NewExternalPort", self.port), ("NewProtocol", self.protocol),
                     ("NewInternalPort", self.port), ("NewInternalClient", lan), ("NewEnabled", 1),
                     ("NewPortMappingDescription", DESCRIPTION), ("NewLeaseDuration", 0)])
                 self.service = (stype, control)
@@ -175,6 +176,6 @@ class Mapping:
         self.service = None
         try:
             soap_call(stype, control, "DeletePortMapping", [
-                ("NewRemoteHost", ""), ("NewExternalPort", self.port), ("NewProtocol", "TCP")])
+                ("NewRemoteHost", ""), ("NewExternalPort", self.port), ("NewProtocol", self.protocol)])
         except PortMapError:
             pass
