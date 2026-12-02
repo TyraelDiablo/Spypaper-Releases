@@ -298,6 +298,9 @@ class SettingsPage(Page):
         from ..playermsgbox import PlayerMsgCard
         self.pm_card = PlayerMsgCard(self)
         self.col.addWidget(self.pm_card)
+        from ..offline_auth_card import OfflineAuthCard
+        self.oa_card = OfflineAuthCard(self)
+        self.col.addWidget(self.oa_card)
 
         # server.properties
         props = Card("server.properties", "Değişikliklerin çoğu sunucu yeniden başlatılınca geçerli olur")
@@ -320,6 +323,7 @@ class SettingsPage(Page):
 
     def on_show(self):
         c = self.app.config
+        self.oa_card.load()
         self.java.setText(c.get("java_path"))
         self.jar.setText(c.get("jar_name"))
         self.ram_min.setText(c.get("ram_min"))
