@@ -2445,6 +2445,7 @@
   "Türkçe kaynak: {src}": "터키어 원문: {src}",
   "UDP port; varsayılan 19132.": "UDP 포트, 기본 19132.",
   "UDP port; varsayılan 19133.": "UDP 포트, 기본 19133.",
+  "UDP portu; varsayılan 19132. Bir üstündeki port (ör. 19133) de yeni bağlantı yöntemi (NetherNet) için kullanılır. Modemde ya da Playit'te ikisini de UDP olarak aç.": "UDP 포트, 기본 19132. 다음 포트(예: 19133)는 새 연결 방식(NetherNet)에 쓰입니다. 공유기나 Playit에서 둘 다 UDP로 여세요.",
   "UDP portu; varsayılan 19132. Modemde ya da Playit'te bu portu UDP olarak aç.": "UDP 포트, 기본 19132. 공유기나 Playit에서 UDP로 여세요.",
   "UYARI: Bu modüldeki çağrılarda uyarı çıkmaması için {0} kullanın": "경고: 이 모듈의 경고를 피하려면 {0}을(를) 사용하세요",
   "UYARI: Bunu {0} geliştiricilerine bildirmeyi düşünün": "경고: {0} 관리자에게 알리는 것을 고려하세요",

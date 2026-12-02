@@ -44,7 +44,7 @@ class GeyserPage(Page):
         self.motd1, self.motd2, self.prefix = QLineEdit(), QLineEdit(), QLineEdit()
         self.prefix.setMaxLength(16)
         rows = [
-            (N_("Bedrock portu"), self.port, N_("UDP portu; varsayılan 19132. Modemde ya da Playit'te bu portu UDP olarak aç.")),
+            (N_("Bedrock portu"), self.port, N_("UDP portu; varsayılan 19132. Bir üstündeki port (ör. 19133) de yeni bağlantı yöntemi (NetherNet) için kullanılır. Modemde ya da Playit'te ikisini de UDP olarak aç.")),
             (N_("Giriş yöntemi"), self.auth, N_("Floodgate önerilir: Bedrock oyuncuları Java hesabı olmadan girer.")),
             (N_("Sunucu adı (1. satır)"), self.motd1, N_("Bedrock'un sunucu listesinde görünen üst satır.")),
             (N_("Sunucu adı (2. satır)"), self.motd2, N_("Bedrock'un sunucu listesinde görünen alt satır.")),
@@ -171,6 +171,9 @@ class GeyserPage(Page):
         key, _ = self._soft()
         from ..i18n import current
         vals = {"port": str(self.port.value()), "auth": self.auth.currentData(),
+                # Geyser 2.12 varsayılanı yalnızca NetherNet; elle eklenen sunucular (IP + port) RakNet ile de
+                # girebilsin diye ikisi birden açılır, NetherNet ayrı bir UDP portu kullanır
+                "transport": "both", "webrtc": str(self.port.value() + 1),
                 "locale": G.LOCALES.get(current(), "system"),     # Geyser konsolu panel dilinde yazsın
                 "motd1": self.motd1.text(), "motd2": self.motd2.text()}
         if self.prefix.isEnabled():

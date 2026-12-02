@@ -197,6 +197,8 @@ GEYSER_KEYS = {
     "motd1": ("bedrock.motd1", "motd.primary-motd"),
     "motd2": ("bedrock.motd2", "motd.secondary-motd"),
     "locale": ("default-locale",),
+    "transport": ("bedrock.transport",),          # Geyser 2.12+: raknet / nethernet / both
+    "webrtc": ("bedrock.webrtc-port",),
 }
 # Spypaper dili -> Geyser'ın dil kodu (Geyser kendi konsol iletilerini bu dilde yazar)
 LOCALES = {"tr": "tr_tr", "en": "en_us", "de": "de_de", "fr": "fr_fr", "es": "es_es", "pt_BR": "pt_br", "it": "it_it",

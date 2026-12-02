@@ -2445,6 +2445,7 @@
   "Türkçe kaynak: {src}": "トルコ語原文：{src}",
   "UDP port; varsayılan 19132.": "UDP ポート。既定は 19132。",
   "UDP port; varsayılan 19133.": "UDP ポート。既定は 19133。",
+  "UDP portu; varsayılan 19132. Bir üstündeki port (ör. 19133) de yeni bağlantı yöntemi (NetherNet) için kullanılır. Modemde ya da Playit'te ikisini de UDP olarak aç.": "UDP ポート。既定は 19132。次のポート（例：19133）は新しい接続方式（NetherNet）用です。ルーターか Playit で両方を UDP で開放します。",
   "UDP portu; varsayılan 19132. Modemde ya da Playit'te bu portu UDP olarak aç.": "UDP ポート。既定は 19132。ルーターか Playit で UDP として開放します。",
   "UYARI: Bu modüldeki çağrılarda uyarı çıkmaması için {0} kullanın": "警告: このモジュールで警告を出さないには {0} を使用してください",
   "UYARI: Bunu {0} geliştiricilerine bildirmeyi düşünün": "警告: {0} の開発者への報告を検討してください",

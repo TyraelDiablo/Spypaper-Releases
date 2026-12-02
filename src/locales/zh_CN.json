@@ -2445,6 +2445,7 @@
   "Türkçe kaynak: {src}": "土耳其语原文：{src}",
   "UDP port; varsayılan 19132.": "UDP 端口；默认 19132。",
   "UDP port; varsayılan 19133.": "UDP 端口；默认 19133。",
+  "UDP portu; varsayılan 19132. Bir üstündeki port (ör. 19133) de yeni bağlantı yöntemi (NetherNet) için kullanılır. Modemde ya da Playit'te ikisini de UDP olarak aç.": "UDP 端口，默认 19132。下一个端口（如 19133）用于新的连接方式（NetherNet）。请在路由器或 Playit 中以 UDP 开放两者。",
   "UDP portu; varsayılan 19132. Modemde ya da Playit'te bu portu UDP olarak aç.": "UDP 端口，默认 19132。请在路由器或 Playit 中以 UDP 开放。",
   "UYARI: Bu modüldeki çağrılarda uyarı çıkmaması için {0} kullanın": "警告:使用 {0} 可避免此模块中的警告",
   "UYARI: Bunu {0} geliştiricilerine bildirmeyi düşünün": "警告:请考虑向 {0} 的维护者报告此问题",

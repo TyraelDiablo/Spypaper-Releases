@@ -2445,6 +2445,7 @@
   "Türkçe kaynak: {src}": "Source turque : {src}",
   "UDP port; varsayılan 19132.": "Port UDP ; 19132 par défaut.",
   "UDP port; varsayılan 19133.": "Port UDP ; 19133 par défaut.",
+  "UDP portu; varsayılan 19132. Bir üstündeki port (ör. 19133) de yeni bağlantı yöntemi (NetherNet) için kullanılır. Modemde ya da Playit'te ikisini de UDP olarak aç.": "Port UDP ; 19132 par défaut. Le port suivant (ex. 19133) sert à la nouvelle méthode de connexion (NetherNet). Ouvre les deux en UDP sur ta box ou dans Playit.",
   "UDP portu; varsayılan 19132. Modemde ya da Playit'te bu portu UDP olarak aç.": "Port UDP ; 19132 par défaut. Ouvre-le en UDP sur ta box ou dans Playit.",
   "UYARI: Bu modüldeki çağrılarda uyarı çıkmaması için {0} kullanın": "AVERTISSEMENT : utilisez {0} pour éviter l'avertissement dans ce module",
   "UYARI: Bunu {0} geliştiricilerine bildirmeyi düşünün": "AVERTISSEMENT : pensez à signaler ceci aux mainteneurs de {0}",
