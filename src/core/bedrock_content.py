@@ -78,11 +78,14 @@ def pack(server_path, items, src):
             sounds[f"spypaper.music_disc.{i}"] = d
     if not files:
         return None
-    stamp = int(time.time()) // 60 % 1000000          # her üretimde yeni sürüm: istemci eski önbelleği kullanmasın
+    # Her üretimde yeni sürüm: istemci eski önbelleği kullanmasın. Bedrock sürüm parçaları 16 bit (en çok 65535);
+    # daha büyük sayı istemcide "Bir hata oluştu" ile bağlantıyı koparır. Dakika sayısı iki parçaya bölünür.
+    mins = int(time.time()) // 60
+    ver = [1, mins // 10000 % 65536, mins % 10000]
     manifest = {"format_version": 2,
                 "header": {"name": "Spypaper", "description": "Spypaper content", "uuid": _uuid(server_path, "header"),
-                           "version": [1, 0, stamp], "min_engine_version": [1, 21, 0]},
-                "modules": [{"type": "resources", "uuid": _uuid(server_path, "module"), "version": [1, 0, stamp]}]}
+                           "version": ver, "min_engine_version": [1, 21, 0]},
+                "modules": [{"type": "resources", "uuid": _uuid(server_path, "module"), "version": ver}]}
     files["manifest.json"] = json.dumps(manifest, indent=2).encode()
     if textures:
         files["textures/item_texture.json"] = json.dumps(
