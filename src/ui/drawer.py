@@ -130,6 +130,8 @@ class Drawer(QWidget):
         self.units.setCurrentIndex(max(0, self.units.findData(s.get("units") or "metric")))
         self.units.currentIndexChanged.connect(lambda i: ctl.set_setting("units", self.units.itemData(i)))
         v.addWidget(self.units)
+        v.addWidget(item("Kullanım Kılavuzu", self._guide, "circle-help"))
+        v.addWidget(item("Tanıtım Turunu Göster", self._tour, "circle-help"))
         v.addWidget(item("Panel Düzeni (sekmeler ve kartlar)", self._layout, "settings"))
         v.addWidget(item("Language Wizard (Spypaper'ı çevir)", self._langwizard, "languages"))
 
@@ -252,6 +254,14 @@ class Drawer(QWidget):
     def _open_dir(path):
         os.makedirs(path, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(path))
+
+    def _guide(self):
+        from .guide import GuideDialog
+        GuideDialog(self.window()).exec()
+
+    def _tour(self):
+        from .guide import TourDialog
+        TourDialog(self.window()).exec()
 
     def _layout(self):
         from .layout_dialog import LayoutDialog

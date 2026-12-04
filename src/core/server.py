@@ -82,6 +82,10 @@ class ServerProcess:
             # Windows'ta Java konsol çıktısını yerel kod sayfasıyla (ör. cp1254) yazar; panel UTF-8 okur.
             # Bunlar olmadan sohbetteki ş, ğ, ı gibi harfler bozulur, gönderilen komutlardaki harfler de.
             "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+            # Türkçe Windows'ta Java'nın varsayılan dili tr olur; "definition".upper() gibi dönüşümler noktasız ı/İ
+            # üretip mod/eklentileri bozar (ör. Geyser özel eşya eşlemesi: "defınıtıon"). Sunucu süreci İngilizce
+            # yerel ayarla çalışır; oyuncuya giden diller (Geyser default-locale vb.) kendi ayarlarından gelir.
+            "-Duser.language=en", "-Duser.country=US",
         ]
         if jar.endswith("_args.txt"):
             # Forge 1.17+ / NeoForge: jar yok, argüman dosyalarıyla başlatılır

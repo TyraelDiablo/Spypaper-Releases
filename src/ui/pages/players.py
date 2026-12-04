@@ -145,6 +145,7 @@ class PlayersPage(Page):
             (N_("Rastgele Işınla"), "info", lambda: self.cmd("random_tp")),
             (N_("Oyuncuya Işınla"), "purple", self.tp_player),
             (N_("Skin Değiştir"), "ghost", self.change_skin),
+            (N_("Şifresini Sıfırla"), "danger", self.reset_password),
         ]
         self.action_buttons = []
         for i, (txt, v, fn) in enumerate(actions):
@@ -304,6 +305,22 @@ class PlayersPage(Page):
             return t("{when} (bugün)", when=when)
         return t("{when} ({n} gün önce)", when=when, n=days)
 
+    def reset_password(self):
+        """Lisanssız giriş sistemi (EasyAuth / AuthMe): oyuncunun kaydını siler, bir sonraki girişte yeni şifre koyar."""
+        if not self.current:
+            return
+        from core import offline_auth as OA, software
+        key, _, _ = software.current(self.app.config.server_path, self.app.config.get("jar_name") or "")
+        if not OA.is_installed(self.app.config.server_path, key):
+            self.info(t("Giriş sistemi kurulu değil. Sunucu Ayarları > Lisanssız oyuncular bölümünden kurabilirsin."))
+            return
+        name = self.current.name
+        if not self.confirm(t("{name} oyuncusunun şifresi silinsin mi? Bir sonraki girişte /register ile yeni şifre koyar.",
+                              name=name)):
+            return
+        if self.send(OA.reset_command(key, name)):
+            self.info(t("{name} oyuncusunun şifresi sıfırlandı.", name=name))
+
     def change_skin(self):
         if not self.current:
             return
@@ -358,7 +375,11 @@ class PlayersPage(Page):
         for p in self.players:
             if q and q not in p.name.lower():
                 continue
-            it = QListWidgetItem(p.name)
+            # Floodgate (Geyser) oyuncularının UUID'si 00000000-0000-0000-… ile başlar
+            bedrock = str(p.uuid or "").startswith("00000000-0000-0000-")
+            it = QListWidgetItem(p.name + ("   · Bedrock" if bedrock else ""))
+            if bedrock:
+                it.setToolTip(t("Bedrock oyuncusu (Geyser/Floodgate ile bağlanıyor)"))
             it.setIcon(QIcon(heads.pixmap(p.uuid, p.name, 24, p.online)))
             it.setForeground(QColor(color("text") if p.online else color("text_muted")))
             it.setData(Qt.UserRole, p)

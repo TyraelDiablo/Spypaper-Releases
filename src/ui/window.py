@@ -35,6 +35,7 @@ from .pages.bots import BotsPage
 from .pages.bedrock_addons import BedrockAddonsPage
 from .pages.bedrock_players import BedrockPlayersPage
 from .pages.bedrock_settings import BedrockSettingsPage
+from .pages.geyser import GeyserPage
 
 from core import N_
 
@@ -43,7 +44,7 @@ GROUPS = [
     ("general", N_("Genel"), [DashboardPage, ConsolePage, LogsPage, MapPage, EsploraPage, NotesPage]),
     ("players", N_("Oyuncular"), [PlayersPage, BedrockPlayersPage, TeamsPage, AdminPage, BotsPage]),
     ("content", N_("İçerik"), [PluginsPage, BedrockAddonsPage, ModTransPage, ContentPage]),
-    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, ConfigsPage, FilesPage]),
+    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, GeyserPage, ConfigsPage, FilesPage]),
     ("automation", N_("Otomasyon"), [MaintenancePage, TasksPage, DiscordPage]),
     ("security", N_("Güvenlik"), [GuardPage, DangerPage]),
 ]
@@ -142,7 +143,7 @@ class ServerPanel(QWidget):
         if is_bedrock(app.config.server_path):    # Bedrock (vanilla): Java dünyasına, eklentiye ve NBT'ye bağlı sayfalar yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (       # harita: Chunker + BlueMap CLI ile
                 PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,
-                PluginsPage, VelocityPage, ConfigsPage, GuardPage) if c in PAGES}
+                PluginsPage, VelocityPage, ConfigsPage, GuardPage, GeyserPage) if c in PAGES}
         elif is_proxy(app.config.server_path):      # proxy'de dünya, oyuncu verisi ve server.properties yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (
                 MapPage, PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, ContentPage, SettingsPage,
@@ -219,6 +220,7 @@ class ServerPanel(QWidget):
         self.title_lbl = label("", "PageTitle")
         tl.addSpacing(6)
         tl.addWidget(self.title_lbl)
+        tl.addWidget(icon_button("circle-help", "Bu sayfanın kılavuzu", self.open_guide))
         tl.addStretch(1)
         self.safe_btn = button("", "flat", self.safe_menu, tooltip="Güvenli mod seviyesi")
         tl.addWidget(self.safe_btn)
@@ -320,6 +322,10 @@ class ServerPanel(QWidget):
             self.collapsed.add(key)
         self.ctl.settings.set("nav_collapsed", sorted(self.collapsed))
         self._apply_groups()
+
+    def open_guide(self):
+        from .guide import GuideDialog
+        GuideDialog(self, PAGES[self.current].__name__ if self.current is not None else None).exec()
 
     def go(self, i):
         key = GROUP_OF[PAGES[i]]
@@ -473,6 +479,14 @@ class MainWindow(QMainWindow):
         self.maint_timer = QTimer(self)
         self.maint_timer.timeout.connect(self.maintenance_tick)
         self.maint_timer.start(1000)
+
+        from PySide6.QtWidgets import QApplication
+        if not settings.get("tour_done") and QApplication.platformName() != "offscreen":   # ilk açılış: tanıtım turu
+            def _tour():
+                from .guide import TourDialog
+                TourDialog(self).exec()
+                self.set_setting("tour_done", True)
+            QTimer.singleShot(600, _tour)
 
         last = settings.get("last_server")
         if settings.get("open_last_on_start") and settings.server(last):

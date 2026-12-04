@@ -70,6 +70,9 @@ class App:
         self.server.state_hooks.append(self._bots_on_start)
         self.server.prestart_hooks.append(lambda path: __import__("core.playermsg", fromlist=["x"]).refresh_plugin(path))
         self.server.prestart_hooks.append(lambda path: __import__("core.bedrock_players", fromlist=["x"]).apply_pending(path))
+        # Bedrock haritasının web sunucusu 8100'ü tutuyor olabilir: başka bir sunucu başlarken kapatılır
+        # (yoksa o sunucudaki BlueMap "Address already in use" ile yüklenemez).
+        self.server.prestart_hooks.append(lambda path: __import__("core.bedrock_map", fromlist=["x"]).web.release_for(path))
         self.scheduler.reporter = self._report
         self.scheduler.on_report = lambda title, lines: self.discord.event("report", name=title, text="\n".join(__import__("core.report", fromlist=["x"]).plain(lines)))
 

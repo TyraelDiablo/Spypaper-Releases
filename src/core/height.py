@@ -177,25 +177,46 @@ def risks(old, new, world_exists):
 NOLAVA_JAR = "SpypaperNoDeepLava.jar"
 
 
-def _nolava_src():
+def _nolava_src(name=NOLAVA_JAR):
     from .config import resource_dir
     for base in (os.path.join(resource_dir(), "ui", "assets", "plugins"),
                  os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui", "assets", "plugins")):
-        p = os.path.join(base, NOLAVA_JAR)
+        p = os.path.join(base, name)
         if os.path.exists(p):
             return p
     return None
 
 
-def nolava_installed(server_path):
-    return os.path.exists(os.path.join(server_path, "plugins", NOLAVA_JAR))
+NOLAVA_MOD = "SpypaperNoDeepLava-mod.jar"     # tek jar: Fabric + NeoForge + Forge, Minecraft 26.x (tools/nodeeplava_mod)
 
 
-def set_nolava(server_path, on):
-    """Eklentiyi plugins/ klasörüne koyar ya da kaldırır. Yalnızca Paper/Purpur/Folia."""
-    dst = os.path.join(server_path, "plugins", NOLAVA_JAR)
+def nolava_kind(software, version):
+    """'plugin' (Paper/Purpur/Folia), 'mod' (Fabric/NeoForge/Forge, 26.x) ya da None."""
+    if software in ("Paper", "Purpur", "Folia"):
+        return "plugin"
+    if software in ("Fabric", "NeoForge", "Forge"):
+        try:
+            if int(str(version).split(".")[0]) >= 26:   # mod karıştırılmamış Mojang adlarıyla derlendi
+                return "mod"
+        except ValueError:
+            pass
+    return None
+
+
+def _nolava_path(server_path, kind):
+    return os.path.join(server_path, "mods", NOLAVA_MOD) if kind == "mod" else \
+        os.path.join(server_path, "plugins", NOLAVA_JAR)
+
+
+def nolava_installed(server_path, kind="plugin"):
+    return os.path.exists(_nolava_path(server_path, kind))
+
+
+def set_nolava(server_path, on, kind="plugin"):
+    """Eklentiyi plugins/ (Paper/Purpur/Folia) ya da modu mods/ (Fabric/NeoForge/Forge) klasörüne koyar ya da kaldırır."""
+    dst = _nolava_path(server_path, kind)
     if on:
-        src = _nolava_src()
+        src = _nolava_src(NOLAVA_MOD if kind == "mod" else NOLAVA_JAR)
         if not src:
             raise HeightError(N_("Lav eklentisi Spypaper içinde bulunamadı."))
         os.makedirs(os.path.dirname(dst), exist_ok=True)

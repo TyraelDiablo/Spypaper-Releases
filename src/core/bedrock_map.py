@@ -235,6 +235,11 @@ class WebServer:
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NO_WINDOW)
         self.path = server_path
 
+    def release_for(self, server_path):
+        """Başka bir sunucu başlarken portu bırakır."""
+        if self.running() and os.path.abspath(self.path or "") != os.path.abspath(server_path or ""):
+            self.stop()
+
     def stop(self):
         if self.running():
             self.proc.terminate()

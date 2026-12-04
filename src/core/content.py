@@ -423,6 +423,12 @@ def build(server_path, level, version, items, extra_rp=None):
     if placeable:
         _write(os.path.join(dp, "data", "minecraft", "tags", "painting_variant", "placeable.json"),
                {"replace": False, "values": placeable})
+    try:                                            # Geyser varsa Bedrock oyuncuları için ayrı paket + eşleme
+        from . import bedrock_content
+        bedrock_content.build(server_path, items if fmt.v1214 else [i for i in items if not i.get("texture")], src,
+                              base_item, lambda c: c["name"])
+    except OSError:
+        pass
     rp = os.path.join(server_path, "spypaper_resourcepack.zip")
     if not rp_files:
         if os.path.exists(rp):
