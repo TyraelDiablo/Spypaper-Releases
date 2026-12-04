@@ -69,6 +69,9 @@ class ConsolePage(Page):
         self.out.setContextMenuPolicy(Qt.CustomContextMenu)
         self.out.customContextMenuRequested.connect(self._menu)
         self.root.addWidget(self.out, 1)
+        from ..findbar import FindBar
+        self.find = FindBar(self.out, self)            # Ctrl+F
+        self.root.addWidget(self.find)
 
         self.sugg = QListWidget()
         self.sugg.setObjectName("Suggest")

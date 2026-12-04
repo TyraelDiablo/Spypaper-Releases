@@ -42,6 +42,10 @@ class LogsPage(Page):
         self.search.setPlaceholderText(t("Oyuncu ya da metin ara…"))
         self.search.setFixedWidth(240)
         self.search.textChanged.connect(self.rebuild)
+        from PySide6.QtGui import QKeySequence, QShortcut
+        sc = QShortcut(QKeySequence.Find, self)        # Ctrl+F: arama kutusuna
+        sc.setContext(Qt.WidgetWithChildrenShortcut)
+        sc.activated.connect(lambda: (self.search.setFocus(), self.search.selectAll()))
         self.seg = segmented([n for n, _ in FILTERS], self.on_filter)
         card.add(row(self.files, None, self.search, stretch_end=False))
         card.add(row(self.seg))
