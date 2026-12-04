@@ -14,7 +14,7 @@
 - [ ] **2. Bot izleme paneli:** botun canlı konumu (harita), can/açlık/envanter, şu anki işi ve ilerlemesi, son yaptıkları akışı; durdur / eve dön / işi değiştir. (Botun gözünden canlı görüntü şimdilik yok: oyunu çizen istemci gerekir.)
 - [ ] **3. Çoklu sunucu / ağ (Velocity):** lobi, survival vb. sunucuları tek panelden bağlama, birlikte başlat/durdur, oyuncunun hangi sunucuda olduğu.
 - [ ] **4. Performans profilcisi (spark):** kasma nedenini grafikle gösterme (mod, chunk, varlık); Esplora sonucu sade dille yorumlar.
-- [ ] **5. Bulut yedekleme:** otomatik yedeklerin Google Drive / OneDrive'a da gitmesi.
+- [ ] **5. Bulut yedekleme:** otomatik yedeklerin Google Drive / OneDrive'a da gitmesi. Aternos'taki gibi: panelde "Google Drive'ı bağla" → tarayıcıda Google girişi ve izin → Spypaper yalnızca kendi oluşturduğu klasöre yazar (`drive.file` izni). Gereken: Spypaper için bir Google Cloud projesi ve OAuth istemci kimliği (Serkan oluşturur).
 - [ ] **Fikir (zor, sonra):** Çoklu yönetici — birden fazla kişinin kendi hesabı ve yetkisiyle paneli kullanması.
 - [x] **Konsolda Ctrl+F (arama):** yapıldı (Günlük sayfasında Ctrl+F arama kutusuna gider). Geyser hata ayıklama modu gibi çok mesaj veren durumlarda konsolda metin arama, eşleşmeler arasında ileri/geri.
 - [x] **Log çevirisi (7D logları):** Geyser, Floodgate, NetherNet, RakNet, EasyAuth, Simple Voice Chat, Veinminer, bStats, BlueMap ve vanilla uyarı satırları eklendi (73_mod_logs). Geyser hata ayıklama satırları ve SkinsRestorer (ANSI renkli) bilerek çevrilmedi.
