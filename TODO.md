@@ -2,7 +2,7 @@
 
 ## 2.9 (yayından önce düzelt)
 
-- [ ] **İçerik Editörü → Bedrock (Geyser):** NEDEN BULUNDU (4 Aralık): Türkçe Windows'ta Java dili tr olduğu için Geyser eşleme dosyasındaki "definition" sözcüğünü "defınıtıon" diye okuyup reddediyor. Düzeltme: sunucu `-Duser.language=en -Duser.country=US` ile başlatılıyor — yeniden test et; testten sonra 7D Geyser `debug-mode`'u kapat. Eski not: Fabric Test + Geyser'da Bedrock oyuncusu özel diski kendi dokusu/sesiyle görmüyor (3 Aralık, güncel exe ile de olmadı). Kontrol: `config/Geyser-Fabric/packs/spypaper_content.mcpack` ve `custom_mappings/spypaper.json` oluşuyor mu; Geyser açılış logu (mapping/pack hataları); `format_version 2` eşleme biçimi ve `item_texture.json` simge adı; diskin `item_model` bileşeni.
+- [x] **İçerik Editörü → Bedrock (Geyser):** çözüldü (4 Aralık). İki neden: (1) Türkçe Windows'ta Java dili tr → Geyser "definition"ı "defınıtıon" okuyordu; sunucu artık `-Duser.language=en` ile başlıyor. (2) Bedrock paket sürüm parçası 65535'i aşıyordu (938722) → istemci "Bir hata oluştu"; sürüm artık iki küçük parçaya bölünüyor.
 - [ ] **Bedrock haritası ile Java BlueMap port çakışması (8100):** başka sunucu başlarken Bedrock harita sunucusu artık kapatılıyor (test et). İkisi aynı anda açıksa Bedrock haritası açılmıyor → Bedrock haritasına ayrı port düşün.
 - [ ] **Bilgisayardaki kaynak klasörde eski dosyalar:** 3 Aralık 20:26'da `src`'nin bir kısmının üstüne eski sürüm yazılmıştı (ör. Bedrock desteksiz `map.py`); tümü yeniden eşitlendi. Derlemeden önce emin ol.
 - [ ] Test edilenler: tanıtım turu ✓, kılavuz (?) ✓, Bedrock haritası açılıyor ✓. Kalanlar: giriş sistemi, derin lav modu, Bedrock yapı işaretleri.
