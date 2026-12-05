@@ -9,7 +9,7 @@
 
 ## 3.0 (Major)
 
-- [ ] **Geyser hata ayıklama satırlarını da çevir** (SkinsRestorer hariç): "Adding … as an item that needs to be translated", "Unhandled level event", "Ignoring registry …", "Redirecting command …", "Spawned player at …" vb. Hata ayıklamayı açan da görür.
+- [x] **Geyser hata ayıklama satırlarını da çevir** (yapıldı, 74_geyser_debug; Fabric BlueMap satırları da) (SkinsRestorer hariç): "Adding … as an item that needs to be translated", "Unhandled level event", "Ignoring registry …", "Redirecting command …", "Spawned player at …" vb. Hata ayıklamayı açan da görür.
 - [ ] **1. Port açmadan bağlanma (tünel):** playit.gg ajanı tek tıkla indirilip çalıştırılır; Java (TCP) ve Bedrock/Geyser (UDP) için genel adres verir. CGNAT'lı bağlantılarda port açma derdi biter. Hesap bağlama (claim) kullanıcıya tarayıcıda yaptırılır.
 - [ ] **2. Bot izleme paneli:** botun canlı konumu (harita), can/açlık/envanter, şu anki işi ve ilerlemesi, son yaptıkları akışı; durdur / eve dön / işi değiştir. (Botun gözünden canlı görüntü şimdilik yok: oyunu çizen istemci gerekir.)
 - [ ] **3. Çoklu sunucu / ağ (Velocity):** lobi, survival vb. sunucuları tek panelden bağlama, birlikte başlat/durdur, oyuncunun hangi sunucuda olduğu.
