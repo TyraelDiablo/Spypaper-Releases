@@ -70,7 +70,7 @@ DASH_CARDS = [
     ("chat", N_("Sohbet Mesajı")), ("lag", N_("Gecikme Uyarısı")), ("uptime", N_("Çalışma Süresi")),
     ("online_chart", N_("Çevrimiçi Oyuncular")), ("feed", N_("Son Olaylar")), ("hourly", N_("Saatlik Etkinlik")),
     ("week", N_("Son 7 Gün")), ("resources", N_("Sunucu Kaynakları")), ("perf", N_("Performans (TPS / MSPT)")),
-    ("top", N_("En çok oynayanlar")),
+    ("spark", N_("Kasma Analizi (spark)")), ("top", N_("En çok oynayanlar")),
 ]
 
 
@@ -168,6 +168,10 @@ class DashboardPage(Page):
         bot.addWidget(pc, 2)
         self.root.addLayout(bot, 2)
 
+        from ..spark_card import SparkCard
+        self.spark = SparkCard(self)
+        self.root.addWidget(self.spark)
+
         # --- en çok oynayanlar ---
         self.top_lbl = label("", "Muted")
         self.top_lbl.setTextFormat(Qt.RichText)
@@ -176,7 +180,7 @@ class DashboardPage(Page):
         hidden = set(app.config.settings.get("dashboard_hidden") or [])
         widgets = {"online": self.c_online, "joins": self.c_players, "deaths": self.c_deaths, "chat": self.c_chat,
                    "lag": self.c_lag, "uptime": self.c_uptime, "online_chart": oc, "feed": feed, "hourly": hc,
-                   "week": wc, "resources": rc, "perf": pc, "top": self.top_lbl}
+                   "week": wc, "resources": rc, "perf": pc, "top": self.top_lbl, "spark": self.spark}
         for key, w in widgets.items():
             if key in hidden:
                 w.setVisible(False)
@@ -194,6 +198,7 @@ class DashboardPage(Page):
 
     def on_show(self):
         self.refresh()
+        self.spark.refresh()
         self.update_week()
         self.update_perf()
 
