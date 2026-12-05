@@ -49,7 +49,7 @@ class TunnelPage(Page):
                                "bir adres istersen playit Premium ya da özel alan adı alıp playit.gg'de tünele bağlayabilirsin; "
                                "Spypaper yeni adresi kendisi gösterir."), "Muted", wrap=True)
         self.addr_card.add(self.premium)
-        self.addr_card.add(row(None, button("playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/account/billing")),
+        self.addr_card.add(row(None, button("playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/")),
                                stretch_end=False))
         self.root.addWidget(self.addr_card)
 
