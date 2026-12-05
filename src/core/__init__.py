@@ -73,8 +73,18 @@ class App:
         # Bedrock haritasının web sunucusu 8100'ü tutuyor olabilir: başka bir sunucu başlarken kapatılır
         # (yoksa o sunucudaki BlueMap "Address already in use" ile yüklenemez).
         self.server.prestart_hooks.append(lambda path: __import__("core.bedrock_map", fromlist=["x"]).web.release_for(path))
+        self.server.prestart_hooks.append(self._tunnel_autostart)
         self.scheduler.reporter = self._report
         self.scheduler.on_report = lambda title, lines: self.discord.event("report", name=title, text="\n".join(__import__("core.report", fromlist=["x"]).plain(lines)))
+
+    def _tunnel_autostart(self, path):
+        """Sunucu başlarken playit tüneli (ayarlıysa ve hesap bağlıysa) arka planda başlar."""
+        from . import tunnel
+        if self.config.get("tunnel_auto") and tunnel.installed() and tunnel.read_secret():
+            try:
+                tunnel.agent.start()
+            except tunnel.TunnelError:
+                pass
 
     def attach(self):
         """Spypaper açılınca hâlâ çalışan sunucuya yeniden bağlanır (core.attach)."""

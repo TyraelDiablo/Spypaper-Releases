@@ -36,6 +36,7 @@ from .pages.bedrock_addons import BedrockAddonsPage
 from .pages.bedrock_players import BedrockPlayersPage
 from .pages.bedrock_settings import BedrockSettingsPage
 from .pages.geyser import GeyserPage
+from .pages.tunnel import TunnelPage
 
 from core import N_
 
@@ -44,7 +45,7 @@ GROUPS = [
     ("general", N_("Genel"), [DashboardPage, ConsolePage, LogsPage, MapPage, EsploraPage, NotesPage]),
     ("players", N_("Oyuncular"), [PlayersPage, BedrockPlayersPage, TeamsPage, AdminPage, BotsPage]),
     ("content", N_("İçerik"), [PluginsPage, BedrockAddonsPage, ModTransPage, ContentPage]),
-    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, GeyserPage, ConfigsPage, FilesPage]),
+    ("server", N_("Sunucu"), [VelocityPage, SettingsPage, BedrockSettingsPage, GeyserPage, TunnelPage, ConfigsPage, FilesPage]),
     ("automation", N_("Otomasyon"), [MaintenancePage, TasksPage, DiscordPage]),
     ("security", N_("Güvenlik"), [GuardPage, DangerPage]),
 ]
@@ -917,6 +918,8 @@ class MainWindow(QMainWindow):
         animated_quit açıksa (main.py) kapanış ekranı oynar; sunucular bu sırada durdurulur."""
         if getattr(self, "_outro_done", False):
             self.remote.shutdown()
+            from core import tunnel
+            tunnel.agent.stop()                              # playit tüneli Spypaper'la birlikte kapanır
             e.accept()
             return
         if getattr(self, "_outro", None):                    # kapanış zaten sürüyor

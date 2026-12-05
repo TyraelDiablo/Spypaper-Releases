@@ -32,6 +32,7 @@ SERVER_DEFAULTS = {
     "ram_max": "4G",
     "bluemap_url": "http://localhost:8100",
     "map_structures": False,        # core.structures: oluşmuş yapıları BlueMap'te işaretle
+    "tunnel_auto": False,           # core.tunnel: sunucu başlarken playit tünelini de başlat
     "map_structure_groups": ["village", "outpost", "mansion", "stronghold", "ancient_city", "trial", "monument",
                              "temple", "nether", "end_city", "camp"],
     "maintenance_schedule": {},   # core.maintenance.SCHEDULE_DEFAULTS

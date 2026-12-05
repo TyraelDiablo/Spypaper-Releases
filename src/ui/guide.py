@@ -45,6 +45,8 @@ SECTIONS = [
                                    "listesi açıkken de hemen uygulanır.")),
         ("GeyserPage", N_("Geyser ve Floodgate'i tek tıkla kur; telefon, konsol ve Windows'taki Bedrock oyuncuları Java "
                           "sunucuna girebilsin. Bedrock portu (19132/UDP), giriş yöntemi ve isim öneki buradan ayarlanır.")),
+        ("TunnelPage", N_("Modemde port açamıyorsan playit.gg tüneliyle arkadaşların genel bir adresle girer: playit'i indir, "
+                          "hesabı tarayıcıda bağla, tünelleri hazırla, adresi kopyalayıp paylaş.")),
         ("ConfigsPage", N_("paper, purpur, bukkit gibi yapılandırma dosyalarını düzenle.")),
         ("FilesPage", N_("Sunucu klasöründe gez, dosya aç, düzenle.")),
         ("VelocityPage", N_("Velocity proxy'sine bağlı sunucuları yönet.")),
