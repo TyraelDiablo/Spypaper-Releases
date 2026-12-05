@@ -1,7 +1,7 @@
 """Velocity proxy sayfası: proxy ayarları, bağlı sunucular ve Spypaper'daki sunucuları tek tıkla ağa ekleme."""
 import os
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QHeaderView, QInputDialog, QLineEdit, QMessageBox,
                                QTableWidget, QTableWidgetItem, QAbstractItemView)
 
@@ -49,6 +49,115 @@ class VelocityPage(Page):
         self.state = label("", "Muted", wrap=True)
         self.net.add(self.state)
         self.root.addWidget(self.net, 1)
+        self.root.addWidget(self._status_card())
+
+    # ------------------------------------------------------------------ ağ durumu
+    def _status_card(self):
+        c = Card("Ağ Durumu", "Proxy ve bağlı Spypaper sunucuları: hangisi açık, kimler nerede. Tümünü Başlat önce arka "
+                             "sunucuları, sonra proxy'yi açar; Tümünü Durdur önce proxy'yi kapatır.")
+        self.st_table = QTableWidget(0, 4)
+        self.st_table.setHorizontalHeaderLabels([t("Sunucu"), t("Spypaper profili"), t("Durum"), t("Oyuncular")])
+        self.st_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.Stretch)
+        self.st_table.verticalHeader().hide()
+        self.st_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.st_table.setSelectionBehavior(QAbstractItemView.SelectRows)
+        self.st_table.setSelectionMode(QAbstractItemView.SingleSelection)
+        c.add(self.st_table, 1)
+        c.add(row(button("Tümünü Başlat", "primary", self.start_all), button("Tümünü Durdur", "warn", self.stop_all),
+                  None, button("Seçiliyi Başlat / Durdur", "ghost", self.toggle_sel), stretch_end=False))
+        self._st_rows = []
+        self._st_timer = QTimer(self, interval=3000)
+        self._st_timer.timeout.connect(lambda: self.isVisible() and self.refresh_status())
+        self._st_timer.start()
+        return c
+
+    def _ctl(self):
+        w = self.window()
+        return w if hasattr(w, "app_for") and hasattr(w, "settings") else None
+
+    def _network(self):
+        """[(ad, profil ya da None)] — ilk satır proxy'nin kendisi."""
+        ctl = self._ctl()
+        if not ctl:
+            return []
+        out = [(t("Proxy"), self.app.config)]
+        by_port = {}
+        for p in ctl.settings.servers():
+            try:
+                by_port[V.backend_port(p.server_path)] = p
+            except Exception:
+                pass
+        try:
+            servers = V.load(self.path)["servers"]
+        except Exception:
+            servers = {}
+        for name, addr in servers.items():
+            host, _, port = addr.rpartition(":")
+            prof = by_port.get(int(port)) if port.isdigit() and host in ("127.0.0.1", "localhost", "0.0.0.0") else None
+            out.append((name, prof))
+        return out
+
+    def refresh_status(self):
+        ctl = self._ctl()
+        if not ctl:
+            return
+        self._st_rows = self._network()
+        self.st_table.setRowCount(len(self._st_rows))
+        for r, (name, prof) in enumerate(self._st_rows):
+            app = ctl.apps.get(prof.id) if prof is not None else None
+            running = bool(app and app.server.is_running)
+            players = ", ".join(sorted(app.online_players())) if running else ""
+            vals = [name, prof.name if prof is not None else t("(Spypaper dışında)"),
+                    t("Açık") if running else (t("Kapalı") if prof is not None else "?"), players]
+            for c, v in enumerate(vals):
+                it = QTableWidgetItem(v)
+                if c == 2:
+                    it.setForeground(Qt.green if running else Qt.gray)
+                self.st_table.setItem(r, c, it)
+
+    def _start(self, prof):
+        from core import ServerError
+        from ..widgets import err_text
+        from ..window import eula_ok
+        app = self._ctl().app_for(prof.id)
+        if app.server.is_running or not eula_ok(self, prof.server_path):
+            return
+        try:
+            app.server.start()
+        except ServerError as e:
+            self.error(t("{name}: {e}", name=prof.name, e=err_text(e)))
+
+    def _stop(self, prof):
+        app = self._ctl().apps.get(prof.id)
+        if app and app.server.is_running:
+            app.server.stop()
+
+    def start_all(self):
+        rows = [p for _n, p in self._network() if p is not None]
+        for prof in rows[1:] + rows[:1]:          # önce arka sunucular, en son proxy
+            self._start(prof)
+        self._after()
+
+    def stop_all(self):
+        for _n, prof in self._network():          # önce proxy, sonra arka sunucular
+            if prof is not None:
+                self._stop(prof)
+        self._after()
+
+    def toggle_sel(self):
+        r = self.st_table.currentRow()
+        if not (0 <= r < len(self._st_rows)) or self._st_rows[r][1] is None:
+            return
+        prof = self._st_rows[r][1]
+        app = self._ctl().apps.get(prof.id)
+        (self._stop if app and app.server.is_running else self._start)(prof)
+        self._after()
+
+    def _after(self):
+        ctl = self._ctl()
+        if hasattr(ctl, "server_state_changed"):
+            ctl.server_state_changed()
+        QTimer.singleShot(1500, self.refresh_status)
 
     # ------------------------------------------------------------------
     @property
@@ -83,6 +192,7 @@ class VelocityPage(Page):
             self._add_row(n, d["servers"][n], n in d["try"])
         self.state.setText(t("Oluştururken seçtiğin port ve MOTD velocity.toml'a yazıldı. Proxy'yi yeniden başlat.")
                            if applied else "")
+        self.refresh_status()
 
     def _add_row(self, name, addr, in_try=True):
         r = self.table.rowCount()
