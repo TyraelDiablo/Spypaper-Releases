@@ -45,6 +45,12 @@ class TunnelPage(Page):
                                stretch_end=False))
         self.addr_card.add(row(self.be_lbl, None, button("Kopyala", "ghost", lambda: self.copy("bedrock")),
                                stretch_end=False))
+        self.premium = label(t("Adres ücretsiz sürümde rastgele verilir. Büyük ya da kalıcı bir sunucu için sabit, akılda kalan "
+                               "bir adres istersen playit Premium ya da özel alan adı alıp playit.gg'de tünele bağlayabilirsin; "
+                               "Spypaper yeni adresi kendisi gösterir."), "Muted", wrap=True)
+        self.addr_card.add(self.premium)
+        self.addr_card.add(row(None, button("playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/account/billing")),
+                               stretch_end=False))
         self.root.addWidget(self.addr_card)
 
         logc = Card(N_("Tünel kaydı"), "playit'in çıktısı ve API yanıtları; bir sorun olursa buradan bakılır.")
