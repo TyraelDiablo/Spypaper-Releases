@@ -49,8 +49,13 @@ class TunnelPage(Page):
                                "bir adres istersen playit Premium ya da özel alan adı alıp playit.gg'de tünele bağlayabilirsin; "
                                "Spypaper yeni adresi kendisi gösterir."), "Muted", wrap=True)
         self.addr_card.add(self.premium)
-        self.addr_card.add(row(None, button("playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/")),
-                               stretch_end=False))
+        prem = button("★ playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/"))
+        # playit'in kendi Premium rengi (ekşi mavi), her temada aynı: Spypaper'ın kendine ait bir Premium'u yok,
+        # her özelliği ücretsiz; düğme yalnızca playit.gg'ye gider, Spypaper'ın renklerini taşımaz.
+        prem.setStyleSheet("QPushButton { background:#2CC4F0; color:#04202B; border:none; border-radius:8px;"
+                           " padding:6px 14px; font-weight:600; } QPushButton:hover { background:#5AD3F5; }")
+        prem.setToolTip("https://playit.gg")
+        self.addr_card.add(row(None, prem, stretch_end=False))
         self.root.addWidget(self.addr_card)
 
         logc = Card(N_("Tünel kaydı"), "playit'in çıktısı ve API yanıtları; bir sorun olursa buradan bakılır.")
