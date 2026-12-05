@@ -50,10 +50,10 @@ class TunnelPage(Page):
                                "Spypaper yeni adresi kendisi gösterir."), "Muted", wrap=True)
         self.addr_card.add(self.premium)
         prem = button("★ playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/"))
-        # playit'in kendi Premium rengi (ekşi mavi), her temada aynı: Spypaper'ın kendine ait bir Premium'u yok,
+        # playit'in kendi Premium düğme rengi (#13575c, playit.gg'den), her temada aynı: Spypaper'ın kendine ait bir Premium'u yok,
         # her özelliği ücretsiz; düğme yalnızca playit.gg'ye gider, Spypaper'ın renklerini taşımaz.
-        prem.setStyleSheet("QPushButton { background:#2CC4F0; color:#04202B; border:none; border-radius:8px;"
-                           " padding:6px 14px; font-weight:600; } QPushButton:hover { background:#5AD3F5; }")
+        prem.setStyleSheet("QPushButton { background:#13575C; color:#FFFFFF; border:none; border-radius:8px;"
+                           " padding:6px 14px; font-weight:600; } QPushButton:hover { background:#1B737A; }")
         prem.setToolTip("https://playit.gg")
         self.addr_card.add(row(None, prem, stretch_end=False))
         self.root.addWidget(self.addr_card)
