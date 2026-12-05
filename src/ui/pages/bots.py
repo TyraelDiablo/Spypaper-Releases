@@ -1,7 +1,7 @@
 """Botlar: AFK farmlar için panelden sahte oyuncu (core.bots)."""
 import threading
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDoubleSpinBox, QHeaderView, QLineEdit,
                                QSpinBox, QTableWidget, QTableWidgetItem)
 
@@ -92,7 +92,126 @@ class BotsPage(Page):
                     button("Sunucudan Çıkar", "warn", self.remove_sel), None,
                     button("Listeden Sil", "danger", self.delete_sel), stretch_end=False))
         self.root.addWidget(lst, 1)
+        self.root.addWidget(self._watch_card())
         self.install_done.connect(self._installed)
+
+    # ------------------------------------------------------------ bot izleme
+    watched = Signal(str, object)
+
+    def _watch_card(self):
+        c = Card("Bot İzleme", "Listede seçili botun canlı durumu; sunucu açıkken birkaç saniyede bir yenilenir")
+        self.w_head = label("", wrap=True)
+        self.w_stats = label("", wrap=True)
+        self.w_inv = label("", "Muted", wrap=True)
+        self.w_events = label("", "Muted", wrap=True)
+        for w in (self.w_head, self.w_stats, self.w_inv, self.w_events):
+            w.setTextFormat(Qt.RichText)
+            c.add(w)
+        self.w_map = button("Haritada Göster", "ghost", self.watch_map)
+        c.add(row(self.w_map, button("Yerine Döndür", "ghost", self.watch_home),
+                  button("İşi Durdur", "warn", self.watch_stop), None, stretch_end=False))
+        self._w_last = {}
+        self._w_busy = False
+        self.watched.connect(self._watch_show)
+        self._w_timer = QTimer(self, interval=3000)
+        self._w_timer.timeout.connect(self._watch_poll)
+        self._w_timer.start()
+        return c
+
+    def _watch_poll(self):
+        b = self._selected()
+        if self._w_busy or not self.isVisible():
+            return
+        if not b:
+            self.w_head.setText(t("İzlemek için listeden bir bot seç."))
+            for w in (self.w_stats, self.w_inv, self.w_events):
+                w.setText("")
+            return
+        if not self.app.server.is_running:
+            self._watch_show(b["name"], {"online": False, "stopped": True})
+            return
+        self._w_busy = True
+        path, name = self.app.config.server_path, b["name"]
+
+        def work():
+            from core import botwatch
+            try:
+                st = botwatch.status(path, name)
+            except Exception as e:
+                st = {"error": str(e)}
+            self.watched.emit(name, st)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _watch_show(self, name, st):
+        self._w_busy = False
+        b = self._selected()
+        if not b or b["name"] != name:
+            return
+        self._w_last = st
+        tr = self.app.players.translations
+        if st.get("error"):
+            self.w_head.setText(t("<b>{n}</b> · durum okunamadı (RCON: {e})", n=name, e=st["error"]))
+            return
+        if not st.get("online"):
+            self.w_head.setText(t("<b>{n}</b> · sunucu kapalı", n=name) if st.get("stopped")
+                                else t("<b>{n}</b> · sunucuda değil", n=name))
+            for w in (self.w_stats, self.w_inv):
+                w.setText("")
+        else:
+            dim = t(dict(DIMS).get(st.get("dim"), st.get("dim") or ""))
+            x, y, z = st["pos"] or (0, 0, 0)
+            act = t(ACTION_NAMES.get(b.get("action", "none"), "")).split(" (")[0]
+            self.w_head.setText(t("<b>{n}</b> · sunucuda · {act}", n=name, act=act))
+            hp, food = st.get("health"), st.get("food")
+            hearts = "♥" * int(round((hp or 0) / 2)) + "♡" * (10 - int(round((hp or 0) / 2)))
+            hand = st.get("hand")
+            hand_s = f"{tr.item_name(hand[0])} ×{hand[1]}" if hand else t("boş")
+            self.w_stats.setText(t("{dim} · {x:.0f} {y:.0f} {z:.0f}<br>Can: <span style='color:#e5484d'>{hearts}</span> "
+                                   "{hp:.0f}/20 · Açlık: {food:.0f}/20 · Seviye: {xp:.0f}<br>Elinde: {hand}",
+                                   dim=dim, x=x, y=y, z=z, hearts=hearts, hp=hp or 0, food=food or 0,
+                                   xp=st.get("xp") or 0, hand=hand_s))
+            totals = {}
+            for _s, iid, cnt in st.get("inventory") or []:
+                totals[iid] = totals.get(iid, 0) + cnt
+            top = sorted(totals.items(), key=lambda kv: -kv[1])[:8]
+            self.w_inv.setText(t("Envanter: {list}", list=", ".join(f"{tr.item_name(i)} ×{n}" for i, n in top))
+                               if top else t("Envanter boş"))
+        evs = [e for e in self.app.logs.events if (e.player or "").lower() == name.lower()][-6:]
+        from .dashboard import event_text
+        self.w_events.setText(t("Son olaylar:") + "<br>" + "<br>".join(
+            f"{e.time:%H:%M} · {event_text(e, self.app)}" for e in reversed(evs)) if evs else "")
+        self.w_map.setEnabled(bool(st.get("online") and st.get("pos")))
+
+    def watch_map(self):
+        st = self._w_last
+        if not st.get("pos"):
+            return
+        from core import bluemap, botwatch
+        import webbrowser
+        bm = bluemap.status(self.app.config.server_path, is_modded(self.app.config.server_path))
+        if not bm.get("installed"):
+            self.error(t("Haritada göstermek için Canlı Harita (BlueMap) kurulu olmalı."))
+            return
+        webbrowser.open(botwatch.map_url(bm["port"], st.get("dim"), st["pos"]))
+
+    def watch_home(self):
+        b = self._selected()
+        if not b or not self.app.server.is_running:
+            return
+        self.send(f"execute in {b.get('dim', 'minecraft:overworld')} run tp {b['name']} "
+                  f"{b['x']:.2f} {b['y']:.2f} {b['z']:.2f} {b.get('yaw', 0):.1f} {b.get('pitch', 0):.1f}")
+
+    def watch_stop(self):
+        b = self._selected()
+        if not b or not self.app.server.is_running:
+            return
+        b = dict(b, action="none")
+        self.app.bots.upsert(b)
+        try:
+            self.app.bots.act(b, self._soft()[1])
+        except Exception as e:
+            self._err(e)
+        self._fill()
 
     # ------------------------------------------------------------ oyun içi yapay zeka
     def _ai_card(self):
