@@ -149,6 +149,23 @@ class TunnelPage(Page):
         self._run("install", lambda: T.install(log=self._log))
 
     def claim(self):
+        svc = T.service_binary()
+        if svc:                                      # kurulu playit hizmeti: anahtarı hizmetin kendisi alsın
+            from core import playit as PL
+            import time
+            lk = PL.Linker(svc, webbrowser.open)
+            lk.start()
+            self.info(t("Tarayıcıda playit.gg açıldı. Giriş yapıp bağlantıyı onayla; Spypaper onayı kendisi algılar.\n\n"
+                        "Açılmadıysa bu adresi kendin aç:\n{url}", url="https://playit.gg/claim"))
+
+            def wait():
+                while lk.state in ("wait", "url"):
+                    time.sleep(1)
+                if lk.state != "done":
+                    raise T.TunnelError(lk.msg or "playit setup")
+                return True
+            self._run("claim", wait)
+            return
         code, url = T.new_claim()
         self._log(f"claim: {url}")
         webbrowser.open(url)

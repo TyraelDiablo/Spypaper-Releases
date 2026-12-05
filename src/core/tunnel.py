@@ -50,13 +50,20 @@ def secret_file():
     return os.path.join(base, "playit_gg", "playit.toml")
 
 
+def service_binary():
+    """Bilgisayarda kurulu playit (Windows hizmeti / PATH) varsa yolu. Remote penceresi de bunu kullanır (core.playit)."""
+    from . import playit
+    b = playit.find_binary()
+    if b and os.path.normcase(os.path.abspath(b)) != os.path.normcase(os.path.abspath(exe_path())):
+        return b
+    return None
+
+
 def read_secret():
-    try:
-        with open(secret_file(), encoding="utf-8") as f:
-            m = re.search(r'secret_key\s*=\s*"([^"]*)"', f.read())
-        return (m.group(1).strip() or None) if m else None
-    except OSError:
-        return None
+    """Tek anahtar: Remote penceresiyle aynı aramayı kullanır (kurulu hizmetin ProgramData'sı, LOCALAPPDATA, ...)."""
+    from . import playit
+    key, _err = playit.read_secret(service_binary())
+    return key or None
 
 
 def write_secret(key):
@@ -112,7 +119,8 @@ def call(path, body=None, key=None, log=None):
 
 # ---------- program ----------
 def installed():
-    return os.path.isfile(exe_path())
+    """Bağımsız program indirilmiş ya da bilgisayarda playit zaten kurulu."""
+    return os.path.isfile(exe_path()) or bool(service_binary())
 
 
 def install(progress=None, log=None):
@@ -241,6 +249,11 @@ class Agent:
 
     def start(self, log=None):
         if self.running():
+            return
+        if service_binary():
+            # Kurulu playit hizmeti aynı anahtarla tünelleri zaten taşıyor; ikinci bir ajan çakışır.
+            if log:
+                log("playit service is installed on this computer; using it instead of the standalone agent")
             return
         if not installed():
             raise TunnelError(N_("playit programı kurulu değil."))
