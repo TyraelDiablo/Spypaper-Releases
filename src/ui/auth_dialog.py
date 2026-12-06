@@ -192,6 +192,7 @@ class AuthDialog(QDialog):
         v.addWidget(self.msg)
         v.addLayout(row(None, button("Kapat", "ghost", self.accept), stretch_end=False))
         self._secret = ""
+        self._was_enabled = auth.enabled(settings)
         self._refresh()
 
     # --- yardımcılar
@@ -205,6 +206,14 @@ class AuthDialog(QDialog):
         self.msg.setText(text)
 
     def _refresh(self):
+        # İlk yöntem kurulunca "Spypaper açılırken" kendiliğinden açılır: kullanıcı doğrulama kurup açılışta
+        # sorulmadığını görmesin (kapatmak isterse kutuyu kaldırır).
+        if not self._was_enabled and auth.enabled(self.settings):
+            self._was_enabled = True
+            self._set("on_start", True)
+            self.on_start.blockSignals(True)
+            self.on_start.setChecked(True)
+            self.on_start.blockSignals(False)
         on = [t({"password": "Şifre", "question": "Güvenlik sorusu", "totp": "Kimlik doğrulama uygulaması"}[m])
               for m in auth.methods(self.settings)]
         self.state.setText(t("Açık: {list}", list=", ".join(on)) if on else t("Panel doğrulaması kapalı."))
