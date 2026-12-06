@@ -1,6 +1,8 @@
 # kullanıcıya özel / gizli
 config.json
 config.json.tmp
+gdrive_client.json
+gdrive_token.json
 
 # Minecraft'ın dosyaları (Mojang'a ait, dağıtılmaz)
 Translation/

@@ -6,6 +6,8 @@ Kullanım:
     app = App(settings.servers()[0])
     app.server.start()
 """
+import os
+
 from .config import N_, Settings, ServerProfile, get_base_dir, resource_dir, detect_jars, detect_version, is_modded
 from .server import ServerProcess, ServerError, classify_log_line
 from .players import PlayerService
@@ -27,6 +29,8 @@ class App:
         self.plugins = PluginStore(sp, profile)
         self.properties = ServerProperties(sp)
         self.backups = BackupManager(sp, keep=lambda: profile.get("backup_keep"))
+        self.cloud_state = ("", "")       # (durum, ayrıntı): "uploading" / "ok" / "error"
+        self.backups.after_create = self._cloud_upload
         self.logs = LogWatcher(sp)
         from .bots import Bots
         self.bots = Bots(profile, self.server)
@@ -76,6 +80,21 @@ class App:
         self.server.prestart_hooks.append(self._tunnel_autostart)
         self.scheduler.reporter = self._report
         self.scheduler.on_report = lambda title, lines: self.discord.event("report", name=title, text="\n".join(__import__("core.report", fromlist=["x"]).plain(lines)))
+
+    def _cloud_upload(self, zip_path):
+        """Sunucu ayarında bulut yedekleme açıksa ve Google Drive bağlıysa yedeği arka planda yükler."""
+        from . import gdrive
+        if not (self.config.get("cloud_backup") and gdrive.linked() and gdrive.configured()):
+            return
+        self.cloud_state = ("uploading", os.path.basename(zip_path))
+        try:
+            keep = int(self.config.get("backup_keep") or 0)
+        except (TypeError, ValueError):
+            keep = 0
+
+        def done(state, detail):
+            self.cloud_state = (state, detail)
+        gdrive.upload_async(zip_path, self.config.name, keep=keep, log=done)
 
     def _tunnel_autostart(self, path):
         """Sunucu başlarken playit tüneli (ayarlıysa ve hesap bağlıysa) arka planda başlar."""

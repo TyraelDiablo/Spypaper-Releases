@@ -592,6 +592,7 @@ class MaintenancePage(Page):
     title = "Bakım & Yedek"
     backup_progress = Signal(int, int)
     backup_done = Signal(str, str)  # yol, hata
+    cloud_done = Signal(object)
     map_done = Signal(object, str)  # harita dışa aktarma: bilgi, hata
     pg_done = Signal(object, object)  # Chunky kurulumu: yol, hata
 
@@ -664,6 +665,15 @@ class MaintenancePage(Page):
         bk.add(self.progress)
         self.table = table(["Yedek", "Boyut", "Tarih"], stretch_col=0)
         bk.add(self.table, 1)
+        # --- bulut yedekleme (Google Drive) ---
+        self.cloud_on = QCheckBox(t("Yedekleri Google Drive'a da yükle"))
+        self.cloud_on.setCursor(Qt.PointingHandCursor)
+        self.cloud_on.toggled.connect(self._cloud_toggled)
+        self.cloud_btn = button("Google Drive'ı Bağla", "ghost", self._cloud_link)
+        self.cloud_lbl = label("", "Muted", wrap=True)
+        bk.add(row(self.cloud_on, None, self.cloud_btn, stretch_end=False))
+        bk.add(self.cloud_lbl)
+        self.cloud_done.connect(self._cloud_linked)
         top.addWidget(bk, 1)
         self.root.addLayout(top, 1)
 
@@ -849,9 +859,75 @@ class MaintenancePage(Page):
     def on_show(self):
         fill_table(self.table, [(n, human_size(s), f"{d:%d.%m.%Y %H:%M}") for n, s, d in self.app.backups.list()],
                    align_center=(1, 2))
+        self._cloud_refresh()
         self._load_plan()
         self._tick()
         self._pg_refresh()
+
+    # ---------------- bulut yedekleme ----------------
+    def _cloud_refresh(self):
+        from core import gdrive
+        ok, linked = gdrive.configured(), gdrive.linked()
+        self.cloud_on.blockSignals(True)
+        self.cloud_on.setChecked(bool(self.app.config.get("cloud_backup")) and linked)
+        self.cloud_on.blockSignals(False)
+        self.cloud_on.setEnabled(linked)
+        self.cloud_btn.setVisible(ok)
+        self.cloud_btn.setText(t("Bağlantıyı Kes") if linked else t("Google Drive'ı Bağla"))
+        st, detail = self.app.cloud_state
+        if not ok:
+            txt = t("Bu sürümde Google Drive bağlantısı yok.")
+        elif not linked:
+            txt = t("Bağlanınca yedekler Drive'ında \"Spypaper Yedekleri/{name}\" klasörüne de gider. Spypaper yalnızca "
+                    "kendi oluşturduğu bu klasörü görebilir, diğer dosyalarına erişemez.", name=self.app.config.name)
+        elif st == "uploading":
+            txt = t("Yükleniyor: {f}", f=detail)
+        elif st == "ok":
+            txt = t("Son yükleme tamam: {f}", f=detail)
+        elif st == "error":
+            txt = t("Son yükleme başarısız: {e}", e=detail)
+        else:
+            txt = t("Bağlı hesap: {a}. Drive'da yerel ayardaki kadar yedek saklanır.", a=gdrive.account() or "?")
+        self.cloud_lbl.setText(txt)
+
+    def _cloud_toggled(self, on):
+        if self.read_only():
+            self._cloud_refresh()
+            return
+        self.app.config.set("cloud_backup", bool(on))
+        self.app.config.save()
+
+    def _cloud_link(self):
+        from core import gdrive
+        import webbrowser
+        if gdrive.linked():
+            if self.confirm("Google Drive bağlantısı kesilsin mi? Drive'daki yedekler silinmez."):
+                gdrive.unlink()
+                self.app.config.set("cloud_backup", False)
+                self.app.config.save()
+            self._cloud_refresh()
+            return
+        self.cloud_btn.setEnabled(False)
+        self.cloud_lbl.setText(t("Tarayıcıda Google girişi açıldı. Hesabını seçip izin ver; Spypaper onayı kendisi algılar."))
+        texts = (t("Spypaper bağlandı. Bu sekmeyi kapatabilirsin."), t("Bağlantı iptal edildi."))
+
+        def work():
+            try:
+                self.cloud_done.emit(gdrive.link(webbrowser.open, texts))
+            except Exception as e:
+                self.cloud_done.emit(e)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _cloud_linked(self, res):
+        self.cloud_btn.setEnabled(True)
+        from core import gdrive
+        if isinstance(res, Exception):
+            self.error(t(res.template, **res.kw) if isinstance(res, gdrive.DriveError) else str(res))
+        else:
+            self.app.config.set("cloud_backup", True)
+            self.app.config.save()
+            self.info(t("Google Drive bağlandı: {a}", a=res or "?"))
+        self._cloud_refresh()
 
     def _load_plan(self):
         s = self.app.maintenance.schedule
@@ -877,6 +953,8 @@ class MaintenancePage(Page):
         self.info("Plan kaydedildi.")
 
     def _tick(self):
+        if hasattr(self, "cloud_lbl"):
+            self._cloud_refresh()
         m = self.app.maintenance
         if m.active:
             self.state_lbl.setText(t("Bakım modu aktif"))

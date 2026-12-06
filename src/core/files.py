@@ -142,6 +142,7 @@ class BackupManager:
     WORLD_DIRS = ("world", "world_nether", "world_the_end", "worlds")   # worlds: Bedrock
 
     def __init__(self, server_path, keep=None):
+        self.after_create = None          # yedek alındıktan sonra çağrılır (core.gdrive yüklemesi)
         self.set_server_path(server_path)
         self.keep = keep or (lambda: 0)          # saklanacak yedek sayısı (0 = sınırsız)
 
@@ -194,6 +195,11 @@ class BackupManager:
                 if progress:
                     progress(i, len(files))
         self.prune(protect=zip_path)
+        if self.after_create and prefix == "world_backup":     # bulut yedekleme (güvenlik yedekleri gönderilmez)
+            try:
+                self.after_create(zip_path)
+            except Exception:
+                pass
         return zip_path
 
     def list(self):
