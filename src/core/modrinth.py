@@ -21,7 +21,7 @@ from .updater import VERSION, net_reason
 
 API = "https://api.modrinth.com/v2"
 CDN = ("https://cdn.modrinth.com/",)
-UA = f"TyraelDiablo/Spypaper/{VERSION} (github.com/TyraelDiablo)"
+UA = f"TyraelDiablo/Spypaper/{VERSION.replace(' ', '-')} (github.com/TyraelDiablo)"
 
 PLUGIN_LOADERS = ["paper", "purpur", "spigot", "bukkit", "folia", "velocity"]
 MOD_LOADERS = ["fabric", "quilt", "forge", "neoforge"]

@@ -156,15 +156,42 @@ def access_token():
 
 
 # ---------------- bağlama (OAuth) ----------------
+def _page(ok, msg):
+    """Tarayıcıya dönen sayfa: Spypaper renkleri, animasyonlu onay/çarpı simgesi."""
+    color = "#3ddc84" if ok else "#e5484d"
+    mark = ('<path class="m" d="M30 52 l14 14 l28 -30"/>' if ok
+            else '<path class="m" d="M34 34 L66 66 M66 34 L34 66"/>')
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Spypaper</title><style>
+body{{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;
+background:radial-gradient(circle at 50% 35%,#1d2230,#0d0f14 70%);color:#e9edf5;
+font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif}}
+svg{{width:120px;height:120px}}
+.c{{fill:none;stroke:{color};stroke-width:5;stroke-dasharray:283;stroke-dashoffset:283;
+animation:d .7s ease-out forwards;transform-origin:50% 50%}}
+.m{{fill:none;stroke:{color};stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+stroke-dasharray:80;stroke-dashoffset:80;animation:d .45s .6s ease-out forwards}}
+@keyframes d{{to{{stroke-dashoffset:0}}}}
+h1{{font-weight:600;font-size:26px;margin:22px 0 6px;opacity:0;animation:f .5s .9s forwards}}
+p{{color:#9aa3b5;margin:0;opacity:0;animation:f .5s 1.1s forwards}}
+.b{{margin-top:34px;font-size:13px;letter-spacing:.12em;color:#5f6778;opacity:0;animation:f .5s 1.3s forwards}}
+@keyframes f{{to{{opacity:1}}}}
+</style></head><body>
+<svg viewBox="0 0 100 100"><circle class="c" cx="50" cy="50" r="45"/>{mark}</svg>
+<h1>{msg}</h1><p>Spypaper · Google Drive</p><div class="b">SPYPAPER</div>
+</body></html>"""
+
+
 class _Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        if not q:                                   # favicon vb.
+            self.send_response(404)
+            self.end_headers()
+            return
         self.server.result = {k: v[0] for k, v in q.items()}
         ok = "code" in self.server.result
         msg = self.server.texts[0 if ok else 1]
-        body = (f"<!doctype html><meta charset='utf-8'><title>Spypaper</title>"
-                f"<body style='font-family:sans-serif;background:#111;color:#eee;display:flex;align-items:center;"
-                f"justify-content:center;height:100vh'><h2>{msg}</h2></body>").encode()
+        body = _page(ok, msg).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -206,6 +233,13 @@ def link(open_url, texts=("Spypaper bağlandı. Bu sekmeyi kapatabilirsin.", "Ba
         raise DriveError(N_("Google izni verilmedi: {e}"), e=res.get("error", "?"))
     tok = _post(TOKEN_URL, {"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, "code": res["code"],
                             "code_verifier": verifier, "grant_type": "authorization_code", "redirect_uri": redirect})
+    if "auth/drive.file" not in (tok.get("scope") or res.get("scope") or ""):
+        # Google'ın izin ekranında "Drive" kutusu işaretlenmeden onaylanmış: yalnızca e-posta izni gelir.
+        try:
+            _post("https://oauth2.googleapis.com/revoke", {"token": tok.get("refresh_token") or tok.get("access_token", "")})
+        except Exception:
+            pass
+        raise DriveError(N_("Google Drive izni verilmedi. Yeniden bağlan ve izin ekranında Google Drive kutusunu işaretle."))
     if not tok.get("refresh_token"):
         raise DriveError(N_("Google yenileme anahtarı vermedi. Bağlantıyı kesip yeniden dene."))
     email = ""

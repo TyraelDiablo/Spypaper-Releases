@@ -12,6 +12,7 @@ from ..widgets import Card, Page, button, label, row
 
 
 class VelocityPage(Page):
+    scrollable = True
     title = N_("Velocity Ağı")
 
     def __init__(self, app, bridge):

@@ -123,6 +123,18 @@ class Drawer(QWidget):
             lambda val: None if self.scale.isSliderDown() else ctl.set_setting("font_scale", round(val / 100, 2)))
         self.scale.sliderReleased.connect(lambda: ctl.set_setting("font_scale", round(self.scale.value() / 100, 2)))
         v.addWidget(self.scale)
+        v.addWidget(label("Arayüz ölçeği (çözünürlük)", "Muted"))
+        self.ui_scale = QComboBox()
+        self.ui_scale.addItem(t("Otomatik (Windows ayarı)"), 0)
+        for pct in (75, 90, 100, 110, 125, 150, 175, 200):
+            self.ui_scale.addItem(f"%{pct}", pct / 100)
+        cur = float(s.get("ui_scale") or 0)
+        self.ui_scale.setCurrentIndex(max(0, next((i for i in range(self.ui_scale.count())
+                                                   if abs(float(self.ui_scale.itemData(i)) - cur) < 1e-6), 0)))
+        self.ui_scale.currentIndexChanged.connect(self._ui_scale)
+        self.ui_scale.setToolTip(t("Pencere, yazılar ve simgeler birlikte büyür ya da küçülür. Spypaper yeniden "
+                                   "açılınca uygulanır."))
+        v.addWidget(self.ui_scale)
         v.addWidget(label("Ölçü birimi", "Muted"))
         self.units = QComboBox()
         self.units.addItem(t("Metrik (metre, km)"), "metric")
@@ -217,6 +229,11 @@ class Drawer(QWidget):
         cb.setChecked(bool(self.ctl.settings.get(key)))
         cb.toggled.connect(lambda on: self.ctl.set_setting(key, on))
         return cb
+
+    def _ui_scale(self, i):
+        self.ctl.settings.set("ui_scale", self.ui_scale.itemData(i))
+        from .msgbox import info
+        info(self, t("Arayüz ölçeği"), t("Yeni ölçek Spypaper yeniden açılınca uygulanır."))
 
     def _scale_text(self, v):
         self.scale_lbl.setText(t("Yazı boyutu: %{n}", n=v))

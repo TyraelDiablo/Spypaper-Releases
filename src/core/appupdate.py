@@ -33,9 +33,13 @@ class AppUpdateError(Exception):
 
 
 def vkey(v):
-    """'v2.10.1' -> (2, 10, 1). Sayı olmayan parçalar en küçük sayılır."""
-    parts = re.findall(r"\d+", str(v or ""))
-    return tuple(int(x) for x in parts) or (0,)
+    """'v2.10.1' -> (2, 10, 1). '3.0 Build 2' (geliştirme derlemesi) -> (3, 0, -1, 2): kararlı 3.0'dan eski,
+    2.9'dan yeni sayılır."""
+    s = str(v or "")
+    m = re.search(r"\bbuild\s*(\d+)", s, re.I)
+    base = s[:m.start()] if m else s
+    parts = tuple(int(x) for x in re.findall(r"\d+", base)) or (0,)
+    return parts + (-1, int(m.group(1))) if m else parts
 
 
 def is_newer(remote, local=VERSION):
@@ -51,7 +55,7 @@ def frozen():
 def check(timeout=6):
     """En son sürüm bilgisi: {'version', 'notes', 'page', 'url', 'name', 'size', 'sha256'} (url exe yoksa '')."""
     req = urllib.request.Request(API, headers={
-        "User-Agent": f"Spypaper/{VERSION}", "Accept": "application/vnd.github+json"})
+        "User-Agent": f"Spypaper/{VERSION.replace(' ', '-')}", "Accept": "application/vnd.github+json"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8"))
@@ -83,7 +87,7 @@ def download(info, progress=None):
     tmp = exe + ".new"
     h = hashlib.sha256()
     try:
-        req = urllib.request.Request(info["url"], headers={"User-Agent": f"Spypaper/{VERSION}"})
+        req = urllib.request.Request(info["url"], headers={"User-Agent": f"Spypaper/{VERSION.replace(' ', '-')}"})
         with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
             total = int(r.headers.get("Content-Length") or info.get("size") or 0)
             got = 0

@@ -155,7 +155,15 @@ class ServerPanel(QWidget):
         for i, cls in enumerate(PAGES):
             page = cls(app, self.bridge)
             self.pages.append(page)
-            self.stack.addWidget(page)
+            if getattr(cls, "scrollable", False):      # çok kartlı sayfa: küçük pencerede ezilmesin, kaydırılsın
+                sc = QScrollArea()
+                sc.setWidgetResizable(True)
+                sc.setFrameShape(QFrame.NoFrame)
+                sc.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+                sc.setWidget(page)
+                self.stack.addWidget(sc)
+            else:
+                self.stack.addWidget(page)
             b = QPushButton(t(cls.title).replace("&", "&&"))
             b.setObjectName("NavButton")
             b.setCheckable(True)

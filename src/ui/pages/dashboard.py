@@ -87,6 +87,7 @@ def mspt_color(ms):
 
 
 class DashboardPage(Page):
+    scrollable = True
     title = "Dashboard"
 
     def __init__(self, app, bridge):

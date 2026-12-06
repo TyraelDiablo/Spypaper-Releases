@@ -17,6 +17,7 @@ ACTION_NAMES = {"none": N_("Sadece dursun (chunk'ları yüklü tutar)"), "attack
 
 
 class BotsPage(Page):
+    scrollable = True
     title = "Botlar"
     install_done = Signal(object, object)
 

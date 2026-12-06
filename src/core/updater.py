@@ -18,7 +18,7 @@ from datetime import datetime
 from .config import N_
 
 API = "https://fill.papermc.io/v3/projects/paper"
-VERSION = "2.9"
+VERSION = "3.0 Build 1"   # geliştirme derlemesi; kararlı sürümde yalnızca "3.0"
 
 
 class UpdateError(Exception):
@@ -28,7 +28,7 @@ class UpdateError(Exception):
 
 
 def user_agent(contact=""):
-    return f"Spypaper/{VERSION} (Minecraft server panel; contact: {contact or 'not set'})"
+    return f"Spypaper/{VERSION.replace(' ', '-')} (Minecraft server panel; contact: {contact or 'not set'})"
 
 
 def net_reason(e):

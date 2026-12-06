@@ -589,6 +589,7 @@ def fmt_left(td):
 
 
 class MaintenancePage(Page):
+    scrollable = True
     title = "Bakım & Yedek"
     backup_progress = Signal(int, int)
     backup_done = Signal(str, str)  # yol, hata

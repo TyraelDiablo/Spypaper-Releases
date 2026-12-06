@@ -11,6 +11,7 @@ from ..widgets import Card, Page, ask, button, label, row
 
 
 class TunnelPage(Page):
+    scrollable = True
     title = N_("Port Açmadan Bağlan")
     done = Signal(object, str)
     logline = Signal(str)

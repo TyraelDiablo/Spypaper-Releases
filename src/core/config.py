@@ -63,6 +63,7 @@ APP_DEFAULTS = {
     "language": "tr",
     "theme": "gece",
     "font_scale": 1.0,
+    "ui_scale": 0,              # arayüz ölçeği (QT_SCALE_FACTOR); 0 = Windows ayarı
     "high_contrast": False,
     "reduce_motion": False,
     "show_intro": True,

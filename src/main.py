@@ -36,6 +36,15 @@ def _single_instance(qt):
 def main(config_path=None):
     # gömülü harita (Qt WebEngine) için QApplication'dan önce ayarlanmalı
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
+    try:                                              # arayüz ölçeği (☰ > Görünüm): QApplication'dan önce
+        import json as _json
+        from core.config import get_base_dir, CONFIG_FILE
+        with open(config_path or os.path.join(get_base_dir(), CONFIG_FILE), encoding="utf-8") as _f:
+            _ui = float(_json.load(_f).get("ui_scale") or 0)
+        if 0.5 <= _ui <= 3:
+            os.environ["QT_SCALE_FACTOR"] = f"{_ui:g}"
+    except (OSError, ValueError, TypeError):
+        pass
     qt = QApplication(sys.argv)
     qt.setApplicationName("Spypaper")
     qt.setStyle("Fusion")
