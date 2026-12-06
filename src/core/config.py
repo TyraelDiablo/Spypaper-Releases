@@ -78,6 +78,9 @@ APP_DEFAULTS = {
     "skip_version": "",
     "page_order": [],          # sunucu panelindeki sekmelerin sırası (sayfa sınıf adları)
     "hidden_pages": [],
+    "page_names": {},          # Panel Düzeni'nde kullanıcının verdiği sekme adları (sınıf adı -> ad)
+    "page_descs": {},          # ...ve üzerine gelince görünen açıklamalar
+    "nav_width": 215,          # kenar çubuğu genişliği (fareyle sürüklenir)
     "dashboard_hidden": [],    # gösterge panelinde gizlenen kartlar
     "ai": {},                  # yapay zeka ayarları (core.ai)
     "esplora_save_chats": True,  # Esplora sohbetleri bu bilgisayarda saklansın (core.esplora_chats)

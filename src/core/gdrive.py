@@ -83,7 +83,10 @@ def _save(d):
 
 
 def linked():
-    return bool(_load().get("refresh_token"))
+    d = _load()
+    if d.get("scope") is not None and "auth/drive.file" not in d["scope"]:
+        return False
+    return bool(d.get("refresh_token"))
 
 
 def account():
@@ -132,6 +135,10 @@ def _request(method, url, token, body=None, headers=None, raw=None, timeout=60):
         txt = e.read().decode("utf-8", "replace")
         if e.code == 308:                           # sürdürülebilir yükleme: devam
             return 308, dict(e.headers), None
+        if e.code == 403 and ("insufficientPermissions" in txt or "insufficient authentication scopes" in txt):
+            # Drive kutusu işaretlenmeden bağlanmış eski bağlantı: geçersiz say, yeniden bağlansın
+            unlink()
+            raise DriveError(N_("Google Drive izni verilmedi. Yeniden bağlan ve izin ekranında Google Drive kutusunu işaretle."))
         raise DriveError(N_("Google Drive hatası ({code}): {msg}"), code=e.code, msg=txt[:300])
 
 
@@ -249,7 +256,8 @@ def link(open_url, texts=("Spypaper bağlandı. Bu sekmeyi kapatabilirsin.", "Ba
     except Exception:
         pass
     _save({"refresh_token": tok["refresh_token"], "access_token": tok.get("access_token"),
-           "expires": time.time() + int(tok.get("expires_in", 3600)), "email": email})
+           "expires": time.time() + int(tok.get("expires_in", 3600)), "email": email,
+           "scope": tok.get("scope") or res.get("scope") or ""})
     return email
 
 

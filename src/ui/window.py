@@ -50,6 +50,68 @@ GROUPS = [
     ("security", N_("Güvenlik"), [GuardPage, DangerPage]),
 ]
 PAGES = [cls for _, _, pages in GROUPS for cls in pages]
+# kenar çubuğunda sekmenin üzerine gelince görünen açıklama (Panel Düzeni'nden değiştirilebilir)
+PAGE_DESC = {
+    "DashboardPage": N_("Sunucunun özeti: durum, oyuncular, bellek, TPS ve hızlı işlemler."),
+    "ConsolePage": N_("Sunucu konsolunu canlı izle ve komut gönder. Ctrl+F ile ara."),
+    "LogsPage": N_("Eski günlük dosyalarını aç, ara ve panel diline çevir."),
+    "MapPage": N_("Dünyayı tarayıcıda canlı harita olarak aç (BlueMap)."),
+    "EsploraPage": N_("Yapay zekâ asistanı: sunucuyla ilgili sor, hataları açıklat."),
+    "NotesPage": N_("Bu sunucu için kendi notların."),
+    "PlayersPage": N_("Oyuncu listesi, envanter, konum, yetki ve atma/yasaklama."),
+    "BedrockPlayersPage": N_("Bedrock oyuncuları: envanter, izin listesi ve yetkiler."),
+    "TeamsPage": N_("Takım kur, üye ekle/çıkar, takım ayarlarını değiştir."),
+    "AdminPage": N_("Beyaz liste, yasaklılar ve operatörler."),
+    "BotsPage": N_("Sunucuya bot oyuncu sok, işler ver ve canlı izle."),
+    "PluginsPage": N_("Eklenti ya da mod ara, kur, güncelle ve kaldır."),
+    "BedrockAddonsPage": N_("Bedrock add-on'larını kur, sırala ve dünyada aç/kapat."),
+    "ModTransPage": N_("Mod ve eklentilerin dil dosyalarını yan yana gör ve çevir."),
+    "ContentPage": N_("Kendi eşyalarını ekle: müzik diski, alet, yiyecek, tarif."),
+    "VelocityPage": N_("Velocity ağı: arka sunucuları ve proxy'yi birlikte yönet."),
+    "SettingsPage": N_("server.properties: oyun modu, zorluk, port, oyuncu sınırı…"),
+    "BedrockSettingsPage": N_("Bedrock sunucusunun ayarları."),
+    "GeyserPage": N_("Bedrock (telefon, konsol) oyuncularının Java sunucuna girmesi."),
+    "TunnelPage": N_("Modemde port açmadan arkadaşlarının bağlanması (playit.gg)."),
+    "ConfigsPage": N_("Sunucunun ayar dosyalarını (YAML, TOML, JSON…) düzenle."),
+    "FilesPage": N_("Sunucu klasöründeki dosyalara göz at."),
+    "MaintenancePage": N_("Yedek al/geri yükle, Google Drive'a yedekle, dünya bakımı."),
+    "TasksPage": N_("Yeniden başlatma, yedek, duyuru gibi işleri saate bağla."),
+    "DiscordPage": N_("Sunucu olaylarını Discord kanalına bildir."),
+    "GuardPage": N_("Cevher gizleme (anti-xray), yetki koruması ve anti-hile eklentisi."),
+    "DangerPage": N_("Geri alınamayan işlemler: dünyayı sıfırla, oyuncu verilerini sil, sunucuyu sil."),
+}
+NAV_WIDTH = (160, 420, 215)    # kenar çubuğu en az / en çok / varsayılan genişlik
+
+
+class SideGrip(QWidget):
+    """Kenar çubuğunun sağ kenarı: fareyle sürükleyince genişliği değiştirir, bırakınca kaydeder."""
+
+    def __init__(self, side, settings):
+        super().__init__()
+        self.side, self.settings, self._x = side, settings, None
+        self.setFixedWidth(5)
+        self.setCursor(Qt.SizeHorCursor)
+        self.setToolTip(t("Sürükleyerek kenar çubuğunu genişlet ya da daralt. Çift tıklama varsayılana döndürür."))
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.LeftButton:
+            self._x, self._w = e.globalPosition().x(), self.side.width()
+
+    def mouseMoveEvent(self, e):
+        if self._x is not None:
+            w = int(self._w + e.globalPosition().x() - self._x)
+            self.side.setFixedWidth(max(NAV_WIDTH[0], min(NAV_WIDTH[1], w)))
+
+    def mouseReleaseEvent(self, e):
+        if self._x is not None:
+            self._x = None
+            self.settings.set("nav_width", self.side.width())
+
+    def mouseDoubleClickEvent(self, e):
+        self.side.setFixedWidth(NAV_WIDTH[2])
+        self.settings.set("nav_width", NAV_WIDTH[2])
+
+
 GROUP_OF = {cls: key for key, _, pages in GROUPS for cls in pages}
 CRASH_LIMIT = 3            # bu kadar çökme...
 CRASH_WINDOW = 600         # ...bu kadar saniye içinde olursa otomatik yeniden başlatma durur
@@ -121,7 +183,11 @@ class ServerPanel(QWidget):
         # --- kenar çubuğu ---
         side = QWidget()
         side.setObjectName("Sidebar")
-        side.setFixedWidth(215)
+        try:
+            nw = int(ctl.settings.get("nav_width") or NAV_WIDTH[2])
+        except (TypeError, ValueError):
+            nw = NAV_WIDTH[2]
+        side.setFixedWidth(max(NAV_WIDTH[0], min(NAV_WIDTH[1], nw)))
         sv = QVBoxLayout(side)
         sv.setContentsMargins(0, 0, 0, 14)
         sv.setSpacing(0)
@@ -210,6 +276,7 @@ class ServerPanel(QWidget):
         sv.addWidget(path)
         self.nav.idClicked.connect(self.go)
         h.addWidget(side)
+        h.addWidget(SideGrip(side, ctl.settings))
 
         # --- sağ taraf ---
         main = QVBoxLayout()
@@ -299,12 +366,19 @@ class ServerPanel(QWidget):
         self.brand_sub.setText(" ".join(x for x in (soft, ver) if x) or t("Sunucu Yönetim Paneli"))
 
     def _page_title(self, i):
+        custom = (self.ctl.settings.get("page_names") or {}).get(PAGES[i].__name__)
+        if custom:
+            return custom
         p = self.pages[i]
         return p.page_title() if hasattr(p, "page_title") else t(PAGES[i].title)
 
     def _nav_texts(self):
+        descs = self.ctl.settings.get("page_descs") or {}
         for i in range(len(self.pages)):
-            self.nav.button(i).setText(self._page_title(i).replace("&", "&&"))
+            b = self.nav.button(i)
+            b.setText(self._page_title(i).replace("&", "&&"))
+            name = PAGES[i].__name__
+            b.setToolTip(descs.get(name) or t(PAGE_DESC.get(name, "")))
 
     def first_page(self):
         return next((i for i in self.order if i not in self.hidden), 0)
