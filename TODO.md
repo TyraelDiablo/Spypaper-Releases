@@ -22,3 +22,15 @@
 - [x] **Log çevirisi (7D logları):** Geyser, Floodgate, NetherNet, RakNet, EasyAuth, Simple Voice Chat, Veinminer, bStats, BlueMap ve vanilla uyarı satırları eklendi (73_mod_logs). Geyser hata ayıklama satırları ve SkinsRestorer (ANSI renkli) bilerek çevrilmedi.
 
 - [ ] **Cevher Gizleme (anti-xray) Fabric/NeoForge için:** Hile Koruması → Cevher Gizleme şu an yalnızca Paper/Purpur'un yerleşik anti-xray'ini açıyor. Fabric ve NeoForge'da Modrinth'ten **Meow Anti-Xray** (26.3 için 1.7.x; Fabric: Loader ≥0.19.5 + Fabric API ≥0.161.0+26.3; NeoForge ≥26.3.0.16-beta; Java 25) tek tıkla kurulsun/kaldırılsın (Grim gibi). Fabric için alternatif: DrexHD AntiXray (26.3 desteği doğrulanmadı). Forge için 26.3'ü destekleyen bir mod bulunamadı.
+
+## 4.0 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
+
+Karar (8 Aralık): 3.0 Python'da bitirilip yayınlanır; 4.0 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
+Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.x'i kullanır.
+
+- [ ] Hazırlık: 3.x'te özellik listesi + davranışların dökümü (her sayfa ne yapıyor), testlerin Rust'a taşınacak senaryoları.
+- [ ] Aşama 1 — çekirdek: profil/config.json (geriye uyumlu okuma), sunucu başlat/durdur, konsol + RCON, yedekler, çeviri dosyaları (locales/*.json aynen).
+- [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
+- [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
+- [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
+- [ ] Aşama 5 — 3.x ayarlarını içe aktarma, karşılaştırmalı test, 4.0 Build N sürümleri, sonra 4.0.
