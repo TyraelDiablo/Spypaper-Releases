@@ -49,6 +49,10 @@ class ServerProcess:
 
     def _set_state(self, state):
         self.state = state
+        if state == RUNNING:
+            self._flush_pending()
+        elif state == STOPPED:
+            self._pending = []
         for hook in list(self.state_hooks):
             try:
                 hook(state)
@@ -215,6 +219,13 @@ class ServerProcess:
         if self.external and not self.process.writable:
             raise ServerError("Bu sunucu Spypaper kapalıyken açık kaldı ve RCON kapalı; konsol yalnızca okunabilir. "
                               "Komut gönderebilmek için sunucuyu bir kez Spypaper'dan yeniden başlat.")
+        if getattr(self, "state", None) == STARTING and command.split()[0].lower() not in ("stop", "end"):
+            # 26.4'ten beri sunucu açılırken konsol komutlarını reddediyor: "Done" gelince sırayla gönderilir
+            pending = getattr(self, "_pending", None)
+            if pending is None:
+                pending = self._pending = []
+            pending.append(command)
+            return
         for hook in list(self.send_hooks):
             try:
                 hook(command)
@@ -226,6 +237,14 @@ class ServerProcess:
                 self.process.stdin.flush()
             except Exception as e:
                 raise ServerError("Komut gönderilemedi: {e}", e=e)
+
+    def _flush_pending(self):
+        pending, self._pending = getattr(self, "_pending", None) or [], []
+        for cmd in pending:
+            try:
+                self.send(cmd)
+            except ServerError:
+                pass
 
     def try_send(self, command):
         """Sunucu kapalıysa sessizce geçer."""

@@ -23,6 +23,15 @@
 
 - [ ] **Cevher Gizleme (anti-xray) Fabric/NeoForge için:** Hile Koruması → Cevher Gizleme şu an yalnızca Paper/Purpur'un yerleşik anti-xray'ini açıyor. Fabric ve NeoForge'da Modrinth'ten **Meow Anti-Xray** (26.3 için 1.7.x; Fabric: Loader ≥0.19.5 + Fabric API ≥0.161.0+26.3; NeoForge ≥26.3.0.16-beta; Java 25) tek tıkla kurulsun/kaldırılsın (Grim gibi). Fabric için alternatif: DrexHD AntiXray (26.3 desteği doğrulanmadı). Forge için 26.3'ü destekleyen bir mod bulunamadı.
 
+## Minecraft 26.4 (Deep Freeze, 8 Aralık 2026)
+
+- [x] Sunucu açılırken konsol komutları artık reddediliyor → panel açılış sırasında gönderilen komutları "Done" gelince sırayla gönderiyor (core/server.py).
+- [x] Yeni server.properties anahtarları (allowed-connection-ids, status-contact-details, enable-legacy-status, key-rotation-period-seconds) Sunucu Ayarları'nda kendiliğinden görünür. Java 25 (değişmedi). Paket sürümleri: paketler geniş aralık bildiriyor.
+- [ ] Paper 26.4 yalnızca ALPHA: panel yalnızca STABLE indirir; stable gelince "Güncelle" ile.
+- [ ] Geyser/Floodgate ve Velocity henüz 26.4'ü desteklemiyor (giriş protokolü değişti) → Geyser'lı / Velocity ağlı sunucuları güncelleme.
+- [ ] Paper config birleştirmesi (bukkit/spigot/paper tek dosya) 26.4'te bekleniyor → Hile Koruması (paper-world-defaults.yml anti-xray) ve Yapılandırma'yı Paper 26.4 stable gelince kontrol et.
+- [ ] SpypaperNoDeepLava modunu Fabric 26.4'te test et (26.3 jarlarıyla derlendi).
+
 ## 4.0 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
 
 Karar (8 Aralık): 3.0 Python'da bitirilip yayınlanır; 4.0 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
