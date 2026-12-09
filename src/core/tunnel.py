@@ -203,36 +203,78 @@ def _address(t):
     return best[1] if best else ""
 
 
+def _origin_agent(t):
+    o = t.get("origin") or {}
+    d = o.get("details") or o.get("data") or {}
+    return d.get("agent_id")
+
+
+def _create(key, aid, kind, port, log=None):
+    """Tünel oluşturur. Önce güncel (v1) gövde; playit "failed to parse body" derse eski /tunnels/create gövdesi."""
+    ttype, ptype = TUNNEL_TYPE[kind]
+    cfg = {"fields": [{"name": "local_ip", "value": "127.0.0.1"}, {"name": "local_port", "value": str(port)}]}
+    bodies = [
+        ("/v1/tunnels/create", {"name": TUNNEL_NAME[kind], "ports": {"type": "tunnel-type", "details": ttype},
+                                "origin": {"type": "agent", "data": {"agent_id": aid, "config": cfg}},
+                                "enabled": True, "alloc": None, "firewall_id": None}),
+        ("/tunnels/create", {"name": TUNNEL_NAME[kind], "tunnel_type": ttype, "port_type": ptype, "port_count": 1,
+                             "origin": {"type": "agent", "data": {"agent_id": aid, "local_ip": "127.0.0.1",
+                                                                  "local_port": int(port)}},
+                             "enabled": True, "alloc": None, "firewall_id": None, "proxy_protocol": None}),
+    ]
+    err = None
+    for path, body in bodies:
+        try:
+            return call(path, body, key=key, log=log)
+        except TunnelError as e:
+            err = e
+            if "parse" not in str(e):           # gövde anlaşıldı ama başka bir hata (ör. tünel sınırı): denemeyi bırak
+                break
+    raise err
+
+
 def ensure_tunnels(key, ports, log=None):
-    """ports: {"java": 25565, "bedrock": 19132 ya da None}. Eksik tünelleri oluşturur, yerel portu değişeni günceller.
-    {"java": adres, "bedrock": adres} döndürür (adres henüz atanmadıysa boş)."""
-    aid = agent_id(key, log)
+    """ports: {"java": 25565, "bedrock": 19132 ya da None}. Bu ajanda o türde tünel varsa (adı ne olursa olsun) onu
+    kullanır, yoksa oluşturur; yerel portu değişeni günceller. {"java": adres, "bedrock": adres} döndürür."""
+    run = call("/v1/agents/rundata", {}, key=key, log=log)
+    aid = run["agent_id"]
+    shown = {t.get("id"): t.get("display_address") or "" for t in run.get("tunnels") or []}
+
+    def pick(tunnels, kind):
+        ttype = TUNNEL_TYPE[kind][0]
+        same = [t for t in tunnels if t.get("tunnel_type") == ttype and _origin_agent(t) in (aid, None)
+                or t.get("name") == TUNNEL_NAME[kind]]
+        same.sort(key=lambda t: (t.get("name") != TUNNEL_NAME[kind], _origin_agent(t) != aid))
+        return same[0] if same else None
+
     tunnels = list_tunnels(key, log)
-    by_name = {t.get("name"): t for t in tunnels}
     for kind, port in ports.items():
         if not port:
             continue
-        ttype, _ = TUNNEL_TYPE[kind]
-        cfg = {"fields": [{"name": "local_ip", "value": "127.0.0.1"}, {"name": "local_port", "value": str(port)}]}
-        t = by_name.get(TUNNEL_NAME[kind])
+        t = pick(tunnels, kind)
         if t is None:
-            call("/v1/tunnels/create", {
-                "name": TUNNEL_NAME[kind],
-                "ports": {"type": "tunnel-type", "details": ttype},
-                "origin": {"type": "agent", "data": {"agent_id": aid, "config": cfg}},
-                "enabled": True, "alloc": None, "firewall_id": None,
-            }, key=key, log=log)
-        else:
-            det = (t.get("origin") or {}).get("details") or {}       # AccountTunnelOrigin: {"type": "agent", "details": TunnelToAgent}
-            conf = det.get("config_data") or {}
-            cur = {f.get("name"): f.get("value") for f in conf.get("fields", [])}
-            if cur.get("local_port") != str(port):
-                call("/v1/tunnels/config", {"tunnel_id": t["id"], "new_agent_id": None, "new_config": cfg}, key=key, log=log)
+            _create(key, aid, kind, port, log)
+            continue
+        if log:
+            log(f"using existing playit tunnel '{t.get('name')}' for {kind}")
+        o = t.get("origin") or {}
+        det = o.get("details") or o.get("data") or {}
+        conf = det.get("config_data") or det.get("config") or {}
+        cur = {f.get("name"): f.get("value") for f in conf.get("fields", [])}
+        if cur.get("local_port") not in (None, str(port)) or _origin_agent(t) != aid:
+            cfg = {"fields": [{"name": "local_ip", "value": "127.0.0.1"}, {"name": "local_port", "value": str(port)}]}
+            try:
+                call("/v1/tunnels/config", {"tunnel_id": t["id"], "new_agent_id": aid, "new_config": cfg},
+                     key=key, log=log)
+            except TunnelError as e:            # adres yine verilir; yerel port playit sitesinden düzeltilebilir
+                if log:
+                    log(f"! tunnel config: {e}")
     out = {}
-    for t in list_tunnels(key, log):
-        for kind, name in TUNNEL_NAME.items():
-            if t.get("name") == name:
-                out[kind] = _address(t)
+    tunnels = list_tunnels(key, log)
+    for kind, port in ports.items():
+        t = port and pick(tunnels, kind)
+        if t:
+            out[kind] = _address(t) or shown.get(t.get("id"), "")
     return out
 
 
