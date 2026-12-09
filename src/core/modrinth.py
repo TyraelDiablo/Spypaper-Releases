@@ -200,9 +200,11 @@ def _file_info(v):
 def check_updates(folder, loaders, game_version):
     """Yüklü .jar dosyalarını SHA-1 özetiyle Modrinth'te arar; daha yeni uyumlu sürümü olanları döndürür.
     Yalnızca dosyaların özetleri gönderilir. Modrinth'te olmayan (elle eklenmiş) dosyalar atlanır."""
+    from .modcompat import auto_disabled
+    auto = auto_disabled(folder)            # sürüm uyumsuzluğundan panelin kapattıkları da: yeni sürümleri aranır
     paths = {}
     for n in os.listdir(folder) if os.path.isdir(folder) else []:
-        if n.lower().endswith(".jar"):
+        if n.lower().endswith(".jar") or (n.lower().endswith(".jar.disabled") and n[:-len(".disabled")] in auto):
             paths[_sha1(os.path.join(folder, n))] = os.path.join(folder, n)
     if not paths:
         return []

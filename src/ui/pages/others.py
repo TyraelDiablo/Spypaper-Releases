@@ -99,11 +99,24 @@ class PluginsPage(Page):
         self.btn_add.setText(t("Mod Ekle") if mods else t("Eklenti Ekle"))
         self.table.setHorizontalHeaderItem(0, QTableWidgetItem(t("Mod") if mods else t("Eklenti")))
         self.items = self.app.plugins.list()
+        from core.modcompat import auto_disabled
+        auto = auto_disabled(self.app.plugins.folder) if mods else {}
+
+        def status(n, on):
+            if on:
+                return t("Etkin")
+            return t("Uyumsuz sürüm") if n.replace(".disabled", "") in auto else t("Devre dışı")
         fill_table(self.table, [
-            (n.replace(".disabled", ""), human_size(s), t("Etkin") if on else t("Devre dışı"))
+            (n.replace(".disabled", ""), human_size(s), status(n, on))
             for n, s, on in self.items], align_center=(1, 2))
-        for r, (_, _, on) in enumerate(self.items):
-            self.table.item(r, 2).setForeground(QColor(color("accent") if on else color("text_muted")))
+        for r, (n, _, on) in enumerate(self.items):
+            it = self.table.item(r, 2)
+            a = auto.get(n.replace(".disabled", ""))
+            it.setForeground(QColor(color("accent") if on else color("warn") if a else color("text_muted")))
+            if a and not on:
+                it.setToolTip(t("Minecraft {mc} ile uyumsuz olduğu için panel kapattı (modun desteklediği: {rng}). "
+                                "Güncellemeleri denetle ile uyumlu sürüm aranır; mod uyumlu olunca kendiliğinden açılır.",
+                                mc=a.get("mc", ""), rng=a.get("range") or "?"))
         n, on = len(self.items), sum(on for *_, on in self.items)
         self.hint.setText(t("{n} mod · {on} etkin", n=n, on=on) if mods else t("{n} eklenti · {on} etkin", n=n, on=on))
         self._sel()

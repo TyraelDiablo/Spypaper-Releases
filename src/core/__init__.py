@@ -78,6 +78,7 @@ class App:
         # (yoksa o sunucudaki BlueMap "Address already in use" ile yüklenemez).
         self.server.prestart_hooks.append(lambda path: __import__("core.bedrock_map", fromlist=["x"]).web.release_for(path))
         self.server.prestart_hooks.append(self._tunnel_autostart)
+        self.server.prestart_hooks.append(self._mod_compat)
         self.scheduler.reporter = self._report
         self.scheduler.on_report = lambda title, lines: self.discord.event("report", name=title, text="\n".join(__import__("core.report", fromlist=["x"]).plain(lines)))
 
@@ -95,6 +96,25 @@ class App:
         def done(state, detail):
             self.cloud_state = (state, detail)
         gdrive.upload_async(zip_path, self.config.name, keep=keep, log=done)
+
+    def _mod_compat(self, path):
+        """Yeni Minecraft sürümünü desteklemediğini bildiren modları başlamadan önce kapatır (core.modcompat);
+        panelin kapattığı modlardan yeniden uyumlu olanları açar. Fabric uyumsuz modla sunucuyu hiç açmaz."""
+        if not is_modded(path):
+            return
+        from . import modcompat, software
+        mc = software.current(path, self.config.get("jar_name"))[1]
+        off, on = modcompat.check(self.plugins.folder, mc)
+        tr = self.scheduler.tr
+        for name, rng in off:
+            self.server.start_notes.append(tr("{name} Minecraft {mc} ile uyumsuz ({rng}); devre dışı bırakıldı.",
+                                              name=name, mc=mc, rng=rng or "?"))
+        if off:
+            self.server.start_notes.append(tr("Uyumlu sürümleri bulmak için Modlar sayfasında \"Güncellemeleri "
+                                              "denetle\"ye bas. Güncellenen mod kendiliğinden yeniden açılır."))
+        for name, _rng in on:
+            self.server.start_notes.append(tr("{name} artık Minecraft {mc} ile uyumlu; yeniden etkinleştirildi.",
+                                              name=name, mc=mc))
 
     def _tunnel_autostart(self, path):
         """Sunucu başlarken playit tüneli (ayarlıysa ve hesap bağlıysa) arka planda başlar."""

@@ -33,6 +33,7 @@ class ServerProcess:
         self.send_hooks = []  # fn(str): gönderilen her komutta
         self.state_hooks = [] # fn(state): her durum değişiminde, arayüzden bağımsız (ör. core.discord)
         self.prestart_hooks = []  # fn(server_path): java başlamadan hemen önce
+        self.start_notes = []     # prestart kancalarının konsola yazdırmak istediği satırlar (başlangıçta gösterilir)
         self.line_filters = []  # fn(str) -> True: satır panelin kendi sorgusunun yanıtı, gösterilmez (core.perf)
         self.history = deque(maxlen=5000)   # arayüz yeniden kurulunca konsol buradan dolar
         self.stop_requested = False
@@ -70,6 +71,7 @@ class ServerProcess:
         if not os.path.exists(os.path.join(path, jar)):
             raise ServerError("Klasörde '{jar}' bulunamadı:\n{path}", jar=jar, path=path)
 
+        self.start_notes = []
         for hook in list(self.prestart_hooks):     # ör. paketle gelen eklentiyi güncelle (core.playermsg)
             try:
                 hook(path)
@@ -117,6 +119,7 @@ class ServerProcess:
             raise ServerError("Sunucu başlatılamadı:\n{e}", e=e)
 
         self.history.clear()
+        self._show_notes()
         self.external = False
         self.stop_requested = False
         self.crashed = False
@@ -237,6 +240,14 @@ class ServerProcess:
                 self.process.stdin.flush()
             except Exception as e:
                 raise ServerError("Komut gönderilemedi: {e}", e=e)
+
+    def _show_notes(self):
+        for note in self.start_notes:
+            line = "[Spypaper] " + note
+            self.history.append(line)
+            if self.on_line:
+                self.on_line(line)
+        self.start_notes = []
 
     def _flush_pending(self):
         pending, self._pending = getattr(self, "_pending", None) or [], []
