@@ -164,10 +164,10 @@
     "en": "OneBlock"
    },
    "desc": {
-    "tr": "Tek bir çimen bloğuyla başla: kırdıkça yerine yenisi çıkar. 7 aşama (Çayır, Mağara, Çöl, Okyanus, Nether, Derinlik, End) ilerledikçe yeni bloklar ve yaratıklar gelir; her 40 blokta bir ödül sandığı. Veri paketiyle çalışır, eklenti gerekmez.",
-    "en": "Start on a single grass block that respawns every time you break it. 7 phases (Plains, Cave, Desert, Ocean, Nether, Deep Dark, End) unlock new blocks and mobs; a reward chest every 40 blocks. Runs on a data pack, no plugins needed."
+    "tr": "Tek bir çimen bloğuyla başla: kırdıkça yerine yenisi çıkar. 7 aşama (Çayır, Mağara, Çöl, Okyanus, Nether, Derinlik, End), her biri 500 blok sürer; ekranda aşama ve kırılan blok sayısı görünür. İlerledikçe yeni bloklar ve yaratıklar gelir; her 40 blokta bir ödül sandığı. Veri paketiyle çalışır, eklenti gerekmez.",
+    "en": "Start on a single grass block that respawns every time you break it. 7 phases (Plains, Cave, Desert, Ocean, Nether, Deep Dark, End), 500 blocks each; the current phase and block count are shown on screen. New blocks and mobs unlock as you go; a reward chest every 40 blocks. Runs on a data pack, no plugins needed."
    },
-   "zip": "oneblock.zip",
+   "zip": "oneblock-v2.zip",
    "image": "oneblock.jpg",
    "properties": {
     "gamemode": "survival",
@@ -176,23 +176,23 @@
     "allow-nether": "true",
     "generate-structures": "false"
    },
-   "sha256": "7ce14160cc352fa72c6e136d7e92e556d546374570d9aa3727ec0102d56a1f4a",
-   "size": 4984778
+   "sha256": "a7e2596bc483a2bf78f69bb213b95b58c9c1d52f73194b6691cdfdf38c2d64e1",
+   "size": 4991835
   },
   {
    "id": "parkour",
    "category": "parkour",
    "mc": "26.3",
    "name": {
-    "tr": "Parkur",
-    "en": "Parkour"
+    "tr": "Parkur Merkezi",
+    "en": "Parkour Hub"
    },
    "desc": {
-    "tr": "5 uzun bölümlü parkur (141 atlayış): Isınma, Orman, Buz, Nether ve Gökyüzü. Çit, duvar, basamak ve merdiven tırmanışları; buz bölümünde kaygan bloklar. Zümrüt çizgiden çıkınca süre başlar, ekranda süre ve bölüm görünür. Altın bloklar kontrol noktası: düşen oyuncu ölmeden son kontrol noktasına döner. Elmas blokta biter; en iyi süreler yan taraftaki rekor tablosunda. Lacivert blok başa döndürür. Macera modu, düşme hasarı yok.",
-    "en": "A 5-stage parkour course (141 jumps): Warm-up, Forest, Ice, Nether and Sky. Fences, walls, slabs and ladder climbs; slippery blocks in the ice stage. The timer starts when you leave the emerald line, and your time and stage are shown on screen. Gold blocks are checkpoints: fall and you're sent back to the last one without dying. Finish on the diamond block; best times appear on the sidebar leaderboard. The lapis block takes you back to the start. Adventure mode, no fall damage."
+    "tr": "Yüzen bir ada lobisi ve dört parkur (toplam 608 atlayış): Kolay (4 bölüm), Orta, Zor ve Uzman (5'er bölüm). Her bölümün kendi teması ve altında süs adaları var: çayır, kumsal, okyanus, buz, Nether, bazalt, bulutlar, ametist, Derin Karanlık, End… Çit, duvar, basamak, kaygan buz ve merdiven tırmanışları. Zümrüt çizgiden çıkınca süre başlar; ekranda süre ve bölüm görünür. Altın bloklar kontrol noktası: düşen oyuncu ölmeden son kontrol noktasına döner. Her parkurun kendi rekor tablosu yan tarafta görünür. Lobiye dönmek için bitişteki lacivert blok ya da /trigger lobi. Macera modu, düşme hasarı yok.",
+    "en": "A floating-island lobby with four courses (608 jumps in total): Easy (4 stages), Medium, Hard and Expert (5 stages each). Every stage has its own theme with decorative islands below: meadow, beach, ocean, ice, Nether, basalt, clouds, amethyst, Deep Dark, End… Fences, walls, slabs, slippery ice and ladder climbs. The timer starts when you leave the emerald line, and your time and stage are shown on screen. Gold blocks are checkpoints: fall and you're sent back to the last one without dying. Each course has its own sidebar leaderboard. Return to the lobby with the lapis block at the finish or /trigger lobi. Adventure mode, no fall damage."
    },
-   "zip": "parkour-v2.zip",
-   "image": "parkour-v2.jpg",
+   "zip": "parkour-v3.zip",
+   "image": "parkour-v3.jpg",
    "properties": {
     "gamemode": "adventure",
     "force-gamemode": "true",
@@ -201,8 +201,8 @@
     "generate-structures": "false",
     "spawn-monsters": "false"
    },
-   "sha256": "afb876e53bae6583201fd7b99dcbcb0801cf1a489f67aea5f701976d26cd679b",
-   "size": 5000259
+   "sha256": "7f9410c94dfd3bcb90b66fdaf871f1c8c85b0372d43a22165718f0d9a6c3908f",
+   "size": 5056449
   },
   {
    "id": "hide-seek",
