@@ -11,7 +11,21 @@ public final class Cleaner {
     static final int LAVA_TOP = -55;
     static final int FLOOR_KEEP = 10;
 
+    private static volatile boolean broken;
+
     private Cleaner() {}
+
+    /** Girişlerin çağırdığı güvenli sürüm: yeni bir Minecraft sürümünde iç adlar değişirse sunucuyu düşürmez,
+     *  bir kez uyarı yazıp kendini kapatır. */
+    public static void safeClean(ChunkAccess chunk) {
+        if (broken) return;
+        try {
+            clean(chunk);
+        } catch (LinkageError | RuntimeException e) {
+            broken = true;
+            System.err.println("[Spypaper No Deep Lava] Not compatible with this Minecraft version; turned itself off: " + e);
+        }
+    }
 
     public static void clean(ChunkAccess chunk) {
         int minY = chunk.getMinY();

@@ -223,3 +223,17 @@ def set_nolava(server_path, on, kind="plugin"):
         shutil.copyfile(src, dst)
     elif os.path.exists(dst):
         os.remove(dst)
+
+
+def refresh_nolava(server_path):
+    """Kurulu lav eklentisi/modu Spypaper'la gelenden farklıysa (eski sürüm) yenisiyle değiştirir. Sunucu başlamadan
+    önce çağrılır; kurulu değilse bir şey yapmaz."""
+    import filecmp
+    for kind, name in (("mod", NOLAVA_MOD), ("plugin", NOLAVA_JAR)):
+        dst, src = _nolava_path(server_path, kind), _nolava_src(name)
+        if src and os.path.exists(dst):
+            try:
+                if not filecmp.cmp(src, dst, shallow=False):
+                    shutil.copyfile(src, dst)
+            except OSError:
+                pass

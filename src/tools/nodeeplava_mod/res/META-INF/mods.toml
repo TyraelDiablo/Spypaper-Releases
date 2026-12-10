@@ -4,6 +4,6 @@ license="MIT"
 
 [[mods]]
 modId="spypaper_nodeeplava"
-version="1.0.0"
+version="1.0.1"
 displayName="Spypaper No Deep Lava"
 description="Turns deep cave lava (Y -55 and below) into air in newly generated chunks when the world floor is lowered."

@@ -6,6 +6,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 public final class FabricEntry implements ModInitializer {
     @Override
     public void onInitialize() {
-        ServerChunkEvents.CHUNK_GENERATE.register((level, chunk) -> Cleaner.clean(chunk));
+        ServerChunkEvents.CHUNK_GENERATE.register((level, chunk) -> Cleaner.safeClean(chunk));
     }
 }

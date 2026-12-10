@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class ForgeEntry {
     public ForgeEntry() {
         ChunkEvent.Load.BUS.addListener(e -> {
-            if (e.isNewChunk()) Cleaner.clean(e.getChunk());
+            if (e.isNewChunk()) Cleaner.safeClean(e.getChunk());
         });
     }
 }

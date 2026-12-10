@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.level.ChunkEvent;
 public final class NeoForgeEntry {
     public NeoForgeEntry() {
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, e -> {
-            if (e.isNewChunk()) Cleaner.clean(e.getChunk());
+            if (e.isNewChunk()) Cleaner.safeClean(e.getChunk());
         });
     }
 }
