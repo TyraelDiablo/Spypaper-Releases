@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout, QLineEdit, QProgressBar, QSpinBox, QVBoxLayout,
 )
 
-from core import N_, creator, software
+from core import N_, creator, software, updater
 from .i18n import t
 from .theme import TOKENS
 from .widgets import button, label, row
@@ -26,6 +26,7 @@ class NewServerDialog(QDialog):
     progress = Signal(int, int)
     logged = Signal(str)
     done = Signal(str, str)
+    no_stable = Signal()
 
     def __init__(self, settings, parent=None):
         super().__init__(parent)
@@ -118,6 +119,10 @@ class NewServerDialog(QDialog):
         self.eula_link.setTextFormat(Qt.RichText)
         v.addLayout(row(self.eula, self.eula_link, stretch_end=True))
 
+        self.exp = QCheckBox(t("Deneysel sürümü kur (alfa/beta: hata içerebilir, dünyayı bozabilir; önce yedek al)"))
+        self.exp.hide()                               # yalnızca kararlı Paper sürümü yoksa görünür
+        v.addWidget(self.exp)
+
         self.bar = QProgressBar()
         self.bar.hide()
         v.addWidget(self.bar)
@@ -128,6 +133,7 @@ class NewServerDialog(QDialog):
         v.addLayout(row(None, button("İptal", "ghost", self.reject), self.btn, stretch_end=False))
 
         self.versions_ready.connect(self._on_versions)
+        self.no_stable.connect(self.exp.show)
         self.progress.connect(lambda a, b: (self.bar.setMaximum(max(b, 1)), self.bar.setValue(a)))
         self.logged.connect(lambda s: self.status.setText(s[-160:]))
         self.done.connect(self._on_done)
@@ -204,6 +210,9 @@ class NewServerDialog(QDialog):
         self.btn.setEnabled(True)
 
     def _ver_changed(self, v):
+        if hasattr(self, "exp"):
+            self.exp.setChecked(False)
+            self.exp.hide()
         if hasattr(self, "world"):
             self.world.set_server_version(v)
         if v and software.is_proxy_key(self.sw.currentData()):
@@ -235,7 +244,8 @@ class NewServerDialog(QDialog):
                     max_players=self.players.value(), gamemode=self.mode.currentData(),
                     difficulty=self.diff.currentData(), online_mode=self.online.isChecked(),
                     whitelist=self.white.isChecked(), accept_eula=True,
-                    java="java", contact=self.settings.get("update_contact"))
+                    java="java", contact=self.settings.get("update_contact"),
+                    experimental=self.exp.isVisible() and self.exp.isChecked())
         if proxy or be:
             pass
         elif self.world.is_template():
@@ -249,6 +259,9 @@ class NewServerDialog(QDialog):
             try:
                 start = creator.create(path, key, ver, progress=self.progress.emit, log=self.logged.emit, **opts)
                 self.done.emit(start, "")
+            except updater.NoStableBuild as e:
+                self.no_stable.emit()
+                self.done.emit("", t(e.template, **e.kw) + " " + t("İstersen aşağıdan deneysel sürümü seçip yeniden dene."))
             except Exception as e:
                 self.done.emit("", t(e.template, **e.kw) if hasattr(e, "template") else str(e))
         threading.Thread(target=work, daemon=True).start()

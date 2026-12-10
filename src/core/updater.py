@@ -27,6 +27,10 @@ class UpdateError(Exception):
         super().__init__(template.format(**kw) if kw else template)
 
 
+class NoStableBuild(UpdateError):
+    """Bu Minecraft sürümü için yalnızca deneysel (ALPHA/BETA) build var; arayüz deneysel kurulumu önerebilir."""
+
+
 def user_agent(contact=""):
     return f"Spypaper/{VERSION.replace(' ', '-')} (Minecraft server panel; contact: {contact or 'not set'})"
 
@@ -84,6 +88,8 @@ def latest_build(mc_version, contact="", project="paper", allow_beta=False):
     if not stable and allow_beta and builds:
         stable, beta = builds, True
     if not stable:
+        if builds:
+            raise NoStableBuild(N_("{v} için kararlı (STABLE) Paper sürümü yok."), v=mc_version)
         raise UpdateError(N_("{v} için kararlı (STABLE) Paper sürümü yok."), v=mc_version)
     b = max(stable, key=lambda x: int(x.get("id", 0)))
     dl = (b.get("downloads") or {}).get("server:default") or {}

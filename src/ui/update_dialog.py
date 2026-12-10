@@ -57,6 +57,10 @@ class UpdateDialog(QDialog):
         self.warn_lbl = label("", "Muted", wrap=True)
         self.warn_lbl.setStyleSheet(f"color:{TOKENS['warn']}")
         v.addWidget(self.warn_lbl)
+        self.exp = QCheckBox(t("Deneysel sürümü kur (alfa/beta: hata içerebilir, dünyayı bozabilir; önce yedek al)"))
+        self.exp.hide()
+        self.exp.toggled.connect(lambda _on: self.fetch_build(self.ver.currentText()))
+        v.addWidget(self.exp)
         self.log_lbl = label("", "Muted", wrap=True)
         self.log_lbl.hide()
         v.addWidget(self.log_lbl)
@@ -135,10 +139,23 @@ class UpdateDialog(QDialog):
         key = self._key()
         self.btn.setEnabled(False)
         self.status.setText(t("Kontrol ediliyor…"))
-        self._bg(lambda: self.build_ready.emit(software.latest_build(key, v, self.contact), ""),
-                 lambda e: self.build_ready.emit({}, e))
+        exp = self.exp.isChecked() and key in software.EXPERIMENTAL_OK
+        if key not in software.EXPERIMENTAL_OK:
+            self.exp.blockSignals(True)
+            self.exp.setChecked(False)
+            self.exp.blockSignals(False)
+            self.exp.hide()
+
+        def job():
+            try:
+                self.build_ready.emit(software.latest_build(key, v, self.contact, experimental=exp), "")
+            except updater.NoStableBuild as e:
+                self.build_ready.emit({"no_stable": True, "software": key, "version": v}, _err(e))
+        self._bg(job, lambda e: self.build_ready.emit({}, e))
 
     def _on_build(self, info, err):
+        if info.get("no_stable"):
+            self.exp.setVisible(True)                 # kullanıcı isterse deneysel build'i seçebilsin
         if err:
             self.status.setText(err)
             return
@@ -183,6 +200,8 @@ class UpdateDialog(QDialog):
             warns.append(t("Kurulum programı indirilip Java ile çalıştırılacak; bu birkaç dakika sürebilir."))
         if info.get("beta"):
             warns.append(t("Bu Minecraft sürümü için yalnızca beta sürüm var."))
+            if info.get("software") in software.EXPERIMENTAL_OK:
+                warns.append(t("Deneysel sürüm: oynanan bir sunucuda kullanma. Kararlı sürüm çıkınca Güncelle ile geç."))
         self.warn_lbl.setText("\n".join(warns))
         self.trial.setChecked(not same_soft or bool(self.cur_ver and info["version"] != self.cur_ver))
         self.trial.setVisible(not info.get("bedrock"))

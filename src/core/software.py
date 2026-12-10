@@ -55,8 +55,8 @@ def _paper_versions(contact):
     return updater.list_versions(contact)
 
 
-def _paper_latest(version, contact):
-    return updater.latest_build(version, contact)
+def _paper_latest(version, contact, experimental=False):
+    return updater.latest_build(version, contact, allow_beta=experimental)
 
 
 # ---------- Folia (PaperMC, çok iş parçacıklı; eklentilerin Folia'yı desteklemesi gerekir) ----------
@@ -255,8 +255,15 @@ def list_versions(key, contact=""):
     return SOFTWARE[key]["versions"](contact)
 
 
-def latest_build(key, version, contact=""):
-    info = SOFTWARE[key]["latest"](version, contact)
+EXPERIMENTAL_OK = ("paper",)     # kararlı build yoksa kullanıcı onayıyla deneysel (alfa/beta) kurulabilen yazılımlar
+
+
+def latest_build(key, version, contact="", experimental=False):
+    """experimental: kararlı build yoksa en yeni deneysel build (yalnızca EXPERIMENTAL_OK; kullanıcı açıkça seçer)."""
+    if experimental and key in EXPERIMENTAL_OK:
+        info = SOFTWARE[key]["latest"](version, contact, experimental=True)
+    else:
+        info = SOFTWARE[key]["latest"](version, contact)
     info.setdefault("label", str(info["build"]) if info.get("build") else "")
     info.setdefault("installer", False)
     info["software"] = key

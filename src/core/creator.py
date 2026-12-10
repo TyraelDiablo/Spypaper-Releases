@@ -61,7 +61,8 @@ def properties_text(motd, port, max_players, gamemode, difficulty, online_mode, 
 
 def create(path, software_key, version, *, motd="A Minecraft Server", port=25565, max_players=20,
            gamemode="survival", difficulty="normal", online_mode=True, whitelist=False,
-           accept_eula=False, java="java", contact="", progress=None, log=None, world=None, template=None):
+           accept_eula=False, java="java", contact="", progress=None, log=None, world=None, template=None,
+           experimental=False):
     """Sunucuyu oluşturur. Başlatılacak dosyanın adını (jar ya da Forge/NeoForge argüman dosyası) döndürür.
     world: {"seed", "level_type", "structures"} (normal dünya); template: core.maps kaydı (taslak harita)."""
     log = log or (lambda s: None)
@@ -69,7 +70,7 @@ def create(path, software_key, version, *, motd="A Minecraft Server", port=25565
         raise updater.UpdateError(N_("Seçilen klasör boş değil: {path}"), path=path)
     os.makedirs(path, exist_ok=True)
     log(f"{software.SOFTWARE[software_key]['name']} {version}")
-    info = software.latest_build(software_key, version, contact)
+    info = software.latest_build(software_key, version, contact, experimental=experimental)
     if software.is_bedrock_key(software_key):
         from . import bedrock
         start = bedrock.install(info, path, contact, progress=progress)
