@@ -439,7 +439,7 @@ class TextureDesigner(QDialog):
         right.addLayout(self.recent)
         self._recent = []
 
-        self.allow_cube = allow_cube and w == 16 and h == 16 and kind in ("tool", "food", "disc")
+        self.allow_cube = allow_cube and w == 16 and h == 16 and kind in ("tool", "food", "disc", "block")
         tpls = []
         if w >= 16 and h >= 16:                    # önce bu türün şablonları, sonra diğerleri
             tpls = TT.for_kind(kind)

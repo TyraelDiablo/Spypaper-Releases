@@ -26,7 +26,7 @@ from ..i18n import t
 from ..theme import TOKENS
 from ..widgets import Card, Page, button, label, row
 
-TYPE_ICON = {"painting": "image", "disc": "disc", "tool": "sword", "food": "apple", "hud": "heart"}
+TYPE_ICON = {"painting": "image", "disc": "disc", "tool": "sword", "food": "apple", "hud": "heart", "block": "box"}
 
 
 def slug(name):
@@ -198,12 +198,15 @@ class ContentPage(Page):
         f.addRow(t("Dayanıklılık"), self.t_dur)
         f.addRow(t("Kazma hızı bonusu"), self.t_mine)
         tl.add(f)
+        self.t_form = f
         tl.add(row(self.t_unb, self.t_glint))
         self.t_ench = []
         self.t_ench_box = QVBoxLayout()
-        tl.add(label("Büyüler", "Muted"))
+        self.t_ench_lbl = label("Büyüler", "Muted")
+        tl.add(self.t_ench_lbl)
         tl.add(self.t_ench_box)
-        tl.add(button("Büyü ekle", "ghost", self.add_ench_row))
+        self.t_ench_btn = button("Büyü ekle", "ghost", self.add_ench_row)
+        tl.add(self.t_ench_btn)
         self.t_motion = label("", "Muted", wrap=True)
         self.t_motion.setStyleSheet(f"color:{TOKENS['warn']};")
         self.t_motion.setVisible(False)
@@ -227,6 +230,7 @@ class ContentPage(Page):
         f.addRow(t("Doygunluk"), self.f_sat)
         f.addRow(t("Yeme süresi (sn)"), self.f_sec)
         fd.add(f)
+        self.fd_form = f
         fd.add(self.f_always)
         self.f_eff = []
         grid = QGridLayout()
@@ -243,7 +247,8 @@ class ContentPage(Page):
             grid.addWidget(sec, i, 1)
             grid.addWidget(amp, i, 2)
             self.f_eff.append((e, sec, amp))
-        fd.add(label("Yiyince verilen efektler", "Muted"))
+        self.f_eff_lbl = label("Yiyince verilen efektler", "Muted")
+        fd.add(self.f_eff_lbl)
         fd.add(grid)
         self.f_tex = self._texture_row(fd)
         self.types.addWidget(fd)
@@ -268,6 +273,23 @@ class ContentPage(Page):
                      "kullanılır. Yalnızca kaynak paketine girer, veri paketi ve tarif gerekmez. Paketi kabul eden "
                      "her oyuncunun ekranında görünür.", "Muted", wrap=True))
         self.types.addWidget(hd)
+
+        # blok (yalnızca Bedrock)
+        bk = Card("Blok", "Bedrock'ta mod olmadan yeni, yerleştirilebilir blok")
+        self.b_hard = QDoubleSpinBox()
+        self.b_hard.setRange(0, 100)
+        self.b_hard.setSingleStep(0.5)
+        self.b_hard.setSuffix(" " + t("sn"))
+        self.b_light = QSpinBox()
+        self.b_light.setRange(0, 15)
+        f = QFormLayout()
+        f.addRow(t("Kırma süresi (elle)"), self.b_hard)
+        f.addRow(t("Işık (0-15)"), self.b_light)
+        bk.add(f)
+        bk.add(label("Tasarla… ekranında Blok görünümünü seçersen altı yüzün her biri ayrı boyanır; düz dokuda aynı "
+                     "doku altı yüze de gelir.", "Muted", wrap=True))
+        self.b_tex = self._texture_row(bk)
+        self.types.addWidget(bk)
 
     def _texture_row(self, card):
         box = QWidget()
@@ -344,10 +366,11 @@ class ContentPage(Page):
         k.add(self.pack_lbl)
         self.btn_build = button("Paketleri Oluştur", "primary", self.build)
         k.add(row(self.btn_build, None))
-        k.add(label("Kaynak paketi (tablo resimleri, müzikler, dokular) oyunculara bir adresten indirtilir. "
-                    "Spypaper açıkken paketi kendisi paylaşabilir: ev ağı ve Tailscale'de çalışır; internetteki "
-                    "oyuncular için bu portu da yönlendirmen gerekir. İstersen paketi başka bir yere yükleyip adresini "
-                    "Eklentiler → Kaynak Paketi'ne yazabilirsin.", "Muted", wrap=True))
+        share_lbl = label("Kaynak paketi (tablo resimleri, müzikler, dokular) oyunculara bir adresten indirtilir. "
+                          "Spypaper açıkken paketi kendisi paylaşabilir: ev ağı ve Tailscale'de çalışır; internetteki "
+                          "oyuncular için bu portu da yönlendirmen gerekir. İstersen paketi başka bir yere yükleyip "
+                          "adresini Eklentiler → Kaynak Paketi'ne yazabilirsin.", "Muted", wrap=True)
+        k.add(share_lbl)
         self.share = QCheckBox(t("Kaynak paketini Spypaper paylaşsın"))
         self.share.setCursor(Qt.PointingHandCursor)
         self.addr = QComboBox()
@@ -357,8 +380,16 @@ class ContentPage(Page):
         self.port.setRange(1024, 65535)
         self.port.setValue(DEFAULT_PORT)
         self.req = QCheckBox(t("Zorunlu"))
-        k.add(row(self.share, self.addr, self.port, self.req, button("Uygula", "primary", self.apply_share),
-                  stretch_end=False))
+        share_row = row(self.share, self.addr, self.port, self.req, button("Uygula", "primary", self.apply_share),
+                        stretch_end=False)
+        k.add(share_row)
+        self.bedrock_lbl = label("Bedrock: içerikler sunucunun dünyasına add-on olarak eklenir (behavior_packs ve "
+                                 "resource_packs/spypaper_content). Oyuncular girerken dokuları kendileri indirir; "
+                                 "değişiklik sunucu yeniden başlayınca gelir. Bedrock'ta özel müzik diski, tablo, HUD, "
+                                 "eşyaya hazır büyü ve yiyince efekt yok; buna karşılık yeni blok eklenebilir.",
+                                 "Muted", wrap=True)
+        k.add(self.bedrock_lbl)
+        self.share_widgets = [share_lbl, share_row]
         self.col.addWidget(k)
 
     # ------------------------------------------------------------ yardımcılar
@@ -392,6 +423,31 @@ class ContentPage(Page):
     def _version(self):
         return detect_version(self.app.config.server_path)[0]
 
+    def _bedrock(self):
+        from core.bedrock import is_bedrock
+        return is_bedrock(self.app.config.server_path)
+
+    def _apply_platform(self):
+        """Bedrock'ta Java'ya özgü alanlar (taban eşya, saldırı hızı, büyüler, efektler, ad rengi, açıklama, kaynak
+        paketi paylaşımı) gizlenir: Bedrock add-on'u bunları desteklemiyor ya da kendisi gönderiyor."""
+        b = self._bedrock()
+        for w in (self.f_color, self.f_lore):
+            self.common_form.setRowVisible(w, not b)
+        for w in (self.t_base, self.t_spd):
+            self.t_form.setRowVisible(w, not b)
+        self.fd_form.setRowVisible(self.f_base, not b)
+        for w in (self.t_ench_lbl, self.t_ench_btn, self.f_eff_lbl):
+            w.setVisible(not b)
+        for i in range(self.t_ench_box.count()):
+            wi = self.t_ench_box.itemAt(i).widget()
+            if wi:
+                wi.setVisible(not b)
+        for e, sec, amp in self.f_eff:
+            for w in (e, sec, amp):
+                w.setVisible(not b)
+        for w in self.share_widgets:
+            w.setVisible(not b)
+
     def _auto_id(self, text):
         if self.cur is not None and not self.cur.get("_id_locked"):
             self.f_id.setText(slug(text))
@@ -400,7 +456,11 @@ class ContentPage(Page):
     def on_show(self):
         fmt = C.Fmt(self._version())
         v = self._version()
-        if not v:
+        self._apply_platform()
+        self.bedrock_lbl.setVisible(self._bedrock())
+        if self._bedrock():
+            self.banner.setText("")
+        elif not v:
             self.banner.setText(t("Sunucunun Minecraft sürümü bilinmiyor; sunucuyu bir kez başlatınca belirlenir."))
         elif not fmt.ok:
             self.banner.setText(t("İçerik editörü için sunucu en az Minecraft {v} olmalı.", v="1.21"))
@@ -443,7 +503,11 @@ class ContentPage(Page):
 
     def new_menu(self):
         m = QMenu(self)
+        from core.bedrock_addon import BEDROCK_TYPES
+        allowed = BEDROCK_TYPES if self._bedrock() else C.JAVA_TYPES
         for key, name in C.TYPES.items():
+            if key not in allowed:
+                continue
             a = m.addAction(icons.icon(TYPE_ICON[key], TOKENS["text_muted"], 16), t(name))
             a.setData(key)
         act = m.exec(self.btn_new.mapToGlobal(self.btn_new.rect().bottomLeft()))
@@ -459,7 +523,8 @@ class ContentPage(Page):
                               "unbreakable": False, "glint": False, "enchants": []},
                      "food": {"base": "apple", "nutrition": 4, "saturation": 2.4, "seconds": 1.6,
                               "always_eat": False, "effects": []},
-                     "hud": {"sprite": "heart/full", "image": ""}}[kind])
+                     "hud": {"sprite": "heart/full", "image": ""},
+                     "block": {"hardness": 1.5, "light": 0, "model": "cube"}}[kind])
         self.items.append(base)
         self.reload_list(len(self.items) - 1)
         self.f_name.setFocus()
@@ -517,6 +582,10 @@ class ContentPage(Page):
             self.h_sprite.setCurrentIndex(max(0, self.h_sprite.findData(c.get("sprite", "heart/full"))))
             self.h_sprite.blockSignals(False)
             self._hud_preview()
+        elif k == "block":
+            self.b_hard.setValue(float(c.get("hardness", 1.5)))
+            self.b_light.setValue(int(c.get("light", 0)))
+            self._tex_preview(self.b_tex)
         elif k == "food":
             self.f_base.setEditText(c["base"])
             self.f_nut.setValue(int(c["nutrition"]))
@@ -538,6 +607,7 @@ class ContentPage(Page):
         base = C.base_item(c)
         pm = self._icon_for(base) if base else None
         self.r_result.setPixmap(pm.scaled(40, 40) if pm else QPixmap())
+        self._apply_platform()
 
     def _collect(self):
         c = self.cur
@@ -558,6 +628,8 @@ class ContentPage(Page):
                      enchants=[(e.currentText(), lv.value()) for e, lv in self.t_ench if e.currentText()])
         elif k == "hud":
             c["sprite"] = self.h_sprite.currentData()
+        elif k == "block":
+            c.update(hardness=self.b_hard.value(), light=self.b_light.value())
         elif k == "food":
             c.update(base=self.f_base.currentText().strip().replace("minecraft:", ""), nutrition=self.f_nut.value(),
                      saturation=self.f_sat.value(), seconds=self.f_sec.value(), always_eat=self.f_always.isChecked(),
@@ -768,7 +840,7 @@ class ContentPage(Page):
         self._tex_preview(self._tex_box())
 
     def _tex_box(self):
-        return {"tool": self.t_tex, "food": self.f_tex, "disc": self.d_tex}[self.cur["type"]]
+        return {"tool": self.t_tex, "food": self.f_tex, "disc": self.d_tex, "block": self.b_tex}[self.cur["type"]]
 
     def _current_image(self, key):
         p = os.path.join(C.content_dir(self.app.config.server_path), self.cur.get(key) or "")
@@ -939,6 +1011,21 @@ class ContentPage(Page):
         if self.cur is not None and self.cur.get("id") and not self.save():
             return
         items = [x for x in self.items if x.get("id")]
+        if self._bedrock():
+            from core import bedrock_addon as BA
+            sp = self.app.config.server_path
+            try:
+                n, skipped = BA.build(sp, items, C.content_dir(sp))
+            except Exception as e:
+                self.error(t(e.template, **e.kw) if hasattr(e, "template") else str(e))
+                return
+            msg = [t("Bedrock add-on'u oluşturuldu ve dünyada açıldı: {n} içerik.", n=n)]
+            if skipped:
+                msg.append(t("Atlananlar (dokusu yok ya da Bedrock'ta desteklenmiyor): {list}", list=", ".join(skipped)))
+            msg.append(t("Değişiklikler sunucu yeniden başlayınca gelir; oyuncular girerken paketi kendileri indirir."))
+            self.info("\n".join(msg))
+            self._pack_status()
+            return
         try:
             level = level_name(self.app.properties)
             from core import spymods as SM
@@ -1016,6 +1103,10 @@ class ContentPage(Page):
             return
         if not re.fullmatch(r"[A-Za-z0-9_]{1,16}|@[aprs]", who):
             self.warn(t("Geçersiz oyuncu adı: {name}", name=who))
+            return
+        if self._bedrock():
+            from core import bedrock_addon as BA
+            self.send(BA.give_command(who, self.cur))
             return
         self.send(C.give_command(who, self.cur, self._version()))
 

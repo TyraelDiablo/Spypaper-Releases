@@ -32,7 +32,8 @@ from .config import N_
 ID_RE = re.compile(r"^[a-z0-9_]{1,32}$")
 ITEM_RE = re.compile(r"^(minecraft:)?[a-z0-9_]{1,64}$")
 TYPES = {"painting": N_("Tablo"), "disc": N_("Müzik Diski"), "tool": N_("Alet / Silah"), "food": N_("Yiyecek"),
-         "hud": N_("HUD")}
+         "hud": N_("HUD"), "block": N_("Blok")}
+JAVA_TYPES = ("painting", "disc", "tool", "food", "hud")      # "block" yalnızca Bedrock (core.bedrock_addon)
 # HUD: kaynak paketinde assets/minecraft/textures/gui/sprites/hud/<ad>.png (1.20.2+ GUI sprite düzeni).
 # ad -> (görünen ad, genişlik, yükseklik). Kendi resmin bu boyutun tam katı olarak kaydedilir (ör. 2x, 4x).
 HUD_SPRITES = {
@@ -201,6 +202,8 @@ def validate(c, fmt=None):
 # ---------------------------------------------------------------- bileşenler
 def base_item(c):
     t = c["type"]
+    if t == "block":
+        return ""
     if t == "painting":
         return "minecraft:painting"
     if t == "hud":
@@ -351,6 +354,7 @@ def build(server_path, level, version, items, extra_rp=None):
     fmt = Fmt(version)
     if not fmt.ok:
         raise ContentError(N_("İçerik editörü için sunucu en az Minecraft {v} olmalı."), v="1.21")
+    items = [c for c in items if c.get("type") in JAVA_TYPES]
     if os.path.isabs(level) or ".." in level.replace("\\", "/").split("/"):
         raise ContentError(N_("level-name geçersiz: {name}"), name=level)
     for c in items:
