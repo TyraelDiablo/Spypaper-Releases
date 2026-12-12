@@ -4,7 +4,7 @@ from PySide6.QtGui import QColor, QIcon, QImage, QPixmap
 from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLineEdit, QListView, QListWidget,
                                QListWidgetItem, QVBoxLayout)
 
-from core import N_, gamefiles
+from core import N_, itemtex as gamefiles
 from .i18n import t
 from .widgets import button, label
 
