@@ -42,4 +42,5 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
+- [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; 3.x'te yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.
 - [ ] Aşama 5 — 3.x ayarlarını içe aktarma, karşılaştırmalı test, 4.0 Build N sürümleri, sonra 4.0.
