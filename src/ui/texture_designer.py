@@ -453,6 +453,10 @@ class TextureDesigner(QDialog):
             right.addWidget(self.tpl)
             right.addWidget(label("Şablon ana renk = seçili renk, ikinci renk = son kullanılan renk.", "Muted", wrap=True))
             right.addWidget(button("Şablonu Uygula", "ghost", self.apply_template))
+            right.addWidget(button("Oyundan Al...", "ghost", self._from_game,
+                                   tooltip="Bilgisayarındaki Minecraft Java'dan orijinal bir eşya dokusunu taslak olarak yükler"))
+            right.addWidget(label("Orijinal dokular Spypaper'da yoktur; yalnızca Minecraft Java kuruluysa oyundan alınabilir.",
+                                  "Muted", wrap=True))
         if self.allow_cube:
             right.addSpacing(8)
             right.addWidget(label("Görünüm", "CardTitle"))
@@ -641,6 +645,23 @@ class TextureDesigner(QDialog):
         second = self._recent[0] if self._recent else None
         g = TT.render(key, self.canvas.color.name(), second)
         self.canvas.stamp(g, (self.canvas.w - 16) // 2, (self.canvas.h - 16) // 2)
+
+    def _from_game(self):
+        """Kullanıcının kendi Minecraft Java kurulumundan bir eşya dokusu seçip tuvale (3B kipte modele) yükler."""
+        from .game_texture_dialog import GameTextureDialog
+        d = GameTextureDialog(self.kind, self)
+        if not d.exec() or d.grid is None:
+            return
+        if getattr(self, "_mode", "2d") == "3d" and self.allow_cube and self.is_voxel():
+            from core import voxel
+            self.view3d.push_undo()
+            self.vox.clear()
+            self.vox.update(voxel.extrude(d.grid, 1))
+            self.view3d.update()
+        else:
+            self.canvas.clear()
+            self.canvas.stamp(d.grid, (self.canvas.w - 16) // 2, (self.canvas.h - 16) // 2)
+        self._refresh_preview()
 
     def _draft(self):
         """Taslak: blokta seçili şablon/doku altı yüze; 3B eşyada şablon 1 piksel kalınlıkta voksel modele."""
