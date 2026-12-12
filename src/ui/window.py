@@ -80,7 +80,17 @@ PAGE_DESC = {
     "GuardPage": N_("Cevher gizleme (anti-xray), yetki koruması ve anti-hile eklentisi."),
     "DangerPage": N_("Geri alınamayan işlemler: dünyayı sıfırla, oyuncu verilerini sil, sunucuyu sil."),
 }
-NAV_WIDTH = (160, 420, 215)    # kenar çubuğu en az / en çok / varsayılan genişlik
+NAV_WIDTH = (160, 420, 215)
+# Birlikte tek kenar çubuğu sekmesi olan sayfalar: görünen ilk üye sekmede durur, diğerleri sayfanın üstündeki
+# alt sekmelerde açılır (özellik kaybı yok, kenar çubuğu kısalır).
+BUNDLES = [
+    [DashboardPage, NotesPage], [ConsolePage, LogsPage],
+    [PlayersPage, BedrockPlayersPage, TeamsPage, AdminPage],
+    [PluginsPage, BedrockAddonsPage, ModTransPage],
+    [SettingsPage, BedrockSettingsPage, ConfigsPage, FilesPage],
+    [GeyserPage, TunnelPage], [TasksPage, DiscordPage], [GuardPage, DangerPage],
+]
+BUNDLE_OF = {c: b for b in BUNDLES for c in b}    # kenar çubuğu en az / en çok / varsayılan genişlik
 
 
 class SideGrip(QWidget):
@@ -248,9 +258,13 @@ class ServerPanel(QWidget):
         nv.setSpacing(0)
         self.collapsed = set(ctl.settings.get("nav_collapsed") or [])
         self.group_btns, self.group_pages = {}, {}
+        self.tabbed = set()                              # alt sekmeye taşınan (kenar çubuğunda görünmeyen) sayfalar
+        for b in BUNDLES:
+            vis = [PAGES.index(c) for c in b if c in PAGES and PAGES.index(c) not in self.hidden]
+            self.tabbed |= set(vis[1:])
         for key, title, classes in GROUPS:
             idx = [i for i in self.order if GROUP_OF[PAGES[i]] == key]
-            visible = [i for i in idx if i not in self.hidden]
+            visible = [i for i in idx if i not in self.hidden and i not in self.tabbed]
             hb = QPushButton(t(title).upper())
             hb.setObjectName("NavGroup")
             hb.setCursor(Qt.PointingHandCursor)
@@ -260,7 +274,7 @@ class ServerPanel(QWidget):
             nv.addWidget(hb)
             for i in idx:
                 nv.addWidget(self.nav.button(i))
-                if i in self.hidden:                    # Panel Düzeni'nde gizlenen sekme hiç görünmez
+                if i in self.hidden or i in self.tabbed:   # gizlenen ya da alt sekmeye taşınan sayfa
                     self.nav.button(i).setVisible(False)
         nv.addStretch(1)
         scroll.setWidget(navw)
@@ -310,6 +324,22 @@ class ServerPanel(QWidget):
         tl.addWidget(self.btn_start)
         tl.addWidget(self.btn_stop)
         main.addWidget(top)
+        from PySide6.QtWidgets import QTabBar
+        self.subtabs = QTabBar()
+        self.subtabs.setObjectName("SubTabs")
+        self.subtabs.setDrawBase(False)
+        self.subtabs.setExpanding(False)
+        self.subtabs.setCursor(Qt.PointingHandCursor)
+        self.subtabs.currentChanged.connect(self._subtab)
+        self._sub_idx = []
+        sw = QWidget()
+        sl = QHBoxLayout(sw)
+        sl.setContentsMargins(18, 6, 18, 0)
+        sl.addWidget(self.subtabs)
+        sl.addStretch(1)
+        self.subtabs_w = sw
+        sw.hide()
+        main.addWidget(sw)
         main.addWidget(self.stack, 1)
 
         # latest.log anlık takip (sunucu panel dışında açılmış olsa da çalışır)
@@ -416,12 +446,28 @@ class ServerPanel(QWidget):
             self.toggle_group(key, open_=True)
         changed = self.stack.currentIndex() != i
         self.current = i
-        self.nav.button(i).setChecked(True)
+        members = [PAGES.index(c) for c in BUNDLE_OF.get(PAGES[i], [PAGES[i]])
+                   if PAGES.index(c) not in self.hidden] or [i]
+        self.nav.button(members[0]).setChecked(True)
+        self.subtabs.blockSignals(True)
+        while self.subtabs.count():
+            self.subtabs.removeTab(0)
+        self._sub_idx = members if len(members) > 1 else []
+        for m in self._sub_idx:
+            self.subtabs.addTab(self._page_title(m).replace("&", "&&"))
+        if self._sub_idx:
+            self.subtabs.setCurrentIndex(members.index(i) if i in members else 0)
+        self.subtabs.blockSignals(False)
+        self.subtabs_w.setVisible(bool(self._sub_idx))
         self.stack.setCurrentIndex(i)
         if changed:
             motion.fade_in(self.stack.currentWidget())
         self.title_lbl.setText(self._page_title(i))
         self.pages[i].on_show()
+
+    def _subtab(self, k):
+        if 0 <= k < len(self._sub_idx) and self._sub_idx[k] != self.current:
+            self.go(self._sub_idx[k])
 
     def on_state(self, state):
         text, c = theme.status(state)
