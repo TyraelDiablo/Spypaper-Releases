@@ -100,8 +100,13 @@ class App:
     def _mod_compat(self, path):
         """Yeni Minecraft sürümünü desteklemediğini bildiren modları başlamadan önce kapatır (core.modcompat);
         panelin kapattığı modlardan yeniden uyumlu olanları açar. Fabric uyumsuz modla sunucuyu hiç açmaz."""
-        from . import height
-        height.refresh_nolava(path)                 # Spypaper'ın kendi lav modu/eklentisi: güncel sürümü koy
+        from . import height, maps
+        height.refresh_nolava(path)
+        try:                                        # 26.x: dünya ayarları Paper ile diğerleri arasında farklı yerde
+            from .danger import level_name
+            maps.mirror_world_settings(os.path.join(path, level_name(self.properties)))
+        except Exception:
+            pass                 # Spypaper'ın kendi lav modu/eklentisi: güncel sürümü koy
         if not is_modded(path):
             return
         from . import modcompat, software

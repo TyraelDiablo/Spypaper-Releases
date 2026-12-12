@@ -179,7 +179,31 @@ def extract_world(zip_path, dest):
             with z.open(n) as src, open(out, "wb") as f:
                 shutil.copyfileobj(src, f)
         os.replace(tmpdir, dest)
+    mirror_world_settings(dest)
     return dest
+
+
+WORLD_FILES = ("world_gen_settings.dat", "game_rules.dat")
+
+
+def mirror_world_settings(world):
+    """26.x dünya ayar dosyaları: Vanilla/Fabric/Forge/NeoForge world/data/minecraft'ta, Paper ise
+    world/dimensions/minecraft/overworld/data/minecraft'ta arar. Biri eksikse diğerinden kopyalanır; yoksa sunucu
+    "Overworld settings missing" der ve rastgele seed'li varsayılan ayarlara geçer (boş haritada normal arazi üretir).
+    Var olan dosyanın üzerine yazılmaz."""
+    a = os.path.join(world, "data", "minecraft")
+    b = os.path.join(world, "dimensions", "minecraft", "overworld", "data", "minecraft")
+    if not os.path.isdir(os.path.join(world, "dimensions")):
+        return
+    for name in WORLD_FILES:
+        pa, pb = os.path.join(a, name), os.path.join(b, name)
+        for src, dst in ((pa, pb), (pb, pa)):
+            if os.path.isfile(src) and not os.path.exists(dst):
+                try:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copy2(src, dst)
+                except OSError:
+                    pass
 
 
 def apply_properties(props_path, overrides):
