@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Zaproponuj mody wydajnościowe",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Maluj piksel po pikselu: LPM maluje, PPM wymazuje, środkowy pobiera kolor. Ctrl+Z cofnij, Ctrl+Y ponów.",
   "Plak": "Płyta",
+  "Plak (iki tonlu etiket)": "Płyta (dwukolorowa etykieta)",
+  "Plak (oluklu)": "Płyta (z rowkami)",
   "Plan kaydedildi.": "Harmonogram zapisany.",
   "Planı Kaydet": "Zapisz harmonogram",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Pluginy nasłuchują PlayerLoginEvent, więc API rekonfiguracji są niedostępne: {0}",

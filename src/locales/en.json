@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Suggest performance mods",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Paint pixel by pixel: left click paints, right click erases, middle click picks a color. Ctrl+Z undo, Ctrl+Y redo.",
   "Plak": "Disc",
+  "Plak (iki tonlu etiket)": "Disc (two-tone label)",
+  "Plak (oluklu)": "Disc (grooved)",
   "Plan kaydedildi.": "Schedule saved.",
   "Planı Kaydet": "Save Schedule",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Some plugins listen to PlayerLoginEvent, so re-configuration APIs are unavailable: {0}",

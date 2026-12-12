@@ -2026,6 +2026,8 @@
   "Performans modları öner": "성능 모드 추천",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "픽셀 단위로 칠합니다: 왼쪽 클릭 칠하기, 오른쪽 클릭 지우기, 가운데 클릭 색 가져오기. Ctrl+Z 실행 취소, Ctrl+Y 다시 실행.",
   "Plak": "음반",
+  "Plak (iki tonlu etiket)": "음반 (투톤 라벨)",
+  "Plak (oluklu)": "음반 (홈 무늬)",
   "Plan kaydedildi.": "예약을 저장했습니다.",
   "Planı Kaydet": "예약 저장",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "PlayerLoginEvent를 듣는 플러그인이 있어 재구성 API를 쓸 수 없습니다: {0}",

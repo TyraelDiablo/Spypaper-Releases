@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Предложи моды для производительности",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Рисуйте попиксельно: ЛКМ рисует, ПКМ стирает, средняя кнопка берёт цвет. Ctrl+Z отменить, Ctrl+Y повторить.",
   "Plak": "Пластинка",
+  "Plak (iki tonlu etiket)": "Пластинка (двухцветная наклейка)",
+  "Plak (oluklu)": "Пластинка (с бороздками)",
   "Plan kaydedildi.": "Расписание сохранено.",
   "Planı Kaydet": "Сохранить расписание",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Плагины слушают PlayerLoginEvent, поэтому API переконфигурации недоступны: {0}",

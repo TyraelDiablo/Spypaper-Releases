@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Prestatiemods voorstellen",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Schilder pixel voor pixel: links schildert, rechts gumt, middelste knop pakt kleur. Ctrl+Z ongedaan maken, Ctrl+Y opnieuw.",
   "Plak": "Plaat",
+  "Plak (iki tonlu etiket)": "Plaat (tweekleurig label)",
+  "Plak (oluklu)": "Plaat (met groeven)",
   "Plan kaydedildi.": "Schema opgeslagen.",
   "Planı Kaydet": "Schema opslaan",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Plug-ins luisteren naar PlayerLoginEvent; herconfiguratie-API's zijn niet beschikbaar: {0}",

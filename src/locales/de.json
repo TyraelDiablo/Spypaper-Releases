@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Performance-Mods vorschlagen",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Pixel für Pixel malen: Linksklick malt, Rechtsklick radiert, Mittelklick nimmt Farbe auf. Strg+Z rückgängig, Strg+Y wiederholen.",
   "Plak": "Schallplatte",
+  "Plak (iki tonlu etiket)": "Schallplatte (zweifarbiges Etikett)",
+  "Plak (oluklu)": "Schallplatte (gerillt)",
   "Plan kaydedildi.": "Plan gespeichert.",
   "Planı Kaydet": "Plan speichern",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Plugins hören auf PlayerLoginEvent, daher sind Rekonfigurations-APIs nicht verfügbar: {0}",

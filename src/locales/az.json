@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Performans modları təklif et",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Piksel-piksel boya: sol klik boyayır, sağ klik silir, orta klik rəng götürür. Ctrl+Z geri al, Ctrl+Y təkrarla.",
   "Plak": "Val",
+  "Plak (iki tonlu etiket)": "Val (iki rəngli etiket)",
+  "Plak (oluklu)": "Val (şırımlı)",
   "Plan kaydedildi.": "Plan yadda saxlandı.",
   "Planı Kaydet": "Planı yadda saxla",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "PlayerLoginEvent-i dinləyən plaginlər var; yenidən konfiqurasiya API-ləri əlçatmazdır: {0}",

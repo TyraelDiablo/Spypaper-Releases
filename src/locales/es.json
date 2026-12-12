@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Sugerir mods de rendimiento",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Pinta píxel a píxel: clic izquierdo pinta, derecho borra, central toma color. Ctrl+Z deshacer, Ctrl+Y rehacer.",
   "Plak": "Disco",
+  "Plak (iki tonlu etiket)": "Disco (etiqueta bicolor)",
+  "Plak (oluklu)": "Disco (con surcos)",
   "Plan kaydedildi.": "Programación guardada.",
   "Planı Kaydet": "Guardar programación",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Hay plugins que escuchan PlayerLoginEvent; las API de reconfiguración no están disponibles: {0}",

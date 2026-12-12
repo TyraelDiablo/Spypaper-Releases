@@ -669,7 +669,7 @@ class TextureDesigner(QDialog):
                     tmp.set_image(self.img2d)
                 grid = [[(c.name() if c is not None else None) for c in r] for r in tmp.px]
             self.vox.clear()
-            self.vox.update(voxel.extrude(grid, 1))
+            self.vox.update(voxel.extrude(grid, TT.depth_map(tpl) if tpl else 1))
         self.view3d.update()
         self._refresh_preview()
 

@@ -2026,6 +2026,8 @@
   "Performans modları öner": "Запропонуй моди для продуктивності",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "Малюйте попіксельно: ЛКМ малює, ПКМ стирає, середня кнопка бере колір. Ctrl+Z скасувати, Ctrl+Y повторити.",
   "Plak": "Платівка",
+  "Plak (iki tonlu etiket)": "Платівка (двоколірна наклейка)",
+  "Plak (oluklu)": "Платівка (з борозенками)",
   "Plan kaydedildi.": "Розклад збережено.",
   "Planı Kaydet": "Зберегти розклад",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "Плагіни слухають PlayerLoginEvent, тому API переналаштування недоступні: {0}",

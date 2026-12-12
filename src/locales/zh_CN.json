@@ -2026,6 +2026,8 @@
   "Performans modları öner": "推荐性能模组",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "逐像素绘制：左键绘制，右键擦除，中键取色。Ctrl+Z 撤销，Ctrl+Y 重做。",
   "Plak": "唱片",
+  "Plak (iki tonlu etiket)": "唱片（双色标签）",
+  "Plak (oluklu)": "唱片（纹槽）",
   "Plan kaydedildi.": "计划已保存。",
   "Planı Kaydet": "保存计划",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "有插件监听 PlayerLoginEvent，因此重新配置 API 不可用：{0}",

@@ -2026,6 +2026,8 @@
   "Performans modları öner": "اقترح تعديلات للأداء",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "ارسم بكسلًا بكسلًا: النقر الأيسر يرسم والأيمن يمسح والأوسط يلتقط اللون. Ctrl+Z تراجع، Ctrl+Y إعادة.",
   "Plak": "أسطوانة",
+  "Plak (iki tonlu etiket)": "أسطوانة (ملصق بلونين)",
+  "Plak (oluklu)": "أسطوانة (بأخاديد)",
   "Plan kaydedildi.": "تم حفظ الجدول.",
   "Planı Kaydet": "حفظ الجدول",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "توجد إضافات تستمع إلى PlayerLoginEvent، لذا واجهات إعادة التهيئة غير متاحة: {0}",

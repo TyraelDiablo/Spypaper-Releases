@@ -223,29 +223,55 @@ T["bottle"] = (N_("İksir"), "food", """
 ................
 ................""")
 
-T["disc"] = (N_("Plak"), "disc", """
-................
-.....oooooo.....
-...ooccccccoo...
-..occcwcccccco..
-..occwccccccco..
-.occcccaaacccco.
-.occccalllaccco.
-.occcaalwlaaccco
-.occcaalllaacco.
-.occccaaaaaccco.
-.occccccccccco..
-..occcccccccco..
-..ooccccccccoo..
-...ooccccccoo...
-.....oooooo.....
-................""")
+def _disc_art(style):
+    """Simetrik 16×16 plak: 14 piksel çaplı daire, dış çizgi, oluk halkaları, renkli etiket, ortada delik.
+    Spypaper'ın kendi çizimi (oyundaki plak dokuları kullanılmaz)."""
+    import math
+    lab = 2.6 if style == "ring" else 3.3
+    grooves = (4.0, 5.5) if style == "ring" else (4.8,)
+    rows = []
+    for y in range(16):
+        line = ""
+        for x in range(16):
+            dx, dy = x + 0.5 - 8, y + 0.5 - 8
+            r = math.hypot(dx, dy)
+            ang = math.degrees(math.atan2(dy, dx)) % 360          # 0 = sağ, 90 = aşağı
+            if r > 7.1:
+                ch = "."
+            elif r > 6.2:
+                ch = "o"
+            elif r < 0.8:
+                ch = "."                                          # delik
+            elif r <= lab:
+                if style == "split":
+                    ch = "a" if dx + dy < 0 else "d"
+                elif r > lab - 0.9:
+                    ch = "l" if 180 <= ang < 300 else ("d" if ang < 120 else "a")
+                else:
+                    ch = "a"
+            elif 5.4 < r < 6.2 and 205 <= ang <= 245:
+                ch = "w"                                          # parlama
+            else:
+                ch = "b" if any(abs(r - g) < (0.34 if style == "ring" else 0.42) for g in grooves) else "c"
+            line += ch
+        rows.append(line)
+    return "\n" + "\n".join(rows)
+
+
+T["disc"] = (N_("Plak"), "disc", _disc_art("classic"))
+T["disc_split"] = (N_("Plak (iki tonlu etiket)"), "disc", _disc_art("split"))
+T["disc_ring"] = (N_("Plak (oluklu)"), "disc", _disc_art("ring"))
+
+# 3B taslakta kalınlık (voksel): plak gövdesi 1, etiket ve kenar çizgisi kabarık
+DEPTH = {"disc": {"a": 3, "l": 3, "d": 3, "o": 1}, "disc_split": {"a": 3, "d": 3, "o": 1},
+         "disc_ring": {"a": 3, "l": 3, "d": 3, "o": 1}}
+
 
 DEFAULT_COLORS = {"sword": ("#5fd7e6", "#7a5230"), "pickaxe": ("#5fd7e6", "#7a5230"), "axe": ("#5fd7e6", "#7a5230"),
                   "shovel": ("#5fd7e6", "#7a5230"), "hoe": ("#5fd7e6", "#7a5230"), "wand": ("#c86bff", "#5b3a1e"),
                   "apple": ("#d9332b", "#5b3a1e"), "bread": ("#c98a3c", "#7a5230"), "meat": ("#a8483a", "#e8e0d0"),
                   "cookie": ("#c98a3c", "#4a2a14"), "carrot": ("#f08a24", "#3fa34d"), "bottle": ("#e0457b", "#7a5230"),
-                  "disc": ("#e0b030", "#2b2b30")}
+                  "disc": ("#e0b030", "#3a3a42"), "disc_split": ("#e04848", "#3a3a42"), "disc_ring": ("#4fb8e8", "#3a3a42")}
 
 
 def _shade(hexcol, f):
@@ -271,6 +297,13 @@ def render(key, primary=None, secondary=None, outline="#1d1d22"):
         line = rows[y] if y < len(rows) else ""
         out.append([pal.get(line[x]) if x < len(line) else None for x in range(16)])
     return out
+
+
+def depth_map(key):
+    """3B taslak için piksel başına kalınlık (voksel); şablonda belirtilmeyenler 1."""
+    rows = T[key][2].strip("\n").split("\n")
+    dm = DEPTH.get(key, {})
+    return [[dm.get(rows[y][x], 1) if y < len(rows) and x < len(rows[y]) else 1 for x in range(16)] for y in range(16)]
 
 
 def for_kind(kind):

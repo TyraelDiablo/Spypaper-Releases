@@ -90,13 +90,15 @@ def to_model(vox, texture):
 
 
 def extrude(grid, depth=2):
-    """16×16 renk ızgarası (satır=y yukarıdan) -> ortada 'depth' kalınlığında voksel model."""
+    """16×16 renk ızgarası (satır=y yukarıdan) -> ortada 'depth' kalınlığında voksel model. depth bir sayı ya da
+    piksel başına kalınlık ızgarası olabilir (ör. plakta etiket kabarık); her piksel ortaya göre simetrik uzar."""
     vox = {}
-    z0 = (SIZE - depth) // 2
     for row in range(SIZE):
         for x in range(SIZE):
             c = grid[row][x]
             if c:
-                for z in range(z0, z0 + depth):
+                d = depth[row][x] if isinstance(depth, list) else depth
+                z0 = (SIZE - d) // 2
+                for z in range(z0, z0 + d):
                     vox[(x, SIZE - 1 - row, z)] = c
     return vox

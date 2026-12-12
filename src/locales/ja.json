@@ -2026,6 +2026,8 @@
   "Performans modları öner": "パフォーマンス Mod を提案して",
   "Piksel piksel boya: sol tık boyar, sağ tık siler, orta tık renk alır. Ctrl+Z geri al, Ctrl+Y yinele.": "1 ピクセルずつ塗ります: 左クリックで塗る、右クリックで消す、中クリックで色を取得。Ctrl+Z 元に戻す、Ctrl+Y やり直し。",
   "Plak": "レコード",
+  "Plak (iki tonlu etiket)": "レコード（2色ラベル）",
+  "Plak (oluklu)": "レコード（溝あり）",
   "Plan kaydedildi.": "スケジュールを保存しました。",
   "Planı Kaydet": "スケジュールを保存",
   "PlayerLoginEvent'i dinleyen eklentiler var; bu yüzden yeniden yapılandırma API'leri kullanılamaz: {0}": "PlayerLoginEvent を監視するプラグインがあるため再構成 API は使えません: {0}",
