@@ -35,7 +35,7 @@ class BotsPage(Page):
 
         form = Card("Bot Ekle / Düzenle")
         self.name = QLineEdit()
-        self.name.setPlaceholderText(t("Bot adı, ör. FarmBot"))
+        self.name.setPlaceholderText(t("Bot adı, ör. Bot_Farm"))
         self.name.setMaxLength(16)
         self.name.setFixedWidth(200)
         self.auto = QCheckBox(t("Sunucu açılınca otomatik gelsin"))
@@ -88,6 +88,9 @@ class BotsPage(Page):
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SingleSelection)
         self.table.itemSelectionChanged.connect(self._pick)
+        self.clash_lbl = label("", "Warn", wrap=True)
+        self.clash_lbl.hide()
+        lst.add(self.clash_lbl)
         lst.add(self.table, 1)
         lst.add(row(button("Getir", "primary", self.spawn_sel), button("İşi Uygula", "ghost", self.act_sel),
                     button("Sunucudan Çıkar", "warn", self.remove_sel), None,
@@ -329,6 +332,11 @@ class BotsPage(Page):
     def _fill(self):
         online = {p.lower() for p in self.app.online_players()} if self.app.server.is_running else set()
         items = self.app.bots.entries()
+        clash = [b["name"] for b in items if B.known_player(self.app.config.server_path, b["name"])]
+        self.clash_lbl.setText(t("Dikkat: şu botların adı bu sunucudaki gerçek bir oyuncuyla aynı: {list}. Gerçek oyuncu "
+                                 "bot sanılır (hile koruması ve bakım modu ona dokunmaz). Botu silip başka adla ekle.",
+                                 list=", ".join(clash)) if clash else "")
+        self.clash_lbl.setVisible(bool(clash))
         self.table.setRowCount(len(items))
         for r, b in enumerate(items):
             dim = dict(DIMS).get(b.get("dim"), b.get("dim", ""))
@@ -425,7 +433,31 @@ class BotsPage(Page):
         self.yaw.setValue(d.rot[0])
         self.pitch.setValue(d.rot[1])
 
+    def _name_ok(self, name):
+        """Gerçek bir oyuncunun adıyla bot eklenmesini önler. Bu sunucudaki oyuncu: engelle. Yalnızca Mojang'da hesap
+        var: Carpet'te engelle (bot o hesabın kimliği ve verisiyle girer), Spypaper motorunda uyar."""
+        if self.app.bots.get(name):                  # var olan botu düzenleme
+            return True
+        src = B.known_player(self.app.config.server_path, name)
+        if src:
+            self.error(t("\"{name}\" bu sunucuya girmiş gerçek bir oyuncunun adı ({src}). Bota başka bir ad ver; "
+                         "ör. Bot_{name}.", name=name, src=src))
+            return False
+        acc = B.mojang_account(name)
+        if acc:
+            if self._prov() == "carpet":
+                self.error(t("\"{name}\" adında bir Minecraft hesabı var. Carpet, bu adla açılan botu o gerçek hesabın "
+                             "kimliği ve verisiyle (envanter, konum) sokar; bu yüzden eklenemez. Ör. Bot_{name} kullan.",
+                             name=name))
+                return False
+            return self.confirm(t("\"{name}\" adında bir Minecraft hesabı var. O kişi sunucuya girerse aynı adla iki "
+                                  "oyuncu olur ve panel onu bot sanar (hile koruması ve bakım modu ona dokunmaz). Yine "
+                                  "de bu adı kullanmak istiyor musun? Öneri: Bot_{name}", name=name))
+        return True
+
     def save(self):
+        if not self._name_ok(self.name.text().strip()):
+            return False
         try:
             self.app.bots.upsert(self._form())
         except B.BotError as e:

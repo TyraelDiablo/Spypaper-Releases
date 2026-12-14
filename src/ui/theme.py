@@ -191,6 +191,7 @@ QLabel#ServerIcon {{ background: {surface_2}; border-radius: 10px; font-size: 18
 QFrame#Card {{ background: {surface}; border: 1px solid {border}; border-radius: {radius}; }}
 QLabel#CardTitle {{ font-weight: 700; font-size: 10.5pt; }}
 QLabel#Muted {{ color: {text_muted}; }}
+QLabel#Warn {{ color: {warn}; font-weight: 600; }}
 QLabel#BigValue {{ font-size: 17pt; font-weight: 700; }}
 
 /* --- input --- */

@@ -44,6 +44,50 @@ class BotError(Exception):
         self.template, self.kw = template, kw
 
 
+def offline_uuid(name):
+    import hashlib
+    h = bytearray(hashlib.md5(("OfflinePlayer:" + name).encode("utf-8")).digest())
+    h[6] = (h[6] & 0x0F) | 0x30
+    h[8] = (h[8] & 0x3F) | 0x80
+    x = h.hex()
+    return f"{x[:8]}-{x[8:12]}-{x[12:16]}-{x[16:20]}-{x[20:]}"
+
+
+def known_player(server_path, name):
+    """Ad bu sunucuda gerçek bir oyuncuya ait mi? (beyaz liste, operatör, yasaklı listesi ya da usercache'te
+    çevrimdışı kimliğinden farklı bir UUID ile girmiş olması). Çakışma kaynağını (dosya adı) ya da None döner."""
+    import json
+    n = name.lower()
+    for fname in ("whitelist.json", "ops.json", "banned-players.json"):
+        try:
+            with open(os.path.join(server_path, fname), encoding="utf-8") as f:
+                if any(str(e.get("name", "")).lower() == n for e in json.load(f)):
+                    return fname
+        except (OSError, ValueError, AttributeError):
+            pass
+    try:
+        with open(os.path.join(server_path, "usercache.json"), encoding="utf-8") as f:
+            for e in json.load(f):
+                if str(e.get("name", "")).lower() == n and str(e.get("uuid", "")).lower() != offline_uuid(e["name"]):
+                    return "usercache.json"
+    except (OSError, ValueError, AttributeError, KeyError):
+        pass
+    return None
+
+
+def mojang_account(name, timeout=4):
+    """Bu adla bir Minecraft (Mojang) hesabı var mı? True / False / None (bağlantı yok)."""
+    import urllib.request
+    import urllib.error
+    try:
+        with urllib.request.urlopen(f"https://api.mojang.com/users/profiles/minecraft/{name}", timeout=timeout) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return False if e.code in (204, 404) else None
+    except Exception:
+        return None
+
+
 def provider_for(software):
     if software in ("Paper", "Purpur", "Pufferfish"):   # Folia'nın bölgesel zamanlayıcısı farklı: desteklenmiyor
         return "spypaper"
