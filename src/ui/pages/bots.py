@@ -111,6 +111,16 @@ class BotsPage(Page):
         self.w_map = button("Haritada Göster", "ghost", self.watch_map)
         c.add(row(self.w_map, button("Yerine Döndür", "ghost", self.watch_home),
                   button("İşi Durdur", "warn", self.watch_stop), None, stretch_end=False))
+        # bot adına komut: "execute as <bot> at <bot> run ..." (bot kendisi yazmış gibi; @s = bot)
+        self.w_cmd = QLineEdit()
+        self.w_cmd.setPlaceholderText(t("Bot olarak çalıştır, ör. give @s bread 16 · say merhaba · tp @s ~ ~10 ~"))
+        self.w_cmd.returnPressed.connect(self.watch_cmd)
+        self.w_cmd_mode = QComboBox()
+        self.w_cmd_mode.addItem(t("Komut"), "cmd")
+        self.w_cmd_mode.addItem(t("Sohbete yaz"), "chat")
+        c.add(row(self.w_cmd_mode, self.w_cmd, button("Çalıştır", "primary", self.watch_cmd), stretch_end=False))
+        c.add(label("Komut botun konumunda ve botun kendisi olarak çalışır (@s = bot). Komut kullanma yetkisi gerekmez; "
+                    "sunucu konsolundan gönderilir.", "Muted", wrap=True))
         self._w_last = {}
         self._w_busy = False
         self.watched.connect(self._watch_show)
@@ -201,6 +211,22 @@ class BotsPage(Page):
             return
         self.send(f"execute in {b.get('dim', 'minecraft:overworld')} run tp {b['name']} "
                   f"{b['x']:.2f} {b['y']:.2f} {b['z']:.2f} {b.get('yaw', 0):.1f} {b.get('pitch', 0):.1f}")
+
+    def watch_cmd(self):
+        b = self._selected()
+        cmd = self.w_cmd.text().strip().lstrip("/")
+        if not b or not cmd:
+            return
+        if not self.app.server.is_running:
+            self.error(t("Sunucu çalışmıyor."))
+            return
+        if self.w_cmd_mode.currentData() == "chat":
+            import json
+            msg = json.dumps({"text": f"<{b['name']}> {cmd}"}, ensure_ascii=False)
+            self.send(f"tellraw @a {msg}")
+        else:
+            self.send(f"execute as {b['name']} at @s run {cmd}")
+        self.w_cmd.clear()
 
     def watch_stop(self):
         b = self._selected()
