@@ -512,6 +512,31 @@ class PlayerService:
         players.sort(key=lambda p: (not p.online, p.name.lower()))
         return players
 
+    def delete_data(self, player):
+        """Oyuncunun kayıtlı verisini (playerdata, istatistik, başarımlar) sunucu klasöründeki
+        spypaper_deleted_players/ altına taşır; geri almak için dosyalar yerlerine kopyalanabilir. Taşınan sayı."""
+        import shutil
+        import time as _t
+        u = player.uuid
+        dest = os.path.join(self.server_path, "spypaper_deleted_players",
+                            f"{player.name}_{u[:8]}_{_t.strftime('%Y%m%d-%H%M%S')}")
+        files = []
+        dat = self.data_files.get(u) or player.path
+        if dat:
+            files += [dat, dat + "_old", dat[:-4] + ".dat_old"]
+        for sub in (("world", "stats"), ("world", "players", "stats"), ("world", "advancements"),
+                    ("world", "players", "advancements")):
+            files.append(os.path.join(self.server_path, *sub, f"{u}.json"))
+        n = 0
+        for f in dict.fromkeys(files):
+            if f and os.path.isfile(f):
+                rel = os.path.relpath(f, self.server_path)
+                out = os.path.join(dest, rel)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                shutil.move(f, out)
+                n += 1
+        return n
+
     # --- detaylar ---
     def _item(self, item, slot_label=None):
         iid = str(_val(_get(item, "id") or ""))

@@ -146,6 +146,7 @@ class PlayersPage(Page):
             (N_("Oyuncuya Işınla"), "purple", self.tp_player),
             (N_("Skin Değiştir"), "ghost", self.change_skin),
             (N_("Şifresini Sıfırla"), "danger", self.reset_password),
+            (N_("Listeden Sil"), "danger", self.delete_player),
         ]
         self.action_buttons = []
         for i, (txt, v, fn) in enumerate(actions):
@@ -372,8 +373,13 @@ class PlayersPage(Page):
         q = self.filter.text().lower()
         self.list.blockSignals(True)
         self.list.clear()
+        from core.bots import offline_uuid
+        bots = self.app.bots.names()
         for p in self.players:
             if q and q not in p.name.lower():
+                continue
+            # Spypaper bot motorunun botları (bot adı + çevrimdışı UUID) oyuncu listesinde gösterilmez
+            if p.name.lower() in bots and str(p.uuid).lower() == offline_uuid(p.name):
                 continue
             # Floodgate (Geyser) oyuncularının UUID'si 00000000-0000-0000-… ile başlar
             bedrock = str(p.uuid or "").startswith("00000000-0000-0000-")
@@ -617,6 +623,26 @@ class PlayersPage(Page):
     def cmd(self, key):
         if self.current:
             self.send(build_command(PLAYER_COMMANDS[key], self.current.name))
+
+    def delete_player(self):
+        p = self.current
+        if not p:
+            return
+        if p.online:
+            self.error(t("{name} şu an sunucuda. Önce oyundan çıkmasını bekle ya da at.", name=p.name))
+            return
+        if not self.confirm(t("{name} oyuncu listesinden silinsin mi? Envanteri, konumu, istatistikleri ve başarımları "
+                              "silinir; tekrar girerse sıfırdan başlar. Dosyalar sunucu klasöründeki "
+                              "spypaper_deleted_players klasörüne taşınır, istersen geri koyabilirsin.", name=p.name)):
+            return
+        try:
+            n = self.app.players.delete_data(p)
+        except OSError as e:
+            self.error(str(e))
+            return
+        self.info(t("{name} listeden silindi ({n} dosya taşındı).", name=p.name, n=n))
+        self.current = None
+        self._load()
 
     def kill(self):
         if self.current and self.confirm(t("{name} öldürülsün mü?", name=self.current.name)):
