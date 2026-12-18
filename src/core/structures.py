@@ -104,7 +104,8 @@ def scan_region_dir(region_dir):
                 n = nbtlib.File.parse(io.BytesIO(raw))
             except Exception:
                 continue
-            if str(n.get("Status", "")).split(":")[-1] != "full":
+            # 26.x'te etiket küçük harfli: "status" (eskiden "Status")
+            if str(n.get("Status") or n.get("status") or "").split(":")[-1] != "full":
                 continue
             starts = (n.get("structures") or n.get("Structures") or {}).get("starts") or \
                      (n.get("structures") or n.get("Structures") or {}).get("Starts") or {}
