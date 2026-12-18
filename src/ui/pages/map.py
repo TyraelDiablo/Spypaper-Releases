@@ -228,33 +228,55 @@ class MapPage(Page):
     # ---------------------------------------------------------------- yapı işaretleri
     def _struct_menu(self):
         from PySide6.QtWidgets import QMenu
+
+        class StickyMenu(QMenu):
+            """İşaretlenebilir seçeneklere tıklayınca kapanmaz; dışarı tıklayınca ya da Esc ile kapanır."""
+            def mouseReleaseEvent(self, e):
+                a = self.activeAction()
+                if a is not None and a.isCheckable() and a.isEnabled():
+                    a.trigger()
+                    return
+                super().mouseReleaseEvent(e)
+
         c = self.app.config
-        m = QMenu(self)
+        m = StickyMenu(self)
+        changed = {"v": False}
         on = m.addAction(t("Yapıları haritada göster"))
         on.setCheckable(True)
         on.setChecked(bool(c.get("map_structures")))
-        on.toggled.connect(lambda v: (c.set("map_structures", v), self.update_structures()))
         m.addSeparator()
         groups = set(c.get("map_structure_groups") or [])
+        acts = []
         for key, name in structures.GROUPS:
             a = m.addAction(t(name))
             a.setCheckable(True)
             a.setChecked(key in groups)
             a.setEnabled(bool(c.get("map_structures")))
+            acts.append(a)
 
             def flip(v, key=key):
                 g = set(c.get("map_structure_groups") or [])
                 g.add(key) if v else g.discard(key)
                 c.set("map_structure_groups", sorted(g))
-                self.update_structures()
+                changed["v"] = True
             a.toggled.connect(flip)
+
+        def toggle_all(v):
+            c.set("map_structures", v)
+            for a in acts:
+                a.setEnabled(v)
+            up.setEnabled(v)
+            changed["v"] = True
+        on.toggled.connect(toggle_all)
         m.addSeparator()
         up = m.addAction(t("Şimdi güncelle"))
         up.setEnabled(bool(c.get("map_structures")))
-        up.triggered.connect(lambda: self.update_structures())
+        up.triggered.connect(lambda: changed.update(v=True))
         hint = m.addAction(t("Yalnızca oluşmuş yerlerdeki yapılar gösterilir; keşfedilmemiş yerler ele verilmez."))
         hint.setEnabled(False)
         m.exec(self.btn_struct.mapToGlobal(self.btn_struct.rect().bottomLeft()))
+        if changed["v"]:                      # tarama bir kez, menü kapanınca
+            self.update_structures()
 
     def update_structures(self, quiet=False):
         c = self.app.config
