@@ -35,7 +35,7 @@ from .config import N_
 GUARD_DIR = "spypaper_guard"
 DEFAULTS = {
     "allow_cheats": False,     # sunucu hilelere izin veriyor: tüm korumalar kapalı
-    "xray": False, "xray_engine": 1,
+    "xray": False, "xray_engine": 1, "xray_undo": {},
     "op": False, "op_allowed": [],
     "combat": False,           # anti-hile eklentisi (Grim) açık mı
     "captcha": False, "captcha_grace": 15, "captcha_skip_bedrock": True,
@@ -127,8 +127,69 @@ def _xray_block(lines):
     return None
 
 
-def set_xray(server_path, enabled, engine=1):
-    """Yorumları bozmadan yalnızca anti-xray'in enabled ve engine-mode satırlarını değiştirir."""
+XRAY_TOP = 320          # dünyanın tavanı: Paper varsayılanı 64, dağlardaki kömür/demir/bakır/zümrüt açıkta kalır
+XRAY_NETHER = ("ancient_debris", "nether_gold_ore", "nether_quartz_ore")      # varsayılan listede yok
+
+
+def _hidden_items(lines, key):
+    """hidden-blocks listesinin öğe satırları; satır içi liste ([a, b]) ise None."""
+    if lines[key].split(":", 1)[1].split("#")[0].strip():
+        return None
+    ind, out = len(lines[key]) - len(lines[key].lstrip()), []
+    for j in range(key + 1, len(lines)):
+        s = lines[j].strip()
+        if not s or s.startswith("#"):
+            continue
+        if not s.startswith("- ") or len(lines[j]) - len(lines[j].lstrip()) < ind:
+            break
+        out.append(j)
+    return out
+
+
+def _block_id(line):
+    return line.strip()[2:].split("#")[0].strip().strip("'\"").replace("minecraft:", "")
+
+
+def _xray_strength(lines, light, undo):
+    """Hafif motor için kapsamı genişletir (bütün yükseklikler + Nether cevherleri); değilse eklediklerini geri alır.
+    Hafif motor cevheri boyuta göre taş/derin kayrak/netherrack yaptığından tek liste iki boyutta da doğru çalışır.
+    Güçlü motor bu listeden sahte cevher ürettiği için ona dokunulmaz. Yeni geri alma bilgisini döner."""
+    undo = dict(undo or {})
+    keys = {}
+    for i in _xray_block(lines) or []:
+        m = re.match(r"^\s*(max-block-height|hidden-blocks):", lines[i])
+        if m:
+            keys[m.group(1)] = i
+    i = keys.get("max-block-height")
+    if i is not None:
+        m = re.match(r"^(\s*max-block-height:\s*)(-?\d+)(.*)$", lines[i])
+        if m and light and int(m.group(2)) < XRAY_TOP:
+            undo["height"] = int(m.group(2))
+            lines[i] = f"{m.group(1)}{XRAY_TOP}{m.group(3)}"
+        elif m and not light and "height" in undo:
+            if int(m.group(2)) == XRAY_TOP:              # arada elle değiştirildiyse dokunma
+                lines[i] = f"{m.group(1)}{undo['height']}{m.group(3)}"
+            undo.pop("height")
+    k = keys.get("hidden-blocks")
+    items = _hidden_items(lines, k) if k is not None else None
+    if items:
+        have = {_block_id(lines[j]) for j in items}
+        if light:
+            add = [b for b in XRAY_NETHER if b not in have]
+            pre = re.match(r"^\s*- ", lines[items[-1]]).group(0)
+            lines[items[-1] + 1:items[-1] + 1] = [pre + b for b in add]
+            undo["blocks"] = sorted(set(undo.get("blocks") or []) | set(add))
+        else:
+            for j in reversed(items):
+                if _block_id(lines[j]) in (undo.get("blocks") or []):
+                    del lines[j]
+            undo.pop("blocks", None)
+    return undo
+
+
+def set_xray(server_path, enabled, engine=1, undo=None):
+    """Yorumları bozmadan anti-xray'i açar/kapatır ve motoru seçer. Hafif motorda kapsam da genişletilir.
+    Dönen sözlük profilde (guard.xray_undo) saklanır; motor değişince ya da kapanınca eski değerler geri konur."""
     p = paper_world_defaults(server_path)
     if not os.path.isfile(p):
         raise GuardError(N_("config/paper-world-defaults.yml bulunamadı. Cevher gizleme yalnızca Paper ve Purpur'da var; sunucuyu bir kez başlatıp kapat."))
@@ -147,8 +208,21 @@ def set_xray(server_path, enabled, engine=1):
             lines[i] = f"{m.group(1)}{m.group(2)}: {val}"
     if "enabled" not in seen:
         raise GuardError(N_("Ayar dosyasında anti-xray bölümü bulunamadı."))
+    undo = _xray_strength(lines, enabled and int(engine) == 1, undo)
     with open(p, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + ("\n" if text.endswith("\n") else ""))
+    return undo
+
+
+def xray_weak(server_path):
+    """Hafif motor açık ama kapsamı dar mı (eski Spypaper'la açılmış): yeniden Uygula gerekir."""
+    if xray_state(server_path) != (True, 1):
+        return False
+    with open(paper_world_defaults(server_path), encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    before = list(lines)
+    _xray_strength(lines, True, {})
+    return lines != before
 
 
 # ---------------------------------------------------------------- Savaş Hilesi Denetimi (eklenti)

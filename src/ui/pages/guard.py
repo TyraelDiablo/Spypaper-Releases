@@ -13,7 +13,7 @@ from core.config import detect_version
 from ..i18n import t
 from ..widgets import Card, Page, button, label, row
 
-ENGINES = [(1, N_("Hafif: gizli cevherleri taş gösterir")), (2, N_("Güçlü: her yere sahte cevher koyar"))]
+ENGINES = [(1, N_("Hafif: taşın içindeki cevherleri gizler")), (2, N_("Güçlü: her yere sahte cevher koyar"))]
 
 
 class GuardPage(Page):
@@ -60,6 +60,9 @@ class GuardPage(Page):
         x.add(self.x_engine)
         x.add(row(button("Uygula", "primary", self.apply_xray), None))
         x.add(self.x_state)
+        x.add(label("Hafif, bütün yüksekliklerde ve Nether'de çalışır; mağara duvarında ya da su kenarında açıkta duran "
+                    "cevherler yine görünür. Güçlü onları da sahte cevherlerin arasına karıştırır ama Nether'i kapsamaz ve ağı "
+                    "daha çok yorar.", "Muted", wrap=True))
         x.add(label("Fullbright ve kaynak paketinin kendisi oyuncunun bilgisayarında çalışır; hiçbir sunucu "
                     "bunları göremez.", "Muted", wrap=True))
         x.body.addStretch(1)
@@ -177,7 +180,9 @@ class GuardPage(Page):
         if st is None:
             self.x_state.setText(t("Bu sunucuda yok: yalnızca Paper ve Purpur. Sunucu hiç başlatılmadıysa bir kez başlatıp kapat."))
         else:
-            self.x_state.setText(t("Şu an ayar dosyasında: {state}", state=t("açık") if st[0] else t("kapalı")))
+            self.x_state.setText(t("Şu an ayar dosyasında: {state}", state=t("açık") if st[0] else t("kapalı"))
+                                 + (" " + t("Eski ve dar ayarla açılmış: Uygula'ya basıp sunucuyu yeniden başlat.")
+                                    if G.xray_weak(sp) else ""))
         # yetki
         self.o_list.clear()
         self.o_list.addItems(g["op_allowed"])
@@ -246,7 +251,7 @@ class GuardPage(Page):
             return
         try:
             if g["xray"] and G.xray_state(sp) is not None:
-                G.set_xray(sp, not on, g["xray_engine"])
+                G.save(self.app.config, xray_undo=G.set_xray(sp, not on, g["xray_engine"], g["xray_undo"]))
             if ac and g["combat"]:
                 G.set_anticheat(folder, not on)
         except (G.GuardError, OSError) as e:
@@ -260,11 +265,11 @@ class GuardPage(Page):
             return
         on, engine = self.x_on.isChecked(), self.x_engine.currentData()
         try:
-            G.set_xray(self.app.config.server_path, on, engine)
+            undo = G.set_xray(self.app.config.server_path, on, engine, self.g["xray_undo"])
         except (G.GuardError, OSError) as e:
             self.error(self._err(e))
             return
-        G.save(self.app.config, xray=on, xray_engine=engine)
+        G.save(self.app.config, xray=on, xray_engine=engine, xray_undo=undo)
         self.refresh()
         self.info("Kaydedildi. Değişiklik sunucu yeniden başlatılınca geçerli olur.")
 
