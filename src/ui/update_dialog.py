@@ -1,4 +1,5 @@
 """Sunucu yazılımı kurma / güncelleme penceresi (Paper, Purpur, Vanilla, Fabric, Forge, NeoForge)."""
+import os
 import threading
 
 from PySide6.QtCore import Signal
@@ -243,6 +244,8 @@ class UpdateDialog(QDialog):
                         if do_migrate:
                             switch.apply(tp, level, old_key, info["software"])
                         trial.prepare_props(tp)
+                        from core import maps          # 26.x dünya ayarları: Paper ile diğerleri farklı klasörde
+                        maps.mirror_world_settings(os.path.join(tp, level))
                         self.install_log.emit(t("Kopya açılıyor; sunucu hazır olana kadar bekleniyor…"))
                         self.progress.emit(0, 0)
                         ok, lines, sus = trial.run(cfg, tp, tjar, log=self.install_log.emit)
@@ -270,6 +273,8 @@ class UpdateDialog(QDialog):
                 else:
                     name = updater.download(info, cfg.server_path, cfg.get("jar_name"), self.contact, progress=prog)
                 self.moved_to = ""
+                from core import maps
+                maps.mirror_world_settings(os.path.join(cfg.server_path, level))
                 if do_migrate:
                     self.install_log.emit(t("Klasör yeni yazılıma hazırlanıyor…"))
                     self.moved_to = switch.apply(cfg.server_path, level, old_key, info["software"])
