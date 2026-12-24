@@ -446,9 +446,9 @@ Spypaper is a single exe with no installer. Use **☰ → Uninstall Spypaper**: 
 
 ## Built with AI
 
-Spypaper is developed with the help of AI. Most of the code, the interface translations and the documentation were written with Anthropic's Claude, mainly the **Claude Opus 5.5** and **Claude Opus 5.6** models. The ideas, design decisions, testing and releases are by Serkan Aynacı (TyraelDiablo).
+Spypaper is developed with the help of AI. Most of the code, the interface translations and the documentation were written with Anthropic's Claude, mainly the **Claude Opus 5.5** and **Claude Opus 5.6** models. The very first version (1.0) was made with Google's **Gemini 3.6 Flash**. The ideas, design decisions, testing and releases are by Serkan Aynacı (TyraelDiablo).
 
-AI-written code and translations can contain mistakes. If you find one, please open a [GitHub issue](https://github.com/TyraelDiablo/Spypaper-Releases/issues). Spypaper is not affiliated with or endorsed by Anthropic.
+AI-written code and translations can contain mistakes. If you find one, please open a [GitHub issue](https://github.com/TyraelDiablo/Spypaper-Releases/issues). Spypaper is not affiliated with or endorsed by Anthropic or Google.
 
 This is separate from **Esplora**, the optional assistant inside the panel, which only works if you add your own API key.
 

@@ -442,9 +442,9 @@ Spypaper kurulum programı olmayan tek bir exe'dir. **☰ → Spypaper'ı kaldı
 
 ## Yapay zeka kullanımı
 
-Spypaper yapay zeka yardımıyla geliştirilmektedir. Kodun, arayüz çevirilerinin ve belgelerin büyük bölümü Anthropic'in Claude'u ile, ağırlıklı olarak **Claude Opus 5.5** ve **Claude Opus 5.6** modelleriyle yazıldı. Fikirler, tasarım kararları, testler ve yayınlar Serkan Aynacı'ya (TyraelDiablo) aittir.
+Spypaper yapay zeka yardımıyla geliştirilmektedir. Kodun, arayüz çevirilerinin ve belgelerin büyük bölümü Anthropic'in Claude'u ile, ağırlıklı olarak **Claude Opus 5.5** ve **Claude Opus 5.6** modelleriyle yazıldı. İlk sürüm (1.0) Google'ın **Gemini 3.6 Flash** modeliyle yapılmıştı. Fikirler, tasarım kararları, testler ve yayınlar Serkan Aynacı'ya (TyraelDiablo) aittir.
 
-Yapay zekanın yazdığı kod ve çevirilerde hata olabilir. Bulursan [GitHub'da sorun bildir](https://github.com/TyraelDiablo/Spypaper-Releases/issues). Spypaper'ın Anthropic ile bir bağlantısı yoktur ve Anthropic tarafından desteklenmemektedir.
+Yapay zekanın yazdığı kod ve çevirilerde hata olabilir. Bulursan [GitHub'da sorun bildir](https://github.com/TyraelDiablo/Spypaper-Releases/issues). Spypaper'ın Anthropic ya da Google ile bir bağlantısı yoktur ve bu şirketlerce desteklenmemektedir.
 
 Bu, paneldeki isteğe bağlı asistan **Esplora**'dan ayrıdır; Esplora yalnızca kendi API anahtarını eklersen çalışır.
 
