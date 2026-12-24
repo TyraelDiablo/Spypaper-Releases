@@ -318,10 +318,14 @@ class ServerPanel(QWidget):
         tl.addWidget(self.status)
         self.btn_start = button("Başlat", "primary", self.start)
         self.btn_stop = button("Durdur", "danger", self.stop)
+        self.btn_restart = button("Yeniden Başlat", "ghost", self.restart,
+                                  tooltip="Sunucuyu düzgünce durdurur, kapanınca yeniden başlatır (Ctrl+Shift+R)")
+        QShortcut(QKeySequence("Ctrl+Shift+R"), self, activated=self.btn_restart.click)
         self.btn_update = button("Güncelle", "ghost", self.update_paper,
                                  tooltip="Sunucu yazılımını güncelle ya da başka bir yazılıma geç (Paper, Purpur, Folia, Vanilla, Fabric, Forge, NeoForge)")
         tl.addWidget(self.btn_update)
         tl.addWidget(self.btn_start)
+        tl.addWidget(self.btn_restart)
         tl.addWidget(self.btn_stop)
         main.addWidget(top)
         from PySide6.QtWidgets import QTabBar
@@ -476,6 +480,9 @@ class ServerPanel(QWidget):
         self.btn_start.setEnabled(state == "stopped")
         self.btn_update.setEnabled(state == "stopped")
         self.btn_stop.setEnabled(state in ("starting", "running"))
+        self.btn_restart.setEnabled(state == "running")
+        self.btn_start.setVisible(state != "running")        # ikisi aynı yeri paylaşır: üst çubuk genişlemesin
+        self.btn_restart.setVisible(state == "running")
         self.ctl.server_state_changed()
 
     def _eula_ok(self):
@@ -533,6 +540,20 @@ class ServerPanel(QWidget):
 
     def stop(self):
         self.app.server.stop()
+
+    def restart(self):
+        """Durdurup yeniden başlatır. Oyunda gerçek oyuncu varsa önce sorar."""
+        if not self.app.server.is_running:
+            return
+        try:
+            names = self.app.real_players()
+        except Exception:
+            names = []
+        if names and not ask(self, t("Sunucuda {n} oyuncu var: {names}. Bağlantıları kesilecek. Yeniden başlatılsın mı?",
+                                     n=len(names), names=", ".join(names[:10])), t("Yeniden Başlat")):
+            return
+        self.ctl.restart_server(self.app)
+        self.go(PAGES.index(ConsolePage))
 
     def shutdown(self):
         self.log_timer.stop()
@@ -602,6 +623,7 @@ class MainWindow(QMainWindow):
         self.remote = RemoteController(self)        # Spypaper Remote (telefon), ayarda açıksa başlar
         self.remote.autostart()
         self._handled_run, self._crashes = {}, {}
+        self._restarting = {}                 # id -> son bekleme zamanı (Yeniden Başlat düğmesi)
         restore_sharing(self.settings.servers())          # içerik editörünün kaynak paketi paylaşımı
         self.reattach()                                   # Spypaper kapalıyken açık kalan sunuculara bağlan
         # otomatik bakım: tüm sunucular için (paneli açık olmasa da) saniyede bir
@@ -745,6 +767,42 @@ class MainWindow(QMainWindow):
         srv.history.append(line)
         if srv.on_line:
             srv.on_line(line)
+
+    def restart_server(self, app):
+        """Sunucuyu düzgünce durdurur, süreç kapanınca yeniden başlatır (arayüz donmaz)."""
+        sid = app.config.id
+        if sid in self._restarting or not app.server.is_running:
+            return
+        self._restarting[sid] = time.time() + 180
+        app.server.stop()
+        QTimer.singleShot(500, lambda: self._restart_wait(app))
+
+    def _restart_wait(self, app):
+        from core import ServerError
+        from .widgets import err_text
+        sid, srv = app.config.id, app.server
+        until = self._restarting.get(sid)
+        if until is None:
+            return
+        if self.apps.get(sid) is not app or getattr(self, "_outro", None) or getattr(self, "_outro_done", False):
+            self._restarting.pop(sid, None)              # sunucu kaldırıldı ya da Spypaper kapanıyor
+            return
+        if srv.is_running or srv.state != "stopped":     # süreç bitti ama kapanış işlenmediyse de bekle
+            if time.time() < until:
+                QTimer.singleShot(500, lambda: self._restart_wait(app))
+                return
+            self._restarting.pop(sid, None)
+            QMessageBox.critical(self, t("Yeniden Başlat"), t("Sunucu {s} saniyede kapanmadı; yeniden başlatılmadı. "
+                                                              "Konsolu denetle.", s=180))
+            return
+        self._restarting.pop(sid, None)
+        try:
+            srv.start()
+        except ServerError as e:
+            QMessageBox.critical(self, t("Hata"), err_text(e))
+        except Exception as e:
+            QMessageBox.critical(self, t("Hata"), str(e))
+        self.server_state_changed()
 
     def _auto_restart(self, app):
         if app.server.is_running or app.maintenance.active:
