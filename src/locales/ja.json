@@ -3091,7 +3091,7 @@
   "cloudflared programını seç": "cloudflared プログラムを選択",
   "cloudflared yolu": "cloudflared のパス",
   "codeofconducts.json bulunamadı, yüklenmiyor": "codeofconducts.json が見つからないため読み込みません",
-  "config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. İçinde sunucu yolların, panel şifren/PIN'in, iki adımlı doğrulama anahtarın, tünel ve yapay zeka API anahtarların, webhook adreslerin bulunabilir. Ele geçiren biri panelini ve sunucunu yönetebilir.": "config.json をインターネット、Discord、フォーラム、サポートチャンネルで絶対に共有しないでください。サーバーのパス、パネルのパスワード/PIN、2段階認証キー、トンネルとAIのAPIキー、Webhook URLが含まれている可能性があります。入手した人はパネルとサーバーを操作できます。",
+  "config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. İçinde Windows kullanıcı adın, sunucu yolların, notların, oyuncu adları ile PIN ve kurtarma kodlarının özetleri var; kısa bir PIN özetinden bulunabilir. API anahtarların ve webhook adreslerin Windows'ta hesabına bağlı şifrelidir. Bu dosyayla kimse bilgisayarına uzaktan bağlanamaz, ama özel bilgilerin açığa çıkar.": "config.json をインターネット、Discord、フォーラム、サポートチャンネルで絶対に共有しないでください。Windowsのユーザー名、サーバーのパス、メモ、プレイヤー名、PINと回復コードのハッシュが含まれています。短いPINはハッシュから割り出される可能性があります。WindowsではAPIキーとWebhook URLはアカウントで暗号化されます。このファイルであなたのコンピューターに接続することはできませんが、個人情報が漏れます。",
   "config/paper-world-defaults.yml bulunamadı. Cevher gizleme yalnızca Paper ve Purpur'da var; sunucuyu bir kez başlatıp kapat.": "config/paper-world-defaults.yml が見つかりません。鉱石の隠蔽は Paper と Purpur のみです。サーバーを一度起動して停止してください。",
   "console.curseforge.com'dan aldığın anahtarı yapıştır (boş bırakırsan silinir):": "console.curseforge.com のキーを貼り付け（空にすると削除）：",
   "dakika": "分",

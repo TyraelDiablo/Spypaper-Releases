@@ -324,8 +324,9 @@ class Drawer(QWidget):
         GameFilesDialog(self).exec()
 
     CFG_WARN = N_("config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. "
-                  "İçinde sunucu yolların, panel şifren/PIN'in, iki adımlı doğrulama anahtarın, tünel ve yapay zeka "
-                  "API anahtarların, webhook adreslerin bulunabilir. Ele geçiren biri panelini ve sunucunu yönetebilir.")
+                  "İçinde Windows kullanıcı adın, sunucu yolların, notların, oyuncu adları ile PIN ve kurtarma kodlarının özetleri var; "
+                  "kısa bir PIN özetinden bulunabilir. API anahtarların ve webhook adreslerin Windows'ta hesabına bağlı şifrelidir. "
+                  "Bu dosyayla kimse bilgisayarına uzaktan bağlanamaz, ama özel bilgilerin açığa çıkar.")
 
     def _cfg_export(self):
         from PySide6.QtWidgets import QFileDialog

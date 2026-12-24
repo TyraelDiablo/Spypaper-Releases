@@ -3091,7 +3091,7 @@
   "cloudflared programını seç": "选择 cloudflared 程序",
   "cloudflared yolu": "cloudflared 路径",
   "codeofconducts.json bulunamadı, yüklenmiyor": "未找到 codeofconducts.json，不加载",
-  "config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. İçinde sunucu yolların, panel şifren/PIN'in, iki adımlı doğrulama anahtarın, tünel ve yapay zeka API anahtarların, webhook adreslerin bulunabilir. Ele geçiren biri panelini ve sunucunu yönetebilir.": "切勿在互联网、Discord、论坛或支持频道分享 config.json。其中可能包含服务器路径、面板密码/PIN、两步验证密钥、隧道和 AI 的 API 密钥以及 Webhook 地址。任何拿到它的人都能控制你的面板和服务器。",
+  "config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. İçinde Windows kullanıcı adın, sunucu yolların, notların, oyuncu adları ile PIN ve kurtarma kodlarının özetleri var; kısa bir PIN özetinden bulunabilir. API anahtarların ve webhook adreslerin Windows'ta hesabına bağlı şifrelidir. Bu dosyayla kimse bilgisayarına uzaktan bağlanamaz, ama özel bilgilerin açığa çıkar.": "切勿在互联网、Discord、论坛或支持频道分享 config.json。其中包含你的 Windows 用户名、服务器路径、备注、玩家名称，以及 PIN 和恢复代码的哈希值；较短的 PIN 可能会被从哈希中推算出来。在 Windows 上，API 密钥和 Webhook 地址使用你的账户加密。他人无法凭此文件连接你的电脑，但你的私人信息会泄露。",
   "config/paper-world-defaults.yml bulunamadı. Cevher gizleme yalnızca Paper ve Purpur'da var; sunucuyu bir kez başlatıp kapat.": "未找到 config/paper-world-defaults.yml。矿石隐藏仅适用于 Paper 和 Purpur；请启动并停止服务器一次。",
   "console.curseforge.com'dan aldığın anahtarı yapıştır (boş bırakırsan silinir):": "粘贴来自 console.curseforge.com 的密钥（留空则删除）：",
   "dakika": "分钟",

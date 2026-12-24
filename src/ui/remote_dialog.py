@@ -524,7 +524,8 @@ class RemoteDialog(QDialog):
     def _playit_key(self):
         from PySide6.QtWidgets import QInputDialog
         from core import playit as PL
-        cur = self.rc.server.data.get("playit_key") or ""
+        from core.secrets import protect, unprotect
+        cur = unprotect(self.rc.server.data.get("playit_key") or "")
         text, ok = QInputDialog.getText(self, t("Playit anahtarı"),
                                         t("playit.toml dosyasındaki secret_key değerini yapıştır. Boş bırakırsan "
                                           "anahtar dosyadan okunur."), QLineEdit.Password, cur)
@@ -534,7 +535,7 @@ class RemoteDialog(QDialog):
         if text.strip() and not key:
             self.pl_lbl.setText(t("Anahtar geçersiz görünüyor."))
             return
-        self.rc.server.set_option("playit_key", key)
+        self.rc.server.set_option("playit_key", protect(key))
         self.rc.server.apply_exposure()
         self._playit_status()
         self._refresh()

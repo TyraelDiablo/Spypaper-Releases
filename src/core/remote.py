@@ -35,6 +35,7 @@ from urllib.parse import parse_qs, urlparse
 from .config import N_, detect_version, is_modded, resource_dir
 from .logwatch import LogWatcher, ProcessMetrics, online_timeline
 from .players import PlayerService
+from .secrets import protect, unprotect
 
 DEFAULT_PORT = 8765
 CODE_TTL = 120                    # eşleşme kodunun geçerlilik süresi (sn)
@@ -287,6 +288,8 @@ class RemoteServer:
     def __init__(self, provider, data=None):
         self.p = provider
         self.data = json.loads(json.dumps({**REMOTE_DEFAULTS, **(data or {})}))
+        if self.data.get("playit_key"):                  # eski sürümde düz metindi: şifrele (şifreliyse aynı kalır)
+            self.data["playit_key"] = protect(unprotect(self.data["playit_key"]))
         self.lock = threading.RLock()
         self.codes = {}                                  # kod -> son geçerlilik zamanı
         self.fails = {}                                  # (tür, anahtar) -> [zamanlar]
@@ -447,7 +450,7 @@ class RemoteServer:
         if self.data.get("tunnel") == "playit":
             from . import playit as PL
             tn = PL.PlayitTunnel(port, PL.find_binary(self.data.get("playit_path") or ""),
-                                 self.data.get("playit_key") or "")
+                                 unprotect(self.data.get("playit_key") or ""))
             errors = (PL.PlayitError,)
         else:
             tn = TN.CloudflareTunnel(port, TN.find_binary(self.data.get("tunnel_path") or ""))
