@@ -292,8 +292,9 @@ def strip_secrets(o):
     return o
 
 
-def hide_file(path, on=True):
-    """Windows'ta dosyaya gizli özniteliği verir/kaldırır (diğer sistemlerde bir şey yapmaz)."""
+def hide_file(path, on=True, system=False):
+    """Windows'ta dosyaya gizli özniteliği verir/kaldırır (diğer sistemlerde bir şey yapmaz).
+    system=True: sistem özniteliği de eklenir; Gezgin'de "Gizli öğeler" açıkken bile görünmez."""
     if os.name != "nt" or not os.path.exists(path):
         return
     try:
@@ -302,7 +303,7 @@ def hide_file(path, on=True):
         a = k.GetFileAttributesW(str(path))
         if a == 0xFFFFFFFF:
             return
-        a = (a | 0x2) if on else (a & ~0x2)
+        a = (a | (0x6 if system else 0x2)) if on else (a & ~0x6)
         k.SetFileAttributesW(str(path), a)
     except Exception:
         pass

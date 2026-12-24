@@ -66,26 +66,44 @@ def token_file():
     return os.path.join(get_base_dir(), "gdrive_token.json")
 
 
+SECRET_KEYS = ("refresh_token", "access_token")      # diskte Windows hesabına bağlı şifreli (DPAPI) durur
+
+
 def _load():
     from .config import hide_file
+    from .secrets import unprotect
     try:
         with open(token_file(), encoding="utf-8") as f:
             d = json.load(f)
-        hide_file(token_file())          # eski sürümden kalan dosya da gizlensin
-        return d
+        if not isinstance(d, dict):
+            return {}
     except (OSError, ValueError):
         return {}
+    plain = any(d.get(k) and not str(d[k]).startswith(("dpapi:", "b64:")) for k in SECRET_KEYS)
+    for k in SECRET_KEYS:
+        if d.get(k):
+            d[k] = unprotect(d[k])
+    try:
+        if plain:                        # eski sürümden kalan düz metin dosya: şifreleyip yeniden yaz
+            _save(d)
+        else:
+            hide_file(token_file(), system=True)
+    except OSError:
+        pass
+    return d
 
 
 def _save(d):
     from .config import hide_file
+    from .secrets import protect
+    d = {k: (protect(v) if k in SECRET_KEYS and v else v) for k, v in d.items()}
     p = token_file()
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=2)
     hide_file(p, False)
     os.replace(tmp, p)
-    hide_file(p)
+    hide_file(p, system=True)
 
 
 def linked():

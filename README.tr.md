@@ -92,7 +92,7 @@ Python + PySide6 ile yazılmıştır, Windows için tek bir `.exe` olarak derlen
 2. Exe'yi aç → sıfırdan kurmak için **Yeni Sunucu Oluştur**, elindeki bir sunucu için **Var Olanı Ekle** (jar, sürüm ve yazılım otomatik algılanır).
 3. Eşya adları ve ikonlar için **Oyuncular → Oyun Dosyalarını Al** (aşağıya bak).
 
-`config.json` ilk açılışta exe'nin yanında oluşur. Sunucu profilleri, ayarlar ve şifrelenmiş API anahtarı buradadır, **internette asla paylaşma** (Discord, forum, destek kanalları). Windows'ta gizlidir; Google Drive bağlantını tutan `gdrive_token.json` da öyle (onu da asla paylaşma). Yedek için ☰ → **Ayarları dışa aktar** (şifre, PIN, iki adımlı doğrulama, API/tünel anahtarları ve webhook'lar çıkarılabilir), yüklemek için ☰ → **Ayarları içe aktar** (mevcut dosya `config.json.bak` olarak saklanır).
+`config.json` ilk açılışta exe'nin yanında oluşur. Sunucu profilleri, ayarlar ve şifrelenmiş API anahtarı buradadır, **internette asla paylaşma** (Discord, forum, destek kanalları). Windows'ta gizlidir. Google Drive bağlantını tutan `gdrive_token.json` ise Windows hesabınla şifrelenir ve korumalı sistem dosyası olarak işaretlenir; "Gizli öğeler" açıkken bile görünmez (onu da asla paylaşma). Yedek için ☰ → **Ayarları dışa aktar** (şifre, PIN, iki adımlı doğrulama, API/tünel anahtarları ve webhook'lar çıkarılabilir), yüklemek için ☰ → **Ayarları içe aktar** (mevcut dosya `config.json.bak` olarak saklanır).
 
 Spypaper açılırken kısa bir süre *Güncellemeler denetleniyor…* yazar. GitHub Releases'ta yeni sürüm varsa hemen güncelleyebilir (exe değiştirilir ve Spypaper yeniden açılır), sonraya bırakabilir ya da o sürümü atlayabilirsin. **☰ → Açılışta güncellemeleri denetle** ile kapatılır; **☰ → Güncellemeleri şimdi denetle** elle denetler.
 
