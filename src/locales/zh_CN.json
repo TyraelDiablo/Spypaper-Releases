@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "错误的设置 {0} 已从 {1} 修正为 {2}",
   "Hava baloncuğu": "氧气泡",
   "Hava baloncuğu (patlayan)": "氧气泡（破裂）",
+  "Hava ▾": "天气 ▾",
+  "Havayı değiştir": "更改天气",
   "Havayı değiştirir": "更改天气",
   "Havuç": "胡萝卜",
   "Hayatta Kalma": "生存",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "请先输入有效的 ID（小写字母、数字、_）。",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "请先生成包（没有需要资源包的内容，或尚未生成）。",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "先在服务器副本上试运行：副本无法启动则不改动正式服务器",
+  "Önce sunucuyu başlat": "请先启动服务器",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "请先启动一次服务器（需要版本信息）。",
   "Önce sunucuyu durdur.": "请先停止服务器。",
   "Önce çalışan sunucuları durdur: {names}": "请先停止正在运行的服务器:{names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "当前在线",
   "← Sunucular": "← 服务器",
   "◀ Önceki": "◀ 上一条",
+  "☀ Güneşli": "☀ 晴天",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "可从 ☰ 菜单为面板开启密码、安全问题或身份验证器应用（含恢复码）。睡眠模式会用 PIN 锁定窗口。",
+  "⛈ Fırtınalı": "⛈ 雷暴",
+  "🌧 Yağmurlu": "🌧 下雨",
   "🔒 PIN": "🔒 PIN"
 }

@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "Səhv ayar {0}, {1} dəyərindən {2} dəyərinə düzəldildi",
   "Hava baloncuğu": "Hava qabarcığı",
   "Hava baloncuğu (patlayan)": "Hava qabarcığı (partlayan)",
+  "Hava ▾": "Hava ▾",
+  "Havayı değiştir": "Havanı dəyiş",
   "Havayı değiştirir": "Havanı dəyişir",
   "Havuç": "Kök",
   "Hayatta Kalma": "Sağ qalma",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "Əvvəlcə düzgün kimlik yaz (kiçik hərf, rəqəm, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "Əvvəlcə paketləri yarat (resurs paketi tələb edən məzmun yoxdur və ya paket hələ yaradılmayıb).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "Əvvəlcə serverin surətində yoxla: surət açılmasa, əsl serverə toxunulmur",
+  "Önce sunucuyu başlat": "Əvvəlcə serveri başlat",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "Əvvəlcə serveri bir dəfə başlat (versiya məlumatı lazımdır).",
   "Önce sunucuyu durdur.": "Əvvəlcə serveri dayandır.",
   "Önce çalışan sunucuları durdur: {names}": "Əvvəlcə işləyən serverləri dayandır: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "indi onlayn",
   "← Sunucular": "← Serverlər",
   "◀ Önceki": "◀ Əvvəlki",
+  "☀ Güneşli": "☀ Günəşli",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "☰ menyusundan panel üçün şifrə, təhlükəsizlik sualı və ya doğrulama tətbiqi (bərpa kodları ilə) aça bilərsən. Yuxu rejimi pəncərəni PIN ilə kilidləyir.",
+  "⛈ Fırtınalı": "⛈ Tufanlı",
+  "🌧 Yağmurlu": "🌧 Yağışlı",
   "🔒 PIN": "🔒 PIN"
 }

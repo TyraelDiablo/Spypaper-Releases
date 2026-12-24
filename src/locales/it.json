@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "L'impostazione errata {0} è stata corretta da {1} a {2}",
   "Hava baloncuğu": "Bolla d'aria",
   "Hava baloncuğu (patlayan)": "Bolla d'aria (che scoppia)",
+  "Hava ▾": "Meteo ▾",
+  "Havayı değiştir": "Cambia il meteo",
   "Havayı değiştirir": "Cambia il meteo",
   "Havuç": "Carota",
   "Hayatta Kalma": "Sopravvivenza",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "Inserisci prima un ID valido (minuscole, cifre, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "Crea prima i pacchetti (nessun contenuto richiede un pacchetto risorse o non è ancora stato creato).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "Prova prima su una copia del server: se la copia non si avvia, il server reale non viene toccato",
+  "Önce sunucuyu başlat": "Avvia prima il server",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "Avvia prima il server una volta (serve la versione).",
   "Önce sunucuyu durdur.": "Arresta prima il server.",
   "Önce çalışan sunucuları durdur: {names}": "Ferma prima i server in esecuzione: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "online ora",
   "← Sunucular": "← Server",
   "◀ Önceki": "◀ Precedente",
+  "☀ Güneşli": "☀ Sereno",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "Dal menu ☰ puoi attivare password, domanda di sicurezza o app di autenticazione (con codici di recupero). La modalità sospensione blocca la finestra con un PIN.",
+  "⛈ Fırtınalı": "⛈ Temporale",
+  "🌧 Yağmurlu": "🌧 Pioggia",
   "🔒 PIN": "🔒 PIN"
 }

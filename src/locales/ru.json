@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "Неверная настройка {0} исправлена с {1} на {2}",
   "Hava baloncuğu": "Пузырёк воздуха",
   "Hava baloncuğu (patlayan)": "Пузырёк воздуха (лопается)",
+  "Hava ▾": "Погода ▾",
+  "Havayı değiştir": "Изменить погоду",
   "Havayı değiştirir": "Меняет погоду",
   "Havuç": "Морковь",
   "Hayatta Kalma": "Выживание",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "Сначала введите корректный ID (строчные буквы, цифры, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "Сначала соберите пакеты (ни одно содержимое не требует ресурспака, или он ещё не собран).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "Сначала проверить на копии сервера: если копия не запустится, настоящий сервер не трогается",
+  "Önce sunucuyu başlat": "Сначала запусти сервер",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "Сначала запустите сервер один раз (нужна информация о версии).",
   "Önce sunucuyu durdur.": "Сначала остановите сервер.",
   "Önce çalışan sunucuları durdur: {names}": "Сначала остановите запущенные серверы: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "сейчас в сети",
   "← Sunucular": "← Серверы",
   "◀ Önceki": "◀ Назад",
+  "☀ Güneşli": "☀ Ясно",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "В меню ☰ можно включить пароль, контрольный вопрос или приложение-аутентификатор (с кодами восстановления). Спящий режим блокирует окно PIN-кодом.",
+  "⛈ Fırtınalı": "⛈ Гроза",
+  "🌧 Yağmurlu": "🌧 Дождь",
   "🔒 PIN": "🔒 PIN"
 }

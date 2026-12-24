@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "誤った設定 {0} を {1} から {2} に修正しました",
   "Hava baloncuğu": "空気の泡",
   "Hava baloncuğu (patlayan)": "空気の泡（はじける）",
+  "Hava ▾": "天気 ▾",
+  "Havayı değiştir": "天気を変更",
   "Havayı değiştirir": "天気を変える",
   "Havuç": "ニンジン",
   "Hayatta Kalma": "サバイバル",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "先に有効なIDを入力してください（小文字、数字、_）。",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "先にパックを作成してください（リソースパックが必要なコンテンツがないか、まだ作成されていません）。",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "まずサーバーのコピーで試す：コピーが起動しなければ本番サーバーは変更しません",
+  "Önce sunucuyu başlat": "先にサーバーを起動してください",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "まずサーバーを一度起動してください（バージョン情報が必要です）。",
   "Önce sunucuyu durdur.": "先にサーバーを停止してください。",
   "Önce çalışan sunucuları durdur: {names}": "先に実行中のサーバーを停止してください: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "オンライン中",
   "← Sunucular": "← サーバー",
   "◀ Önceki": "◀ 前へ",
+  "☀ Güneşli": "☀ 晴れ",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "☰ メニューからパネル用のパスワード、秘密の質問、認証アプリ（リカバリーコード付き）を有効にできます。スリープモードは PIN でウィンドウをロックします。",
+  "⛈ Fırtınalı": "⛈ 雷雨",
+  "🌧 Yağmurlu": "🌧 雨",
   "🔒 PIN": "🔒 PIN"
 }

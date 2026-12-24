@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "صُحّح الإعداد الخاطئ {0} من {1} إلى {2}",
   "Hava baloncuğu": "فقاعة هواء",
   "Hava baloncuğu (patlayan)": "فقاعة هواء (تنفجر)",
+  "Hava ▾": "الطقس ▾",
+  "Havayı değiştir": "تغيير الطقس",
   "Havayı değiştirir": "يغيّر الطقس",
   "Havuç": "جزرة",
   "Hayatta Kalma": "البقاء",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "أدخل أولًا معرّفًا صالحًا (أحرف صغيرة، أرقام، _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "أنشئ الحزم أولًا (لا يوجد محتوى يحتاج حزمة موارد أو لم تُنشأ بعد).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "جرّب أولًا على نسخة من الخادم: إذا لم تعمل النسخة فلن يُمس الخادم الحقيقي",
+  "Önce sunucuyu başlat": "شغّل الخادم أولًا",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "شغّل الخادم مرة واحدة أولًا (معلومات الإصدار مطلوبة).",
   "Önce sunucuyu durdur.": "أوقف الخادم أولًا.",
   "Önce çalışan sunucuları durdur: {names}": "أوقف الخوادم العاملة أولًا: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "متصل الآن",
   "← Sunucular": "→ الخوادم",
   "◀ Önceki": "◀ السابق",
+  "☀ Güneşli": "☀ صافٍ",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "من قائمة ☰ يمكنك تفعيل كلمة مرور أو سؤال أمان أو تطبيق مصادقة (مع رموز استرداد) للوحة. يقفل وضع السكون النافذة برمز PIN.",
+  "⛈ Fırtınalı": "⛈ عاصفة رعدية",
+  "🌧 Yağmurlu": "🌧 مطر",
   "🔒 PIN": "🔒 PIN"
 }

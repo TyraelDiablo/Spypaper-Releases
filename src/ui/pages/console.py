@@ -2,10 +2,10 @@ import html
 from PySide6.QtGui import QTextCursor
 import re
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QPoint, Qt, Signal
 from PySide6.QtWidgets import QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit
 
-from core import classify_log_line, commands
+from core import N_, classify_log_line, commands
 from ..theme import TOKENS, log_colors
 from ..i18n import t
 from ..widgets import Page, button, row
@@ -99,9 +99,13 @@ class ConsolePage(Page):
         self.input.popup_chosen = lambda: self._chosen
         self._chosen = False
         self._ctx_cache = None
+        self.btn_weather = button("Hava ▾", "ghost", self.weather_menu, tooltip="Havayı değiştir")
+        from core.config import is_proxy
+        self.btn_weather.setVisible(not is_proxy(app.config.server_path))      # proxy'nin dünyası yok
         self.root.addLayout(row(
             self.input,
             button("Gönder", "primary", self.submit),
+            self.btn_weather,
             button("Temizle", "ghost", self.clear_console),
             stretch_end=False,
         ))
@@ -174,6 +178,22 @@ class ConsolePage(Page):
                 p.ask(t("Konsoldaki bu satırları sade bir dille açıkla: ne oluyor, sorun mu, düzeltmek için ne yapmalıyım?")
                       + "\n\n```\n" + text + "\n```", label="🖥️ " + t("Konsoldan: {line}", line=text.splitlines()[0][:80]))
                 return
+
+    WEATHER = ((N_("☀ Güneşli"), "clear"), (N_("🌧 Yağmurlu"), "rain"), (N_("⛈ Fırtınalı"), "thunder"))
+
+    def weather_menu(self):
+        """Havayı tek tıkla değiştirir; komut güvenli moddan geçer, konsolda görünür."""
+        from PySide6.QtWidgets import QMenu
+        m = QMenu(self)
+        for text, key in self.WEATHER:
+            m.addAction(t(text), lambda k=key: self.send(f"weather {k}"))
+        if not self.app.server.is_running:
+            m.addSeparator()
+            m.addAction(t("Önce sunucuyu başlat")).setEnabled(False)
+            for a in m.actions()[:len(self.WEATHER)]:
+                a.setEnabled(False)
+        m.exec(self.btn_weather.mapToGlobal(self.btn_weather.rect().topLeft()) - QPoint(0, m.sizeHint().height()))
+        m.deleteLater()
 
     def clear_console(self):
         self.out.clear()

@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "Wrong setting {0} was corrected from {1} to {2}",
   "Hava baloncuğu": "Air bubble",
   "Hava baloncuğu (patlayan)": "Air bubble (popping)",
+  "Hava ▾": "Weather ▾",
+  "Havayı değiştir": "Change the weather",
   "Havayı değiştirir": "Changes the weather",
   "Havuç": "Carrot",
   "Hayatta Kalma": "Survival",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "Enter a valid ID first (lowercase, digits, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "Build the packs first (no content needs a resource pack, or it hasn't been built yet).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "Try it on a copy of the server first: if the copy doesn't start, the real server isn't touched",
+  "Önce sunucuyu başlat": "Start the server first",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "Start the server once first (version info is needed).",
   "Önce sunucuyu durdur.": "Stop the server first.",
   "Önce çalışan sunucuları durdur: {names}": "Stop the running servers first: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "online now",
   "← Sunucular": "← Servers",
   "◀ Önceki": "◀ Previous",
+  "☀ Güneşli": "☀ Clear",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "From the ☰ menu you can turn on a password, security question or authenticator app (with recovery codes) for the panel. Sleep mode locks the window with a PIN.",
+  "⛈ Fırtınalı": "⛈ Thunderstorm",
+  "🌧 Yağmurlu": "🌧 Rain",
   "🔒 PIN": "🔒 PIN"
 }

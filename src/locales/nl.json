@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "Foute instelling {0} gecorrigeerd van {1} naar {2}",
   "Hava baloncuğu": "Luchtbel",
   "Hava baloncuğu (patlayan)": "Luchtbel (knappend)",
+  "Hava ▾": "Weer ▾",
+  "Havayı değiştir": "Weer wijzigen",
   "Havayı değiştirir": "Verandert het weer",
   "Havuç": "Wortel",
   "Hayatta Kalma": "Overleven",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "Voer eerst een geldige ID in (kleine letters, cijfers, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "Maak eerst de packs (geen inhoud heeft een resourcepack nodig of het is nog niet gemaakt).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "Eerst op een kopie van de server proberen: start de kopie niet, dan blijft de echte server ongemoeid",
+  "Önce sunucuyu başlat": "Start eerst de server",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "Start de server eerst één keer (versie-informatie nodig).",
   "Önce sunucuyu durdur.": "Stop eerst de server.",
   "Önce çalışan sunucuları durdur: {names}": "Stop eerst de draaiende servers: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "nu online",
   "← Sunucular": "← Servers",
   "◀ Önceki": "◀ Vorige",
+  "☀ Güneşli": "☀ Helder",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "Via het ☰-menu zet je een wachtwoord, beveiligingsvraag of authenticator-app (met herstelcodes) aan. De slaapstand vergrendelt het venster met een pincode.",
+  "⛈ Fırtınalı": "⛈ Onweer",
+  "🌧 Yağmurlu": "🌧 Regen",
   "🔒 PIN": "🔒 Pincode"
 }

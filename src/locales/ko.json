@@ -1304,6 +1304,8 @@
   "Hatalı ayar {0}, {1} değerinden {2} değerine düzeltildi": "잘못된 설정 {0}을(를) {1}에서 {2}(으)로 고쳤습니다",
   "Hava baloncuğu": "공기 방울",
   "Hava baloncuğu (patlayan)": "공기 방울(터지는)",
+  "Hava ▾": "날씨 ▾",
+  "Havayı değiştir": "날씨 변경",
   "Havayı değiştirir": "날씨를 바꿉니다",
   "Havuç": "당근",
   "Hayatta Kalma": "서바이벌",
@@ -3665,6 +3667,7 @@
   "Önce geçerli bir kimlik yaz (küçük harf, rakam, _).": "먼저 올바른 ID를 입력하세요 (소문자, 숫자, _).",
   "Önce paketleri oluştur (kaynak paketi gerektiren bir içerik yok ya da paket henüz oluşturulmadı).": "먼저 팩을 만드세요 (리소스 팩이 필요한 콘텐츠가 없거나 아직 만들지 않았습니다).",
   "Önce sunucunun bir kopyasında dene: kopya açılmazsa asıl sunucuya dokunulmaz": "먼저 서버 사본에서 시험: 사본이 열리지 않으면 실제 서버는 건드리지 않음",
+  "Önce sunucuyu başlat": "먼저 서버를 시작하세요",
   "Önce sunucuyu bir kez başlat (sürüm bilgisi gerekiyor).": "먼저 서버를 한 번 시작하세요 (버전 정보가 필요합니다).",
   "Önce sunucuyu durdur.": "먼저 서버를 중지하세요.",
   "Önce çalışan sunucuları durdur: {names}": "먼저 실행 중인 서버를 중지하세요: {names}",
@@ -3850,7 +3853,10 @@
   "şu an çevrimiçi": "현재 접속 중",
   "← Sunucular": "← 서버",
   "◀ Önceki": "◀ 이전",
+  "☀ Güneşli": "☀ 맑음",
   "★ playit Premium": "★ playit Premium",
   "☰ menüsünden panel için şifre, güvenlik sorusu ya da kimlik doğrulama uygulaması (kurtarma kodlarıyla) açabilirsin. Uyku modu pencereyi PIN ile kilitler.": "☰ 메뉴에서 패널용 비밀번호, 보안 질문, 인증 앱(복구 코드 포함)을 켤 수 있습니다. 절전 모드는 PIN으로 창을 잠급니다.",
+  "⛈ Fırtınalı": "⛈ 뇌우",
+  "🌧 Yağmurlu": "🌧 비",
   "🔒 PIN": "🔒 PIN"
 }
