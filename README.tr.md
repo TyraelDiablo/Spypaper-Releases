@@ -389,32 +389,6 @@ Spypaper-Releases/
 
 ---
 
-## Yol haritası
-
-Sıradaki planlar (sıra değişebilir; önerilerini [Issues](https://github.com/TyraelDiablo/Spypaper-Releases/issues) sayfasına yazabilirsin):
-
-- [x] **Zamanlanmış görevler:** belirli saatte yeniden başlatma, geri sayım duyurusu, komut ve yedek
-- [x] **Dosyalar:** sunucu klasörü gezgini, dosyaları VS Code / Notepad++ / Not Defteri'nde açma
-- [x] **Çökme bekçisi:** beklenmedik kapanmada otomatik yeniden başlatma, art arda çökmede durma
-- [x] **Yedekten geri yükleme** ve yedek sayısı sınırı (eski yedekleri otomatik silme)
-- [x] **Takımlar** ve **Tehlikeli Bölge**
-- [x] **Eklenti ve mod mağazası:** Modrinth'ten arama ve kurma (bağımlılıklarıyla), sunucu kaynak paketi
-- [ ] Eklenti/mod güncelleme uyarısı, Hangar
-- [x] **İçerik Editörü:** mod olmadan tablo, müzik diski, alet/silah, yiyecek ve tarif
-- [x] Konsolda komut önerileri, oyuncu kafaları ve evler
-- [x] **Discord bildirimleri:** açıldı, kapandı, çöktü, oyuncu girdi (webhook)
-- [ ] Discord: kendi botunu bağlama, slash komutları ve sohbet köprüsü
-- [x] **Java yöneticisi:** Minecraft sürümüne uygun Java'yı algılama ve indirme
-- [x] **TPS / MSPT grafiği** Dashboard'da
-- [x] **Yapılandırma dosyası editörü** (`paper-global.yml`, `config/*.toml`…) ve biçim denetimi
-- [x] **Panelin kendini güncellemesi** (GitHub Releases)
-- [x] **Otomatik bakım** ve whitelist koruması
-- [x] **Spypaper Remote:** sunucuları telefondan izleme ve kontrol
-- [x] Spypaper Remote: cihaz başına izinler, bakım, sunucu ayarları ve dil seçimi
-- [ ] Spypaper Remote: sohbet, oyuncu işlemleri ve bildirimler
-
----
-
 ## Kaldırma
 
 Spypaper kurulum programı olmayan tek bir exe'dir. **☰ → Spypaper'ı kaldır** ile kaldırın: Spypaper kapanır ve yalnızca exe'nin yanındaki kendi dosyalarını siler (önbellek, oyun dosyaları, exe'nin kendisi). **Ayarlarımı sakla** (varsayılan olarak açık) seçiliyse `config.json`, sohbet geçmişi ve dil dosyaları kalır (gizli dosyalar yeniden görünür yapılır); Spypaper'ı aynı klasöre yeniden koyarsanız sunucularınız ve ayarlarınız geri gelir. Sunucu klasörlerine, dünyalara ve yedeklere asla dokunulmaz. Pencerede GitHub'da sorun bildirmek için bir bağlantı da var; kendiliğinden hiçbir şey gönderilmez.

@@ -44,3 +44,9 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; 3.x'te yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.
 - [ ] Aşama 5 — 3.x ayarlarını içe aktarma, karşılaştırmalı test, 4.0 Build N sürümleri, sonra 4.0.
+
+## Fikirler (README'nin eski yol haritasından; söz verilmiş değil)
+
+- [ ] Eklenti mağazasına Hangar desteği
+- [ ] Discord: kullanıcının kendi botunu bağlama, slash komutları, sohbet köprüsü
+- [ ] Spypaper Remote: sohbet, oyuncu işlemleri ve bildirimler

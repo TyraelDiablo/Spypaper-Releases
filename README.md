@@ -393,32 +393,6 @@ Spypaper-Releases/
 
 ---
 
-## Roadmap
-
-Planned next (order may change; share your ideas on [Issues](https://github.com/TyraelDiablo/Spypaper-Releases/issues)):
-
-- [x] **Scheduled tasks:** restart at a set time, countdown announcements, commands and backups
-- [x] **Files:** server folder browser, open files in VS Code / Notepad++ / Notepad
-- [x] **Crash watchdog:** automatic restart after an unexpected shutdown, stop after repeated crashes
-- [x] **Restore from backup** and a backup limit (delete old backups automatically)
-- [x] **Teams** and the **Danger Zone**
-- [x] **Plugin and mod store:** search and install from Modrinth (with dependencies) and server resource packs
-- [ ] Plugin/mod update notices, Hangar
-- [x] **Content Editor:** paintings, music discs, tools/weapons, food and recipes without mods
-- [x] Console command suggestions, player heads and homes
-- [x] **Discord notifications:** server started, stopped, crashed, player joined (webhook)
-- [ ] Discord: connect your own bot, slash commands and chat bridge
-- [x] **Java manager:** detect and download the right Java for your Minecraft version
-- [x] **TPS / MSPT chart** on the Dashboard
-- [x] **Config file editor** (`paper-global.yml`, `config/*.toml`…) with syntax checks
-- [x] **Self-update** via GitHub Releases
-- [x] **Scheduled maintenance** with whitelist protection
-- [x] **Spypaper Remote:** watch and control servers from your phone
-- [x] Spypaper Remote: per-device permissions, maintenance, server settings and language
-- [ ] Spypaper Remote: chat, player actions and notifications
-
----
-
 ## Uninstalling
 
 Spypaper is a single exe with no installer. Use **☰ → Uninstall Spypaper**: Spypaper closes and deletes only its own files next to the exe (cache, game files, the exe itself). **Keep my settings** (on by default) leaves `config.json`, chat history and language files (hidden files are made visible again), so your servers and settings come back if you put Spypaper in the same folder again. Server folders, worlds and backups are never touched. The window also has a link to report a problem on GitHub; nothing is sent automatically.
