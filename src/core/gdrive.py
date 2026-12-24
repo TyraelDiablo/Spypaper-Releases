@@ -106,6 +106,12 @@ def _save(d):
     hide_file(p, system=True)
 
 
+def secure_file():
+    """Açılışta: anahtar dosyası varsa şifreli ve gizli olduğundan emin olur (Drive sayfası hiç açılmasa da)."""
+    if os.path.isfile(token_file()):
+        _load()
+
+
 def linked():
     d = _load()
     if d.get("scope") is not None and "auth/drive.file" not in d["scope"]:

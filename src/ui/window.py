@@ -622,6 +622,11 @@ class MainWindow(QMainWindow):
         from .remote_dialog import RemoteController
         self.remote = RemoteController(self)        # Spypaper Remote (telefon), ayarda açıksa başlar
         self.remote.autostart()
+        try:
+            from core import gdrive
+            gdrive.secure_file()
+        except Exception as e:
+            print(f"[gdrive] anahtar dosyası korunamadı: {e}")
         self._handled_run, self._crashes = {}, {}
         self._restarting = {}                 # id -> son bekleme zamanı (Yeniden Başlat düğmesi)
         restore_sharing(self.settings.servers())          # içerik editörünün kaynak paketi paylaşımı
