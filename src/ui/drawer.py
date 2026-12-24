@@ -211,6 +211,8 @@ class Drawer(QWidget):
         for name, url in LINKS:
             v.addWidget(item(name, lambda _=False, u=url: webbrowser.open(u), "external-link"))
         v.addWidget(item("Oyun Dosyaları (dil ve ikon)", self._gamefiles, "package"))
+        v.addWidget(item("Ayarları dışa aktar (config.json)", self._cfg_export, "save"))
+        v.addWidget(item("Ayarları içe aktar (config.json)", self._cfg_import, "folder-open"))
         v.addWidget(item("Güncellemeleri şimdi denetle", self._check_update, "circle-arrow-up"))
         v.addWidget(item("Lisans ve Gizlilik", self._legal, "scale"))
         v.addWidget(item("Hakkında", self._about, "info"))
@@ -320,6 +322,53 @@ class Drawer(QWidget):
     def _gamefiles(self):
         from .gamefiles_dialog import GameFilesDialog
         GameFilesDialog(self).exec()
+
+    CFG_WARN = N_("config.json'u internette, Discord'da, forumlarda veya destek kanallarında ASLA paylaşma. "
+                  "İçinde sunucu yolların, panel şifren/PIN'in, iki adımlı doğrulama anahtarın, tünel ve yapay zeka "
+                  "API anahtarların, webhook adreslerin bulunabilir. Ele geçiren biri panelini ve sunucunu yönetebilir.")
+
+    def _cfg_export(self):
+        from PySide6.QtWidgets import QFileDialog
+        from .msgbox import ask, error, info
+        keep = not ask(self, t(self.CFG_WARN) + "\n\n" + t("Gizli bilgiler (şifre, PIN, doğrulama, API ve tünel "
+                       "anahtarları, webhook) dışa aktarılan dosyadan çıkarılsın mı? Önerilen: Evet."),
+                       t("Ayarları dışa aktar"), yes=t("Evet, çıkar"), no=t("Hayır, hepsini koru"), kind="warning")
+        if keep and not ask(self, t("Dosya gizli bilgilerle birlikte kaydedilecek. Yalnızca kendi bilgisayarında "
+                                    "yedek olarak sakla, kimseyle paylaşma. Devam edilsin mi?"),
+                            t("Ayarları dışa aktar"), kind="warning", danger=True):
+            return
+        path, _ = QFileDialog.getSaveFileName(self, t("Ayarları dışa aktar"), "spypaper_config.json", "JSON (*.json)")
+        if not path:
+            return
+        try:
+            self.ctl.settings.export(path, keep_secrets=keep)
+        except Exception as e:
+            error(self, t("Ayarları dışa aktar"), str(e))
+            return
+        info(self, t("Ayarları dışa aktar"), t("Ayarlar kaydedildi: {p}", p=path) + "\n\n" + t(self.CFG_WARN))
+
+    def _cfg_import(self):
+        from PySide6.QtWidgets import QFileDialog
+        from .msgbox import ask, error, info
+        if any(a.server.is_running for a in self.ctl.apps.values()):
+            info(self, t("Ayarları içe aktar"), t("İçe aktarmadan önce çalışan sunucuları durdur."))
+            return
+        path, _ = QFileDialog.getOpenFileName(self, t("Ayarları içe aktar"), "", "JSON (*.json)")
+        if not path:
+            return
+        if not ask(self, t("Geçerli tüm panel ayarlarının yerine bu dosya geçecek. Eski ayarlar config.json.bak "
+                           "olarak yedeklenir. Yalnızca kendi dışa aktardığın veya güvendiğin dosyaları içe aktar: "
+                           "başkasının config.json'u panelin şifresini ve sunucu yollarını değiştirebilir.")
+                   + "\n\n" + t("Devam edilsin mi?"), t("Ayarları içe aktar"), kind="warning", danger=True):
+            return
+        try:
+            n = self.ctl.settings.import_from(path)
+        except Exception as e:
+            error(self, t("Ayarları içe aktar"), t(str(e)))
+            return
+        info(self, t("Ayarları içe aktar"), t("{n} sunucu içe aktarıldı. Değişikliklerin uygulanması için Spypaper "
+                                              "şimdi kapanacak; yeniden aç.", n=n))
+        self.ctl.quit_app()
 
     def items(self):
         """Açılış animasyonu için çekmecedeki öğeler (yukarıdan aşağıya)."""

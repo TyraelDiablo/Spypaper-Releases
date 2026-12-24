@@ -237,6 +237,34 @@ class ServerProfile:
         return os.path.isdir(self.server_path)
 
 
+SECRET_RE = re.compile(r"(password|passwd|pin_hash|_pin$|^pin$|secret|totp|recovery|panel_auth|^hash$|token|"
+                       r"api_key|^key$|_key$|webhook|cookie)", re.I)
+
+
+def strip_secrets(o):
+    if isinstance(o, dict):
+        return {k: strip_secrets(v) for k, v in o.items() if not SECRET_RE.search(str(k))}
+    if isinstance(o, list):
+        return [strip_secrets(v) for v in o]
+    return o
+
+
+def hide_file(path, on=True):
+    """Windows'ta dosyaya gizli özniteliği verir/kaldırır (diğer sistemlerde bir şey yapmaz)."""
+    if os.name != "nt" or not os.path.exists(path):
+        return
+    try:
+        import ctypes
+        k = ctypes.windll.kernel32
+        a = k.GetFileAttributesW(str(path))
+        if a == 0xFFFFFFFF:
+            return
+        a = (a | 0x2) if on else (a & ~0x2)
+        k.SetFileAttributesW(str(path), a)
+    except Exception:
+        pass
+
+
 class Settings:
     def __init__(self, path=None):
         self.path = path or os.path.join(get_base_dir(), CONFIG_FILE)
@@ -269,9 +297,47 @@ class Settings:
             tmp = self.path + ".tmp"
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(self.data, f, ensure_ascii=False, indent=4)
+            hide_file(self.path, False)            # gizli dosyanın üzerine yazılamaz (Windows): önce aç, sonra gizle
             os.replace(tmp, self.path)
+            hide_file(self.path, True)
         except Exception as e:
             print(f"[config] kaydedilemedi: {e}")
+
+    # --- dışa / içe aktarma ---
+    def export(self, path, keep_secrets=False):
+        """Ayarları bir dosyaya yazar. keep_secrets=False: şifre, PIN, doğrulama, API anahtarı, tünel anahtarı ve
+        webhook gibi gizli alanlar çıkarılır."""
+        data = json.loads(json.dumps(self.data))
+        if not keep_secrets:
+            data = strip_secrets(data)
+        data["_spypaper_export"] = {"secrets": bool(keep_secrets)}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+
+    def import_from(self, path):
+        """Dışa aktarılmış ayarları yükler. Geçerli ayarlar önce config.json.bak'a yedeklenir. Sunucu sayısı döner."""
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict) or not isinstance(data.get("servers", []), list):
+            raise ValueError(N_("Bu bir Spypaper ayar dosyası değil."))
+        data.pop("_spypaper_export", None)
+        bak = self.path + ".bak"
+        try:
+            hide_file(bak, False)
+            with open(bak, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False, indent=4)
+            hide_file(bak, True)
+        except OSError:
+            pass
+        merged = {**APP_DEFAULTS, **data}
+        merged.setdefault("servers", [])
+        for srv in merged["servers"]:
+            for k, v in SERVER_DEFAULTS.items():
+                srv.setdefault(k, v)
+            srv.setdefault("id", uuid.uuid4().hex[:10])
+        self.data = merged
+        self.save()
+        return len(merged["servers"])
 
     def get(self, key):
         return self.data.get(key, APP_DEFAULTS.get(key))

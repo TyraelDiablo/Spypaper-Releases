@@ -72,6 +72,60 @@ def _death_coords(t):
     return files
 
 
+def _coords_hud(t):
+    ns = "spypaper_coords"
+    files = {}
+    files.update(_load_tag(f"{ns}:load"))
+    files.update(_tick_tag(f"{ns}:tick"))
+    files.update(_fn(ns, "load", [f"scoreboard objectives add {o} {k}" for o, k in
+                                  (("spc_koord", "trigger"), ("spc_on", "dummy"), ("spc_x", "dummy"),
+                                   ("spc_y", "dummy"), ("spc_z", "dummy"))]))
+    files.update(_fn(ns, "tick", [
+        "scoreboard players enable @a spc_koord",
+        f"execute as @a[scores={{spc_koord=1..}}] run function {ns}:toggle",
+        f"execute as @a[scores={{spc_on=1}}] run function {ns}:show",
+    ]))
+    files.update(_fn(ns, "toggle", [
+        "scoreboard players set @s spc_koord 0",
+        "execute if score @s spc_on matches 1 run scoreboard players set @s spc_on 2",
+        "execute unless score @s spc_on matches 1..2 run scoreboard players set @s spc_on 1",
+        "execute if score @s spc_on matches 2 run title @s actionbar \"\"",
+        "execute if score @s spc_on matches 2 run scoreboard players set @s spc_on 0",
+    ]))
+    sc = lambda o: {"score": {"name": "@s", "objective": o}, "color": "white"}      # noqa: E731
+    msg = [{"text": "XYZ ", "color": "gold"}, sc("spc_x"), {"text": " / ", "color": "gray"}, sc("spc_y"),
+           {"text": " / ", "color": "gray"}, sc("spc_z")]
+    files.update(_fn(ns, "show", [
+        "execute store result score @s spc_x run data get entity @s Pos[0]",
+        "execute store result score @s spc_y run data get entity @s Pos[1]",
+        "execute store result score @s spc_z run data get entity @s Pos[2]",
+        "title @s actionbar " + json.dumps(msg, ensure_ascii=False),
+    ]))
+    return files
+
+
+def _health_tag(t):
+    ns = "spypaper_health"
+    files = {}
+    files.update(_load_tag(f"{ns}:load"))
+    files.update(_fn(ns, "load", [
+        "scoreboard objectives add sph_health health " + json.dumps({"text": "❤", "color": "red"}),
+        "scoreboard objectives setdisplay below_name sph_health",
+    ]))
+    return files
+
+
+def _death_tab(t):
+    ns = "spypaper_deathtab"
+    files = {}
+    files.update(_load_tag(f"{ns}:load"))
+    files.update(_fn(ns, "load", [
+        "scoreboard objectives add spt_deaths deathCount " + json.dumps({"text": "☠", "color": "gray"}),
+        "scoreboard objectives setdisplay list spt_deaths",
+    ]))
+    return files
+
+
 def _flat_bars():
     from .spymods_rp import flat_bars
     return flat_bars()
@@ -108,6 +162,38 @@ MODS = [
         "files": _keep_items,
         "on_remove": ["schedule clear spypaper_items:loop",
                       "execute as @e[type=minecraft:item] run data modify entity @s Age set value 0s"],
+    },
+]
+
+
+MODS += [
+    {
+        "id": "coords_hud",
+        "kind": "data",
+        "name": N_("Koordinat göstergesi"),
+        "desc": N_("Oyuncu sohbete /trigger spc_koord yazınca koordinatları eylem çubuğunda sürekli görünür; "
+                   "tekrar yazınca kapanır. Her oyuncu kendisi açıp kapatır."),
+        "files": _coords_hud,
+        "on_remove": [f"scoreboard objectives remove {o}" for o in
+                      ("spc_koord", "spc_on", "spc_x", "spc_y", "spc_z")],
+    },
+    {
+        "id": "health_tag",
+        "kind": "data",
+        "name": N_("İsim altında can"),
+        "desc": N_("Oyuncuların isminin altında kalan canları görünür (PvP ve birlikte oynarken)."),
+        "files": _health_tag,
+        "on_remove": ["scoreboard objectives remove sph_health"],
+    },
+    {
+        "id": "death_tab",
+        "kind": "data",
+        "name": N_("Tab listesinde ölüm sayısı"),
+        "desc": N_("Tab tuşuyla açılan oyuncu listesinde her oyuncunun kaç kez öldüğü görünür."),
+        "warn": N_("Tab listesinde aynı anda yalnızca bir skor görünür; başka bir eklenti listeyi kullanıyorsa "
+                   "sonra yüklenen geçerli olur."),
+        "files": _death_tab,
+        "on_remove": ["scoreboard objectives remove spt_deaths"],
     },
 ]
 
