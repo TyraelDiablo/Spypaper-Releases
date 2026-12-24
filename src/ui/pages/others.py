@@ -122,6 +122,8 @@ class PluginsPage(Page):
         self._sel()
         if self.spymods is not None:
             self.spymods.prepare()
+        if self.browser is not None and self.stack.currentWidget() is self.browser:
+            self.browser.prepare()          # yazılım değiştiyse filtre (mod/eklenti) yenilenir
 
     def check_updates(self):
         if self._upd_busy:

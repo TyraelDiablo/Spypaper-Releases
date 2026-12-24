@@ -159,16 +159,17 @@ class ModrinthBrowser(QWidget):
         body.addWidget(right, 2)
         v.addLayout(body, 1)
         self.vbox.currentIndexChanged.connect(self._ver_note)
-        self._ctx_ready = False
+        self._ctx_ready = None
         self._clear_detail()
 
     # ------------------------------------------------------------ bağlam
     def prepare(self):
-        """Sekme ilk açıldığında sunucunun sürümünü/yazılımını alır ve ilk aramayı yapar."""
-        if self._ctx_ready:
-            return
-        self._ctx_ready = True
+        """Sekme açıldığında sunucunun sürümünü/yazılımını alır; ilk açılışta ya da bunlar değiştiyse
+        (yazılım değiştirme, güncelleme) filtreleri yeniden kurup arar."""
         mc, soft = detect_version(self.app.config.server_path)
+        if self._ctx_ready == (mc, soft):
+            return
+        self._ctx_ready = (mc, soft)
         if self.mode == "resourcepack":
             self.ptype, loaders = "resourcepack", []
         else:

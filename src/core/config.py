@@ -138,12 +138,55 @@ def detect_jars(path):
     return detect_args_files(path) + sorted(jars, key=score)
 
 
+_SOFT_JARS = (
+    ("Paper", r"^paper-(MC)-\d+\.jar$"), ("Purpur", r"^purpur-(MC)-\d+\.jar$"), ("Folia", r"^folia-(MC)-\d+\.jar$"),
+    ("Spigot", r"^spigot-(MC)\.jar$"), ("Vanilla", r"^minecraft_server\.(MC)\.jar$"),
+    ("Fabric", r"^fabric-server-mc\.(MC)-loader\."), ("Forge", r"^forge-(MC)-"),
+    ("Forge", r"^libraries/net/minecraftforge/forge/(MC)-"), ("NeoForge", r"^libraries/net/neoforged/neoforge/([^/]+)/"),
+    ("Velocity", r"^velocity-([\w.\-]+?)-\d+\.jar$"),
+)
+
+
+def _jar_software(path, log):
+    """Kurulu jar'ın adından (sürüm, yazılım); belirsizse None.
+    Yazılım değiştirildikten sonra sunucu ilk kez başlayana dek latest.log eski yazılımı gösterir, o yüzden
+    logdan yeni olan (ya da klasördeki tek) sunucu jar'ı logdan önce gelir."""
+    known, unknown = [], False
+    for f in detect_jars(path):
+        for soft, pat in _SOFT_JARS:
+            m = re.match(pat.replace("MC", r"\d+\.\d+(?:\.\d+)?(?:-(?:pre|rc|snapshot)-?\d+)?"), f, re.I)
+            if m:
+                ver = m.group(1)
+                if soft == "NeoForge":
+                    from .software import neoforge_mc
+                    ver = neoforge_mc(ver)
+                try:
+                    known.append((os.path.getmtime(os.path.join(path, f)), ver, soft))
+                except OSError:
+                    pass
+                break
+        else:
+            unknown = True
+    if not known:
+        return None
+    newest = max(known)
+    if not unknown and len({k[1:] for k in known}) == 1:
+        return newest[1:]
+    try:
+        return newest[1:] if newest[0] > os.path.getmtime(log) else None
+    except OSError:
+        return newest[1:]
+
+
 def detect_version(path):
     """latest.log'dan Minecraft sürümü ve yazılım (Paper/Purpur/Fabric/Forge/NeoForge/Vanilla...)."""
     from . import bedrock
     if bedrock.is_bedrock(path):
         return bedrock.installed_version(path), ("Bedrock Preview" if bedrock.is_preview(path) else "Bedrock")
     log = os.path.join(path, "logs", "latest.log")
+    found = _jar_software(path, log)
+    if found:
+        return found
     ver, soft = "", ""
     if os.path.exists(log):
         try:
