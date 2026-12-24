@@ -343,7 +343,7 @@ class Settings:
                 json.dump(self.data, f, ensure_ascii=False, indent=4)
             hide_file(self.path, False)            # gizli dosyanın üzerine yazılamaz (Windows): önce aç, sonra gizle
             os.replace(tmp, self.path)
-            hide_file(self.path, True)
+            hide_file(self.path, system=True)
         except Exception as e:
             print(f"[config] kaydedilemedi: {e}")
 
@@ -370,7 +370,7 @@ class Settings:
             hide_file(bak, False)
             with open(bak, "w", encoding="utf-8") as f:
                 json.dump(self.data, f, ensure_ascii=False, indent=4)
-            hide_file(bak, True)
+            hide_file(bak, system=True)
         except OSError:
             pass
         merged = {**APP_DEFAULTS, **data}

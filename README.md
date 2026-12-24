@@ -94,7 +94,7 @@ Written in Python + PySide6 and built as a single `.exe` for Windows. The interf
 2. Open it → **Create New Server** to set up a fresh server, or **Add Existing** to choose a server folder you already have (the jar, version and software are detected automatically).
 3. For item names and icons, use **Players → Get Game Files** (see below).
 
-`config.json` is created next to the exe on first start. It holds your server profiles, settings and the encrypted API key, so **never share it online** (Discord, forums, support channels). On Windows it is hidden. `gdrive_token.json` (your Google Drive link; never share that one either) is encrypted with your Windows account and marked as a protected system file, so it stays invisible even with "Hidden items" on. Use ☰ → **Export settings** to make a backup (secrets such as passwords, PIN, 2FA, API/tunnel keys and webhooks can be stripped) and ☰ → **Import settings** to load one (the current file is kept as `config.json.bak`).
+`config.json` is created next to the exe on first start. It holds your server profiles, settings and the encrypted API key, so **never share it online** (Discord, forums, support channels). On Windows this file and `gdrive_token.json` (your Google Drive link, also encrypted with your Windows account; never share that one either) are marked as protected system files, so they stay invisible even with "Hidden items" on. Use ☰ → **Export settings** to make a backup (secrets such as passwords, PIN, 2FA, API/tunnel keys and webhooks can be stripped) and ☰ → **Import settings** to load one (the current file is kept as `config.json.bak`).
 
 On startup Spypaper briefly shows *Checking for updates…*. If a new version is on GitHub Releases you can update right away (the exe is replaced and Spypaper restarts), later, or skip that version. Turn it off with **☰ → Check for updates on startup**; **☰ → Check for updates now** checks by hand.
 
@@ -421,7 +421,7 @@ Planned next (order may change; share your ideas on [Issues](https://github.com/
 
 ## Uninstalling
 
-Spypaper is a single exe with no installer. Use **☰ → Uninstall Spypaper**: Spypaper closes and deletes only its own files next to the exe (cache, game files, the exe itself). **Keep my settings** (on by default) leaves `config.json`, chat history and language files, so your servers and settings come back if you put Spypaper in the same folder again. Server folders, worlds and backups are never touched. The window also has a link to report a problem on GitHub; nothing is sent automatically.
+Spypaper is a single exe with no installer. Use **☰ → Uninstall Spypaper**: Spypaper closes and deletes only its own files next to the exe (cache, game files, the exe itself). **Keep my settings** (on by default) leaves `config.json`, chat history and language files (hidden files are made visible again), so your servers and settings come back if you put Spypaper in the same folder again. Server folders, worlds and backups are never touched. The window also has a link to report a problem on GitHub; nothing is sent automatically.
 
 ## Troubleshooting
 

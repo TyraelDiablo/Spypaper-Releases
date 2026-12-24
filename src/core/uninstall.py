@@ -24,6 +24,10 @@ ALWAYS = ["cache", "Translation", "Icons", CONFIG_FILE + ".tmp"]
 SETTINGS = [CONFIG_FILE, CONFIG_FILE + ".bak", "gdrive_token.json", "esplora_chats", "Languages"]
 
 
+# Spypaper'ın gizli + sistem yaptığı dosyalar: kaldırırken saklanıyorsa yeniden görünür yapılır
+HIDDEN = [CONFIG_FILE, CONFIG_FILE + ".bak", "gdrive_token.json"]
+
+
 # klasörler yalnızca içerikleri Spypaper'ınkine benziyorsa silinir (exe'nin yanında kullanıcının aynı adlı
 # bir klasörü olabilir: ör. Masaüstü'nde "Icons"). cache: yalnızca bilinen alt klasörler; diğerleri: dosya uzantıları.
 CACHE_SUBDIRS = {"modrinth", "skins", "maps"}
@@ -83,11 +87,19 @@ def _q(path):
     return '"' + path.replace("%", "%%") + '"'
 
 
-def script(pids, paths, base, exe=""):
+def kept_hidden(base, paths):
+    """Silinmeyip geride kalacak gizli dosyalar."""
+    base = os.path.realpath(base)
+    out = [os.path.join(base, n) for n in HIDDEN]
+    return [p for p in out if p not in paths and os.path.isfile(p) and looks_ours(p)]
+
+
+def script(pids, paths, base, exe="", reveal=()):
     """Spypaper kapanınca dosyaları silen .cmd betiği (PowerShell kullanılmaz: gizli/kodlanmış PowerShell
     komutlarını virüs koruması sessizce engelleyebiliyor). Önce Spypaper süreçlerinin (tek dosyalı exe'de
     açıcı süreç + Python süreci) kapanmasını, sonra exe'nin kilidinin kalkmasını bekler; her adımı
     %TEMP%\\spypaper_uninstall.log'a yazar. Klasör boş kaldıysa ve adı Spypaper ile başlıyorsa o da silinir.
+    reveal: Spypaper kapandıktan sonra (kapanıştaki son kayıt yeniden gizlemesin diye burada) görünür yapılır.
     En sonda betik kendini siler."""
     log = '>>"%TEMP%\\spypaper_uninstall.log"'
     L = ["@echo off", "chcp 65001 >nul", "setlocal",
@@ -102,6 +114,8 @@ def script(pids, paths, base, exe=""):
         L += ["set /a n=0", ":wexe", f"del /f /q {_q(exe)} >nul 2>&1",
               f"if not exist {_q(exe)} goto dexe", "set /a n+=1", "if %n% geq 60 goto dexe",
               "ping -n 2 127.0.0.1 >nul", "goto wexe", ":dexe"]
+    for p in reveal:
+        L.append(f"attrib -s -h {_q(p)} >nul 2>&1")
     for p in paths:
         if p == exe:
             continue
@@ -128,7 +142,7 @@ def launch(keep_settings):
     exe_path = os.path.realpath(exe) if os.path.realpath(exe) in paths else ""
     fd, bat = tempfile.mkstemp(prefix="spypaper_uninstall_", suffix=".cmd")
     with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
-        f.write(script(pids, paths, base, exe_path))
+        f.write(script(pids, paths, base, exe_path, kept_hidden(base, paths)))
     no_window, new_group, breakaway = 0x08000000, 0x00000200, 0x01000000
     args = dict(close_fds=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 cwd=tempfile.gettempdir())
