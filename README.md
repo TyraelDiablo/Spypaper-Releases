@@ -94,7 +94,7 @@ Written in Python + PySide6 and built as a single `.exe` for Windows. The interf
 2. Open it → **Create New Server** to set up a fresh server, or **Add Existing** to choose a server folder you already have (the jar, version and software are detected automatically).
 3. For item names and icons, use **Players → Get Game Files** (see below).
 
-`config.json` is created next to the exe on first start. It holds your server profiles, settings and the encrypted API key, so **never share it online** (Discord, forums, support channels). On Windows the file is hidden. Use ☰ → **Export settings** to make a backup (secrets such as passwords, PIN, 2FA, API/tunnel keys and webhooks can be stripped) and ☰ → **Import settings** to load one (the current file is kept as `config.json.bak`).
+`config.json` is created next to the exe on first start. It holds your server profiles, settings and the encrypted API key, so **never share it online** (Discord, forums, support channels). On Windows it is hidden, and so is `gdrive_token.json` (your Google Drive link; never share that one either). Use ☰ → **Export settings** to make a backup (secrets such as passwords, PIN, 2FA, API/tunnel keys and webhooks can be stripped) and ☰ → **Import settings** to load one (the current file is kept as `config.json.bak`).
 
 On startup Spypaper briefly shows *Checking for updates…*. If a new version is on GitHub Releases you can update right away (the exe is replaced and Spypaper restarts), later, or skip that version. Turn it off with **☰ → Check for updates on startup**; **☰ → Check for updates now** checks by hand.
 

@@ -67,19 +67,25 @@ def token_file():
 
 
 def _load():
+    from .config import hide_file
     try:
         with open(token_file(), encoding="utf-8") as f:
-            return json.load(f)
+            d = json.load(f)
+        hide_file(token_file())          # eski sürümden kalan dosya da gizlensin
+        return d
     except (OSError, ValueError):
         return {}
 
 
 def _save(d):
+    from .config import hide_file
     p = token_file()
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(d, f, indent=2)
+    hide_file(p, False)
     os.replace(tmp, p)
+    hide_file(p)
 
 
 def linked():

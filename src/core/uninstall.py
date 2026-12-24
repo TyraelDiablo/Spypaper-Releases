@@ -5,7 +5,7 @@ Spypaper kurulum programı olmayan tek bir exe'dir; verileri exe'nin yanındadı
     tamamı asla silinmez; exe Masaüstü'nde ya da İndirilenler'de olabilir).
   - Sunucu klasörlerine dokunulmaz.
   - Çalışan exe kendini silemediği için silme, Spypaper kapandıktan sonra gizli bir PowerShell işiyle yapılır.
-  - "Ayarlarımı sakla" seçiliyse config.json, sohbet geçmişi ve kullanıcının dil dosyaları kalır; Spypaper
+  - "Ayarlarımı sakla" seçiliyse config.json (ve .bak), Google Drive bağlantısı, sohbet geçmişi ve kullanıcının dil dosyaları kalır; Spypaper
     aynı klasöre yeniden konunca sunucular ve ayarlar geri gelir.
 """
 import json
@@ -21,7 +21,7 @@ ISSUES = "https://github.com/TyraelDiablo/Spypaper-Releases/issues/new"
 # her zaman silinenler (yeniden oluşturulabilir)
 ALWAYS = ["cache", "Translation", "Icons", CONFIG_FILE + ".tmp"]
 # "Ayarlarımı sakla" seçili değilse silinenler (kullanıcının kendi verisi)
-SETTINGS = [CONFIG_FILE, "esplora_chats", "Languages"]
+SETTINGS = [CONFIG_FILE, CONFIG_FILE + ".bak", "gdrive_token.json", "esplora_chats", "Languages"]
 
 
 # klasörler yalnızca içerikleri Spypaper'ınkine benziyorsa silinir (exe'nin yanında kullanıcının aynı adlı
@@ -35,7 +35,7 @@ def looks_ours(path):
     name = os.path.basename(path)
     if os.path.islink(path):
         return False
-    if name == CONFIG_FILE:                       # başka bir programın config.json'u olabilir
+    if name in (CONFIG_FILE, CONFIG_FILE + ".bak"):                       # başka bir programın config.json'u olabilir
         try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
@@ -106,7 +106,7 @@ def script(pids, paths, base, exe=""):
         if p == exe:
             continue
         d = _q(p.rstrip("\\") + "\\")
-        L.append(f"if exist {d} (rmdir /s /q {_q(p)} >nul 2>&1) else (del /f /q {_q(p)} >nul 2>&1)")
+        L.append(f"if exist {d} (rmdir /s /q {_q(p)} >nul 2>&1) else (del /f /q /a {_q(p)} >nul 2>&1)")
         L.append(f"if exist {_q(p)} echo silinemedi: {_q(p)} {log}")
     if exe:
         L.append(f"if exist {_q(exe)} echo silinemedi: {_q(exe)} {log}")

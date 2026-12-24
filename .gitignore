@@ -1,6 +1,8 @@
 # kullanıcıya özel / gizli
 config.json
 config.json.tmp
+config.json.bak
+gdrive_token.json.tmp
 gdrive_client.json
 gdrive_token.json
 
