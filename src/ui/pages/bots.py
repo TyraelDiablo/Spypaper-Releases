@@ -7,7 +7,9 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDoubleS
 
 from core import N_, bots as B
 from core.config import detect_version, is_modded
+from .. import icons
 from ..i18n import t
+from ..theme import TOKENS
 from ..widgets import Card, Page, button, label, row
 
 DIMS = [("minecraft:overworld", N_("Overworld")), ("minecraft:the_nether", N_("Nether")),
@@ -177,7 +179,9 @@ class BotsPage(Page):
             act = t(ACTION_NAMES.get(b.get("action", "none"), "")).split(" (")[0]
             self.w_head.setText(t("<b>{n}</b> · sunucuda · {act}", n=name, act=act))
             hp, food = st.get("health"), st.get("food")
-            hearts = "♥" * int(round((hp or 0) / 2)) + "♡" * (10 - int(round((hp or 0) / 2)))
+            full = max(0, min(10, int(round((hp or 0) / 2))))
+            hearts = (icons.img_tag("heart", "#e5484d", 12) * full
+                      + icons.img_tag("heart", TOKENS["text_muted"], 12) * (10 - full))
             hand = st.get("hand")
             hand_s = f"{tr.item_name(hand[0])} ×{hand[1]}" if hand else t("boş")
             self.w_stats.setText(t("{dim} · {x:.0f} {y:.0f} {z:.0f}<br>Can: <span style='color:#e5484d'>{hearts}</span> "
@@ -344,10 +348,12 @@ class BotsPage(Page):
             act = t(ACTION_NAMES.get(b.get("action", "none"), "")).split(" (")[0]
             if b.get("action") in ("attack", "use"):
                 act += " · " + (t("her {n} tick", n=b["interval"]) if b.get("interval") else t("sürekli"))
-            vals = [b["name"], pos, act, "✓" if b.get("auto") else "",
+            vals = [b["name"], pos, act, "",
                     t("Sunucuda") if b["name"].lower() in online else t("Yok")]
             for c, v in enumerate(vals):
                 it = QTableWidgetItem(v)
+                if c == 3 and b.get("auto"):
+                    it.setIcon(icons.icon("check", TOKENS["accent"], 16))
                 if c == 4:
                     it.setForeground(Qt.green if v == t("Sunucuda") else Qt.gray)
                 self.table.setItem(r, c, it)

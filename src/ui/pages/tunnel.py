@@ -6,6 +6,7 @@ from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QApplication, QCheckBox, QPlainTextEdit
 
 from core import N_, tunnel as T
+from .. import icons
 from ..i18n import t
 from ..widgets import Card, Page, ask, button, label, row
 
@@ -50,7 +51,8 @@ class TunnelPage(Page):
                                "bir adres istersen playit Premium ya da özel alan adı alıp playit.gg'de tünele bağlayabilirsin; "
                                "Spypaper yeni adresi kendisi gösterir."), "Muted", wrap=True)
         self.addr_card.add(self.premium)
-        prem = button("★ playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/"))
+        prem = button("playit Premium", "ghost", lambda: webbrowser.open("https://playit.gg/"))
+        prem.setIcon(icons.icon("star", "#FFFFFF", 16))
         # playit'in kendi Premium düğme rengi (#13575c, playit.gg'den), her temada aynı: Spypaper'ın kendine ait bir Premium'u yok,
         # her özelliği ücretsiz; düğme yalnızca playit.gg'ye gider, Spypaper'ın renklerini taşımaz.
         prem.setStyleSheet("QPushButton { background:#13575C; color:#FFFFFF; border:none; border-radius:8px;"

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QLabel, QLineEdit, QListWidget, QListWidgetItem, Q
 
 from core import N_, classify_log_line, commands
 from ..theme import TOKENS, log_colors
+from .. import icons
 from ..i18n import t
 from ..widgets import Page, button, row
 
@@ -179,14 +180,15 @@ class ConsolePage(Page):
                       + "\n\n```\n" + text + "\n```", label="🖥️ " + t("Konsoldan: {line}", line=text.splitlines()[0][:80]))
                 return
 
-    WEATHER = ((N_("☀ Güneşli"), "clear"), (N_("🌧 Yağmurlu"), "rain"), (N_("⛈ Fırtınalı"), "thunder"))
+    WEATHER = ((N_("Güneşli"), "clear", "sun"), (N_("Yağmurlu"), "rain", "cloud-rain"),
+               (N_("Fırtınalı"), "thunder", "cloud-lightning"))
 
     def weather_menu(self):
         """Havayı tek tıkla değiştirir; komut güvenli moddan geçer, konsolda görünür."""
         from PySide6.QtWidgets import QMenu
         m = QMenu(self)
-        for text, key in self.WEATHER:
-            m.addAction(t(text), lambda k=key: self.send(f"weather {k}"))
+        for text, key, ic in self.WEATHER:
+            m.addAction(icons.icon(ic, None, 16), t(text), lambda k=key: self.send(f"weather {k}"))
         if not self.app.server.is_running:
             m.addSeparator()
             m.addAction(t("Önce sunucuyu başlat")).setEnabled(False)

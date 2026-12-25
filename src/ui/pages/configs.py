@@ -353,9 +353,9 @@ class ConfigsPage(Page):
             hint = t(p["hint"], **p.get("hint_kw", {})) if p.get("hint") else ""
             text = " — ".join(x for x in (hint, p["message"]) if x)
             link = f'<a href="go" style="color:{TOKENS["danger"]}">{where}</a>: ' if where else ""
-            parts.append(f'<span style="color:{TOKENS["danger"]}">✖ {link}{_esc(text)}</span>')
+            parts.append(f'<span style="color:{TOKENS["danger"]}">{icons.img_tag("circle-x", TOKENS["danger"], 14)} {link}{_esc(text)}</span>')
         elif self.kind in ("yaml", "toml", "json"):
-            parts.append(f'<span style="color:{TOKENS["accent"]}">✔ {t("Biçim geçerli ({kind})", kind=self.kind.upper())}</span>')
+            parts.append(f'<span style="color:{TOKENS["accent"]}">{icons.img_tag("circle-check", TOKENS["accent"], 14)} {t("Biçim geçerli ({kind})", kind=self.kind.upper())}</span>')
         else:
             parts.append(t("Bu dosya türünün biçimi denetlenmez."))
         self.state_lbl.setText("   ".join(parts))

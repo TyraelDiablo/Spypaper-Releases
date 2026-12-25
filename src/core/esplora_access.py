@@ -38,7 +38,7 @@ TREE = [
         ("log.read", N_("Son log satırları, hatalar ve uyarılar"), "context", "allow", None),
         ("log.chat", N_("Sohbet mesajları (loglarda)"), "context", "allow", None),
         ("crash.read", N_("Çökme raporları"), "context", "allow", None),
-        ("commands.suggest", N_("Komut önerme (▶ Çalıştır düğmesiyle sen gönderirsin)"), "write", "ask", None),
+        ("commands.suggest", N_("Komut önerme (Çalıştır düğmesiyle sen gönderirsin)"), "write", "ask", None),
     ]),
     ("settings", N_("Sunucu Ayarları"), [
         ("settings.read", N_("Sunucu ayarlarını görme (server.properties)"), "context", "allow", None),

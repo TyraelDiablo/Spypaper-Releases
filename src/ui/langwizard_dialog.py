@@ -8,7 +8,8 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QHBoxLayout, QLineEdit, QList
                                QPlainTextEdit, QProgressBar, QVBoxLayout)
 
 from core import langwizard as LW
-from .i18n import t
+from . import icons
+from .i18n import is_rtl, t
 from .msgbox import ask, warning
 from .theme import TOKENS
 from .widgets import button, label, row, segmented
@@ -86,10 +87,15 @@ class LanguageWizard(QDialog):
         self.warn_lbl = label("", "Muted", wrap=True)
         self.warn_lbl.setStyleSheet(f"color:{TOKENS['danger']};")
         right.addWidget(self.warn_lbl)
-        right.addLayout(row(button("◀ Önceki", "ghost", lambda: self.step(-1)),
+        prev, nxt = button("Önceki", "ghost", lambda: self.step(-1)), button("Sonraki", "primary", lambda: self.step(1))
+        back, fwd = ("chevron-right", "chevron-left") if is_rtl() else ("chevron-left", "chevron-right")
+        prev.setIcon(icons.icon(back, None, 16))
+        nxt.setIcon(icons.icon(fwd, None, 16))
+        nxt.setLayoutDirection(Qt.LeftToRight if is_rtl() else Qt.RightToLeft)            # ok yazının sağında dursun
+        right.addLayout(row(prev,
                             button("Kaynağı Kopyala", "ghost", self.copy_source),
                             button("Bunu Yapay Zekâyla Çevir", "ghost", self.ai_one), None,
-                            button("Sonraki ▶", "primary", lambda: self.step(1)), stretch_end=False))
+                            nxt, stretch_end=False))
         right.addWidget(label("Ctrl+Enter: kaydet ve sonraki · Ctrl+S: dosyayı kaydet", "Muted"))
         body.addLayout(right, 3)
         v.addLayout(body, 1)
@@ -157,7 +163,8 @@ class LanguageWizard(QDialog):
                 continue
             if q and q not in en.lower() and q not in k.lower() and q not in (self.data.get(k) or "").lower():
                 continue
-            it = QListWidgetItem(("✓ " if self.data.get(k) else "• ") + en.replace("\n", " ")[:90])
+            it = QListWidgetItem(en.replace("\n", " ")[:90])
+            it.setIcon(self._mark(bool(self.data.get(k))))
             it.setData(Qt.UserRole, k)
             self.list.addItem(it)
         self.list.blockSignals(False)
@@ -190,6 +197,10 @@ class LanguageWizard(QDialog):
         self.dirty = True
         self._check()
 
+    @staticmethod
+    def _mark(done):
+        return icons.icon("check", TOKENS["accent"], 14) if done else icons.dot(TOKENS["border"], 14)
+
     def _check(self):
         p = LW.problem(self.en.get(self._cur, ""), self.edit.toPlainText()) if self._cur else ""
         self.warn_lbl.setText(t(p) if p else "")
@@ -198,7 +209,7 @@ class LanguageWizard(QDialog):
         r = self.list.currentRow()
         if self._missing() and d > 0 and self._cur and self.data.get(self._cur):
             it = self.list.currentItem()           # eksikler görünümünde çevrilen satır listeden düşer
-            it.setText("✓ " + it.text()[2:])
+            it.setIcon(self._mark(True))
         n = max(0, min(self.list.count() - 1, r + d))
         self.list.setCurrentRow(n)
         self.edit.setFocus()

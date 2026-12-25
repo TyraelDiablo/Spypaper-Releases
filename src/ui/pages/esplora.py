@@ -162,7 +162,7 @@ class Bubble(QFrame):
             v.addWidget(self.dots)
             return
         if role in ("stopped", "note"):
-            lbl = self._text(html.escape(text))
+            lbl = self._text(icons.emojify(html.escape(text), k["text_muted"]))
             lbl.setStyleSheet(f"color:{k['text_muted']}; font-style: italic; background: transparent;")
             v.addWidget(lbl)
             return
@@ -182,7 +182,7 @@ class Bubble(QFrame):
                 strip.addStretch(1)
                 v.addLayout(strip)
             if text.strip():
-                v.addWidget(self._text(_inline(text)))
+                v.addWidget(self._text(icons.emojify(_inline(text))))
             return
         for kind, val in split_message(text):
             if kind == "text":
@@ -446,7 +446,11 @@ class EsploraPage(Page):
             box.setStyleSheet(f"QFrame#Thumb {{ background:{TOKENS['surface_2']}; border:1px solid {TOKENS['border']}; border-radius:6px; }}")
             h = QHBoxLayout(box)
             h.setContentsMargins(8, 4, 4, 4)
-            lb = QLabel("📎 " + name)
+            clip = QLabel()
+            clip.setPixmap(icons.pixmap("paperclip", TOKENS["text_muted"], 14))
+            clip.setStyleSheet("background:transparent; border:none;")
+            h.addWidget(clip)
+            lb = QLabel(name)
             lb.setToolTip(t("{n} karakter", n=len(body)))
             lb.setStyleSheet("background:transparent; border:none;")
             h.addWidget(lb)
@@ -944,7 +948,7 @@ class EsploraPage(Page):
         hist = self.app.esplora_history
         if not hist:
             hello = (t("Merhaba! Ben Esplora. Bu sunucunun ayarları, eklentileri, performansı ve oyuncuları hakkında sorabilirsin. "
-                       "Önerdiğim komutları ▶ Çalıştır ile gönderebilirsin; güvenli mod kuralları geçerlidir.").replace("▶ ", "")
+                       "Önerdiğim komutları Çalıştır ile gönderebilirsin; güvenli mod kuralları geçerlidir.")
                      + "\n\n" + t("Neler sorabilirsin:") + "\n"
                      + "- " + t("**Performans:** kasma nedenleri, RAM, görüş mesafesi, Paper/Purpur ayarları") + "\n"
                      + "- " + t("**Hatalar:** son hatalar, çökme raporları, açılmayan sunucu, Java uyumu") + "\n"

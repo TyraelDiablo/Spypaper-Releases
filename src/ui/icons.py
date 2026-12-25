@@ -88,6 +88,18 @@ def img_tag(name, color=None, size=12):
     return f'<img src="{path}" width="{size}" height="{size}" style="vertical-align:middle">'
 
 
+# Mesaj metinlerindeki işaretler (kayıtlı eski sohbetlerde de bulunur) -> Lucide ikonu
+_EMOJI = {"📎": "paperclip", "🖥️": "terminal", "🖥": "terminal", "⚡": "zap"}
+
+
+def emojify(rich, color=None, size=14):
+    """HTML'e çevrilmiş metindeki bilinen emojileri panelin kendi ikonlarıyla değiştirir."""
+    for ch, name in _EMOJI.items():
+        if ch in rich:
+            rich = rich.replace(ch, img_tag(name, color, size))
+    return rich
+
+
 # ------------------------------------------------------------------ Spypaper logosu (ui/assets)
 _ASSETS = (os.path.join(resource_dir(), "ui", "assets"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"))
 

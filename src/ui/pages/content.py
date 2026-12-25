@@ -1,6 +1,7 @@
 """İçerik Editörü: tablo, müzik diski (Newgrounds), alet/silah ve yiyecek ekleme; 3x3 tarif; paket oluşturma
 ve kaynak paketini paylaşma. Çekirdek: core/content.py, core/newgrounds.py, core/packhost.py."""
 import copy
+import html
 import os
 import re
 import threading
@@ -776,7 +777,7 @@ class ContentPage(Page):
                  "hız hilesi sanıp oyuncuyu geri çekebilir veya atabilir.", list=names)
         if G.active(self.app.config, "combat"):
             text += " " + t("Bu sunucuda Savaş Hilesi Denetimi açık.")
-        self.t_motion.setText("⚠ " + text)
+        self.t_motion.setText(icons.img_tag("triangle-alert", TOKENS["warn"], 14) + " " + html.escape(text))
         self.t_motion.setVisible(True)
 
     def pick_hud(self):
