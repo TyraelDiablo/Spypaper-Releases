@@ -30,6 +30,7 @@ SERVER_DEFAULTS = {
     "java_path": "java",
     "ram_min": "2G",
     "ram_max": "4G",
+    "java_args": "",           # ek Java parametreleri (core.javaargs)
     "bluemap_url": "http://localhost:8100",
     "map_structures": False,        # core.structures: oluşmuş yapıları BlueMap'te işaretle
     "tunnel_auto": False,           # core.tunnel: sunucu başlarken playit tünelini de başlat

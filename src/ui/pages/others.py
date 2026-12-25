@@ -289,6 +289,11 @@ class SettingsPage(Page):
                                    stretch_end=False))
         form.addRow(t("Jar dosyası"), self.jar)
         form.addRow(t("RAM (min / max)"), row(self.ram_min, self.ram_max, stretch_end=False))
+        self.java_args = QLineEdit()
+        self.java_args.setPlaceholderText(t("İsteğe bağlı, ör. {a}", a="-XX:+UseG1GC"))
+        self.java_args.setToolTip(t("Sunucu başlarken Java'ya verilir. RAM ve jar'ı buraya yazma. Boşluk içeren yolları "
+                                    "tırnak içine al. Ne yaptığını bilmediğin parametreleri ekleme."))
+        form.addRow(t("Ek Java parametreleri"), self.java_args)
         form.addRow(t("BlueMap adresi"), self.bluemap)
         self.keep = QSpinBox()
         self.keep.setRange(0, 999)
@@ -343,6 +348,7 @@ class SettingsPage(Page):
         self.jar.setText(c.get("jar_name"))
         self.ram_min.setText(c.get("ram_min"))
         self.ram_max.setText(c.get("ram_max"))
+        self.java_args.setText(c.get("java_args") or "")
         self.bluemap.setText(c.get("bluemap_url"))
         self.keep.setValue(int(c.get("backup_keep") or 0))
         self.auto_restart.setChecked(bool(c.get("auto_restart")))
@@ -436,7 +442,13 @@ class SettingsPage(Page):
         if self.read_only():
             return
         c = self.app.config
-        for key, w in (("java_path", self.java), ("jar_name", self.jar), ("ram_min", self.ram_min),
+        from core.javaargs import JavaArgsError, parse
+        try:
+            parse(self.java_args.text())
+        except JavaArgsError as e:
+            self.error(t(e.template, **e.kw))
+            return
+        for key, w in (("java_args", self.java_args), ("java_path", self.java), ("jar_name", self.jar), ("ram_min", self.ram_min),
                        ("ram_max", self.ram_max), ("bluemap_url", self.bluemap)):
             c.data[key] = w.text().strip()
         c.data["backup_keep"] = self.keep.value()

@@ -93,6 +93,11 @@ class ServerProcess:
             # yerel ayarla çalışır; oyuncuya giden diller (Geyser default-locale vb.) kendi ayarlarından gelir.
             "-Duser.language=en", "-Duser.country=US",
         ]
+        from .javaargs import JavaArgsError, parse
+        try:
+            cmd += parse(self.config.get("java_args"))
+        except JavaArgsError as e:
+            raise ServerError(e.template, **e.kw)
         if jar.endswith("_args.txt"):
             # Forge 1.17+ / NeoForge: jar yok, argüman dosyalarıyla başlatılır
             if os.path.exists(os.path.join(path, "user_jvm_args.txt")):
