@@ -95,6 +95,7 @@ class Discord:
         self.config = config
         self.server = server
         self.tr = lambda text, **kw: text.format(**kw) if kw else text   # arayüz panel diline çevirir
+        self.logtrans = None               # core.logtrans: ölüm mesajı ve başarım adı oyunun dil dosyasından çevrilir
         self.last_error = ""               # son gönderim hatası (çevrilmiş), arayüz gösterir
         self.last_sent = None
         self._q = queue.Queue(maxsize=QUEUE_MAX)
@@ -148,7 +149,18 @@ class Discord:
         if kind == "leave":
             self._known.discard(player)
         if kind in ("join", "leave", "death", "adv", "chat"):
-            self.event(kind, player=player, text=text)
+            self.event(kind, player=player, text=self._detail(kind, text) if self.active(kind) else text)
+
+    def _detail(self, kind, text):
+        """Loga İngilizce yazılan ölüm mesajını / başarım adını panel diline çevirir; olmazsa aynen bırakır."""
+        try:
+            if self.logtrans and kind == "death":
+                return self.logtrans.message(text)
+            if self.logtrans and kind == "adv":
+                return self.logtrans.title(text)
+        except Exception as e:
+            print(f"[discord] çeviri: {e}")
+        return text
 
     def on_state(self, state):
         from .server import STOPPED

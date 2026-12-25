@@ -10,6 +10,7 @@ Paper/vanilla sunucunun kendi satırları için önceden hazırlanmış tablo co
 (panel diliyle, t()). Eklenti satırları çevrilmez.
 """
 import re
+import threading
 
 from .config import N_
 from .logtrans_table import NOT_SECURE, PANEL, is_core_logger
@@ -78,6 +79,7 @@ class LogTranslator:
         self.ui_t = ui_t
         self.ui_lang = lambda: ""        # panel dili (ör. "tr", "en"); İngilizcede tablo uygulanmaz
         self._built_for = None
+        self._lock = threading.RLock()   # konsol (arayüz) ve Discord (okuma iş parçacığı) birlikte kullanır
         self._cache = {}
         self._cache_lang = None
 
@@ -122,6 +124,18 @@ class LogTranslator:
 
     def message(self, msg, _depth=0):
         """Tek bir log mesajını (zaman damgası olmadan) çevirir; çevrilemezse aynen döner."""
+        with self._lock:
+            return self._cached(msg, _depth)
+
+    def title(self, text):
+        """Başarım, varlık ya da eşya adı: 'Stone Age' -> 'Taş Devri'; bilinmiyorsa aynen."""
+        with self._lock:
+            if not self.active:
+                return text
+            self._build()
+            return self._arg(text)
+
+    def _cached(self, msg, _depth):
         lang = self.ui_lang() or ""
         if lang != self._cache_lang:                # panel dili değişti: eski dildeki sonuçlar atılır
             self._cache.clear()

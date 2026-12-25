@@ -59,6 +59,7 @@ class App:
         self.perfhist = PerfHistory(self)
         from .discord import Discord
         self.discord = Discord(profile, self.server)
+        self.discord.logtrans = self.logtrans
         self.maintenance.notify = lambda started: self.discord.event("maintenance", started=started)
         self.scheduler.notify = lambda name, status: self.discord.event("task", name=name, status=status)
         self.player_locales = {}                     # oyuncu adı -> oyun dili (SpypaperMessages eklentisinden)

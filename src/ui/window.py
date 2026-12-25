@@ -652,6 +652,8 @@ class MainWindow(QMainWindow):
     def apply_look(self):
         s = self.settings
         i18n.load(s.get("language"))
+        for app in self.apps.values():
+            self._app_language(app)
         theme.apply(s.get("theme"), s.get("high_contrast"), s.get("font_scale"))
         qapp = QApplication.instance()
         qapp.setLayoutDirection(Qt.RightToLeft if i18n.is_rtl() else Qt.LeftToRight)
@@ -722,7 +724,15 @@ class MainWindow(QMainWindow):
             app.guard.tr = t
             app.scheduler.tr = t
             app.discord.tr = t
+            self._app_language(app)
         return self.apps[sid]
+
+    @staticmethod
+    def _app_language(app):
+        """Sunucunun paneli hiç açılmasa da (ör. ana ekrandan başlatılan) Discord ayrıntıları panel dilinde olsun."""
+        app.players.set_language(i18n.current())
+        app.logtrans.ui_t = t
+        app.logtrans.ui_lang = i18n.current
 
     def watchdog(self):
         """Çökme bekçisi: 'Çökünce yeniden başlat' açık sunucu beklenmedik kapanırsa yeniden başlatır."""
