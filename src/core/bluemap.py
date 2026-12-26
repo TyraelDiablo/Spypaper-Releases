@@ -25,6 +25,22 @@ LOADERS = {
 DEFAULT_PORT = 8100
 
 
+# BlueMap yüklenirken gelen "bluemap reload" ilk yüklemeyi yarıda keser (ClosedByInterruptException) ve harita hiç açılmaz
+_LOAD_END = re.compile(r"(?:BlueMap|\[BlueMap\]) (?:re)?loaded!|Failed to (?:re)?load bluemap|error (?:re)?loading BlueMap|"
+                       r"simply reload the plugin using|BlueMap unloaded!", re.I)
+_LOAD_START = re.compile(r"(?:Rel|L)oading BlueMap\.\.\.|\[BlueMap\] Loading\.\.\.|Enabling BlueMap v", re.I)
+
+
+def loading_state(lines):
+    """Konsol satırlarından BlueMap'in durumu: "idle" (yükleme bitti), "loading" ya da "" (henüz iz yok)."""
+    for line in reversed(list(lines)):
+        if _LOAD_END.search(line):
+            return "idle"
+        if _LOAD_START.search(line):
+            return "loading"
+    return ""
+
+
 def _jar(server_path, modded):
     folder = os.path.join(server_path, "mods" if modded else "plugins")
     try:

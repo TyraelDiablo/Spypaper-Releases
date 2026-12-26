@@ -107,6 +107,10 @@ class MapPage(Page):
             self.be_update(quiet=True) if self._bedrock() else self.update_structures(quiet=True)))
         self.struct_timer.start()
         # sunucu açılınca BlueMap'in web sunucusu birkaç saniye sonra hazır olur: kısa aralıklarla tekrar dene
+        self.reload_timer = QTimer(self)
+        self.reload_timer.setInterval(3000)
+        self.reload_timer.timeout.connect(self._reload_tick)
+        self._reload_tries = 0
         self.retry = QTimer(self)
         self.retry.setInterval(5000)
         self.retry.timeout.connect(self._probe)
@@ -306,6 +310,26 @@ class MapPage(Page):
                 self.marked.emit(e, "quiet" if quiet else "")
         threading.Thread(target=work, daemon=True).start()
 
+    def _reload_when_ready(self):
+        """"bluemap reload" gönderir; sunucu açılıyor ya da BlueMap yükleniyorsa bitmesini bekler."""
+        self._reload_tries = 0
+        if not self.reload_timer.isActive():
+            self._reload_tick()
+
+    def _reload_tick(self):
+        srv = self.app.server
+        self._reload_tries += 1
+        if not srv.is_running or self._reload_tries > 200:          # kapandı ya da 10 dakikada bitmedi
+            self.reload_timer.stop()
+            return
+        st = bluemap.loading_state(srv.history) if srv.state == "running" else "loading"
+        # iz yoksa BlueMap az sonra başlayabilir (ya da satırları konsol geçmişinden düşmüştür): bir süre bekle
+        if st == "idle" or (not st and self._reload_tries > 20):
+            self.reload_timer.stop()
+            srv.try_send("bluemap reload")
+        elif not self.reload_timer.isActive():
+            self.reload_timer.start()
+
     def _on_marked(self, res, mode):
         self.marking = False
         if isinstance(res, Exception):
@@ -314,7 +338,7 @@ class MapPage(Page):
                 self.error(t("Yapılar okunamadı: {e}", e=err_text(res)))
             return
         if self.app.server.is_running:
-            self.app.server.try_send("bluemap reload")      # BlueMap ayarları yeniden okuyup işaretleri günceller
+            self._reload_when_ready()                      # BlueMap ayarları yeniden okuyup işaretleri günceller
         if not mode:
             if not self.app.config.get("map_structures"):
                 self.info(t("Yapı işaretleri kaldırıldı."))
@@ -450,7 +474,7 @@ class MapPage(Page):
             self.error("BlueMap ayar dosyası (core.conf) güncellenemedi.")
             return
         if self.app.server.is_running:
-            self.send("bluemap reload", confirmed=True)
+            self._reload_when_ready()
         self.info("İzin verildi. BlueMap dokuları indirip haritayı çizmeye başlayacak; ilk çizim birkaç dakika sürebilir.")
         self.refresh()
 
