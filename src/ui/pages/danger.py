@@ -399,6 +399,7 @@ class DangerPage(Page):
             return
         level = level_name(self.app.properties)
         contact = self.window().settings.get("update_contact") or ""
+        m = {**m, "_lang": i18n.current()}
         self._bg("template", lambda: maps.install(m, sp, level, contact, replace=True))
 
     def reset_world(self):

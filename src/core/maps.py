@@ -12,6 +12,7 @@ maps.json:
            "name": {"tr": "...", "en": "..."}, "desc": {"tr": "...", "en": "..."},
            "zip": "skyblock.zip", "sha256": "...", "size": 123, "image": "skyblock.png",
            "properties": {"gamemode": "adventure", ...}}]}
+Harita içindeki yazıların çevirileri zip'te, level.dat'ın yanındaki spypaper_texts.json'da durur (bkz. core.maptext).
 Dosya adları maps.json'un bulunduğu adrese göre çözülür.
 """
 import hashlib
@@ -253,6 +254,9 @@ def install(m, server_path, level="world", contact="", progress=None, replace=Fa
                 _copy_world(src, dest)
             else:
                 extract_world(zip_path, dest)
+            if not src:
+                from . import maptext
+                maptext.apply(dest, m.get("_lang"))       # tabelalar ve mesajlar panel diline
         except Exception:
             if os.path.exists(dest + ".part"):
                 shutil.rmtree(dest + ".part", ignore_errors=True)

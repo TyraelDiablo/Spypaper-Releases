@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
 )
 
 from core import N_, creator, software, updater
-from .i18n import t
+from .i18n import current, t
 from .theme import TOKENS
 from .widgets import button, label, row
 
@@ -249,7 +249,7 @@ class NewServerDialog(QDialog):
         if proxy or be:
             pass
         elif self.world.is_template():
-            opts["template"] = self.world.template()
+            opts["template"] = {**(self.world.template() or {}), "_lang": current()} if self.world.template() else None
         else:
             opts["world"] = self.world.world_options()
         key, ver = self.sw.currentData(), self.ver.currentText()
