@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import os
+import random
 import re
 import struct
 import time
@@ -655,13 +656,27 @@ PLAYER_COMMANDS = {
     "feed":        "effect give {p} minecraft:saturation 1 20",
     "starve":      "effect give {p} minecraft:hunger 30 255",
     "kill":        "kill {p}",
-    "random_tp":   "spreadplayers ~ ~ 0 10000 false {p}",
     "spawn":       "execute in minecraft:overworld run tp {p} 0 ~ 0",
 }
 
 
 def build_command(template, player_name, **kw):
     return template.format(p=quote(player_name), **kw)
+
+
+def random_tp_commands(player_name, tries=4, radius=10000, near=48):
+    """Rastgele ışınlama. Geniş alanlı tek bir spreadplayers, boşluk dünyasında (OneBlock, Skyblock) inecek yer bulamayınca
+    binlerce parça üretip sunucuyu kilitler (60 sn sonra Watchdog çökmesi). Bunun yerine rastgele birkaç noktanın dar
+    çevresi denenir; oyuncu birine ışınlandıysa sonraki denemeler çalışmaz (hepsi deniz olabilir)."""
+    p, done, out = quote(player_name), [], []
+    for _ in range(tries):
+        x, z = random.randint(-radius, radius), random.randint(-radius, radius)
+        skip = "".join(f" unless entity @a[name={p},x={a - near - 2},y=-2048,z={b - near - 2},"
+                       f"dx={2 * near + 4},dy=4096,dz={2 * near + 4}]" for a, b in done)
+        cmd = f"spreadplayers {x} {z} 0 {near} false {p}"
+        out.append(f"execute{skip} run {cmd}" if skip else cmd)
+        done.append((x, z))
+    return out
 
 
 def give_command(player_name, item_id, amount):

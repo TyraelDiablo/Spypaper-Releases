@@ -142,7 +142,7 @@ class PlayersPage(Page):
             (N_("Öldür"), "danger", self.kill),
             (N_("Spawn'a Işınla"), "info", lambda: self.cmd("spawn")),
             (N_("Son Ölüm Noktası"), "info", self.tp_death),
-            (N_("Rastgele Işınla"), "info", lambda: self.cmd("random_tp")),
+            (N_("Rastgele Işınla"), "info", self.random_tp),
             (N_("Oyuncuya Işınla"), "purple", self.tp_player),
             (N_("Skin Değiştir"), "ghost", self.change_skin),
             (N_("Şifresini Sıfırla"), "danger", self.reset_password),
@@ -619,6 +619,13 @@ class PlayersPage(Page):
             b.setEnabled(ok)
         if hasattr(self, "btn_home_tp"):
             self._home_buttons()
+
+    def random_tp(self):
+        if self.current:
+            from core.players import random_tp_commands
+            for i, c in enumerate(random_tp_commands(self.current.name)):
+                if not self.send(c, confirmed=i > 0):        # güvenli mod yalnızca ilkinde sorar
+                    break
 
     def cmd(self, key):
         if self.current:
