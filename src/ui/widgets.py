@@ -1,11 +1,12 @@
 """Ortak bileşenler ve yardımcılar."""
-from PySide6.QtCore import Qt, QObject, Signal
+from PySide6.QtCore import QObject, QSize, Qt, Signal
 from PySide6.QtGui import QFont, QFontMetrics
 from PySide6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget,
     QTableWidget, QTableWidgetItem, QHeaderView, QAbstractItemView, QButtonGroup,
 )
 
+from . import icons, theme
 from .i18n import t
 from .theme import TOKENS
 
@@ -38,6 +39,25 @@ def button(text, variant="ghost", on_click=None, tooltip=None):
     if tooltip:
         b.setToolTip(t(tooltip))
     return b
+
+
+def set_icon_action(b, icon_name, text, tooltip=None):
+    """Düğmeyi simgeye çevirir/günceller: yazısı yalnızca imleç üzerine gelince görünür."""
+    variant = b.property("variant")
+    b.setText("")
+    b.setIcon(icons.icon(icon_name, theme.button_variants()[variant][1], 18))
+    b.setIconSize(QSize(18, 18))
+    b.setToolTip(tooltip or t(text))
+    b.setAccessibleName(t(text))
+    return b
+
+
+def icon_action(icon_name, text, variant="ghost", on_click=None, tooltip=None):
+    """Küçük, yalnızca simgeli eylem düğmesi (Başlat, Durdur, Güncelle…)."""
+    b = button("", variant, on_click)
+    b.setFixedSize(36, 32)
+    b.setStyleSheet("padding: 0px;")
+    return set_icon_action(b, icon_name, text, tooltip)
 
 
 def label(text="", name=None, wrap=False, raw=False):

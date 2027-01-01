@@ -14,7 +14,7 @@ from . import icons, theme
 from .dialogs import ServerDialog
 from .i18n import t
 from .theme import PRESETS, TOKENS, rgba
-from .widgets import ask, button, label, row, segmented
+from .widgets import ask, button, icon_action, label, row, segmented, set_icon_action
 
 COLS = 3
 
@@ -97,7 +97,7 @@ class ServerCard(QFrame):
         v.addStretch(1)
 
         self.open_btn = button("Aç", "primary", self.open)
-        self.quick = button("Başlat", "ghost", self.quick_start, tooltip="Paneli açmadan başlat")
+        self.quick = icon_action("play", "Başlat", "ghost", self.quick_start)
         v.addLayout(row(label(t("Son açılış: {when}", when=_ago(profile.get("last_opened"))), "Muted"),
                         None, self.quick, self.open_btn, stretch_end=False))
         self.refresh_status()
@@ -107,7 +107,7 @@ class ServerCard(QFrame):
         txt, c = (t("Çalışıyor"), TOKENS["accent"]) if running else (t("Kapalı"), TOKENS["text_muted"])
         self.state_badge.setText(f"● {txt}")
         self.state_badge.setStyleSheet(f"color:{c}; background:{rgba(c, 35)};")
-        self.quick.setText(t("Durdur") if running else t("Başlat"))
+        set_icon_action(self.quick, *(("square", "Durdur") if running else ("play", "Başlat")))
         self.quick.setEnabled(self.p.exists)
         self.open_btn.setEnabled(self.p.exists)
 

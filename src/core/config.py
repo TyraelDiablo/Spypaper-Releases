@@ -77,6 +77,7 @@ APP_DEFAULTS = {
     "check_updates": True,
     "player_heads": True,      # oyuncu kafalarını Mojang'dan indir (core.skins)     # açılışta Spypaper güncellemesi denetlensin (core.appupdate)
     "skip_version": "",
+    "news_seen": "",           # yenilikler penceresi en son hangi sürümde gösterildi (ui.news)
     "page_order": [],          # sunucu panelindeki sekmelerin sırası (sayfa sınıf adları)
     "hidden_pages": [],
     "page_names": {},          # Panel Düzeni'nde kullanıcının verdiği sekme adları (sınıf adı -> ad)

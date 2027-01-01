@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QDialog, QDialogButtonBox, QTabWidget, QTextBrowse
 from core import N_, resource_dir
 from . import VERSION
 from .i18n import current, t
+from .news import DISCLAIMER
 from .theme import TOKENS
 from .widgets import label
 
@@ -42,6 +43,8 @@ def license_html():
     return (f"<h3>Spypaper v{VERSION} · GPL-3.0</h3>"
             f"<p>Copyright © 2026 Serkan Aynacı (TyraelDiablo)</p>"
             f"<p>{html.escape(intro)}</p>"
+            f"<h4>{html.escape(t('Sorumluluk reddi'))}</h4>"
+            + "".join(f"<p>{html.escape(t(d))}</p>" for d in DISCLAIMER) +
             f"<p>{html.escape(t('Kaynak kodu ve sürümler:'))} <a href='{SOURCE_URL}'>{SOURCE_URL}</a></p>"
             f"<p><i>{html.escape(note)}</i></p><hr>"
             f"<pre style='white-space:pre-wrap;font-size:11px'>{html.escape(full)}</pre>")

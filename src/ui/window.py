@@ -12,7 +12,7 @@ from core import App, ServerError, detect_version
 from . import VERSION, i18n, icons, motion, theme
 from .i18n import t
 from .theme import TOKENS, rgba
-from .widgets import ServerBridge, ask, button, err_text, label
+from .widgets import ServerBridge, ask, button, err_text, icon_action, label
 from .pages.console import ConsolePage
 from .pages.dashboard import DashboardPage
 from .pages.logs import LogsPage
@@ -316,13 +316,12 @@ class ServerPanel(QWidget):
         tl.addWidget(self.safe_btn)
         self.status = label("", "StatusPill")
         tl.addWidget(self.status)
-        self.btn_start = button("Başlat", "primary", self.start)
-        self.btn_stop = button("Durdur", "danger", self.stop)
-        self.btn_restart = button("Yeniden Başlat", "ghost", self.restart,
-                                  tooltip="Sunucuyu düzgünce durdurur, kapanınca yeniden başlatır (Ctrl+Shift+R)")
+        self.btn_start = icon_action("play", "Başlat", "primary", self.start)
+        self.btn_stop = icon_action("square", "Durdur", "danger", self.stop)
+        self.btn_restart = icon_action("rotate-ccw", "Yeniden Başlat", "ghost", self.restart,
+                                       tooltip=t("Yeniden Başlat") + " (Ctrl+Shift+R)")
         QShortcut(QKeySequence("Ctrl+Shift+R"), self, activated=self.btn_restart.click)
-        self.btn_update = button("Güncelle", "ghost", self.update_paper,
-                                 tooltip="Sunucu yazılımını güncelle ya da başka bir yazılıma geç (Paper, Purpur, Folia, Vanilla, Fabric, Forge, NeoForge)")
+        self.btn_update = icon_action("circle-arrow-up", "Güncelle", "ghost", self.update_paper)
         tl.addWidget(self.btn_update)
         tl.addWidget(self.btn_start)
         tl.addWidget(self.btn_restart)
@@ -637,12 +636,18 @@ class MainWindow(QMainWindow):
         self.maint_timer.start(1000)
 
         from PySide6.QtWidgets import QApplication
-        if not settings.get("tour_done") and QApplication.platformName() != "offscreen":   # ilk açılış: tanıtım turu
-            def _tour():
-                from .guide import TourDialog
-                TourDialog(self).exec()
-                self.set_setting("tour_done", True)
-            QTimer.singleShot(600, _tour)
+        from . import news
+        show_news, show_tour = news.should_show(settings), not settings.get("tour_done")
+        if (show_news or show_tour) and QApplication.platformName() != "offscreen":
+            def _first_run():
+                if show_news:                     # bu sürümün ilk açılışı: yenilikler + uyarı, yalnızca bir kez
+                    self.set_setting("news_seen", news.NEWS_VERSION)
+                    news.NewsDialog(self).exec()
+                if show_tour:                     # ilk kurulum: tanıtım turu
+                    from .guide import TourDialog
+                    TourDialog(self).exec()
+                    self.set_setting("tour_done", True)
+            QTimer.singleShot(600, _first_run)
 
         last = settings.get("last_server")
         if settings.get("open_last_on_start") and settings.server(last):
