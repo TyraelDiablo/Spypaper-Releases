@@ -9,6 +9,8 @@
 
 ## 3.0 (Major)
 
+- [ ] **Yayınlarken:** sürüm etiketi "3.0", feature/3.0'ı main'e birleştir (README'deki yapay zeka uyarısı ana sayfada da görünsün).
+
 - [ ] **Test: Panel Doğrulaması** (☰ → Panel Doğrulaması; daha önce hiç test edilmedi): şifre, güvenlik sorusu ("Şifremi unuttum"), doğrulama uygulaması (QR + 8 kurtarma kodu), şifre + uygulama birlikte (MFA), açılışta / uykudan çıkarken sorma, yanlış denemede bekleme.
 - [x] **Geyser hata ayıklama satırlarını da çevir** (yapıldı, 74_geyser_debug; Fabric BlueMap satırları da) (SkinsRestorer hariç): "Adding … as an item that needs to be translated", "Unhandled level event", "Ignoring registry …", "Redirecting command …", "Spawned player at …" vb. Hata ayıklamayı açan da görür.
 - [x] **Tünel ile Remote'taki playit'i birleştir:** yapıldı: tek anahtar araması (core.playit.read_secret), kurulu playit hizmeti varsa bağımsız ajan çalıştırılmaz ve hesap bağlama `playit setup` ile hizmete yapılır. Eski not: core/playit.py (Remote penceresi; kurulu playit servisi + elle açılan tünel) ile core/tunnel.py (bağımsız exe, API ile tünel) aynı bilgisayarda çakışabilir: tek playit modülü, tek anahtar, kurulu servis varsa onu kullan; Remote'un panel portu tüneli de Tünel sayfasından oluşsun.
@@ -32,18 +34,18 @@
 - [ ] Paper config birleştirmesi (bukkit/spigot/paper tek dosya) 26.4'te bekleniyor → Hile Koruması (paper-world-defaults.yml anti-xray) ve Yapılandırma'yı Paper 26.4 stable gelince kontrol et.
 - [ ] SpypaperNoDeepLava modunu Fabric 26.4'te test et (26.3 jarlarıyla derlendi).
 
-## 4.0 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
+## 3.1 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
 
-Karar (8 Aralık): 3.0 Python'da bitirilip yayınlanır; 4.0 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
-Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.x'i kullanır.
+Karar (8 Aralık; 1 Ocak'ta 4.0 yerine 3.1 oldu): 3.0 Python'da bitirilip yayınlanır; 3.1 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
+Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.0.x'i (Python) kullanır; hata düzeltmeleri 3.0.1, 3.0.2… olarak çıkar.
 
-- [ ] Hazırlık: 3.x'te özellik listesi + davranışların dökümü (her sayfa ne yapıyor), testlerin Rust'a taşınacak senaryoları.
+- [ ] Hazırlık: 3.0'ın özellik listesi + davranışların dökümü (her sayfa ne yapıyor), testlerin Rust'a taşınacak senaryoları.
 - [ ] Aşama 1 — çekirdek: profil/config.json (geriye uyumlu okuma), sunucu başlat/durdur, konsol + RCON, yedekler, çeviri dosyaları (locales/*.json aynen).
 - [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
-- [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; 3.x'te yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.
-- [ ] Aşama 5 — 3.x ayarlarını içe aktarma, karşılaştırmalı test, 4.0 Build N sürümleri, sonra 4.0.
+- [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.
+- [ ] Aşama 5 — 3.0 ayarlarını içe aktarma, karşılaştırmalı test, 3.1 Build N sürümleri, sonra 3.1.
 
 ## Fikirler (README'nin eski yol haritasından; söz verilmiş değil)
 
