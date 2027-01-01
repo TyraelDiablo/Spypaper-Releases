@@ -86,3 +86,6 @@ Bilerek farklı olanlar:
 - Bedrock haritası 8105 portunda yayınlanır; Java sunucusunun BlueMap'iyle (8100) aynı anda açık olabilir. Harita paneldeyken telefondan da açılır: "localhost" yerine panelin çalıştığı bilgisayarın adresi kullanılır.
 - Uyku modu panel kilidi gibidir: PIN girilmeden çekirdek hiçbir veri vermez (3.0'da yalnızca ekranın üstüne örtü çekilir). Java değiştirmek gerekirse güncelleme onu da seçer ya da indirir.
 - Kopyada deneme ve güncelleme sürerken sunucu başlatılamaz; asıl klasörün adı ve ayarları ancak kurulum bitince değişir.
+- Sunucu şablonundaki dosyalar yalnızca plugins, config ve defaultconfigs klasörlerine yazılır. Ayarlar içe aktarılınca Spypaper'ı kapatıp açmak gerekmez.
+- Panel doğrulaması kuruluyken her değişiklik (yalnızca var olan yöntem değil) önce geçerli doğrulamayı ister; beş dakika içinde yeniden sorulmaz.
+- Bilgisayar açılınca başlatma Linux ve macOS'ta da var.

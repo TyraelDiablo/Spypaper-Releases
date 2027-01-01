@@ -222,6 +222,28 @@ fn known(net: &Net, files: &HashMap<String, PathBuf>) -> Result<Value> {
     post(net, "/version_files", &json!({"hashes": files.keys().collect::<Vec<_>>(), "algorithm": "sha1"}))
 }
 
+/// Klasördeki dosyalardan Modrinth'te bulunanlar: ad -> (proje, sürüm).
+pub fn identify(net: &Net, folder: &Path) -> Result<HashMap<String, (String, String)>> {
+    let files = hashes(folder);
+    let all = known(net, &files)?;
+    let row = |(h, p): (&String, &PathBuf)| {
+        let id = |k: &str| all[h][k].as_str().map(str::to_owned);
+        Some((p.file_name()?.to_str()?.to_owned(), (id("project_id")?, id("id")?)))
+    };
+    Ok(files.iter().filter_map(row).collect())
+}
+
+/// Kimliği bilinen tek sürümü (bağımlılıkları olmadan) indirir; dosyanın adı.
+pub fn install_exact(net: &Net, folder: &Path, id: &str) -> Result<String> {
+    let missing = || Error::new("Modrinth'te bulunamadı.");
+    if !is_id(id) {
+        return Err(missing());
+    }
+    let v = version(&get(net, &format!("/version/{id}"), &[])?).ok_or_else(missing)?;
+    net.download(&v.url, &folder.join(&v.file), &v.check, &mut |_, _| true)?;
+    Ok(v.file)
+}
+
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Installed {
     pub files: Vec<String>,

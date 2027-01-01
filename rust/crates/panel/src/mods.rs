@@ -1,12 +1,14 @@
 //! Eklentiler / Modlar sayfası: yüklü dosyalar ve Modrinth.
 use crate::bds;
 use crate::call::{fail, writable, Args, Fail, Res};
+use crate::copies;
 use crate::slot::Slot;
 use crate::{Panel, Session};
 use serde_json::{json, Value};
 use spypaper_core::error::Error;
 use spypaper_core::modcompat::auto_disabled;
 use spypaper_core::modrinth::{self, Query, MOD_LOADERS, PLUGIN_LOADERS, SORTS};
+use spypaper_core::template::EXT;
 use spypaper_core::{bedrock, detect, software};
 use std::fs;
 use std::io::{Read, Write};
@@ -176,7 +178,12 @@ impl Panel {
             return ready;
         }
         let Some(p) = self.settings().server(server) else { return ready };
-        self.answer(save_upload(&self.slot(&p), name, body))
+        let slot = self.slot(&p);
+        self.answer(if name.to_lowercase().ends_with(EXT) {
+            copies::template_upload(self, &slot, body)
+        } else {
+            save_upload(&slot, name, body)
+        })
     }
 }
 
@@ -184,6 +191,9 @@ impl Panel {
 pub fn upload_check(slot: &Slot, a: &Args) -> Res {
     writable(slot.app.profile())?;
     let (name, lower) = (a.text("name"), a.text("name").to_lowercase());
+    if lower.ends_with(EXT) {
+        return Ok(json!({"exists": false}));
+    }
     let bedrock = bedrock::is_bedrock(&slot.app.profile().path());
     let types: &[&str] = if bedrock { &[".mcpack", ".mcaddon", ".zip"] } else { &[".jar"] };
     if name.contains(['/', '\\', ':']) || name.starts_with('.') || !types.iter().any(|t| lower.ends_with(t)) {

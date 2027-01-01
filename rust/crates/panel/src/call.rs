@@ -1,12 +1,12 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, bots, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods, network, people,
-    props, protect, proxy, tasks, teams, upgrade, upkeep,
+    bds, bots, copies, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods, network,
+    people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Map, Value};
-use spypaper_core::auth::{Method, PanelAuth};
+use spypaper_core::auth::PanelAuth;
 use spypaper_core::creator;
 use spypaper_core::error::Error;
 use spypaper_core::java;
@@ -74,7 +74,8 @@ impl Args<'_> {
 }
 
 /// Arayüzden okunup değiştirilebilen ayarlar. Şifre özetleri, API anahtarları ve sunucu listesi burada değildir.
-const SETTINGS: [&str; 26] = [
+const SETTINGS: [&str; 27] = [
+    "skip_version",
     "file_editor",
     "language",
     "theme",
@@ -181,6 +182,18 @@ impl Panel {
         match method {
             "servers" => Ok(Value::Array(self.0.settings.servers().iter().map(|p| self.summary(p)).collect())),
             "set" => self.set(a.text("key"), &a.0["value"]),
+            "auth" => Ok(system::auth_state(self)),
+            "auth_set" => system::auth_set(self, session, a),
+            "config_export" => system::export(self, a),
+            "config_import" => system::import(self, a),
+            "program" => Ok(system::program(self)),
+            "autostart" => system::set_autostart(self, a),
+            "update" => system::update(self, a),
+            "update_install" => system::update_install(self),
+            "uninstall" => system::remove_program(self, a),
+            "wizard" => system::wizard(self, a),
+            "wizard_save" => system::wizard_save(self, a),
+            "legal" => Ok(system::legal(self)),
             "sleep" => self.sleep(session, &auth, a),
             "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
             "add" => self.add(a),
@@ -272,13 +285,7 @@ impl Panel {
                 out["lock"] = json!({"sleep": true, "pin": true});
                 return out;
             }
-            let m = auth.methods();
-            out["lock"] = json!({
-                "sleep": asleep,
-                "password": m.contains(&Method::Password),
-                "totp": m.contains(&Method::Totp),
-                "question": if m == [Method::Totp] { None } else { auth.question() },
-            });
+            out["lock"] = system::lock_info(auth, asleep);
             return out;
         }
         let all: Map<String, Value> = SETTINGS.iter().map(|k| ((*k).to_owned(), s.get(k))).collect();
@@ -566,6 +573,11 @@ impl Panel {
             "software" => Ok(upgrade::load(&slot)),
             "software_check" => upgrade::check(self, &slot, a),
             "software_install" => upgrade::install(self, &slot, a),
+            "clone_info" => copies::clone_info(&slot),
+            "clone" => copies::clone_server(self, &slot, a),
+            "template_save" => copies::template_save(self, &slot, a),
+            "template_apply" => copies::template_apply(self, &slot, a),
+            "suggest" => Ok(people::suggest(self, &slot, a)),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),

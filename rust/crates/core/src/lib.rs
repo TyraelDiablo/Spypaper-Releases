@@ -7,8 +7,10 @@
 //! Davranış kaynağı Python sürümüdür (src/core). Bilerek farklı yapılan yerler rust/README.md'de listelidir.
 
 pub mod app;
+pub mod appupdate;
 pub mod attach;
 pub mod auth;
+pub mod autostart;
 pub mod backup;
 pub mod bedrock;
 pub mod bedrock_map;
@@ -18,6 +20,7 @@ pub mod bedrock_props;
 pub mod blame;
 pub mod bluemap;
 pub mod bots;
+pub mod clone;
 pub mod commands;
 pub mod configs;
 pub mod creator;
@@ -35,6 +38,7 @@ pub mod homes;
 pub mod i18n;
 pub mod java;
 pub mod javaargs;
+pub mod langwizard;
 pub mod leveldb;
 pub mod livemap;
 pub mod login;
@@ -68,9 +72,11 @@ pub mod spark;
 pub mod structures;
 pub mod switch;
 pub mod teams;
+pub mod template;
 pub mod trial;
 pub mod trim;
 pub mod tunnel;
+pub mod uninstall;
 pub mod upgrade;
 pub mod upnp;
 mod util;

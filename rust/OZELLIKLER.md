@@ -12,7 +12,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ⬜ |
 | `attach` | 257 | Spypaper dışında (ya da Spypaper kapanıp yeniden açılınca) hâlâ çalışan sunucuya yeniden bağlanma. | ✅ `attach`, `rcon` |
 | `auth` | 209 | Panel doğrulaması: Spypaper'a erişim için şifre, güvenlik sorusu ve kimlik doğrulama uygulaması (TOTP). | ✅ `auth` |
-| `autostart` | 40 | Windows açılınca Spypaper'ı başlatma (HKCU\...\Run). | ⬜ |
+| `autostart` | 40 | Windows açılınca Spypaper'ı başlatma (HKCU\...\Run). | ✅ |
 | `bedrock` | 181 | Bedrock Dedicated Server (BDS): Mojang'ın resmi Bedrock sunucusu. | ✅ `bedrock` (indirme/güncelleme dahil) |
 | `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ⬜ |
 | `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ⬜ |
@@ -25,8 +25,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `bluemap` | 190 | BlueMap: algılama, Modrinth'ten otomatik kurulum ve yapılandırma. | ✅ |
 | `bots` | 274 | Bot oyuncular: panelden sunucuya sahte oyuncu (fake player) koymak. | ✅ |
 | `botwatch` | 99 | Bot izleme: çalışan sunucudaki bir botun canlı durumu. | ✅ |
-| `clone` | 146 | Sunucu klonlama: bir sunucunun klasörünü kopyalar ve yeni bir profil olarak ekler. | ⬜ |
-| `commands` | 457 | Konsol komut önerileri: Minecraft (Java) sunucu komutlarının sözdizimi ve tamamlama motoru. | ⬜ |
+| `clone` | 146 | Sunucu klonlama: bir sunucunun klasörünü kopyalar ve yeni bir profil olarak ekler. | ✅ |
+| `commands` | 457 | Konsol komut önerileri: Minecraft (Java) sunucu komutlarının sözdizimi ve tamamlama motoru. | ✅ |
 | `config` | 446 | Uygulama ayarları ve kayıtlı sunucu profilleri (config.json). | ✅ `settings`, `detect` |
 | `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ✅ `configs` |
 | `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
@@ -53,7 +53,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ⬜ |
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
 | `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ✅ `java` |
-| `langwizard` | 168 | Spypaper Language Wizard: kullanıcıların Spypaper arayüzünü kendi dillerine çevirmesi. | ⬜ |
+| `langwizard` | 168 | Spypaper Language Wizard: kullanıcıların Spypaper arayüzünü kendi dillerine çevirmesi. | ✅ |
 | `leveldb_ro` | 180 | Salt okunur LevelDB okuyucu (Bedrock dünya veritabanı: worlds/<dünya>/db). | ✅ |
 | `leveldb_write` | 146 | Bedrock dünya veritabanına (LevelDB) tek bir anahtar yazmak: güncel .log dosyasına yeni bir yazma grubu eklenir. | ✅ |
 | `logtrans` | 201 | Sunucu log mesajlarını oyunun kendi dil dosyalarıyla çevirir (çevrimdışı, API gerekmez). | ✅ `logtrans`, `gamelang` |
@@ -90,7 +90,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `spark` | 73 | Kasma analizi: spark profilcisi. | ✅ |
 | `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ⬜ |
 | `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ⬜ |
-| `srvtemplate` | 196 | Sunucu şablonu (.spytemplate): bir sunucunun ayarlarını başka bir sunucuya taşımak için. | ⬜ |
+| `srvtemplate` | 196 | Sunucu şablonu (.spytemplate): bir sunucunun ayarlarını başka bir sunucuya taşımak için. | ✅ |
 | `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ✅ |
 | `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ✅ |
 | `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ✅ |
@@ -99,7 +99,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ✅ |
 | `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |
 | `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ✅ |
-| `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ⬜ |
+| `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ✅ |
 | `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ✅ |
 | `updater` | 162 | Paper sunucu jar'ını PaperMC Fill API (v3) üzerinden günceller. | ✅ `software`, `net` |
 | `velocity` | 210 | Velocity proxy: velocity.toml okuma/düzenleme ve arka uç (Paper) sunucularını proxy'ye bağlama. | ✅ |
@@ -110,8 +110,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`.
-- Kısmen: Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `auth_dialog` (açma var, kurulum yok).
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `clone_dialog`, `langwizard_dialog` (yapay zekâ düğmeleri hariç), `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
+- Kısmen: Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), `motion` (sayfa geçişi var, kayan gösterge yok), `drawer` (Oyun Dosyaları, Yapay Zeka Ayarları ve Remote düğmeleri yok).
 - Gerisi 3. ve 4. aşamada.
 
 | Python | Satır | Ne yapıyor |

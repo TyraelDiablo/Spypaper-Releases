@@ -11,7 +11,7 @@ use spypaper_core::players::{self, account_type, max_durability, offline_uuid, A
 use spypaper_core::plugins::read_name_list;
 use spypaper_core::sanctions::{self, Kind};
 use spypaper_core::skins::Skins;
-use spypaper_core::{homes, ServerProfile};
+use spypaper_core::{commands, homes, ServerProfile};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::thread;
@@ -231,6 +231,31 @@ pub fn delete(slot: &Slot, a: &Args) -> Res {
 
 pub fn items(slot: &Slot, a: &Args) -> Value {
     json!(slot.app.game_lang().search_items(a.text("q"), 100))
+}
+
+/// Konsolda yazılan komut için öneriler.
+pub fn suggest(p: &Panel, slot: &Slot, a: &Args) -> Value {
+    let bedrock = spypaper_core::bedrock::is_bedrock(&slot.app.profile().path());
+    let mut players = slot.app.online_players();
+    let known = if bedrock {
+        let all = spypaper_core::bedrock_players::list(&slot.app.profile().path()).unwrap_or_default();
+        all.into_iter().map(|x| x.name).collect()
+    } else {
+        all(slot).into_iter().map(|x| x.name).collect::<Vec<_>>()
+    };
+    for n in known {
+        // adı bilinmeyen oyuncu ("Bilinmeyen (…)") komutta kullanılamaz
+        if !n.contains(' ') && !players.contains(&n) {
+            players.push(n);
+        }
+    }
+    let lang = slot.app.game_lang();
+    let items = |q: &str| {
+        let q = q.strip_prefix("minecraft:").unwrap_or(q);
+        lang.search_items(q, 300).into_iter().map(|(id, _)| format!("minecraft:{id}")).collect()
+    };
+    let text = a.0["text"].as_str().unwrap_or("");
+    json!(commands::suggest(text, &commands::Context { bedrock, players, items: &items }, &p.lang().get()))
 }
 
 // ------------------------------------------------------------------ resimler

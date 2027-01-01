@@ -8,6 +8,7 @@ mod bds;
 mod bots;
 mod bus;
 mod call;
+mod copies;
 mod create;
 mod danger;
 mod dashboard;
@@ -25,6 +26,7 @@ mod props;
 mod protect;
 mod proxy;
 mod slot;
+mod system;
 mod tasks;
 mod teams;
 mod upgrade;
@@ -44,6 +46,7 @@ use spypaper_core::{playermsg, App, Error, Lang, ServerProfile, Settings};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Receiver;
 use std::sync::{Arc, Condvar, Mutex, OnceLock, Weak};
 use std::thread;
@@ -51,6 +54,7 @@ use std::time::{Duration, Instant};
 
 pub use call::{Code, Fail};
 pub use mods::decode;
+pub use system::own_folder;
 
 /// Kaynak grafiğinin uzunluğu: 2 saniye × 300 = 10 dakika.
 const USAGE_KEEP: usize = 300;
@@ -64,6 +68,10 @@ pub struct Session {
     unlocked: bool,
     /// Uyku modunda: PIN ya da panel doğrulaması girilene kadar hiçbir şey gösterilmez.
     asleep: bool,
+    /// Doğrulama ayarlarını değiştirebilir (şifre az önce girildi).
+    trusted: Option<Instant>,
+    /// Bağlanmakta olan kimlik doğrulama uygulamasının anahtarı.
+    totp: String,
     pins: HashSet<String>,
     /// Tehlikeli Bölge'si açılmış sunucular ve son kullanım.
     danger: HashMap<String, Instant>,
@@ -87,6 +95,8 @@ struct Inner {
     packs: PackHost,
     map_web: MapWeb,
     tunnel: Tunnel,
+    /// Masaüstü penceresinde mi çalışıyor?
+    desktop: AtomicBool,
     /// Sunucu -> oyunculara verilecek tünel adresleri.
     addresses: Mutex<HashMap<String, Vec<(Game, String)>>>,
     /// Testlerde indirme sitelerinin yerine geçen sunucu.
@@ -103,6 +113,7 @@ impl Panel {
             tunnel: Tunnel::new(&base),
             packs: PackHost::default(),
             map_web: MapWeb::default(),
+            desktop: AtomicBool::default(),
             addresses: Mutex::default(),
             base,
             settings,
@@ -184,7 +195,12 @@ impl Panel {
 
     /// Masaüstü penceresinin oturumu: "Spypaper açılırken sor" kapalıysa kilitsiz başlar.
     pub fn desktop_session(&self) -> Session {
+        self.0.desktop.store(true, Ordering::SeqCst);
         Session { unlocked: !PanelAuth::new(&self.0.settings).on_start(), ..Session::default() }
+    }
+
+    pub(crate) fn is_desktop(&self) -> bool {
+        self.0.desktop.load(Ordering::SeqCst)
     }
 
     /// Oturum panel kilidini açmış mı (kilit yoksa her zaman)?

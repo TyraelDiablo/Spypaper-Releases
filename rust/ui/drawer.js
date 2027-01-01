@@ -10,6 +10,10 @@ import { addServer, newServer } from './home.js';
 import { openServer } from './actions.js';
 import { editLayout } from './layout.js';
 import { sleep } from './sleep.js';
+import { guide, legal } from './guide.js';
+import { authSetup } from './authsetup.js';
+import { languageWizard } from './wizard.js';
+import { checkUpdate, exportConfig, importConfig, uninstall } from './program.js';
 
 const LINKS = [['Paper belgeleri', 'https://docs.papermc.io/paper'], ['Fabric belgeleri', 'https://docs.fabricmc.net/'],
   ['NeoForge belgeleri', 'https://docs.neoforged.net/'], ['BlueMap belgeleri', 'https://bluemap.bluecolored.de/wiki/']];
@@ -29,6 +33,9 @@ export function Drawer() {
   const { settings: s, servers, boot, drawer } = useS();
   const box = useRef();
   const [fs, setFs] = useState(null);
+  const [me, setMe] = useState({});
+  useEffect(() => { drawer && call('program').then(setMe, () => {}); }, [drawer]);
+  const run = (fn, arg) => () => { close(); Promise.resolve(fn(arg)).catch(error); };
   const close = () => update({ drawer: false });
   useEffect(() => {
     if (!drawer) return;
@@ -59,6 +66,7 @@ export function Drawer() {
         <h4>${t('Dil')}</h4>
         <${Select} aria-label=${t('Dil')} value=${s.language} options=${boot.languages} onChange=${save('language')} />
         <p class="muted">${t('Çeviri eksikse İngilizce gösterilir. Languages klasörüne JSON ekleyerek dil ekleyebilirsin.')}</p>
+        <${Item} icon="languages" onClick=${run(languageWizard)}>${t('Spypaper Language Wizard')}</${Item}>
 
         <h4>${t('Görünüm')}</h4>
         <label class="field">${t('Panel tasarımı')}<${Select} value=${s.theme} options=${Object.entries(PRESETS).map(([k, [n]]) => [k, t(n)])} onChange=${save('theme')} /></label>
@@ -79,15 +87,25 @@ export function Drawer() {
         ${toggle('open_last_on_start', 'Açılışta son sunucuyu aç', 'Kapalıyken uygulama ana ekranla açılır')}
         ${desktop && toggle('confirm_on_close', 'Çıkarken çalışan sunucuları sor', 'Kapalıysa sunucular sormadan durdurulur')}
         ${toggle('show_intro', 'Açılış ekranını göster', 'Spypaper açılırken kısa bir karşılama gösterir')}
+        ${me.autostart != null && html`<${Toggle} label=${t('Bilgisayar açılınca başlat')} checked=${me.autostart} onChange=${(on) => call('autostart', { on }).then(setMe, error)} />`}
+        ${toggle('check_updates', 'Açılışta güncellemeleri denetle', "Spypaper açılırken GitHub'da yeni sürüm olup olmadığına bakar")}
         <label class="field">${t('Konsol satır sınırı')}<${Select} value=${s.console_max_lines} options=${limits.map((n) => [n, n.toLocaleString(document.documentElement.lang)])} onChange=${save('console_max_lines')} /></label>
         <label class="field" title=${t("PaperMC, indirme isteklerinde yazılımı kullananla iletişim kurulabilecek bir adres ister. Yalnızca PaperMC'ye gönderilir.")}>${t('Güncelleme iletişim bilgisi')}
           <input value=${s.update_contact} placeholder=${t('e-posta ya da site (PaperMC indirmeleri için)')} onChange=${(e) => save('update_contact')(e.target.value.trim())} /></label>
 
         <h4>${t('Diğer')}</h4>
+        <${Item} icon="circle-help" onClick=${run(guide)}>${t('Kullanım Kılavuzu')}</${Item}>
+        ${desktop && html`<${Item} icon="folder-open" onClick=${() => native('open_folder', { path: me.base }).catch(error)}>${t('Panel klasörünü aç')}</${Item}>`}
         ${LINKS.map(([text, url]) => html`<${Item} key=${url} icon="external-link" onClick=${() => openLink(url)}>${t(text)}</${Item}>`)}
+        <${Item} icon="save" onClick=${run(exportConfig)}>${t('Ayarları dışa aktar (config.json)')}</${Item}>
+        <${Item} icon="folder-open" onClick=${run(importConfig)}>${t('Ayarları içe aktar (config.json)')}</${Item}>
+        <${Item} icon="circle-arrow-up" onClick=${run(checkUpdate, false)}>${t('Güncellemeleri şimdi denetle')}</${Item}>
+        <${Item} icon="scale" onClick=${run(legal)}>${t('Lisans ve Gizlilik')}</${Item}>
+        <${Item} icon="lock" onClick=${run(authSetup)}>${t('Panel Doğrulaması')}</${Item}>
         <${Item} icon="lock" onClick=${() => { close(); sleep().then((ok) => ok && emit({ t: 'sync' }), error); }}>${t('Uyku Modu')}</${Item}>
         <${Item} icon="info" onClick=${about}>${t('Hakkında')}</${Item}>
         ${desktop && html`<${Item} icon="x" onClick=${() => native('ask_quit')}>${t("Spypaper'ı Kapat")}</${Item}>`}
+        ${me.uninstall && html`<${Item} icon="circle-x" onClick=${run(uninstall, me.base)}>${t("Spypaper'ı kaldır")}</${Item}>`}
         <p class="muted">Spypaper v${boot.version}</p>
       </div></aside></div>`;
 }

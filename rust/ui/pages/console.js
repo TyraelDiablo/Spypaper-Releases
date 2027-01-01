@@ -11,6 +11,54 @@ const STAMP = /^\[[^\]]*\]\s*(?:\[[^\]]*\]\s*)*:?\s*/;
 /** Yalnızca saati ve sayıları farklı olan satırlar art arda gelirse tek satırda sayılır. */
 const repeatKey = (text) => text.replace(STAMP, '').replace(/-?\d+/g, '#').trim();
 
+/** Yazılan komutun önerileri ve biçimi. Seçim: Tab ya da ↑↓ + Enter. */
+function useSuggestions(s, input) {
+  const [d, setD] = useState(null);
+  const [at, setAt] = useState(0);
+  const [chosen, setChosen] = useState(false); // ok tuşlarıyla seçildiyse Enter öneriyi yazar
+  const asked = useRef(0);
+  const ask = () => {
+    const text = input.current.value;
+    const mine = ++asked.current;
+    if (!text.trim()) return setD(null);
+    call('server.suggest', { server: s.id, text }).then((r) => {
+      if (mine !== asked.current) return;
+      setD(r);
+      setAt(0);
+      setChosen(false);
+    }, () => {});
+  };
+  const hide = () => {
+    asked.current += 1;
+    setD(null);
+  };
+  const take = (i) => {
+    input.current.value = d.items[i][0];
+    input.current.focus();
+    ask();
+  };
+  const keys = (e) => {
+    const n = d?.items.length;
+    if (d && e.key === 'Escape') {
+      hide();
+      return true;
+    }
+    if (!n) return false;
+    const step = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (step) {
+      setAt((at + step + n) % n);
+      setChosen(true);
+    } else if (e.key === 'Tab' || (e.key === 'Enter' && chosen)) take(at);
+    else return false;
+    e.preventDefault();
+    return true;
+  };
+  const view = d && html`<div class="suggest">${d.items.length > 0 && html`<ul role="listbox">${d.items.map(([, shown, what], i) => html`<li key=${shown} role="option" aria-selected=${i === at} class=${i === at ? 'on' : ''}
+      onPointerDown=${(e) => { e.preventDefault(); take(i); }}><span class="mono">${shown}</span><span class="muted">${what}</span></li>`)}</ul>`}
+    ${d.hint.length > 0 && html`<p class="mono muted">${d.hint.map(([text, now]) => html`${now ? html`<b class="accent">${text}</b>` : text} `)}</p>`}</div>`;
+  return { ask, hide, keys, view };
+}
+
 /** Sunucu başına: "Temizle"den önceki son satır ve yazılmış komutlar (sayfa kapanınca da durur). */
 const memory = new Map();
 const remember = (id) => memory.get(id) ?? memory.set(id, { cleared: 0, commands: [] }).get(id);
@@ -108,6 +156,7 @@ export function ConsolePage({ s }) {
   const [find, setFind] = useState(false);
   const [version, setVersion] = useState(0);
   const mem = remember(s.id);
+  const help = useSuggestions(s, input);
   const limit = Number(S.settings.console_max_lines) || 5000;
 
   useEffect(() => {
@@ -146,8 +195,10 @@ export function ConsolePage({ s }) {
     if (mem.commands.at(-1) !== cmd) mem.commands.push(cmd);
     past.current = -1;
     input.current.value = '';
+    help.hide();
   };
   const history = (e) => {
+    if (help.keys(e)) return;
     const step = { ArrowUp: 1, ArrowDown: -1 }[e.key];
     if (!step || !mem.commands.length) return;
     past.current = Math.max(-1, Math.min(mem.commands.length - 1, past.current + step));
@@ -166,7 +217,7 @@ export function ConsolePage({ s }) {
   return html`<div class="console-page">
     <div class="console" ref=${box} role="log" aria-live="off" aria-label=${t('Canlı Konsol')} tabindex="0"></div>
     ${find && html`<${Find} box=${box} version=${version} close=${() => { setFind(false); input.current.focus(); }} />`}
-    <form class="row" onSubmit=${submit}><input class="grow mono" ref=${input} onKeyDown=${history} autocomplete="off" autocapitalize="off" spellcheck=${false}
+    <form class="row console-line" onSubmit=${submit}>${!s.proxy && help.view}<input class="grow mono" ref=${input} onKeyDown=${history} onInput=${help.ask} onBlur=${help.hide} autocomplete="off" autocapitalize="off" spellcheck=${false}
         aria-label=${t('Komut')} placeholder=${t('Komut yaz (örn. say merhaba, time set day)')} />
       <${Button} kind="primary" type="submit">${t('Gönder')}</${Button}>
       ${!s.proxy && html`<${MenuButton} up items=${weather} title=${t('Havayı değiştir')}>${t('Hava ▾')}</${MenuButton}>`}

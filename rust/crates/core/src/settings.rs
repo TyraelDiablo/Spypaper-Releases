@@ -215,7 +215,11 @@ impl Settings {
     pub fn import(&self, path: &Path) -> Result<usize> {
         let text = read_text(path)
             .map_err(|e| Error::new("{file} okunamadı: {e}").with("file", "config.json").with("e", e))?;
-        let mut new = parse(&text).map_err(|_| Error::new("Bu bir Spypaper ayar dosyası değil."))?;
+        self.import_text(&text)
+    }
+
+    pub fn import_text(&self, text: &str) -> Result<usize> {
+        let mut new = parse(text).map_err(|_| Error::new("Bu bir Spypaper ayar dosyası değil."))?;
         new.remove("_spypaper_export");
         let new = complete(new);
         let mut d = self.lock();
@@ -321,6 +325,11 @@ impl ServerProfile {
             .or_else(|| server_defaults().get(key))
             .cloned()
             .unwrap_or(Value::Null)
+    }
+
+    /// Kayıtlı bütün alanlar.
+    pub fn all(&self) -> Value {
+        list(&self.settings.lock()).iter().find(|s| s["id"] == self.id.as_str()).cloned().unwrap_or(Value::Null)
     }
 
     /// Metin alanı; yoksa ya da metin değilse boş.

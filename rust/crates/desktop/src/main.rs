@@ -78,7 +78,10 @@ fn open_folder(app: AppHandle, d: State<'_, Desktop>, path: String) -> Result<()
     let inside = |t: &std::path::PathBuf| {
         d.panel.settings().servers().iter().any(|s| real(&s.path()).is_some_and(|s| t.starts_with(s)))
     };
-    if !target.as_ref().is_some_and(inside) {
+    let own = spypaper_panel::own_folder(d.panel.settings().path().parent().unwrap_or(Path::new("")), Path::new(&path));
+    if own {
+        let _ = std::fs::create_dir_all(&path);
+    } else if !target.as_ref().is_some_and(inside) {
         return Err(path);
     }
     app.opener().open_path(path, None::<&str>).map_err(|e| e.to_string())
@@ -137,6 +140,14 @@ fn quit(app: AppHandle, d: State<'_, Desktop>) {
     });
 }
 
+/// Güncellemeden sonra: yeni exe açılır. Sunucular zaten kapalıdır.
+#[tauri::command]
+fn restart(app: AppHandle, d: State<'_, Desktop>) {
+    d.panel.stop_all(STOP_LIMIT, false);
+    tauri_plugin_single_instance::destroy(&app); // yeni süreç "zaten açık" sanmasın
+    app.restart();
+}
+
 fn show(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.unminimize();
@@ -154,6 +165,9 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
             std::process::exit(1);
         }
     };
+    if let Ok(exe) = std::env::current_exe() {
+        spypaper_core::appupdate::cleanup(&exe);
+    }
     let panel = Panel::new(settings);
     let session = Arc::new(Mutex::new(panel.desktop_session()));
     let (events, handle, p, s) = (panel.subscribe(), app.handle().clone(), panel.clone(), session.clone());
@@ -185,7 +199,8 @@ fn main() {
             open_file,
             set_title,
             ask_quit,
-            quit
+            quit,
+            restart
         ])
         .on_window_event(|w, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {

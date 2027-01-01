@@ -9,6 +9,8 @@ import { ask, error } from './dialogs.js';
 import { serverForm } from './serverform.js';
 import { newServerForm } from './newserver.js';
 import { openServer, startServer, unlocked } from './actions.js';
+import { applyTemplate, cloneServer, exportTemplate } from './copies.js';
+import { softwareForm } from './software.js';
 
 export async function addServer() {
   const s = await serverForm();
@@ -25,13 +27,27 @@ async function removeServer(s) {
   await unlocked(s, () => call('server.remove', { server: s.id })).catch(error);
 }
 
+async function clone(s) {
+  const n = await cloneServer(s);
+  if (n && (await ask(t('Kopyasını Oluştur'), t("'{name}' oluşturuldu. Şimdi açılsın mı?", { name: n.name })))) openServer(n);
+}
+
 function ServerCard({ s, i }) {
   const on = running(s);
   const quick = () => unlocked(s, () => (on ? call('server.stop', { server: s.id }) : startServer(s))).catch(error);
+  const guarded = (fn) => () => unlocked(s, async () => {
+    await call('server.open', { server: s.id }); // PIN önce sorulsun
+    await fn(s);
+  }).catch(error);
   const menu = [
     { text: t('Aç'), onClick: () => openServer(s), disabled: !s.exists },
     { text: t('Düzenle…'), onClick: () => unlocked(s, () => serverForm(s), t('Ayarları değiştirmek için PIN gerekli.')).catch(error) },
     desktop && { text: t('Klasörü Aç'), onClick: () => native('open_folder', { path: s.path }).catch(error), disabled: !s.exists },
+    { text: t('Kopyasını Oluştur…'), onClick: guarded(clone), disabled: !s.exists },
+    { text: t('Yazılımı Değiştir / Güncelle…'), onClick: guarded(softwareForm), disabled: !s.exists || on },
+    null,
+    { text: t('Şablon Olarak Dışa Aktar…'), onClick: guarded(exportTemplate), disabled: !s.exists || s.bedrock || s.proxy },
+    { text: t('Şablon Uygula…'), onClick: guarded(applyTemplate), disabled: !s.exists || s.bedrock || s.proxy || on },
     null,
     { text: t('Listeden Kaldır'), onClick: () => removeServer(s), disabled: on },
   ].filter((x) => x !== false);

@@ -11,6 +11,9 @@ import { Home } from './home.js';
 import { ServerPanel } from './server.js';
 import { Drawer } from './drawer.js';
 import { SleepInfo } from './sleep.js';
+import { LockFields } from './authsetup.js';
+import { firstRun } from './guide.js';
+import { checkUpdate } from './program.js';
 
 /** Açılışta kısa karşılama; tıklama ya da bir tuş atlatır. */
 function Intro({ done }) {
@@ -38,16 +41,15 @@ const Outro = () => html`<div class="intro outro"><p><span>Have fun with your </
 
 /** Panel doğrulaması. */
 function Lock({ lock }) {
-  const [forgot, setForgot] = useState(!lock.password && !!lock.question);
   const [f, setF] = useState({ password: '', answer: '', code: '', pin: '' });
   const [msg, setMsg] = useState('');
   const box = useRef();
-  useEffect(() => box.current.querySelector('input')?.focus(), [forgot]);
+  useEffect(() => box.current.querySelector('input')?.focus(), []);
   const put = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = async (e) => {
     e.preventDefault();
     try {
-      await call(lock.sleep ? 'wake' : 'unlock', forgot ? { ...f, password: '' } : { ...f, answer: '' });
+      await call(lock.sleep ? 'wake' : 'unlock', f);
       await begin();
     } catch (x) {
       setMsg(x.message);
@@ -55,12 +57,9 @@ function Lock({ lock }) {
   };
   return html`<div class="gate" ref=${box}><form class="card" onSubmit=${submit}>${lock.sleep ? html`<${SleepInfo} />` : html`<img src="logo.svg" width="56" height="56" alt="" /><h1>Spypaper</h1>`}
     ${lock.pin && html`<label class="field">${t('Uyku modundan çıkmak için PIN gir.')}<input autofocus type="password" inputmode="numeric" autocomplete="off" value=${f.pin} onInput=${put('pin')} /></label>`}
-    ${forgot ? html`<label class="field">${lock.question}<input autofocus value=${f.answer} autocomplete="off" onInput=${put('answer')} /></label>`
-      : lock.password && html`<label class="field">${t('Şifre')}<input autofocus type="password" autocomplete="current-password" value=${f.password} onInput=${put('password')} /></label>`}
-    ${lock.totp && html`<label class="field">${t('Doğrulama kodu')}<input autofocus=${!lock.password} inputmode="numeric" autocomplete="one-time-code" value=${f.code} onInput=${put('code')} /></label>`}
+    ${!lock.pin && html`<${LockFields} lock=${lock} f=${f} put=${put} />`}
     ${msg && html`<p class="danger" role="alert">${msg}</p>`}
-    <${Button} kind="primary" type="submit">${t('Aç')}</${Button}>
-    ${lock.password && lock.question && html`<${Button} kind="flat" onClick=${() => setForgot(!forgot)}>${forgot ? t('Şifreyle aç') : t('Şifremi unuttum')}</${Button}>`}</form></div>`;
+    <${Button} kind="primary" type="submit">${t('Aç')}</${Button}></form></div>`;
 }
 
 /** Tarayıcıdan ilk giriş: penceresiz sürümün ekrana yazdığı kod. */
@@ -101,6 +100,7 @@ function App() {
 }
 
 let listening = false;
+let started = false;
 export async function begin() {
   try {
     const boot = await call('boot');
@@ -116,6 +116,10 @@ export async function begin() {
     update({ boot, stage: null, failed: null });
     if (boot.broken_config) {
       warn('config.json', t('Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → "Ayarları içe aktar" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.', { path: boot.broken_config }));
+    }
+    if (!started) {
+      started = true;
+      firstRun().then(() => checkUpdate(true)).catch(() => {}); // denetlenemezse sessizce geçilir
     }
     const last = S.servers.find((x) => x.id === boot.settings.last_server && x.exists);
     if (boot.settings.open_last_on_start && last && !location.hash) openServer(last);

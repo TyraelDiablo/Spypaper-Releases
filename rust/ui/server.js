@@ -8,6 +8,7 @@ import { NAV_WIDTH, groupOf, pageDesc, pageTitle, serverNav } from './nav.js';
 import { ask, error, prompt } from './dialogs.js';
 import { startServer, unlocked } from './actions.js';
 import { levels } from './serverform.js';
+import { guide } from './guide.js';
 import { AdminPage } from './pages/admin.js';
 import { ConfigsPage } from './pages/configs.js';
 import { ConsolePage } from './pages/console.js';
@@ -161,7 +162,7 @@ export function ServerPanel({ id, page: asked }) {
         <${IconButton} icon="menu" size=${20} label=${t('Menü ve ayarlar (Ctrl+,)')} onClick=${() => update({ drawer: true })} />
         <${Button} kind="flat" icon="arrow-left" class="back" title=${t('Ana ekrana dön')} onClick=${() => go()}><span class="wide-only">${t('Sunucular')}</span></${Button}>
         <${IconButton} icon="list" class="nav-toggle" label=${t('Sekmeler')} onClick=${() => setNavOpen(true)} />
-        <h1 class="grow">${title}</h1>
+        <h1>${title}</h1><${IconButton} icon="circle-help" class="wide-only" label=${t('Kullanım Kılavuzu')} onClick=${() => guide(page)} /><span class="grow"></span>
         <${SafeMode} s=${s} />
         <${StateBadge} state=${s.state} />
         ${on ? html`<${IconButton} kind="ghost" icon="rotate-ccw" label=${t('Yeniden Başlat') + ' (Ctrl+Shift+R)'} onClick=${restart} />`
