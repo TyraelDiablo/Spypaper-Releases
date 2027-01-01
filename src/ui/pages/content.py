@@ -381,8 +381,9 @@ class ContentPage(Page):
         self.port.setRange(1024, 65535)
         self.port.setValue(DEFAULT_PORT)
         self.req = QCheckBox(t("Zorunlu"))
-        share_row = row(self.share, self.addr, self.port, self.req, button("Uygula", "primary", self.apply_share),
-                        stretch_end=False)
+        share_row = QWidget()                    # gizlenebilsin diye düzen değil, widget (Bedrock'ta gösterilmez)
+        share_row.setLayout(row(self.share, self.addr, self.port, self.req,
+                                button("Uygula", "primary", self.apply_share), stretch_end=False))
         k.add(share_row)
         self.bedrock_lbl = label("Bedrock: içerikler sunucunun dünyasına add-on olarak eklenir (behavior_packs ve "
                                  "resource_packs/spypaper_content). Oyuncular girerken dokuları kendileri indirir; "
@@ -1009,7 +1010,8 @@ class ContentPage(Page):
         self.pack_lbl.setText(txt)
 
     def build(self):
-        if self.cur is not None and self.cur.get("id") and not self.save():
+        # kaydedilmemiş yeni içerik de (adı/kimliği yazılmışsa) pakete girsin
+        if self.cur is not None and (self.cur.get("id") or self.f_id.text().strip()) and not self.save():
             return
         items = [x for x in self.items if x.get("id")]
         if self._bedrock():
