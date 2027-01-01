@@ -842,7 +842,18 @@ class ContentPage(Page):
         name = f"{cid}_item.png"
         img.save(self._dest(name), "PNG")
         self.cur["texture"] = name
+        self._drop_model()                       # Tasarla…'dan kalan yüzler/3B model seçilen resmin önüne geçmesin
         self._tex_preview(self._tex_box())
+        self._pack_status(dirty=True)
+
+    def _drop_model(self):
+        """Elle çizilmiş yüzleri ve 3B modeli bırakır. Blok (küp) görünümü kalır: tek doku altı yüze gelir."""
+        self.cur.pop("faces", None)
+        self.cur.pop("voxels", None)
+        if self.cur["type"] == "block":
+            self.cur["model"] = "cube"
+        elif self.cur.get("model") == "voxel":
+            self.cur.pop("model", None)
 
     def _tex_box(self):
         return {"tool": self.t_tex, "food": self.f_tex, "disc": self.d_tex, "block": self.b_tex}[self.cur["type"]]
@@ -915,8 +926,9 @@ class ContentPage(Page):
     def clear_texture(self):
         if self.cur:
             self.cur.pop("texture", None)
-            self.cur.pop("model", None)
-            self.cur.pop("voxels", None)
+            self._drop_model()
+            if self.cur["type"] != "block":
+                self.cur.pop("model", None)
             self._tex_preview(self._tex_box())
 
     def _tex_preview(self, box):
