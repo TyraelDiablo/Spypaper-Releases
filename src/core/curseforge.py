@@ -97,6 +97,7 @@ def download(key, mod, dest_dir, progress=None):
     if not url:
         return None
     name = os.path.basename(f.get("fileName") or "addon.mcaddon").replace("/", "_").replace("\\", "_")
+    from .updater import whole
     path = os.path.join(dest_dir, name)
     req = urllib.request.Request(url, headers={"User-Agent": "Spypaper"})
     with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as out:
@@ -105,6 +106,7 @@ def download(key, mod, dest_dir, progress=None):
         while True:
             chunk = r.read(65536)
             if not chunk:
+                whole(r, got)
                 break
             out.write(chunk)
             got += len(chunk)

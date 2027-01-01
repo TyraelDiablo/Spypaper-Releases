@@ -19,7 +19,7 @@ import urllib.error
 import urllib.request
 
 from .config import N_, get_base_dir
-from .updater import VERSION, net_reason
+from .updater import VERSION, net_reason, whole
 
 REPO = "TyraelDiablo/spypaper-releases"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
@@ -94,6 +94,7 @@ def download(info, progress=None):
             while True:
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    whole(r, got)
                     break
                 f.write(chunk)
                 h.update(chunk)

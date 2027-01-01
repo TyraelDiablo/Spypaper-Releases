@@ -130,6 +130,7 @@ def download(m, contact="", progress=None):
             while True:
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    updater.whole(r, got)
                     break
                 got += len(chunk)
                 if got > MAX_ZIP:

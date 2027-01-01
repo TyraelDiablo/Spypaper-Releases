@@ -78,7 +78,7 @@ def _latest(key, contact=""):
 
 def install_tools(server_path, contact="", progress=None):
     """Eksik araçları indirir. progress(adım adı, alınan, toplam)."""
-    from .updater import net_reason, user_agent
+    from .updater import net_reason, user_agent, whole
     tdir = os.path.join(base(server_path), "tools")
     os.makedirs(tdir, exist_ok=True)
     for key in ("chunker", "bluemap"):
@@ -93,6 +93,7 @@ def install_tools(server_path, contact="", progress=None):
                 while True:
                     chunk = r.read(65536)
                     if not chunk:
+                        whole(r, done)
                         break
                     out.write(chunk)
                     done += len(chunk)

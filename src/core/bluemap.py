@@ -157,6 +157,7 @@ def install(info, server_path, modded, contact="", progress=None):
             while True:
                 chunk = r.read(65536)
                 if not chunk:
+                    updater.whole(r, done)
                     break
                 out.write(chunk)
                 h.update(chunk)
