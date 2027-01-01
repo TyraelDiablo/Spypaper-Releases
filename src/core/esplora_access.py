@@ -284,7 +284,8 @@ def fetch(app, key, arg=""):
     if key == "players.advancements":
         p = _player(app, arg)
         done = []
-        for sub in (("world", "advancements"), ("world", "players", "advancements")):
+        lv = app.players.level()
+        for sub in ((lv, "advancements"), (lv, "players", "advancements")):
             f = os.path.join(sp, *sub, f"{p.uuid}.json")
             if os.path.exists(f):
                 with open(f, encoding="utf-8") as fh:
