@@ -2933,6 +2933,8 @@
   "Yeni veri paketi bulundu: {0}, otomatik yükleniyor": "新しいデータパック {0} を検出、自動で読み込みます",
   "Yeni yedek alınınca en eski yedekler silinir": "新しいバックアップを作ると古いものから削除されます",
   "Yeni ölçek Spypaper yeniden açılınca uygulanır.": "新しい拡大率は Spypaper の再起動後に反映されます。",
+  "Yeni şifre": "新しいパスワード",
+  "Yeni şifre tekrar": "新しいパスワード（確認）",
   "Yeni ▾": "新規 ▾",
   "Yeni: {name}": "新規：{name}",
   "Yeniden Başlat": "再起動",

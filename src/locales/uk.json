@@ -2933,6 +2933,8 @@
   "Yeni veri paketi bulundu: {0}, otomatik yükleniyor": "Знайдено новий пакет даних: {0}, завантажується автоматично",
   "Yeni yedek alınınca en eski yedekler silinir": "Під час створення нової копії найстаріші видаляються",
   "Yeni ölçek Spypaper yeniden açılınca uygulanır.": "Новий масштаб застосується після перезапуску Spypaper.",
+  "Yeni şifre": "Новий пароль",
+  "Yeni şifre tekrar": "Повтори новий пароль",
   "Yeni ▾": "Новий ▾",
   "Yeni: {name}": "Нова: {name}",
   "Yeniden Başlat": "Перезапустити",

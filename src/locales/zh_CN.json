@@ -2933,6 +2933,8 @@
   "Yeni veri paketi bulundu: {0}, otomatik yükleniyor": "发现新的数据包 {0}，正在自动加载",
   "Yeni yedek alınınca en eski yedekler silinir": "创建新备份时会删除最旧的备份",
   "Yeni ölçek Spypaper yeniden açılınca uygulanır.": "新的缩放比例将在重新打开 Spypaper 后生效。",
+  "Yeni şifre": "新密码",
+  "Yeni şifre tekrar": "重复新密码",
   "Yeni ▾": "新建 ▾",
   "Yeni: {name}": "新建：{name}",
   "Yeniden Başlat": "重启",
