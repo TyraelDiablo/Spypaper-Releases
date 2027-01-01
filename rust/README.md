@@ -39,6 +39,5 @@ Bilerek farklı olanlar:
   yedek önce geçici klasöre açılıp denetlenir, eski dünya en son silinir. Güvenlik yedeğine tek dosya bile giremezse işlem yapılmaz.
 - Dünya alt klasördeyse (`worlds/ana`, Bedrock) geri yükleme yalnızca o dünyayı değiştirir, yanındakilere dokunmaz.
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
-- Güvenli mod ad alanlı komutları da tanır (`bukkit:reload`), Bedrock'un `allowlist` ve `permission` komutlarını da tehlikeli sayar.
-- whitelist.json okunamıyorsa bakım başlamaz; boş sanılıp üzerine yazılmaz.
+- Güvenli mod Bedrock'un `allowlist` ve `permission` komutlarını da tehlikeli sayar.
 - Çökme bekçisi çekirdektedir: pencere olmadan da çalışır.
