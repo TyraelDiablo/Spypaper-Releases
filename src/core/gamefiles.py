@@ -172,6 +172,7 @@ def _download(url, path_or_none, contact, sha1=None, progress=None):
                 while True:
                     c = r.read(65536)
                     if not c:
+                        updater.whole(r, done)
                         break
                     h.update(c)
                     (out.write(c) if out else chunks.append(c))

@@ -250,7 +250,7 @@ def release(major, contact=""):
 def download(major, contact="", progress=None, cancelled=None):
     """Temurin {major}'ü indirir, doğrular, <Spypaper>/java/ altına açar. java yolunu döndürür.
     progress(alınan, toplam). cancelled() True dönerse iptal edilir."""
-    from .updater import net_reason, user_agent
+    from .updater import net_reason, user_agent, whole
     rel = release(major, contact)
     os.makedirs(managed_dir(), exist_ok=True)
     tmp = os.path.join(managed_dir(), rel["name"] + ".part")
@@ -265,6 +265,7 @@ def download(major, contact="", progress=None, cancelled=None):
                     raise JavaError(N_("İndirme iptal edildi."))
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    whole(r, got)
                     break
                 f.write(chunk)
                 h.update(chunk)

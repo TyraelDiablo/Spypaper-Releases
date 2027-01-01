@@ -131,6 +131,7 @@ def install(progress=None, log=None):
     asset = next((a for a in rel.get("assets", []) if a.get("name") == EXE_ASSET), None)
     if not asset:
         raise TunnelError(N_("playit sürümünde Windows programı bulunamadı."))
+    from .updater import whole
     tmp = exe_path() + ".part"
     total = asset.get("size") or 0
     req = urllib.request.Request(asset["browser_download_url"], headers={"User-Agent": _ua()})
@@ -139,6 +140,7 @@ def install(progress=None, log=None):
         while True:
             chunk = r.read(65536)
             if not chunk:
+                whole(r, done)
                 break
             out.write(chunk)
             done += len(chunk)

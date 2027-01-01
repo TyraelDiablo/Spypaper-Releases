@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 
 from .config import N_
-from .updater import VERSION, net_reason
+from .updater import VERSION, net_reason, whole
 
 API = "https://api.modrinth.com/v2"
 CDN = ("https://cdn.modrinth.com/",)
@@ -144,6 +144,7 @@ def download(file, dest_dir, progress=None):
             while True:
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    whole(r, got)
                     break
                 f.write(chunk)
                 h512.update(chunk)
@@ -285,6 +286,7 @@ def sha1_of_url(url, progress=None, limit=260 * 1024 * 1024):
             while True:
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    whole(r, got)
                     break
                 got += len(chunk)
                 if got > limit:

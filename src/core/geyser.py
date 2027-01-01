@@ -71,6 +71,7 @@ def _latest(project, contact):
 
 
 def _download(url, dest, contact, progress=None, label=""):
+    from .updater import whole
     tmp = dest + ".part"
     req = urllib.request.Request(url, headers={"User-Agent": _ua(contact)})
     with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as out:
@@ -78,6 +79,7 @@ def _download(url, dest, contact, progress=None, label=""):
         while True:
             chunk = r.read(65536)
             if not chunk:
+                whole(r, done)
                 break
             out.write(chunk)
             done += len(chunk)

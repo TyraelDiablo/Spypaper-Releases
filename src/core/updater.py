@@ -46,6 +46,13 @@ def net_reason(e):
     return str(e)
 
 
+def whole(r, got):
+    """Bağlantı yarıda koparsa urllib hata vermez, dosya eksik kalır: bildirilen boyut gelmediyse hata verir."""
+    want = r.headers.get("Content-Length") or ""
+    if want.isdigit() and got < int(want):
+        raise OSError(f"incomplete download ({got}/{want})")
+
+
 def _get_json(url, contact):
     req = urllib.request.Request(url, headers={"User-Agent": user_agent(contact), "Accept": "application/json"})
     host = urllib.parse.urlparse(url).netloc
@@ -136,6 +143,7 @@ def download(info, server_path, old_jar, contact="", progress=None):
             while True:
                 chunk = r.read(256 * 1024)
                 if not chunk:
+                    whole(r, got)
                     break
                 f.write(chunk)
                 h.update(chunk)
