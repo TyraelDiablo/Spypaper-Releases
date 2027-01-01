@@ -44,6 +44,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
+- [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.
 - [ ] Aşama 5 — 3.0 ayarlarını içe aktarma, karşılaştırmalı test, 3.1 Build N sürümleri, sonra 3.1.
 
