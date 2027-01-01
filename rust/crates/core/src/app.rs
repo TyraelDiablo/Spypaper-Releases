@@ -22,8 +22,8 @@ use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
 use crate::spark::Spark;
 use crate::{
-    backup::Backups, bedrock_players, blame, detect, height, maps, modcompat, playermsg, properties::Properties, software,
-    velocity, Lang, ServerProcess, ServerProfile, State,
+    backup::Backups, bedrock_players, blame, detect, height, maps, modcompat, playermsg, properties::Properties,
+    software, velocity, Lang, ServerProcess, ServerProfile, State,
 };
 use chrono::NaiveDateTime;
 use std::collections::HashMap;

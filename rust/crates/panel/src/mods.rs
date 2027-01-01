@@ -4,7 +4,7 @@ use crate::call::{fail, writable, Args, Fail, Res};
 use crate::content::{self, SOUND};
 use crate::copies;
 use crate::slot::Slot;
-use crate::{Panel, Session};
+use crate::{maps, Panel, Session};
 use serde_json::{json, Value};
 use spypaper_core::error::Error;
 use spypaper_core::modcompat::auto_disabled;
@@ -177,6 +177,11 @@ pub fn decode(s: &str) -> String {
 impl Panel {
     /// Arayüzden gönderilen eklenti/mod dosyası. Yanıt `call` ile aynı biçimdedir.
     pub fn upload(&self, session: &Mutex<Session>, server: &str, name: &str, body: &mut dyn Read) -> Value {
+        if name.to_lowercase().ends_with(maps::EXT) {
+            // harita, henüz olmayan bir sunucu için de gönderilebilir; kilit yine denetlenir
+            let ready = self.call(session, "map_upload", &json!({}));
+            return if ready.get("ok").is_some() { self.answer(maps::upload(self, name, body)) } else { ready };
+        }
         // kilit, PIN ve güvenli mod denetimi öteki isteklerle aynı yoldan geçsin
         let ready = self.call(session, "server.upload_check", &json!({"server": server, "name": name}));
         if ready.get("ok").is_none() {

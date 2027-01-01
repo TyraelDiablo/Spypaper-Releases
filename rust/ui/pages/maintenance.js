@@ -2,10 +2,11 @@
 import { html, useEffect, useState } from '../vendor/preact.js';
 import { call, desktop, native, watch } from '../api.js';
 import { duration, t } from '../i18n.js';
-import { usePoll } from '../state.js';
+import { running, usePoll } from '../state.js';
 import { Button, Card, Empty, Progress, Select, Toggle } from '../widgets.js';
 import { ask, error, info, warn } from '../dialogs.js';
-import { command } from '../actions.js';
+import { command, copy } from '../actions.js';
+import { pickFolder } from '../serverform.js';
 import { bytes, num } from '../units.js';
 import { Days } from '../days.js';
 import { Cloud } from '../cloud.js';
@@ -65,8 +66,25 @@ function Backups({ s, d, load }) {
     setJob(null);
     load();
   };
+  /** Dünyayı oyuncu verisi olmadan, paylaşılabilir harita zip'i olarak kaydeder. */
+  const share = async () => {
+    const title = t('Harita Olarak Dışa Aktar');
+    if (running(s)) return warn(title, t('Dışa aktarmadan önce sunucuyu durdur (dünya yarım kaydedilmiş olabilir).'));
+    const folder = await pickFolder('', t('Haritayı kaydet')).catch(error);
+    if (typeof folder !== 'string') return;
+    setJob({});
+    try {
+      const r = await watch(await call('server.map_export', { server: s.id, folder }), setJob);
+      await copy(JSON.stringify(r.entry, null, 1));
+      await info(title, t('Harita dışa aktarıldı: {zip} ({size}). Oyuncu verileri, istatistikler ve ilerlemeler çıkarıldı.', { zip: r.file, size: bytes(r.size) }) + '\n' + t('Taslak listesine (maps.json) eklenecek kayıt panoya kopyalandı.'));
+    } catch (e) {
+      error(e);
+    }
+    setJob(null);
+  };
   return html`<${Card} class="fill" title=${t('Dünya Yedekleri')} sub=${d.bedrock ? t("worlds klasörü tek zip'te") : t("world, world_nether ve world_the_end tek zip'te")}
       actions=${html`<div class="row wrap">${desktop && html`<${Button} onClick=${() => native('open_folder', { path: d.folder }).catch(() => error(t('Klasör bulunamadı')))}>${t('Klasörü Aç')}</${Button}>`}
+        ${!d.bedrock && html`<${Button} disabled=${!!job} onClick=${share}>${t('Harita Olarak Dışa Aktar')}</${Button}>`}
         <${Button} kind="primary" disabled=${!!job} onClick=${make}>${t('Şimdi Yedek Al')}</${Button}></div>`}>
     ${job && html`<${Progress} ...${job} />`}
     ${d.backups.length ? html`<div class="table-box grow backups"><table class="table"><thead><tr><th>${t('Yedek')}</th><th>${t('Boyut')}</th><th>${t('Tarih')}</th></tr></thead><tbody>
@@ -131,5 +149,5 @@ export function MaintenancePage({ s }) {
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
   return html`<div class="stack"><div class="halves"><div class="stack"><${Status} ...${{ s, d, setD }} /><${PlanCard} ...${{ s, d, setD }} /></div><div class="stack"><${Backups} ...${{ s, d, load }} /><${Cloud} s=${s} /></div></div>
     ${!d.bedrock && s.software !== 'Vanilla' && html`<${Pregen} ...${{ s, d, load }} />`}
-    ${!d.bedrock && html`<p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: t('Harita Olarak Dışa Aktar') })}</p>`}</div>`;
+  </div>`;
 }

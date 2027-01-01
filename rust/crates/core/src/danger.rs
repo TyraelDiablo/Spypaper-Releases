@@ -4,6 +4,8 @@
 //! kullanımdaysa hepsi geri alınır), geri yüklenecek yedek önce tamamen açılıp denetlenir, eski dünya en son silinir.
 use crate::backup::Backups;
 use crate::bedrock;
+use crate::maps;
+use crate::net::Net;
 use crate::properties::Properties;
 use crate::server::Hold;
 use crate::trim::{self, Keep};
@@ -157,6 +159,18 @@ impl Danger {
             }
         }
         Ok((targets, bk))
+    }
+
+    /// Dünyanın yerine haritayı kurar; eski dünya silinmez, kenara konur.
+    pub fn replace_world(
+        &self,
+        net: &Net,
+        map: &maps::Source,
+        lang: &str,
+        progress: &mut dyn FnMut(u64, u64) -> bool,
+    ) -> Result<maps::Installed> {
+        let _hold = self.stopped()?;
+        maps::install(net, map, &self.sp, true, lang, progress)
     }
 
     /// Oyuncu verilerini siler: envanter, konum, istatistik, ilerlemeler. Dünyaya dokunmaz.

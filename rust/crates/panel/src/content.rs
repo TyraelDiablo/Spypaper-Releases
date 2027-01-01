@@ -60,12 +60,16 @@ pub fn load(slot: &Slot) -> Value {
     })
 }
 
+pub(crate) fn data_url(kind: &str, data: &[u8]) -> String {
+    format!("data:{kind};base64,{}", STANDARD.encode(data))
+}
+
 /// İçeriğin resimleri ve modeli; yoksa null.
 pub fn files(slot: &Slot, a: &Args) -> Value {
     let (all, path) = (items(slot), slot.app.profile().path());
     let Some(c) = all.iter().find(|c| c["id"] == a.text("id")) else { return Value::Null };
     let read = |k: &str| fs::read(content::file(c, &path, k)?).ok().filter(|d| d.len() < 8 << 20);
-    let png = |k: &str| read(k).map(|d| format!("data:image/png;base64,{}", STANDARD.encode(d)));
+    let png = |k: &str| read(k).map(|d| data_url("image/png", &d));
     let voxels: Option<Value> = read("voxels").and_then(|d| serde_json::from_slice(&d).ok());
     json!({"image": png("image"), "texture": png("texture"), "faces": png("faces"), "voxels": voxels})
 }

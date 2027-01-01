@@ -3,9 +3,10 @@ import { html, useEffect, useRef, useState } from './vendor/preact.js';
 import { call, openLink, watch } from './api.js';
 import { t } from './i18n.js';
 import { loadServers } from './state.js';
-import { Button, Progress, Select, Toggle } from './widgets.js';
+import { Button, Progress, Select, Tabs, Toggle } from './widgets.js';
 import { Frame, ask, error, open } from './dialogs.js';
 import { pickFolder } from './serverform.js';
+import { MapPicker, mapArg } from './maps.js';
 
 const MODES = [['survival', 'Hayatta Kalma'], ['creative', 'Yaratıcı'], ['adventure', 'Macera']];
 const LEVELS = [['peaceful', 'Barışçıl'], ['easy', 'Kolay'], ['normal', 'Normal'], ['hard', 'Zor']];
@@ -36,6 +37,8 @@ function Form({ info, done }) {
   const [problem, setProblem] = useState('');
   const [onlyBeta, setOnlyBeta] = useState(false);
   const [job, setJob] = useState(null);
+  const [ready, setReady] = useState(false); // hazır harita mı, normal dünya mı?
+  const [map, setMap] = useState(null);
   const set = (patch) => setF((o) => ({ ...o, ...patch }));
   const put = (key) => (e) => set({ [key]: e?.target ? e.target.value : e });
   const kind = info.kinds.find((k) => k.key === f.kind);
@@ -76,10 +79,12 @@ function Form({ info, done }) {
   const create = async (e) => {
     e.preventDefault();
     if (type !== 'proxy' && !f.eula) return setProblem(t("Sunucuyu çalıştırabilmek için Minecraft EULA'sını kabul etmen gerekiyor."));
+    const world = type === 'java' && ready;
+    if (world && !map) return setProblem(t('Bir harita seç.'));
     setProblem('');
     setJob({});
     try {
-      const id = await call('create', { ...f, path, port: +f.port, max_players: +f.max_players });
+      const id = await call('create', { ...f, path, port: +f.port, max_players: +f.max_players, map: world ? mapArg(map) : null });
       const r = await watch(id, (x) => setJob({ id, ...x }));
       if (r.server) {
         await loadServers();
@@ -120,10 +125,13 @@ function Form({ info, done }) {
         <label for="ns-diff">${t('Zorluk')}</label><${Select} id="ns-diff" value=${f.difficulty} options=${named(LEVELS)} onChange=${put('difficulty')} /></div>`}
       ${toggle('online_mode', t('Yalnızca Minecraft hesabı olanlar girebilsin (online-mode)'))}
       ${type !== 'proxy' && toggle('whitelist', t('Whitelist açık olsun (yalnızca izin verilen oyuncular)'))}
-      ${type !== 'proxy' && html`<h3>${t('Dünya')}</h3>
+      ${type !== 'proxy' && html`<h3>${t('Dünya')}</h3>`}
+      ${type === 'java' && html`<div class="note plain"><${Tabs} value=${ready} onChange=${setReady} items=${[[false, t('Normal dünya')], [true, t('Taslak')]]} /></div>
+        ${ready && html`<div class="note plain"><${MapPicker} mc=${f.version} value=${map} onChange=${setMap} /></div>`}`}
+      ${type !== 'proxy' && !(type === 'java' && ready) && html`
         <label for="ns-seed">${t('Seed')}</label><div class="row"><input id="ns-seed" class="grow mono" value=${f.seed} onInput=${put('seed')} maxlength="64" pattern="\\S*" title=${t('Seed boşluk içeremez.')} placeholder=${t('Boş bırakırsan oyun rastgele seçer')} />
           <${Button} onClick=${() => set({ seed: randomSeed() })}>${t('Rastgele')}</${Button}></div>`}
-      ${type === 'java' && html`<label for="ns-type">${t('Dünya türü')}</label><div class="row fit"><${Select} id="ns-type" value=${f.level_type} options=${named(info.level_types)} onChange=${put('level_type')} /></div>
+      ${type === 'java' && !ready && html`<label for="ns-type">${t('Dünya türü')}</label><div class="row fit"><${Select} id="ns-type" value=${f.level_type} options=${named(info.level_types)} onChange=${put('level_type')} /></div>
         ${toggle('structures', t('Yapılar oluşsun (köy, kale, tapınak…)'))}`}
       ${type !== 'proxy' && html`<span></span><div class="row wrap"><${Toggle} label=${t("Minecraft EULA'sını okudum ve kabul ediyorum")} checked=${f.eula} onChange=${put('eula')} />
         <a href=${EULA} onClick=${(e) => { e.preventDefault(); openLink(EULA); }}>${EULA}</a></div>`}

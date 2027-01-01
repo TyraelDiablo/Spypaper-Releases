@@ -3,10 +3,11 @@
 use crate::call::{fail, writable, Args, Res};
 use crate::slot::Slot;
 use crate::upkeep::{backups, file_name};
-use crate::{Panel, Session};
+use crate::{maps, Panel, Session};
 use serde_json::{json, Value};
 use spypaper_core::danger::{Area, Deleted, Dimension, Parts, Seed};
 use spypaper_core::error::Error;
+use spypaper_core::maps::Source;
 use spypaper_core::{bedrock, safemode, ServerProfile};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -109,12 +110,18 @@ enum Op {
     Restore(String),
     RestoreParts(String, Parts),
     Players,
+    Map(Source),
     TrimPreview(u32, u32),
     Trim(u32, u32),
     Delete,
 }
 
-fn parse(a: &Args) -> Res<Op> {
+fn mc(slot: &Slot) -> String {
+    let p = slot.app.profile();
+    spypaper_core::software::installed(&p.path(), &p.text("jar_name")).version
+}
+
+fn parse(panel: &Panel, slot: &Slot, a: &Args) -> Res<Op> {
     let trim = || (a.int("minutes").clamp(1, 600) as u32, a.int("radius").clamp(0, 100_000) as u32);
     let file = a.text("file").to_owned();
     Ok(match a.text("op") {
@@ -155,6 +162,7 @@ fn parse(a: &Args) -> Res<Op> {
             _ => return fail("Geçersiz değer."),
         },
         "players" => Op::Players,
+        "map" => Op::Map(maps::source(panel, &a.0["map"], &mc(slot))?),
         "trim_preview" => {
             let (m, r) = trim();
             Op::TrimPreview(m, r)
@@ -172,7 +180,7 @@ fn parse(a: &Args) -> Res<Op> {
 pub fn act(session: &Mutex<Session>, panel: &Panel, p: &ServerProfile, slot: &Arc<Slot>, a: &Args) -> Res {
     opened(session, p)?;
     writable(p)?;
-    let op = parse(a)?;
+    let op = parse(panel, slot, a)?;
     if !matches!(op, Op::TrimPreview(..)) && a.text("name") != p.name().trim() {
         return fail("Yazdığın ad sunucunun adıyla aynı değil. İşlem yapılmadı.");
     }
@@ -195,6 +203,12 @@ pub fn act(session: &Mutex<Session>, panel: &Panel, p: &ServerProfile, slot: &Ar
             Op::RestoreParts(file, parts) => {
                 let (n, bk) = d.restore_partial(&file, &parts, backup, step)?;
                 json!({"n": n, "backup": saved(bk)})
+            }
+            Op::Map(map) => {
+                let (net, lang) = (panel.net(), panel.lang().get());
+                let lang = lang.lang();
+                let r = d.replace_world(&net, &map, lang, &mut |a, b| job.progress(a, b))?;
+                json!({"moved": r.moved, "settings": r.settings})
             }
             Op::Players => json!({"n": d.reset_players()?.len()}),
             Op::TrimPreview(minutes, radius) => {

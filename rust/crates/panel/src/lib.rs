@@ -21,6 +21,7 @@ mod javas;
 mod jobs;
 mod logs;
 mod map;
+mod maps;
 mod mods;
 mod network;
 mod people;
@@ -100,6 +101,8 @@ struct Inner {
     tunnel: Tunnel,
     /// Google Drive bağlantısı bütün sunucular için ortaktır.
     drive: Drive,
+    /// En son alınan hazır harita listesi; kurulurken adres ve özet buradan okunur.
+    maps: Mutex<Vec<Value>>,
     /// Masaüstü penceresinde mi çalışıyor?
     desktop: AtomicBool,
     /// Sunucu -> oyunculara verilecek tünel adresleri.
@@ -119,6 +122,7 @@ impl Panel {
             drive: Drive::new(&base),
             packs: PackHost::default(),
             map_web: MapWeb::default(),
+            maps: Mutex::default(),
             desktop: AtomicBool::default(),
             addresses: Mutex::default(),
             base,

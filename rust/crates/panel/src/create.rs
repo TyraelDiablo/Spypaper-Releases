@@ -1,6 +1,6 @@
 //! Yeni Sunucu Oluştur penceresi.
 use crate::call::{clean_path, fail, Args, Res};
-use crate::Panel;
+use crate::{maps, Panel};
 use serde_json::{json, Value};
 use spypaper_core::creator::{self, Created, Options};
 use spypaper_core::java::{self, JavaManager};
@@ -73,6 +73,10 @@ pub fn start(p: &Panel, a: &Args) -> Res {
         return fail("Sunucuyu çalıştırabilmek için Minecraft EULA'sını kabul etmen gerekiyor.");
     }
     let Some(ram) = RAM.into_iter().find(|r| *r == a.text("ram")) else { return fail("Geçersiz değer.") };
+    let map = match &a.0["map"] {
+        Value::Null => None,
+        m => Some((maps::source(p, m, a.text("version"))?, p.lang().get().lang().to_owned())),
+    };
     let o = Options {
         kind: k,
         version: a.text("version").into(),
@@ -88,6 +92,7 @@ pub fn start(p: &Panel, a: &Args) -> Res {
         seed: a.text("seed").into(),
         level_type: a.text("level_type").into(),
         structures: a.flag("structures"),
+        map,
     };
     Ok(p.job(move |p, job| {
         // seçilen sürüme uyan Java: hem Forge kurulumu hem sunucunun ilk açılışı için

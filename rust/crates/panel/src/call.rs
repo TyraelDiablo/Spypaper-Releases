@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
     bds, bots, content, copies, create, danger, dashboard, discord, extras, files, game, javas, languages, logs, map,
-    mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
+    maps, mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -193,6 +193,10 @@ impl Panel {
             "uninstall" => system::remove_program(self, a),
             "wizard" => system::wizard(self, a),
             "wizard_save" => system::wizard_save(self, a),
+            "maps" => maps::list(self),
+            "map_image" => Ok(maps::image(self, a)),
+            "map_own" => maps::own(a),
+            "map_upload" => Ok(Value::Null),
             "gamefiles" => Ok(game::files(self, a)),
             "gamefiles_make" => game::make(self, a),
             "legal" => Ok(system::legal(self)),
@@ -488,6 +492,7 @@ impl Panel {
             "maintenance" => upkeep::maintenance(&slot, a),
             "maintenance_plan" => upkeep::save_plan(&slot, a),
             "backup" => upkeep::backup(self, &slot),
+            "map_export" => maps::export(self, &slot, a),
             "cloud" => Ok(upkeep::cloud(self, &slot)),
             "cloud_set" => upkeep::cloud_set(self, &slot, a),
             "pregen" => upkeep::pregen(&slot, a),

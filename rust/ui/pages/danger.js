@@ -7,6 +7,7 @@ import { Button, Card, Empty, Icon, Progress, Select, Toggle } from '../widgets.
 import { ask, error, info, prompt, warn } from '../dialogs.js';
 import { bytes, num } from '../units.js';
 import { DIMS } from './maintenance.js';
+import { mapArg, pickMap } from '../maps.js';
 
 const PARTS = [...DIMS, ['players', 'Oyuncu verisi']];
 const MODES = [['all', 'Tüm dünya'], ['parts', 'Seçilen parçalar'], ['area', 'Yalnızca bir bölge']];
@@ -40,6 +41,16 @@ function Reset({ d, off, run }) {
       ${mode === 'custom' && html`<input class="grow" spellcheck=${false} value=${seed} placeholder=${t('Seed')} aria-label=${t('Seed')} onInput=${(e) => setSeed(e.target.value)} />`}</div>
     <div class="row wrap"><${Toggle} label=${t('Silmeden önce yedek al')} checked=${backup} onChange=${setBackup} /><span class="grow"></span>
       <${Button} kind="danger" disabled=${off} onClick=${go}>${t('Dünyayı Sıfırla')}</${Button}></div></${Card}>`;
+}
+
+function Swap({ s, off, run }) {
+  const go = async () => {
+    const m = await pickMap(s.version);
+    if (!m) return;
+    run(t("Dünya '{map}' haritasıyla değiştirilecek.", { map: m.name }) + '\n' + t('Şu anki dünya silinmez; adının sonuna "-yedek-tarih" eklenerek sunucu klasöründe saklanır.'), { op: 'map', map: mapArg(m) },
+      (r) => [t('Harita kuruldu.'), r.moved.length > 0 && t('Önceki dünya: {dirs}', { dirs: r.moved.join(', ') }), r.settings.length > 0 && t('Değiştirilen ayarlar: {props}', { props: r.settings.map((x) => x.join('=')).join(', ') })]);
+  };
+  return html`<${Card} class="red" title=${t('Dünyayı Taslakla Değiştir')} sub=${t('Hazır bir harita (Skyblock, PvP arenası…) şu anki dünyanın yerine konur')} actions=${html`<${Button} kind="danger" disabled=${off} onClick=${go}>${t('Harita Seç')}</${Button}>`} />`;
 }
 
 function Restore({ s, d, off, run }) {
@@ -180,12 +191,12 @@ export function DangerPage({ s }) {
   const more = { s, d, off, run };
   return html`<div class="stack"><${Card}><div class="row"><b class="grow danger">${t('Buradaki işlemler geri alınamaz. Her işlemden önce sunucunun adını yazarak onaylaman istenir.')}</b><${Button} icon="lock" disabled=${!!job} onClick=${lock}>${t('Kilitle')}</${Button}></div>
       ${running(s) && html`<p class="muted">${t('Sunucu çalışıyor: bu işlemler için önce sunucuyu durdur.')}</p>`}${job && html`<${Progress} ...${job} />`}</${Card}>
-    ${!s.proxy && html`<${Reset} ...${more} /><${Restore} ...${more} />`}
+    ${!s.proxy && html`<${Reset} ...${more} />${java && html`<${Swap} ...${more} />`}<${Restore} ...${more} />`}
     ${java && html`<${Card} class="red" title=${t('Oyuncu Verilerini Sıfırla')} sub=${t('Envanterler, konumlar, istatistikler ve ilerlemeler silinir; dünya kalır')}
         actions=${html`<${Button} kind="danger" disabled=${off} onClick=${() => run(t('Tüm oyuncuların envanteri, konumu, istatistikleri ve ilerlemeleri silinecek.'), { op: 'players' }, (r) => [t('Oyuncu verileri silindi ({n} klasör).', { n: r.n })])}>${t('Oyuncu Verilerini Sil')}</${Button}>`} />
       <${Trim} ...${more} />`}
     <${Card} class="red" title=${t('Sunucuyu Sil')} sub=${d.recycle ? t("Sunucu klasörü Geri Dönüşüm Kutusu'na taşınır ve sunucu listeden kaldırılır") : t('Sunucu klasörü kalıcı olarak silinir ve sunucu listeden kaldırılır')}
       actions=${html`<${Button} kind="danger" disabled=${off} onClick=${() => run(d.recycle ? t("'{path}' klasörü Geri Dönüşüm Kutusu'na taşınacak ve sunucu listeden kaldırılacak.", { path: s.path })
         : t("'{path}' klasörü yedekleriyle birlikte kalıcı olarak silinecek ve sunucu listeden kaldırılacak.", { path: s.path }), { op: 'delete' }, (r) => [r.recycled ? t("Sunucu klasörü Geri Dönüşüm Kutusu'na taşındı.") : t('Sunucu silindi.')])}>${t('Sunucuyu Sil')}</${Button}>`} />
-    ${java && html`<p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: t('Dünyayı Taslakla Değiştir') })}</p>`}</div>`;
+    </div>`;
 }

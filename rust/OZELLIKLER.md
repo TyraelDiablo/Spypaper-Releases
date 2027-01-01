@@ -60,8 +60,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `logtrans_table` | 965 | Sunucunun (Paper/Spigot/vanilla) kendi log satırları için önceden hazırlanmış çeviriler. | ✅ `logtable.json` (tools/gen_logtable.py üretir) |
 | `logwatch` | 408 | logs/latest.log takibi: olay ayrıştırma, çevrimiçi zaman çizgisi, geçmiş. | ✅ `logwatch`, `metrics` |
 | `maintenance` | 311 | Bakım modu: MOTD, whitelist, oyuncuları atma, otomatik yedek ve haftalık plan. | ✅ `maintenance` |
-| `maps` | 386 | Hazır harita taslakları (Skyblock, PvP arenaları...). | ⬜ |
-| `maptext` | 194 | Hazır haritaların içindeki yazıları (tabelalar, veri paketi mesajları) kurulum sırasında panel diline çevirir. | ⬜ |
+| `maps` | 386 | Hazır harita taslakları (Skyblock, PvP arenaları...). | ✅ |
+| `maptext` | 194 | Hazır haritaların içindeki yazıları (tabelalar, veri paketi mesajları) kurulum sırasında panel diline çevirir. | ✅ |
 | `modcompat` | 279 | Mod uyumluluğu: sunucu yeni Minecraft sürümüne geçince, desteklemediğini açıkça bildiren modları devre dışı bırakır. | ✅ |
 | `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ✅ |
 | `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ✅ |

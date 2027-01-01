@@ -38,7 +38,8 @@ impl Table {
         };
         for (src, tr) in data["texts"].as_object().into_iter().flatten() {
             let Some(tr) = tr.as_object() else { continue };
-            let find = |l: &str| tr.iter().find(|(k, v)| k.to_lowercase() == l && *v != "").and_then(|(_, v)| v.as_str());
+            let find =
+                |l: &str| tr.iter().find(|(k, v)| k.to_lowercase() == l && *v != "").and_then(|(_, v)| v.as_str());
             let v = find(&lang).or_else(|| find(lang.split('_').next().unwrap_or(""))).or_else(|| find("en"));
             if let Some(v) = v.filter(|v| vars(v) == vars(src)) {
                 all.insert(src.clone(), v.to_owned());
@@ -129,7 +130,13 @@ impl Walk<'_> {
         }
         match kind {
             7 | 11 | 12 => {
-                let n = self.count()?.checked_mul(if kind == 7 { 1 } else if kind == 11 { 4 } else { 8 })?;
+                let n = self.count()?.checked_mul(if kind == 7 {
+                    1
+                } else if kind == 11 {
+                    4
+                } else {
+                    8
+                })?;
                 self.take(n).map(|_| ())
             }
             8 => {

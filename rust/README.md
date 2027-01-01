@@ -95,3 +95,4 @@ Bilerek farklı olanlar:
 - Mod Dil Dosyaları'nda yalnızca sunucunun kendi klasörlerindeki jar'lar açılır; çeviride olmayan sayı ve evet/hayır ayarları korunur.
 - Oyun Dosyaları: dosyaların özeti (SHA-1) denetlenir, iptal edilebilir; bitince açık sunucular yeni adları hemen kullanır.
 - Google Drive: kopan yükleme kaldığı yerden sürer. Panel telefondan ya da başka bir bilgisayardan kullanılırken girişin sonundaki adres yapıştırılarak bağlanılır. İstemci bilgileri depoda yoktur: derlerken src/gdrive_client.json programa eklenir, dosya programın yanında da durabilir.
+- Harita değiştirilirken yeni dünya tamamen hazır olmadan eskisine dokunulmaz. İçe aktarılan zip tarayıcıdan gönderilebilir (en çok 512 MB) ya da panelin bilgisayarındaki klasör seçilir.

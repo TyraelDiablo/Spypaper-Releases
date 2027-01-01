@@ -857,3 +857,36 @@ fn finished_backups_go_to_the_cloud() {
         std::thread::sleep(Duration::from_millis(50));
     }
 }
+
+#[test]
+fn own_maps_can_be_sent_and_shared() {
+    let e = env();
+    let path = e.folder("a");
+    let dir = Path::new(&path);
+    fs::create_dir_all(dir.join("world/region")).unwrap();
+    fs::write(dir.join("world/level.dat"), "x").unwrap();
+    fs::write(dir.join("server.properties"), "level-name=world\n").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "Ana: Sunucu"}))["id"].clone();
+    let out = e.folder("cikti");
+    let job = e.ok("server.map_export", json!({"server": id, "folder": out}));
+    let r = finish(&e, &job)["ok"]["done"].clone();
+    let zip = fs::read(r["file"].as_str().unwrap()).unwrap();
+    assert!(r["file"].as_str().unwrap().ends_with("Ana Sunucu-harita.zip"));
+    assert_eq!((&r["entry"]["id"], &r["entry"]["mc"]), (&json!("world"), &json!("")));
+
+    let got = e.panel.upload(&e.me, "-", "Haritam.spymap", &mut zip.as_slice());
+    assert_eq!(got["ok"]["name"], "Haritam", "{got}");
+    assert!(e.panel.upload(&e.me, "-", "x.spymap", &mut &b"PKbozuk"[..])["err"].is_string());
+    assert_eq!(e.code("map_own", json!({"path": dir.join("yok")})), "error");
+    assert_eq!(e.code("map_own", json!({"path": path})), "ok");
+
+    // Tehlikeli Bölge: kilit ve ad onayı harita için de gerekir
+    let act = |m: Value, name: &str| json!({"server": id, "op": "map", "map": m, "name": name});
+    assert_eq!(e.code("server.danger_act", act(json!({"path": path}), "Ana: Sunucu")), "error");
+    e.ok("server.danger_unlock", json!({"server": id, "answer": "Ana: Sunucu"}));
+    assert_eq!(e.code("server.danger_act", act(json!({"path": path}), "x")), "error");
+    assert_eq!(e.code("server.danger_act", act(json!({"upload": "../../x"}), "Ana: Sunucu")), "error");
+    let r = finish(&e, &e.ok("server.danger_act", act(json!({"path": path}), "Ana: Sunucu")))["ok"]["done"].clone();
+    assert!(r["moved"][0].as_str().unwrap().starts_with("world-yedek-"), "{r}");
+    assert!(dir.join("world/level.dat").is_file());
+}

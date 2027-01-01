@@ -56,7 +56,10 @@ fn valid(m: &Value) -> bool {
     static ID: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[a-z0-9_\-]{1,40}$").unwrap());
     let text = |k: &str| m[k].as_str().unwrap_or("");
     let hash = text("sha256");
-    ID.is_match(text("id")) && url(text("zip")).is_some() && hash.len() == 64 && hash.bytes().all(|b| b.is_ascii_hexdigit())
+    ID.is_match(text("id"))
+        && url(text("zip")).is_some()
+        && hash.len() == 64
+        && hash.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
 /// Harita listesi; geçersiz kayıtlar atlanır.
@@ -110,6 +113,15 @@ pub enum Source {
     Own(PathBuf),
 }
 
+impl Source {
+    pub fn name(&self, lang: &str) -> String {
+        match self {
+            Self::Online(m) => text(&m["name"], lang).to_owned(),
+            Self::Own(p) => p.file_name().unwrap_or_default().to_string_lossy().into_owned(),
+        }
+    }
+}
+
 /// Kullanıcının seçtiği zip ya da klasör: `{"name", "mc"}`
 pub fn about(path: &Path) -> Result<Value> {
     let stem = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
@@ -138,8 +150,10 @@ fn level_info(data: &[u8], fallback: &str) -> (String, String) {
 
 fn find_world(folder: &Path) -> Option<PathBuf> {
     let all = WalkDir::new(folder).max_depth(4).sort_by_file_name().into_iter().flatten();
-    let mut found: Vec<PathBuf> =
-        all.filter(|e| e.file_name() == "level.dat" && e.file_type().is_file()).filter_map(|e| Some(e.path().parent()?.to_owned())).collect();
+    let mut found: Vec<PathBuf> = all
+        .filter(|e| e.file_name() == "level.dat" && e.file_type().is_file())
+        .filter_map(|e| Some(e.path().parent()?.to_owned()))
+        .collect();
     found.sort_by_key(|p| p.components().count());
     found.into_iter().next()
 }
@@ -158,7 +172,12 @@ fn unzip(zip: &Path, to: &Path, limit: u64) -> Result<()> {
     for i in 0..z.len() {
         let mut f = z.by_index(i).map_err(fail)?;
         let Some(rel) = f.name().strip_prefix(&root).map(|r| r.replace('\\', "/")) else { continue };
-        if rel.is_empty() || rel.ends_with('/') || rel == "session.lock" || rel.starts_with("players/") || rel.starts_with("playerdata/") {
+        if rel.is_empty()
+            || rel.ends_with('/')
+            || rel == "session.lock"
+            || rel.starts_with("players/")
+            || rel.starts_with("playerdata/")
+        {
             continue;
         }
         if rel.contains(':') || rel.split('/').any(|p| p.is_empty() || p == "." || p == "..") {
@@ -204,10 +223,15 @@ pub fn mirror_settings(world: &Path) {
     }
 }
 
-/// Kurulum sonucu: kenara konan eski dünya klasörleri.
-pub type Moved = Vec<String>;
+#[derive(Debug, Default, Clone)]
+pub struct Installed {
+    /// Kenara konan eski dünya klasörleri.
+    pub moved: Vec<String>,
+    /// Haritanın değiştirdiği server.properties ayarları.
+    pub settings: Vec<(String, String)>,
+}
 
-/// Haritayı `level` dünyası olarak kurar. Dünya varsa (`replace`) `-yedek-<tarih>` ekiyle kenara konur; harita hazır
+/// Haritayı sunucunun dünyası olarak kurar. Dünya varsa (`replace`) `-yedek-<tarih>` ekiyle kenara konur; harita hazır
 /// olmadan ona dokunulmaz. `lang`: tabela ve mesajların dili.
 pub fn install(
     net: &Net,
@@ -216,7 +240,7 @@ pub fn install(
     replace: bool,
     lang: &str,
     progress: &mut dyn FnMut(u64, u64) -> bool,
-) -> Result<Moved> {
+) -> Result<Installed> {
     let props = Properties::new(server);
     let level = props.level_name()?;
     let (dest, part) = (server.join(&level), server.join(".spypaper-map.part"));
@@ -228,15 +252,16 @@ pub fn install(
         let _ = fs::remove_file(part.with_extension("zip"));
     };
     clean();
-    let mut go = || -> Result<Moved> {
+    let mut go = || -> Result<Vec<String>> {
         fs::create_dir_all(&part).map_err(fail)?;
         match source {
             Source::Online(m) => {
                 let zip = part.with_extension("zip");
                 let text = |k: &str| m[k].as_str().unwrap_or("");
                 let size = m["size"].as_u64().unwrap_or(0);
-                let mut step = |got: u64, total: u64| got <= MAX && progress(got, if total == 0 { size } else { total });
-                let from = url(text("zip")).ok_or_else(|| fail("zip"))?;
+                let mut step =
+                    |got: u64, total: u64| got <= MAX && progress(got, if total == 0 { size } else { total });
+                let from = url(text("zip")).ok_or_else(|| Error::new(NO_WORLD))?;
                 net.download(&from, &zip, &Check::sha256(text("sha256")), &mut step)?;
                 unzip(&zip, &part, MAX)?;
                 maptext::apply(&part, lang);
@@ -248,7 +273,9 @@ pub fn install(
             Source::Own(p) => unzip(p, &part, MAX_OWN)?,
         }
         mirror_settings(&part);
-        let stamp = format!("-yedek-{}", Local::now().format("%Y%m%d-%H%M%S"));
+        let first = format!("-yedek-{}", Local::now().format("%Y%m%d-%H%M%S"));
+        let names = (1..).map(|n| if n == 1 { first.clone() } else { format!("{first}-{n}") });
+        let stamp = names.into_iter().find(|s| !server.join(format!("{level}{s}")).exists()).unwrap_or_default();
         let mut moved: Vec<(PathBuf, PathBuf)> = Vec::new();
         let swap = (|| {
             for end in ["", "_nether", "_the_end"] {
@@ -272,16 +299,20 @@ pub fn install(
     };
     let done = go();
     clean();
-    let moved = done?;
+    let mut r = Installed { moved: done?, settings: Vec::new() };
     if let Source::Online(m) = source {
         let text = |v: &Value| v.as_str().map_or_else(|| v.to_string(), str::to_owned);
         let all = m["properties"].as_object().into_iter().flatten().filter(|(k, _)| ALLOWED.contains(&k.as_str()));
         let all: Vec<(&str, String)> = all.map(|(k, v)| (k.as_str(), text(v))).collect();
         if !all.is_empty() {
+            if !props.exists() {
+                fs::write(server.join("server.properties"), "").map_err(fail)?;
+            }
             props.save(&all.iter().map(|(k, v)| (*k, v.as_str())).collect::<Vec<_>>())?;
+            r.settings = all.into_iter().map(|(k, v)| (k.to_owned(), v)).collect();
         }
     }
-    Ok(moved)
+    Ok(r)
 }
 
 /// Sunucunun dünyasını paylaşılabilir zip'e çevirir; oyuncu verileri çıkarılır, Bukkit'in ayrı Nether ve End klasörleri
@@ -297,7 +328,8 @@ pub fn export(server: &Path, zip: &Path, progress: &mut dyn FnMut(u64, u64) -> b
         if !base.is_dir() || (!dim.is_empty() && world.join(dim).is_dir()) {
             continue;
         }
-        let keep = |e: &walkdir::DirEntry| !(dim.is_empty() && e.depth() == 1 && PRIVATE.iter().any(|p| e.file_name() == *p));
+        let keep =
+            |e: &walkdir::DirEntry| !(dim.is_empty() && e.depth() == 1 && PRIVATE.iter().any(|p| e.file_name() == *p));
         for e in WalkDir::new(&base).sort_by_file_name().into_iter().filter_entry(keep) {
             let e = e.map_err(fail)?;
             if !e.file_type().is_file() || e.file_name() == "session.lock" {
@@ -317,11 +349,12 @@ pub fn export(server: &Path, zip: &Path, progress: &mut dyn FnMut(u64, u64) -> b
         let mut z = ZipWriter::new(BufWriter::new(fs::File::create(&part).map_err(fail)?));
         let mut done = 0;
         for (p, name, size) in &files {
-            z.start_file(format!("{top}/{name}"), SimpleFileOptions::default().large_file(*size > 3 << 30)).map_err(fail)?;
+            z.start_file(format!("{top}/{name}"), SimpleFileOptions::default().large_file(*size > 3 << 30))
+                .map_err(fail)?;
             io::copy(&mut fs::File::open(p).map_err(fail)?, &mut z).map_err(fail)?;
             done += size;
             if !progress(done, total) {
-                return Err(Error::new("İşlem iptal edildi."));
+                return Err(Error::new("İndirme iptal edildi."));
             }
         }
         z.finish().map_err(fail)?.into_inner().map_err(|e| fail(e.error()))?.sync_all().map_err(fail)?;
@@ -343,7 +376,9 @@ pub fn export(server: &Path, zip: &Path, progress: &mut dyn FnMut(u64, u64) -> b
     }
     let hash: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
     let (name, mc) = level_info(&data, top.as_str());
-    Ok(json!({"zip": zip.file_name().unwrap_or_default().to_string_lossy(), "sha256": hash, "size": size, "mc": mc, "name": name}))
+    Ok(
+        json!({"zip": zip.file_name().unwrap_or_default().to_string_lossy(), "sha256": hash, "size": size, "mc": mc, "name": name}),
+    )
 }
 
 #[cfg(test)]
@@ -385,8 +420,10 @@ mod tests {
         fs::write(b.join("dunya/eski.txt"), "").unwrap();
         let (net, own) = (Net::new(""), Source::Own(zip.clone()));
         assert!(install(&net, &own, &b, false, "tr", &mut |_, _| true).is_err());
-        let moved = install(&net, &own, &b, true, "tr", &mut |_, _| true).unwrap();
-        assert!(moved.len() == 1 && moved[0].starts_with("dunya-yedek-") && b.join(&moved[0]).join("eski.txt").is_file());
+        let moved = install(&net, &own, &b, true, "tr", &mut |_, _| true).unwrap().moved;
+        assert!(
+            moved.len() == 1 && moved[0].starts_with("dunya-yedek-") && b.join(&moved[0]).join("eski.txt").is_file()
+        );
         for (p, there) in [
             ("region/r.0.0.mca", true),
             ("DIM-1/region/r.0.0.mca", true),
@@ -416,9 +453,16 @@ mod tests {
 
     #[test]
     fn versions_and_names() {
-        assert!(compatible("26.3", "26.4.1") && compatible("", "1.20") && compatible("1.21.4", "26.1") && !compatible("26.3", "1.21.11"));
+        assert!(
+            compatible("26.3", "26.4.1")
+                && compatible("", "1.20")
+                && compatible("1.21.4", "26.1")
+                && !compatible("26.3", "1.21.11")
+        );
         let n = json!({"tr": "Lobi", "en": "Lobby", "pt": "Salão"});
         assert_eq!((text(&n, "tr"), text(&n, "de"), text(&n, "pt_BR")), ("Lobi", "Lobby", "Salão"));
-        assert!(url("a.zip").is_some() && url("../a.zip").is_none() && url("http://x/a.zip").is_none() && url("").is_none());
+        assert!(
+            url("a.zip").is_some() && url("../a.zip").is_none() && url("http://x/a.zip").is_none() && url("").is_none()
+        );
     }
 }

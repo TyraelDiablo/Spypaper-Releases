@@ -2,7 +2,7 @@
 use crate::net::Net;
 use crate::software::{self, Kind, Latest};
 use crate::util::write_atomic;
-use crate::{velocity, Error, Result};
+use crate::{maps, velocity, Error, Result};
 use chrono::Local;
 use std::fs;
 use std::path::Path;
@@ -35,6 +35,8 @@ pub struct Options {
     pub seed: String,
     pub level_type: String,
     pub structures: bool,
+    /// Boş dünya yerine kurulacak harita ve içindeki yazıların dili.
+    pub map: Option<(maps::Source, String)>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -61,6 +63,9 @@ fn check(o: &Options) -> Result<()> {
         && o.port >= 1024
         && (1..=1000).contains(&o.max_players);
     if !ok {
+        return Err(Error::new("Geçersiz değer."));
+    }
+    if o.map.is_some() && (o.kind.is_bedrock() || o.kind == Kind::Velocity) {
         return Err(Error::new("Geçersiz değer."));
     }
     if o.seed.trim().contains(char::is_whitespace) {
@@ -97,9 +102,12 @@ fn properties(o: &Options) -> Vec<(&'static str, String)> {
         ("view-distance", "10".into()),
         ("simulation-distance", "10".into()),
         ("spawn-protection", "16".into()),
-        ("level-type", o.level_type.clone()),
-        ("generate-structures", o.structures.to_string()),
     ];
+    if o.map.is_some() {
+        return v; // dünyayla ilgili ayarları harita belirler
+    }
+    v.push(("level-type", o.level_type.clone()));
+    v.push(("generate-structures", o.structures.to_string()));
     if !seed.is_empty() {
         v.push(("level-seed", seed));
     }
@@ -134,6 +142,10 @@ pub fn create(
     let mut go = || {
         let start = software::install(net, &build, path, "", java, progress, log)?;
         configure(path, o)?;
+        if let Some((map, lang)) = &o.map {
+            log(&map.name(lang));
+            maps::install(net, map, path, false, lang, progress)?;
+        }
         Ok(Created::Start(start))
     };
     let done = go();

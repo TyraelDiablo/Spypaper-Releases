@@ -65,7 +65,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .light .badge { color: color-mix(in srgb, var(--c) 65%, #000); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.card-head { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.card-head { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; } .card-head > .grow { flex-basis: 11rem; }
 .segments { display: inline-flex; gap: 2px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); flex: none; position: relative; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .segments button, .subtabs button { border: 0; background: none; border-radius: var(--rs); padding: 6px 13px; color: var(--text-muted); white-space: nowrap; }
 .segments button:hover, .subtabs button:hover { color: var(--text); }
@@ -325,3 +325,6 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; } fieldset.plai
 /* Mod Dil Dosyaları */
 .modlang { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 14px; flex: 1; min-height: 24rem; } .modlang > .card { min-height: 0; } .texts { table-layout: fixed; } .texts th:first-child { width: 24%; } .texts td { vertical-align: top; overflow-wrap: anywhere; } .texts textarea { width: 100%; resize: vertical; min-height: 2.2rem; } .texts .wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); } .inset { margin-inline-start: 24px; }
 @media (max-width: 860px) { .modlang { grid-template-columns: minmax(0, 1fr); flex: none; } .modlang .hits { max-height: 14rem; } .modlang .table-box { max-height: 60vh; } .texts, .texts tbody, .texts tr, .texts td { display: block; width: 100%; } .texts thead { display: none; } .texts tr { padding: 6px 0; border-bottom: 1px solid var(--border); } .texts td { border: 0; padding: 3px 6px; } }
+
+/* Hazır haritalar */
+.map-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 23rem; overflow-y: auto; padding: 2px; } .map-cards button { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 2px solid transparent; border-radius: var(--r); background: var(--surface-2); text-align: center; } .map-cards button:hover { background: var(--surface-3); } .map-cards [aria-checked=true] { border-color: var(--accent); } .map-cards .pic { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--rs); background: var(--surface-3) center / cover no-repeat; color: var(--text-muted); } .form .note.plain { white-space: normal; }
