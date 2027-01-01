@@ -18,7 +18,7 @@ from datetime import datetime
 from .config import N_
 
 API = "https://fill.papermc.io/v3/projects/paper"
-VERSION = "3.0.1 Build 1"   # geliştirme derlemesi; kararlı sürümde yalnızca "3.0.1"
+VERSION = "3.0.1"
 
 
 class UpdateError(Exception):
