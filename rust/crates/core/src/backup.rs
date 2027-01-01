@@ -14,6 +14,7 @@ const DEFAULT_DIRS: [&str; 4] = ["world", "world_nether", "world_the_end", "worl
 
 pub struct Backups {
     server: PathBuf,
+    owner: Option<ServerProcess>,
 }
 
 #[derive(Debug, Clone)]
@@ -35,7 +36,12 @@ pub struct Created {
 
 impl Backups {
     pub fn new(server_path: &Path) -> Self {
-        Self { server: server_path.to_owned() }
+        Self { server: server_path.to_owned(), owner: None }
+    }
+
+    /// Alınan yedekler sunucunun `on_backup` kancalarına da bildirilir.
+    pub fn of(server: &ServerProcess) -> Self {
+        Self { owner: Some(server.clone()), ..Self::new(&server.profile().path()) }
     }
 
     pub fn folder(&self) -> PathBuf {
@@ -85,6 +91,9 @@ impl Backups {
             return Err(fail(e));
         }
         let pruned = self.prune(keep, Some(&path));
+        if let Some(s) = self.owner.as_ref().filter(|_| prefix == "world_backup") {
+            s.backed_up(&path);
+        }
         Ok(Created { path, files: files.len(), skipped, pruned })
     }
 

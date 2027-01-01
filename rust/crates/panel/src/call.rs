@@ -488,6 +488,8 @@ impl Panel {
             "maintenance" => upkeep::maintenance(&slot, a),
             "maintenance_plan" => upkeep::save_plan(&slot, a),
             "backup" => upkeep::backup(self, &slot),
+            "cloud" => Ok(upkeep::cloud(self, &slot)),
+            "cloud_set" => upkeep::cloud_set(self, &slot, a),
             "pregen" => upkeep::pregen(&slot, a),
             "pregen_install" => upkeep::pregen_install(self, &slot),
             "tasks" => Ok(tasks::list(&slot)),

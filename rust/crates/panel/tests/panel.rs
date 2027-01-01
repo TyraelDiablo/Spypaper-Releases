@@ -828,3 +828,32 @@ fn language_pages_only_touch_their_own_jars() {
     assert_eq!(e.code("server.modlang", bad), "error");
     assert_eq!(e.code("gamefiles_make", json!({"langs": "../x", "remote": false})), "error");
 }
+
+#[test]
+fn finished_backups_go_to_the_cloud() {
+    let e = env();
+    e.panel.use_mirror("http://127.0.0.1:9"); // ulaşılamayan adres: yüklemenin denendiği hatadan anlaşılır
+    let path = e.folder("a");
+    fs::create_dir_all(Path::new(&path).join("world")).unwrap();
+    fs::write(Path::new(&path).join("world/level.dat"), "x").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let q = |x: Value| {
+        let mut q = json!({"server": id});
+        q.as_object_mut().unwrap().extend(x.as_object().unwrap().clone());
+        q
+    };
+    assert_eq!(e.code("server.cloud_set", q(json!({"do": "on", "on": true}))), "error", "bağlı değil");
+    fs::write(e.dir.path().join("gdrive_token.json"), r#"{"refresh_token": "R", "email": "a@b.c"}"#).unwrap();
+    assert_eq!(e.ok("server.cloud_set", q(json!({"do": "on", "on": true})))["on"], true);
+    e.ok("server.backup", q(json!({})));
+    let end = std::time::Instant::now() + Duration::from_secs(20);
+    loop {
+        let c = e.ok("server.cloud", q(json!({})));
+        assert!(!c.to_string().contains("\"R\""));
+        if c["last"]["state"] == "error" {
+            break;
+        }
+        assert!(std::time::Instant::now() < end, "{c}");
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}

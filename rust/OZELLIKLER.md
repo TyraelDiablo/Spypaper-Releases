@@ -43,7 +43,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ✅ `explorer` |
 | `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
 | `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ✅ |
-| `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
+| `gdrive` | 380 | Bulut yedekleme: Google Drive. | ✅ |
 | `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ✅ |
 | `guard` | 488 | Hile Koruması: panelden yapılabilen korumalar. | ✅ |
 | `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ✅ |

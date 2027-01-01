@@ -75,5 +75,30 @@ def icons():
     return {"files": {k: base64.b64encode(v).decode() for k, v in files.items()}, "icons": made}
 
 
+def texts():
+    """Harita yazıları: veri paketi işlevleri, NBT ve bölge dosyası."""
+    import struct
+    import zlib
+    from core import maptext
+    data = {"source": "tr", "texts": {"Kontrol noktası": {"en": "Checkpoint", "de": "Kontrollpunkt"}, "Bölüm #/#": {"en": "Stage #/#", "de": "Level # von #"}, "Hoş geldin $(ad)": {"en": "Welcome $(ad)", "de": "Hallo"},
+                                       "x": {"en": "# x"}, "Son": {"fr": "Fin", "en": "The \"End\" 🎉"}}}
+    s = lambda t: struct.pack(">H", len(t.encode())) + t.encode()
+    tag = lambda k, n, b: bytes([k]) + s(n) + b
+    nbt = b"\x0a" + s("") + tag(8, "text", s(" Kontrol noktası! ".replace("!", ""))) + tag(8, "baska", s("Son")) + tag(3, "a", b"\0\0\0\1") + tag(12, "l", struct.pack(">iqq", 2, 1, 2)) \
+        + tag(9, "messages", b"\x08" + struct.pack(">i", 3) + s("Bölüm 3/12") + s("") + s("Son")) + tag(9, "b", b"\x0a" + struct.pack(">i", 1) + tag(8, "text", s("Hoş geldin $(ad)")) + b"\0") + tag(9, "z", b"\0" + struct.pack(">i", 0)) + b"\0"
+    body = zlib.compress(nbt)
+    chunk = struct.pack(">IB", len(body) + 1, 2) + body
+    region = (b"\0\0\x02\x01" + b"\0\0\x03\x01").ljust(4096, b"\0") + b"\0\0\0\7".ljust(4096, b"\0") + chunk.ljust(4096, b"\0") + (struct.pack(">IB", 3, 4) + b"ab").ljust(4096, b"\0")
+    lines = ['tellraw @a {"text":"Kontrol noktası","color":"red"}', 'say "text": "Kontrol noktası"', "data modify storage x y set value \"Bölüm 1/5\"", '{text:"Son"} {"text" : "Hoş geldin $(ad)"}', '"text":"yok \\"a\\""', "context:\"Son\""]
+    out = {}
+    for lang in ("tr", "en", "de_AT", "fr", "ja"):
+        t = maptext.Table(data, lang)
+        new = maptext.translate_region(region, t)
+        back = new and zlib.decompress(new[8192 + 5:8192 + 4 + struct.unpack_from(">I", new, 8192)[0]])
+        got = maptext.translate_nbt(nbt, t)
+        out[lang] = [[maptext.translate_function(x, t) for x in lines], got and base64.b64encode(got).decode(), back and base64.b64encode(back).decode()]
+    return {"data": data, "nbt": base64.b64encode(nbt).decode(), "region": base64.b64encode(region).decode(), "lines": lines, "out": out}
+
+
 def collect():
-    return {"modlang": lang(), "icons": icons()}
+    return {"modlang": lang(), "icons": icons(), "maptext": texts()}

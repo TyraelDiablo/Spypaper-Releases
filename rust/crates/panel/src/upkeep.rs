@@ -7,6 +7,7 @@ use chrono::{DateTime, Local, NaiveDateTime};
 use serde_json::{json, Value};
 use spypaper_core::backup::{BackupFile, SavePause};
 use spypaper_core::error::Error;
+use spypaper_core::gdrive::Upload;
 use spypaper_core::maintenance::Plan;
 use spypaper_core::pregen::{self, Stage};
 use spypaper_core::scheduler::local_now;
@@ -151,4 +152,55 @@ pub fn pregen_install(p: &Panel, slot: &Arc<Slot>) -> Res {
         modrinth::install(&net, &folder, v, &loaders, &b.mc, &mut |a, b| job.progress(a, b))?;
         Ok(json!(v.file))
     }))
+}
+
+// ------------------------------------------------------------------ Google Drive
+pub fn cloud(p: &Panel, slot: &Slot) -> Value {
+    let (d, lang, s) = (&p.0.drive, p.lang(), slot.app.profile());
+    let account = d.account();
+    let last = d.upload_of(s.id()).map(|u| match u {
+        Upload::Running { file, sent, total } => {
+            json!({"state": "uploading", "text": file, "sent": sent, "total": total})
+        }
+        Upload::Done(file) => json!({"state": "ok", "text": file}),
+        Upload::Failed(e) => json!({"state": "error", "text": lang.text(&e)}),
+    });
+    json!({
+        "configured": d.configured(),
+        "on": s.get("cloud_backup") == true && account.is_some(),
+        "account": account,
+        "waiting": d.waiting(),
+        "error": d.error().map(|e| lang.text(&e)),
+        "last": last,
+    })
+}
+
+/// `do`: on (`on`) | link → `{"url"}` | paste (`address`) | cancel | unlink
+pub fn cloud_set(p: &Panel, slot: &Slot, a: &Args) -> Res {
+    let (d, s) = (&p.0.drive, slot.app.profile());
+    match a.text("do") {
+        "on" => {
+            writable(s)?;
+            if a.flag("on") && d.account().is_none() {
+                return fail("Google Drive bağlı değil.");
+            }
+            s.set("cloud_backup", a.flag("on"))?;
+        }
+        "link" => {
+            let texts = ["Spypaper bağlandı. Bu sekmeyi kapatabilirsin.", "Bağlantı iptal edildi."];
+            let server = s.clone();
+            let url = d.link(&p.net(), texts.map(|t| p.lang().t(t)), move || {
+                let _ = server.set("cloud_backup", true);
+            })?;
+            return Ok(json!({"url": url}));
+        }
+        "paste" => d.paste(&p.net(), a.text("address"))?,
+        "cancel" => d.cancel(),
+        "unlink" => {
+            d.unlink(&p.net());
+            s.set("cloud_backup", false)?;
+        }
+        _ => return fail("Geçersiz değer."),
+    }
+    Ok(cloud(p, slot))
 }

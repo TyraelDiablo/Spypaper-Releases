@@ -402,7 +402,7 @@ impl Scheduler {
             let p = server.profile();
             let keep = whole(&p.get("backup_keep")).unwrap_or(0).max(0) as usize;
             let pause = SavePause::begin(server);
-            let made = Backups::new(&p.path()).create("world_backup", keep, |_, _| {});
+            let made = Backups::of(server).create("world_backup", keep, |_, _| {});
             drop(pause);
             let status = match &made {
                 Ok(c) => Text::new("Yedek alındı: {file}")

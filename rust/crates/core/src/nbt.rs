@@ -241,12 +241,15 @@ fn patch(r: &mut Reader, out: &mut [u8], path: &mut Vec<String>, changes: &[(&[&
 
 /// Java NBT dosyası; gzip'li ya da düz.
 pub fn read_file(path: &Path) -> io::Result<Tag> {
-    let raw = fs::read(path)?;
+    read(&fs::read(path)?)
+}
+
+pub(crate) fn read(raw: &[u8]) -> io::Result<Tag> {
     if !raw.starts_with(&[0x1f, 0x8b]) {
-        return parse(&raw, false);
+        return parse(raw, false);
     }
     let mut data = Vec::new();
-    MultiGzDecoder::new(raw.as_slice()).take(LIMIT).read_to_end(&mut data)?;
+    MultiGzDecoder::new(raw).take(LIMIT).read_to_end(&mut data)?;
     parse(&data, false)
 }
 

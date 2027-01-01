@@ -2,7 +2,7 @@
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
 use spypaper_core::image::Image;
-use spypaper_core::{iconrender, modlang};
+use spypaper_core::{iconrender, maptext, modlang};
 use std::fs;
 use std::io::Write;
 use std::path::Path;
@@ -90,4 +90,43 @@ fn icons_look_the_same() {
         let bad = same.filter(|(a, b)| a.iter().zip(*b).any(|(x, y)| x.abs_diff(*y) > 6)).count();
         assert!(bad * 100 < 64 * 64 * 3, "{name}: {bad}");
     }
+}
+
+#[test]
+fn map_texts_match() {
+    let g = golden("maptext");
+    let bytes = |v: &Value| STANDARD.decode(v.as_str().unwrap()).unwrap();
+    let (nbt, region) = (bytes(&g["nbt"]), bytes(&g["region"]));
+    for (lang, want) in g["out"].as_object().unwrap() {
+        let t = maptext::Table::new(&g["data"], lang);
+        for (line, want) in g["lines"].as_array().unwrap().iter().zip(want[0].as_array().unwrap()) {
+            assert_eq!(maptext::function(line.as_str().unwrap(), &t), want.as_str().unwrap(), "{lang}");
+        }
+        // Java'nın UTF-8'inde emoji altı bayttır; Python sürümü bunu dört bayt yazıyordu
+        let emoji = |b: Vec<u8>| {
+            let s = b.windows(6).position(|w| w == [0xed, 0xa0, 0xbc, 0xed, 0xbe, 0x89]);
+            s.map_or(b.clone(), |i| [&b[..i], "🎉".as_bytes(), &b[i + 6..]].concat())
+        };
+        let same = |got: Option<Vec<u8>>, want: &Value| match want {
+            Value::Null => assert!(got.is_none(), "{lang}"),
+            w => {
+                let (got, want) = (emoji(got.unwrap()), bytes(w));
+                assert_eq!(got.len(), want.len(), "{lang}");
+                let bad = got.iter().zip(&want).filter(|(a, b)| a != b).count();
+                assert!(bad <= 1, "{lang}: {bad}"); // yalnızca emojili metnin uzunluğu
+            }
+        };
+        same(maptext::nbt(&nbt, &t), &want[1]);
+        let new = maptext::region(&region, &t);
+        let inner = new.as_ref().map(|r| {
+            assert_eq!((r.len() % 4096, &r[4096..8192], &r[4..8]), (0, &region[4096..8192], &[0, 0, 3, 1][..]));
+            assert_eq!(&r[3 * 4096..3 * 4096 + 7], &region[3 * 4096..3 * 4096 + 7]);
+            let n = u32::from_be_bytes(r[8192..8196].try_into().unwrap()) as usize;
+            let mut out = Vec::new();
+            std::io::Read::read_to_end(&mut flate2::read::ZlibDecoder::new(&r[8197..8196 + n]), &mut out).unwrap();
+            out
+        });
+        same(inner, &want[2]);
+    }
+    assert!(maptext::nbt(&nbt[..nbt.len() / 2], &maptext::Table::new(&g["data"], "en")).is_none());
 }

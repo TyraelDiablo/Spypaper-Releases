@@ -40,6 +40,7 @@ use serde_json::{json, Value};
 use slot::{Console, Slot, Usage};
 use spypaper_core::auth::{Limiter, PanelAuth};
 use spypaper_core::bedrock_map::MapWeb;
+use spypaper_core::gdrive::Drive;
 use spypaper_core::i18n::{Translator, LANGUAGES};
 use spypaper_core::net::Net;
 use spypaper_core::packhost::{self, PackHost};
@@ -97,6 +98,8 @@ struct Inner {
     packs: PackHost,
     map_web: MapWeb,
     tunnel: Tunnel,
+    /// Google Drive bağlantısı bütün sunucular için ortaktır.
+    drive: Drive,
     /// Masaüstü penceresinde mi çalışıyor?
     desktop: AtomicBool,
     /// Sunucu -> oyunculara verilecek tünel adresleri.
@@ -113,6 +116,7 @@ impl Panel {
         let inner = Inner {
             lang: Lang::new(translator(&text_of(&settings, "language"), &base)),
             tunnel: Tunnel::new(&base),
+            drive: Drive::new(&base),
             packs: PackHost::default(),
             map_web: MapWeb::default(),
             desktop: AtomicBool::default(),
@@ -184,11 +188,7 @@ impl Panel {
     }
 
     pub(crate) fn net(&self) -> Net {
-        let net = Net::new(&text_of(&self.0.settings, "update_contact"));
-        match self.0.mirror.get() {
-            Some(m) => net.with_mirror(m),
-            None => net,
-        }
+        self.0.net()
     }
 
     pub fn subscribe(&self) -> Receiver<BusEvent> {
@@ -273,6 +273,14 @@ impl Panel {
         app.server.on_state(move |st| {
             if let Some(p) = w2.upgrade() {
                 p.bus.send(&json!({"t": "state", "s": id2, "v": st.as_str()}));
+            }
+        });
+        let (profile, w4) = (p.clone(), Arc::downgrade(&self.0));
+        app.server.on_backup(move |zip| {
+            let on = profile.get("cloud_backup") == true;
+            if let Some(p) = w4.upgrade().filter(|p| on && p.drive.account().is_some()) {
+                let keep = profile.get("backup_keep").as_u64().unwrap_or(0) as usize;
+                p.drive.upload(p.net(), profile.id(), &profile.name(), zip, keep);
             }
         });
         let (profile, tunnel, w3, id3) = (p.clone(), self.0.tunnel.clone(), Arc::downgrade(&self.0), p.id().to_owned());
@@ -378,6 +386,14 @@ impl Inner {
             if std::mem::replace(&mut *s.seen.lock().unwrap(), now) != now {
                 self.bus.send_private("log", &id, json!({}));
             }
+        }
+    }
+
+    fn net(&self) -> Net {
+        let net = Net::new(&text_of(&self.settings, "update_contact"));
+        match self.mirror.get() {
+            Some(m) => net.with_mirror(m),
+            None => net,
         }
     }
 

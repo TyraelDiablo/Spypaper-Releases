@@ -94,3 +94,4 @@ Bilerek farklı olanlar:
 - Doku ekranında dokunmatik için Döndür ve Voksel Ekle araçları var; Oyundan Al yalnızca panelin çalıştığı bilgisayardaki Minecraft'ı okur.
 - Mod Dil Dosyaları'nda yalnızca sunucunun kendi klasörlerindeki jar'lar açılır; çeviride olmayan sayı ve evet/hayır ayarları korunur.
 - Oyun Dosyaları: dosyaların özeti (SHA-1) denetlenir, iptal edilebilir; bitince açık sunucular yeni adları hemen kullanır.
+- Google Drive: kopan yükleme kaldığı yerden sürer. Panel telefondan ya da başka bir bilgisayardan kullanılırken girişin sonundaki adres yapıştırılarak bağlanılır. İstemci bilgileri depoda yoktur: derlerken src/gdrive_client.json programa eklenir, dosya programın yanında da durabilir.

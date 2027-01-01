@@ -8,6 +8,7 @@ import { ask, error, info, warn } from '../dialogs.js';
 import { command } from '../actions.js';
 import { bytes, num } from '../units.js';
 import { Days } from '../days.js';
+import { Cloud } from '../cloud.js';
 
 export const DIMS = [['overworld', 'Overworld'], ['nether', 'Nether'], ['end', 'End']];
 
@@ -128,7 +129,7 @@ export function MaintenancePage({ s }) {
   const [d, setD] = useState(null);
   useEffect(() => { if (live) setD(live); }, [live]);
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
-  return html`<div class="stack"><div class="halves"><div class="stack"><${Status} ...${{ s, d, setD }} /><${PlanCard} ...${{ s, d, setD }} /></div><${Backups} ...${{ s, d, load }} /></div>
+  return html`<div class="stack"><div class="halves"><div class="stack"><${Status} ...${{ s, d, setD }} /><${PlanCard} ...${{ s, d, setD }} /></div><div class="stack"><${Backups} ...${{ s, d, load }} /><${Cloud} s=${s} /></div></div>
     ${!d.bedrock && s.software !== 'Vanilla' && html`<${Pregen} ...${{ s, d, load }} />`}
-    <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: ['Google Drive', !d.bedrock && t('Harita Olarak Dışa Aktar')].filter(Boolean).join(', ') })}</p></div>`;
+    ${!d.bedrock && html`<p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: t('Harita Olarak Dışa Aktar') })}</p>`}</div>`;
 }

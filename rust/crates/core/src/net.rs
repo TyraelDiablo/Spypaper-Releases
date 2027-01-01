@@ -162,6 +162,27 @@ impl Net {
         Ok((r.status().as_u16(), read_small(r)?))
     }
 
+    /// Her türlü istek; 3xx, 4xx ve 5xx de yanıttır, yönlendirmeler izlenmez.
+    pub(crate) fn send(
+        &self,
+        method: &str,
+        url: &str,
+        headers: &[(&str, &str)],
+        body: &[u8],
+        limit: Duration,
+    ) -> std::result::Result<(u16, http::HeaderMap, Vec<u8>), String> {
+        let (real, agent) = self.address(url);
+        let mut req = http::Request::builder().method(method).uri(&real).header("User-Agent", agent);
+        for (k, v) in headers {
+            req = req.header(*k, *v);
+        }
+        let req = req.body(body).map_err(|e| e.to_string())?;
+        let config = self.agent.configure_request(req).http_status_as_error(false).max_redirects(0);
+        let req = config.allow_non_standard_methods(true).timeout_global(Some(limit)).build();
+        let r = self.agent.run(req).map_err(|e| reason(&e))?;
+        Ok((r.status().as_u16(), r.headers().clone(), read_small(r)?))
+    }
+
     pub fn text(&self, url: &str) -> Result<String> {
         let bytes = self.bytes(url, Duration::from_secs(60));
         bytes

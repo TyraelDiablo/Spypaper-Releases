@@ -22,7 +22,7 @@ use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
 use crate::spark::Spark;
 use crate::{
-    backup::Backups, bedrock_players, blame, detect, height, modcompat, playermsg, properties::Properties, software,
+    backup::Backups, bedrock_players, blame, detect, height, maps, modcompat, playermsg, properties::Properties, software,
     velocity, Lang, ServerProcess, ServerProfile, State,
 };
 use chrono::NaiveDateTime;
@@ -94,6 +94,9 @@ impl App {
         });
         server.before_start(|path| {
             height::refresh_lava(path);
+            if let Ok(level) = Properties::new(path).level_name() {
+                maps::mirror_settings(&path.join(level)); // yazılım Paper ile değiştirilmiş olabilir
+            }
             Vec::new()
         });
         let me = server.downgrade();
@@ -167,7 +170,7 @@ impl App {
     }
 
     pub fn backups(&self) -> Backups {
-        Backups::new(&self.profile().path())
+        Backups::of(&self.server)
     }
 
     pub fn danger(&self) -> Danger {

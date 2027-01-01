@@ -50,6 +50,7 @@ type Filter = Arc<dyn Fn(&str) -> bool + Send + Sync>;
 type StateHook = Arc<dyn Fn(State) + Send + Sync>;
 /// Sunucu başlamadan hemen önce; döndürdüğü satırlar konsolun başında gösterilir.
 type PrestartHook = Arc<dyn Fn(&Path) -> Vec<String> + Send + Sync>;
+type BackupHook = Arc<dyn Fn(&Path) + Send + Sync>;
 
 #[derive(Default)]
 struct Hooks {
@@ -58,6 +59,7 @@ struct Hooks {
     state: RwLock<Vec<StateHook>>,
     filter: RwLock<Vec<Filter>>,
     prestart: RwLock<Vec<PrestartHook>>,
+    backup: RwLock<Vec<BackupHook>>,
 }
 
 #[derive(Clone)]
@@ -234,6 +236,17 @@ impl ServerProcess {
     /// `true` dönerse satır panelin kendi sorgusunun yanıtıdır, gösterilmez.
     pub fn add_filter(&self, f: impl Fn(&str) -> bool + Send + Sync + 'static) {
         self.0.hooks.filter.write().unwrap().push(Arc::new(f));
+    }
+
+    /// Yedek alınınca (güvenlik yedekleri hariç) zip'in yoluyla çağrılır.
+    pub fn on_backup(&self, f: impl Fn(&Path) + Send + Sync + 'static) {
+        self.0.hooks.backup.write().unwrap().push(Arc::new(f));
+    }
+
+    pub(crate) fn backed_up(&self, zip: &Path) {
+        for h in snapshot(&self.0.hooks.backup) {
+            h(zip);
+        }
     }
 
     pub fn before_start(&self, f: impl Fn(&Path) -> Vec<String> + Send + Sync + 'static) {
