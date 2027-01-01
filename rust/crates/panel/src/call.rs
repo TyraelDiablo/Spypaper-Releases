@@ -1,6 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    create, danger, dashboard, discord, files, javas, languages, logs, mods, people, props, tasks, teams, upkeep,
+    create, danger, dashboard, discord, files, javas, languages, logs, mods, network, people, props, protect, proxy,
+    tasks, teams, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -108,6 +109,11 @@ fn safe_level(p: &ServerProfile) -> i64 {
 
 fn has_pin(p: &ServerProfile) -> bool {
     !p.text("pin_hash").is_empty()
+}
+
+/// Sunucunun PIN'i yoksa ya da bu oturumda girildiyse `true`.
+pub(crate) fn pin_open(session: &Mutex<Session>, p: &ServerProfile) -> bool {
+    !has_pin(p) || session.lock().unwrap().pins.contains(p.id())
 }
 
 fn valid_pin(pin: &str) -> bool {
@@ -313,7 +319,7 @@ impl Panel {
             session.lock().unwrap().pins.insert(p.id().to_owned());
             return Ok(Value::Null);
         }
-        if has_pin(p) && !session.lock().unwrap().pins.contains(p.id()) {
+        if !pin_open(session, p) {
             let text = Error::new("'{name}' PIN ile korunuyor.").with("name", p.name());
             return Err(Fail { code: Code::Pin, text });
         }
@@ -438,6 +444,33 @@ impl Panel {
             "discord" => Ok(discord::load(&slot)),
             "discord_save" => discord::save(&slot, a),
             "discord_test" => Ok(discord::test(self, &slot, a)),
+            "geyser" => Ok(network::geyser(&slot)),
+            "geyser_install" => network::install(self, &slot),
+            "geyser_remove" => network::remove(&slot),
+            "geyser_save" => network::save(&slot, a),
+            "geyser_port" => network::open_port(self, a),
+            "geyser_share" => network::share_key(self, session, &slot),
+            "tunnel" => Ok(network::tunnel(self, &slot)),
+            "tunnel_install" => network::tunnel_install(self, p),
+            "tunnel_claim" => network::tunnel_claim(self, p),
+            "tunnel_prepare" => network::tunnel_prepare(self, &slot),
+            "tunnel_run" => network::tunnel_run(self, p, a),
+            "tunnel_unlink" => network::tunnel_unlink(self, p),
+            "tunnel_auto" => network::tunnel_auto(p, a),
+            "velocity" => Ok(proxy::load(self, p)),
+            "velocity_save" => proxy::save(p, a),
+            "velocity_link" => proxy::link(self, session, p, a),
+            "velocity_players" => Ok(proxy::players(self, session, a)),
+            "guard" => Ok(protect::load(&slot)),
+            "guard_allow" => protect::allow(&slot, a),
+            "guard_xray" => protect::xray(&slot, a),
+            "guard_op" => protect::op(&slot, a),
+            "guard_ops" => protect::ops(&slot, a),
+            "guard_install" => protect::install(self, &slot),
+            "guard_toggle" => protect::toggle(&slot),
+            "guard_captcha" => protect::captcha(self, &slot, a),
+            "guard_options" => protect::options(&slot, a),
+            "guard_verify" => protect::verify(&slot, a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),
@@ -545,6 +578,13 @@ fn fields(a: &Args, old: Option<&ServerProfile>) -> Res<Vec<(&'static str, Value
         if !a.text(k).is_empty() {
             out.push((k, a.text(k).into()));
         }
+    }
+    let ram = |k: &str, normal: &str| match a.text(k) {
+        "" => old.map_or_else(|| normal.to_owned(), |p| p.text(k)),
+        v => v.to_owned(),
+    };
+    if !(a.text("ram_min").is_empty() && a.text("ram_max").is_empty()) {
+        props::check_ram(&ram("ram_min", "2G"), &ram("ram_max", "4G"))?;
     }
     if let Some(level) = a.0["safe_mode"].as_i64() {
         out.push(("safe_mode", level.clamp(0, 3).into()));

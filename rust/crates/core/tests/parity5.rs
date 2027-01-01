@@ -142,3 +142,66 @@ fn discord_messages_are_sent_and_errors_are_told() {
     let gone = good.replace("12345", "54321");
     assert!(dc.test(&gone).unwrap_err().to_string().contains("HTTP 404"));
 }
+
+/// playit.gg: var olan tünel bulunur, portu düzeltilir, olmayan oluşturulur; anahtar hiçbir kayda yazılmaz.
+#[test]
+fn playit_tunnels_are_found_or_created() {
+    use spypaper_core::tunnel::{Game, Tunnel};
+    let ok = |v: Value| common::Page::from(json!({"status": "success", "data": v}).to_string().into_bytes());
+    let java = json!({"id": "t1", "name": "benim", "tunnel_type": "minecraft-java",
+        "origin": {"type": "agent", "data": {"agent_id": "a1", "config": {"fields": [{"name": "local_port", "value": "1"}]}}},
+        "connect_addresses": [{"type": "ip4", "value": {"address": "1.2.3.4", "default_port": 99}}, {"type": "auto", "value": {"address": "x.joinmc.link"}}]});
+    let other =
+        json!({"id": "t2", "name": "b", "tunnel_type": "minecraft-bedrock", "origin": {"data": {"agent_id": "a2"}}});
+    let api = "https://api.playit.gg";
+    let web = common::serve(HashMap::from([
+        (format!("{api}/v1/agents/rundata"), ok(json!({"agent_id": "a1", "tunnels": []}))),
+        (format!("{api}/v1/tunnels/list"), ok(json!({"tunnels": [java, other]}))),
+        (format!("{api}/v1/tunnels/config"), ok(json!({}))),
+        (format!("{api}/v1/tunnels/create"), ok(json!({}))),
+    ]));
+    let d = tempfile::tempdir().unwrap();
+    let t = Tunnel::new(d.path());
+    let net = spypaper_core::net::Net::new("").with_mirror(&web.base);
+    let key = "ab".repeat(32);
+    let got = t.prepare_with(&net, &key, &[(Game::Java, 25565), (Game::Bedrock, 19132)]).unwrap();
+    assert_eq!(got, [(Game::Java, "x.joinmc.link".to_owned())]);
+    let seen = web.seen.lock().unwrap().join("\n");
+    assert!(
+        seen.contains(&format!("Agent-Key {key}"))
+            && seen.contains(r#""tunnel_id":"t1""#)
+            && seen.contains(r#""value":"25565""#)
+    );
+    assert!(seen.contains("minecraft-bedrock") && !t.log().join("\n").contains(&key));
+}
+
+#[test]
+fn geyser_and_floodgate_are_downloaded_and_checked() {
+    use sha2::{Digest, Sha256};
+    use spypaper_core::{geyser, net::Net, software::Kind};
+    let api = "https://download.geysermc.org/v2/projects";
+    let hex = |b: &[u8]| Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect::<String>();
+    let mut pages = HashMap::new();
+    for (p, sum) in [("geyser", hex(b"PKgeyser")), ("floodgate", hex(b"bozuk"))] {
+        let info = json!({"version": "2.9.0", "build": 7, "downloads": {"spigot": {"sha256": sum}}});
+        pages.insert(
+            format!("{api}/{p}/versions/latest/builds/latest"),
+            common::Page::from(info.to_string().into_bytes()),
+        );
+        pages.insert(
+            format!("{api}/{p}/versions/2.9.0/builds/7/downloads/spigot"),
+            common::Page::from(format!("PK{p}").into_bytes()),
+        );
+    }
+    let d = tempfile::tempdir().unwrap();
+    fs::create_dir_all(d.path().join("plugins")).unwrap();
+    fs::write(d.path().join("plugins/Geyser-Spigot-2.8-b1.jar"), "eski").unwrap();
+    let web = common::serve(pages);
+    let net = Net::new("").with_mirror(&web.base);
+    let e = geyser::install(&net, d.path(), Kind::Paper, "", &mut |_, _| true).unwrap_err();
+    assert!(e.to_string().contains("SHA-256"), "özeti tutmayan dosya kurulmaz: {e}");
+    let mut files: Vec<_> = fs::read_dir(d.path().join("plugins")).unwrap().map(|e| e.unwrap().file_name()).collect();
+    files.sort();
+    assert_eq!(files, ["Geyser-Spigot-2.9.0-b7.jar"]);
+    assert!(geyser::install(&net, d.path(), Kind::Vanilla, "", &mut |_, _| true).is_err());
+}

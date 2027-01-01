@@ -425,7 +425,7 @@ fn live_backup_pauses_saving() {
 }
 
 fn app_of(e: &Env) -> Arc<App> {
-    App::new(e.server.profile().clone(), &Lang::default())
+    App::new(e.server.profile().clone(), &Lang::default(), &Default::default())
 }
 
 fn until(what: &str, f: impl Fn() -> bool) {

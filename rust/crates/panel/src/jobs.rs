@@ -37,6 +37,11 @@ impl Job {
         !self.cancelled.load(Ordering::SeqCst)
     }
 
+    /// İptal edilmediyse `true`; uzun beklemelerde bakılır.
+    pub fn alive(&self) -> bool {
+        !self.cancelled.load(Ordering::SeqCst)
+    }
+
     /// Dosya dosya ilerleyen, yarıda kesilemeyen işler (yedek, geri yükleme).
     pub fn step(&self, i: usize, n: usize) {
         let mut now = self.now.lock().unwrap();

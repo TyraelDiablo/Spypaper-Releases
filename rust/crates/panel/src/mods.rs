@@ -33,7 +33,7 @@ pub(crate) fn about(slot: &Slot) -> About {
     About { modded, mc, kind, loaders }
 }
 
-fn stopped(slot: &Slot) -> Res<()> {
+pub(crate) fn stopped(slot: &Slot) -> Res<()> {
     if slot.app.server.is_running() {
         return Err(if detect::is_modded(&slot.app.profile().path()) {
             Error::new("Sunucu çalışırken modlar değiştirilemez.")

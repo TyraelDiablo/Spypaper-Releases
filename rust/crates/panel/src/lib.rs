@@ -15,8 +15,11 @@ mod javas;
 mod jobs;
 mod logs;
 mod mods;
+mod network;
 mod people;
 mod props;
+mod protect;
+mod proxy;
 mod slot;
 mod tasks;
 mod teams;
@@ -29,6 +32,8 @@ use slot::{Console, Slot, Usage};
 use spypaper_core::auth::{Limiter, PanelAuth};
 use spypaper_core::i18n::{Translator, LANGUAGES};
 use spypaper_core::net::Net;
+use spypaper_core::packhost::{self, PackHost};
+use spypaper_core::tunnel::{Game, Tunnel};
 use spypaper_core::{App, Error, Lang, ServerProfile, Settings};
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -70,6 +75,11 @@ struct Inner {
     limiter: Mutex<Limiter>,
     /// İndirme ve kurulum gibi uzun işler.
     jobs: jobs::Jobs,
+    /// Kaynak paketi paylaşımı ve playit tüneli bütün sunucular için ortaktır.
+    packs: PackHost,
+    tunnel: Tunnel,
+    /// Sunucu -> oyunculara verilecek tünel adresleri.
+    addresses: Mutex<HashMap<String, Vec<(Game, String)>>>,
     /// Testlerde indirme sitelerinin yerine geçen sunucu.
     mirror: OnceLock<String>,
     /// Yeni konsol satırı var mı?
@@ -81,6 +91,9 @@ impl Panel {
         let base = settings.path().parent().map(Path::to_owned).unwrap_or_default();
         let inner = Inner {
             lang: Lang::new(translator(&text_of(&settings, "language"), &base)),
+            tunnel: Tunnel::new(&base),
+            packs: PackHost::default(),
+            addresses: Mutex::default(),
             base,
             settings,
             slots: Mutex::default(),
@@ -194,6 +207,7 @@ impl Panel {
             }
             thread::sleep(Duration::from_millis(100));
         }
+        self.0.tunnel.stop();
         // "Sunucu kapandı" bildirimi yola çıkmadan program kapanmasın
         let end = Instant::now() + Duration::from_secs(5);
         for s in self.slots() {
@@ -212,7 +226,7 @@ impl Panel {
         if let Some(s) = map.get(p.id()) {
             return s.clone();
         }
-        let app = App::new(p.clone(), &self.0.lang);
+        let app = App::new(p.clone(), &self.0.lang, &self.0.packs);
         let slot = Slot::new(app.clone());
         map.insert(p.id().to_owned(), slot.clone());
         drop(map);
@@ -229,6 +243,25 @@ impl Panel {
         app.server.on_state(move |st| {
             if let Some(p) = w2.upgrade() {
                 p.bus.send(&json!({"t": "state", "s": id2, "v": st.as_str()}));
+            }
+        });
+        let (profile, tunnel, w3, id3) = (p.clone(), self.0.tunnel.clone(), Arc::downgrade(&self.0), p.id().to_owned());
+        app.server.before_start(move |_| {
+            if profile.get("tunnel_auto") == true {
+                // kurulu playit'e sormak birkaç saniye sürebilir; sunucuyu bekletmesin
+                let (tunnel, w, id) = (tunnel.clone(), w3.clone(), id3.clone());
+                thread::spawn(move || {
+                    if let (Err(e), Some(p)) = (tunnel.start(), w.upgrade()) {
+                        p.notice(&id, &e);
+                    }
+                });
+            }
+            Vec::new()
+        });
+        let (profile, packs) = (p.clone(), self.0.packs.clone());
+        thread::spawn(move || {
+            if let Err(e) = packhost::share(&profile, &packs, false) {
+                eprintln!("[paket] {}: {e}", profile.name());
             }
         });
         app.load_game_lang(&self.0.base);

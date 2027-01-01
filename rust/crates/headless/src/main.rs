@@ -16,7 +16,7 @@ Kullanım: spypaper-headless [--config DOSYA] KOMUT
 
   serve [--port N] [--host ADRES]
                        paneli tarayıcıda açılacak biçimde çalıştırır; giriş adresini ekrana yazar.
-                       Varsayılan: yalnızca bu cihazdan, 8766. Ctrl+C sunucuları durdurup çıkar
+                       Varsayılan: yalnızca bu cihazdan, 8767. Ctrl+C sunucuları durdurup çıkar
   list                 kayıtlı sunucular
   add KLASÖR [AD]      sunucu klasörünü listeye ekler
   detect KLASÖR        klasördeki yazılım, sürüm ve başlatılabilir dosyalar
@@ -102,7 +102,7 @@ fn language(s: &Settings) -> Lang {
 }
 
 fn serve_options(rest: &[&str]) -> Option<(String, u16)> {
-    let (mut host, mut port) = ("127.0.0.1".to_owned(), 8766);
+    let (mut host, mut port) = ("127.0.0.1".to_owned(), 8767);
     for pair in rest.chunks(2) {
         match pair {
             ["--port", n] => port = n.parse().ok()?,
@@ -195,7 +195,7 @@ fn add(s: &Settings, dir: &str, name: &str) -> Res<()> {
 fn backup(s: &Settings, who: &str) -> Res<()> {
     let (p, lang) = (find(s, who)?, language(s));
     let keep = p.get("backup_keep").as_u64().unwrap_or(0) as usize;
-    let app = App::new(p, &lang);
+    let app = App::new(p, &lang, &Default::default());
     app.server.attach();
     let pause = SavePause::begin(&app.server);
     let made = app.backups().create("world_backup", keep, |_, _| {});
@@ -214,7 +214,7 @@ fn home(s: &Settings) -> PathBuf {
 
 fn players(s: &Settings, who: &str, name: Option<&str>) -> Res<()> {
     let (profile, lang) = (find(s, who)?, language(s));
-    let app = App::new(profile, &lang);
+    let app = App::new(profile, &lang, &Default::default());
     app.load_game_lang(&home(s));
     let store = app.players();
     let all = store.list(None);
@@ -272,7 +272,7 @@ fn show_progress() -> impl FnMut(u64, u64) -> bool {
 fn install(s: &Settings, who: &str, kind: &str, version: Option<&str>) -> Res<()> {
     let (profile, lang, kind, net) = (find(s, who)?, language(s), kind_of(kind)?, net(s));
     let text = |e: spypaper_core::Error| lang.text(&e);
-    let app = App::new(profile.clone(), &lang);
+    let app = App::new(profile.clone(), &lang, &Default::default());
     if app.server.attach() {
         return Err("Önce sunucuyu durdur.".into());
     }
@@ -336,7 +336,7 @@ fn stays_closed(app: &App) -> bool {
 
 fn run(s: &Settings, who: &str) -> Res<()> {
     let (profile, lang) = (find(s, who)?, language(s));
-    let app = App::new(profile, &lang);
+    let app = App::new(profile, &lang, &Default::default());
     let server = app.server.clone();
     let events = server.subscribe();
     if server.attach() {

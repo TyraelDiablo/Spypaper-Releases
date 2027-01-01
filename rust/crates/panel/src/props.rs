@@ -38,16 +38,21 @@ fn megabytes(v: &str) -> Option<u64> {
     }
 }
 
+pub(crate) fn check_ram(min: &str, max: &str) -> Res<()> {
+    match (megabytes(min), megabytes(max)) {
+        (Some(a), Some(b)) if a > b => fail("En az RAM, en fazla RAM'den büyük olamaz."),
+        (Some(_), Some(_)) => Ok(()),
+        _ => fail("RAM değeri 4G ya da 4096M gibi yazılmalı."),
+    }
+}
+
 /// Yalnızca gönderilen (değişen) alanlar yazılır; önce hepsi denetlenir.
 pub fn save(p: &ServerProfile, slot: &Slot, a: &Args) -> Res {
     writable(p)?;
     let given = |k: &str| a.0[k].as_str().map(str::trim);
-    let ram = |k: &str| match megabytes(given(k).unwrap_or(&p.text(k))) {
-        Some(n) => Ok(n),
-        None => Err(Error::new("RAM değeri 4G ya da 4096M gibi yazılmalı.")),
-    };
-    if (given("ram_min").is_some() || given("ram_max").is_some()) && ram("ram_min")? > ram("ram_max")? {
-        return fail("En az RAM, en fazla RAM'den büyük olamaz.");
+    if given("ram_min").is_some() || given("ram_max").is_some() {
+        let ram = |k: &str| given(k).map_or_else(|| p.text(k), str::to_owned);
+        check_ram(&ram("ram_min"), &ram("ram_max"))?;
     }
     javaargs::parse(given("java_args").unwrap_or(""))?;
     let props: Vec<(&str, &str)> =

@@ -31,7 +31,7 @@ Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk aç�
 
 ## Tarayıcı sürümünün güvenliği (`serve`)
 
-- Varsayılan olarak yalnızca aynı cihazdan erişilir (127.0.0.1:8766). `--host 0.0.0.0` ev ağına açar; bağlantı şifresizdir, internete açma.
+- Varsayılan olarak yalnızca aynı cihazdan erişilir (127.0.0.1:8767). `--host 0.0.0.0` ev ağına açar; bağlantı şifresizdir, internete açma.
 - Her tarayıcı, programın ekrana yazdığı tek kullanımlık kodla bir kez giriş yapar; oturum 30 gün sürer. Ayarlarda çerezin kendisi değil özeti durur.
 - Panel Doğrulaması kuruluysa her açılışta ayrıca sorulur. PIN'li sunucunun konsolu, PIN'i girmemiş oturuma gönderilmez.
 
@@ -77,3 +77,5 @@ Bilerek farklı olanlar:
 - Java, Linux, macOS ve Termux klasörlerinde de aranır. Forge/NeoForge'un gereken Java'sı sunucu hiç açılmadan da bilinir.
 - Boş sunucuda 0 ms tick süresi "ölçülemedi" değil 20 TPS sayılır. Bakır zırh ve aletlerin dayanıklılığı gösterilir.
 - Bozuk ya da kötü niyetli NBT dosyası belleği doldurmaz: uzunluklar ve iç içe geçme sınırlıdır.
+- Tünel kaydına playit anahtarı yazılmaz (3.0 bağlanma yanıtını olduğu gibi yazar). Geyser indirmeleri sitenin verdiği SHA-256 özetiyle denetlenir; ayarlardaki özel karakterler tırnaklanır.
+- `velocity.toml` ve Paper ayarları değişirken yorumlar ve bilinmeyen anahtarlar korunur; bağlanan sunucunun dosyası yazılmadan önce yedeklenir.

@@ -5,6 +5,7 @@ import { fold, t } from '../i18n.js';
 import { useEvent } from '../state.js';
 import { Button, Card, Empty, Select, Tabs } from '../widgets.js';
 import { error } from '../dialogs.js';
+import { copy } from '../actions.js';
 
 const KINDS = {
   join: ['Giriş', 'accent'], leave: ['Çıkış', 'muted-c'], chat: ['Sohbet', ''], death: ['Ölüm', 'danger'], adv: ['Başarım', 'warn'], cmd: ['Komut', 'info'],
@@ -75,8 +76,8 @@ export function LogsPage({ s }) {
   useEffect(() => {
     if (live && follow && box.current) box.current.scrollTop = box.current.scrollHeight;
   }, [log, filter, query, follow]);
-  const copy = async (raw, i) => {
-    await navigator.clipboard.writeText(raw).catch(() => {});
+  const mark = async (raw, i) => {
+    await copy(raw);
     setCopied(i);
     setTimeout(() => setCopied(null), 1200);
   };
@@ -88,7 +89,7 @@ export function LogsPage({ s }) {
     <div class="scroll-x"><${Tabs} label=${t('Tür')} value=${filter} onChange=${setFilter} items=${FILTERS.map(([k, n]) => [k, t(n)])} /></div>
     <div class="table-box grow" ref=${box} tabindex="0">${!log ? html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`
       : rows.length ? html`<table class="table log"><thead><tr><th>${t('Saat')}</th><th>${t('Tür')}</th><th>${t('Oyuncu')}</th><th>${t('Mesaj')}</th></tr></thead><tbody>
-        ${rows.map(([time, kind, who, text, raw], i) => html`<tr key=${i} title=${raw} class=${copied === i ? 'copied' : ''} onDblClick=${() => copy(raw, i)}>
+        ${rows.map(([time, kind, who, text, raw], i) => html`<tr key=${i} title=${raw} class=${copied === i ? 'copied' : ''} onDblClick=${() => mark(raw, i)}>
           <td class="muted">${time}</td><td><b class=${KINDS[kind]?.[1]}>${t(KINDS[kind]?.[0] ?? kind)}</b></td><td>${who}</td><td class="msg-cell">${text}</td></tr>`)}</tbody></table>`
         : html`<${Empty} icon="search" title=${t('Veri yok')} />`}</div>
     <div class="row wrap"><p class="muted grow">${log && t('{src} · {shown} olay gösteriliyor · toplam {total} satır  —  çift tıkla: ham satırı kopyala', { src: file || 'latest.log', shown: rows.length, total: log.total })}</p>

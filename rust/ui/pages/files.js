@@ -5,6 +5,7 @@ import { fold, t } from '../i18n.js';
 import { S, go, running, setSetting, useS } from '../state.js';
 import { Button, Card, Empty, Icon, Select } from '../widgets.js';
 import { ask, error, warn } from '../dialogs.js';
+import { copy } from '../actions.js';
 import { bytes } from '../units.js';
 import { openLater } from './configs.js';
 
@@ -79,10 +80,10 @@ export function FilesPage({ s }) {
     }
   };
   const activate = (x) => (x.dir ? toggle(x.path) : desktop ? external(x) : edit(x));
-  const copy = async () => {
+  const copyPath = async () => {
     const sep = s.path.includes('\\') ? '\\' : '/';
     const full = s.path + sep + it.path.replaceAll('/', sep);
-    await navigator.clipboard?.writeText(full).catch(() => {});
+    await copy(full);
     setNote(full);
   };
   const remove = async () => {
@@ -111,6 +112,6 @@ export function FilesPage({ s }) {
         <td>${x.dir ? '' : bytes(x.size)}</td><td>${when(x.time)}</td></tr>`)}</tbody></table></div>
     <div class="row wrap">${desktop && html`<${Button} icon="external-link" disabled=${!it} onClick=${() => (it.dir ? native('open_folder', { path: `${s.path}/${it.path}` }).catch(() => error(t('Klasör bulunamadı'))) : external(it))}>${t('Aç')}</${Button}>`}
       <${Button} icon="settings" disabled=${!it || it.dir} onClick=${() => edit(it)}>${t("Spypaper'da düzenle")}</${Button}>${desktop && html`<${Button} icon="folder-open" disabled=${!it || it.dir} onClick=${() => external(it, true)}>${t('Klasörde göster')}</${Button}>`}
-      <${Button} icon="copy" disabled=${!it} onClick=${copy}>${t('Yolu kopyala')}</${Button}><span class="grow"></span><${Button} kind="danger" disabled=${!it} onClick=${remove}>${t('Sil')}</${Button}></div>
+      <${Button} icon="copy" disabled=${!it} onClick=${copyPath}>${t('Yolu kopyala')}</${Button}><span class="grow"></span><${Button} kind="danger" disabled=${!it} onClick=${remove}>${t('Sil')}</${Button}></div>
     ${(note || running(s)) && html`<p class="muted path-note" role="status"><bdi>${note || t('Sunucu açık: yapılandırma dosyalarındaki değişiklikler sunucu yeniden başlatılınca geçerli olur.')}</bdi></p>`}</${Card}>`;
 }

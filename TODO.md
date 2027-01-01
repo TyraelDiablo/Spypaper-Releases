@@ -50,6 +50,9 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] **3.0.x — süreli ban:** süreli bandan sonra verilen kalıcı ban, ilk süre dolunca kalkıyor (`core/sanctions.py` eski kaydı kapatmıyor). 3.1'de düzeltildi.
 - [ ] **3.0.x — dünya temizliği:** 26.x'te doğma noktası `spawn.pos`'a taşındığı için okunamıyor, sessizce 0,0 çevresi korunuyor; doğma noktası uzaktaysa orası silinebilir. 3.1'de düzeltildi (okunamazsa temizlik yapılmaz).
 - [ ] **3.0.x — görev tablosu:** "Açık" sütunu diğer dillerde açık tema anlamında çevriliyor (Light, Hell…); `Etkin` kullanılmalı. 3.1'de düzeltildi.
+- [ ] **3.0.x — tünel kaydı:** hesap bağlanınca playit'in yanıtı gizli anahtarla birlikte görünen kayda yazılıyor (`core/tunnel.py`, `/claim/exchange`). Ekran görüntüsü paylaşan anahtarı da paylaşır. 3.1'de anahtar hiç yazılmaz.
+- [ ] **3.0.x — Yapılandırma:** YAML'daki `<<` birleştirmesi hata sanılıyor. 3.1'de düzeltildi.
+- [ ] **3.0.x — Bedrock Bağlantısı:** sunucu adında `"`, `#` ya da `:` olunca Geyser'ın config.yml'si bozuluyor. 3.1'de düzeltildi.
 
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
@@ -62,6 +65,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] Oyuncular (Skin Değiştir ve Şifresini Sıfırla hariç), Whitelist & Ban, Eklentiler/Modlar ve Modrinth (Kaynak Paketi ve Spypaper Modları hariç), uyumsuz mod denetimi.
   - [x] Bakım & Yedek (Google Drive ve harita dışa aktarma hariç), Chunky ile ön yükleme, Zamanlanmış Görevler (Esplora raporu hariç), Tehlikeli Bölge (Dünyayı Taslakla Değiştir hariç).
   - [x] Yapılandırma, Dosyalar, Takımlar, Discord.
+  - [x] Bedrock Bağlantısı (Geyser), Port Açmadan Bağlan (playit; gerçek hesapla denenmedi), Velocity Ağı, Hile Koruması.
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

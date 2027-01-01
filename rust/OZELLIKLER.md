@@ -30,7 +30,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `config` | 446 | Uygulama ayarları ve kayıtlı sunucu profilleri (config.json). | ✅ `settings`, `detect` |
 | `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ✅ `configs` |
 | `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
-| `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ⬜ |
+| `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ✅ |
 | `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ⬜ |
 | `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
 | `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ✅ `discord` |
@@ -44,10 +44,10 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
 | `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ⬜ |
 | `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
-| `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ⬜ |
-| `guard` | 488 | Hile Koruması: panelden yapılabilen korumalar. | ⬜ |
+| `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ✅ |
+| `guard` | 488 | Hile Koruması: panelden yapılabilen korumalar. | ✅ |
 | `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ⬜ |
-| `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ⬜ |
+| `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ✅ |
 | `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ⬜ |
 | `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
 | `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ⬜ |
@@ -62,29 +62,29 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `maintenance` | 311 | Bakım modu: MOTD, whitelist, oyuncuları atma, otomatik yedek ve haftalık plan. | ✅ `maintenance` |
 | `maps` | 386 | Hazır harita taslakları (Skyblock, PvP arenaları...). | ⬜ |
 | `maptext` | 194 | Hazır haritaların içindeki yazıları (tabelalar, veri paketi mesajları) kurulum sırasında panel diline çevirir. | ⬜ |
-| `modcompat` | 279 | Mod uyumluluğu: sunucu yeni Minecraft sürümüne geçince, desteklemediğini açıkça bildiren modları devre dışı bırakır. | ⬜ |
-| `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ⬜ |
+| `modcompat` | 279 | Mod uyumluluğu: sunucu yeni Minecraft sürümüne geçince, desteklemediğini açıkça bildiren modları devre dışı bırakır. | ✅ |
+| `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ✅ |
 | `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ⬜ |
-| `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ⬜ |
+| `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ✅ |
 | `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
 | `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ⬜ |
 | `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ⬜ |
-| `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ⬜ |
+| `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ✅ |
 | `perf` | 226 | TPS / MSPT ölçümü. | ✅ `perf` |
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
 | `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
 | `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
 | `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ⬜ |
-| `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ⬜ |
+| `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ✅ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ✅ `pregen` |
 | `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ⬜ |
 | `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ⬜ |
 | `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ✅ `safemode` |
-| `sanctions` | 100 | Uyarı ve ceza kaydı (sicil): uyarı, atma, ban, süreli ban ve ban kaldırma nedenleriyle profilde saklanır. | ⬜ |
+| `sanctions` | 100 | Uyarı ve ceza kaydı (sicil): uyarı, atma, ban, süreli ban ve ban kaldırma nedenleriyle profilde saklanır. | ✅ |
 | `scheduler` | 363 | Zamanlanmış görevler: belirli gün ve saatte ya da belli aralıklarla yeniden başlatma, durdurma, başlatma, yedek, komut ve duyuru. | ✅ `scheduler` (rapor içeriği `report` ile gelecek) |
 | `secrets` | 64 | API anahtarlarını config.json'da düz metin tutmamak için. | ✅ `secrets` |
 | `server` | 382 | Minecraft sunucu sürecini başlatma, durdurma ve komut gönderme. | ✅ `server`, `logline` |
-| `skins` | 132 | Oyuncu kafaları: Mojang'dan skin indirip yüz (8x8 + şapka katmanı) çıkarır, diske önbellekler. | ⬜ |
+| `skins` | 132 | Oyuncu kafaları: Mojang'dan skin indirip yüz (8x8 + şapka katmanı) çıkarır, diske önbellekler. | ✅ |
 | `skinsr` | 89 | Oyuncu skin'i: SkinsRestorer eklentisi/modu üzerinden (yalnızca o sunucuda geçerli). | ⬜ |
 | `software` | 357 | Sunucu yazılımı sağlayıcıları: Paper, Purpur, Vanilla, Fabric, Forge, NeoForge. | ✅ `software` |
 | `spark` | 73 | Kasma analizi: spark profilcisi. | ⬜ |
@@ -98,19 +98,19 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |
 | `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ⬜ |
 | `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |
-| `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ⬜ |
+| `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ✅ |
 | `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ⬜ |
-| `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ⬜ |
+| `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ✅ |
 | `updater` | 162 | Paper sunucu jar'ını PaperMC Fill API (v3) üzerinden günceller. | ✅ `software`, `net` |
-| `velocity` | 210 | Velocity proxy: velocity.toml okuma/düzenleme ve arka uç (Paper) sunucularını proxy'ye bağlama. | ⬜ |
+| `velocity` | 210 | Velocity proxy: velocity.toml okuma/düzenleme ve arka uç (Paper) sunucularını proxy'ye bağlama. | ✅ |
 | `voxel` | 104 | 16×16×16 voksel (küçük küp) modeller: kaydetme ve Minecraft eşya modeline (elements) dönüştürme. | ⬜ |
-| `worldborder` | 86 | Dünya sınırı: koordinatlardan /worldborder komutları. | ⬜ |
+| `worldborder` | 86 | Dünya sınırı: koordinatlardan /worldborder komutları. | ✅ |
 
 ## Arayüz (`src/ui`)
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban.
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması.
 - Kısmen: Oyuncular (Skin Değiştir ve Şifresini Sıfırla yok), Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `sleep` (kapanış ekranı var, uyku modu yok), `auth_dialog` (açma var, kurulum yok).
 - Gerisi 3. ve 4. aşamada.
 

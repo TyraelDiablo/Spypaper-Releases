@@ -72,6 +72,18 @@ export async function command(s, method, params) {
 /** Kullanıcının yazdığı komut. Gönderildiyse true. */
 export const sendCommand = async (s, cmd) => !!(await command(s, 'server.send', { cmd }));
 
+/** Panoya kopyalar. Ağdaki başka cihazdan (http) açılan panelde tarayıcı panoyu kapatır; orada eski yöntem kullanılır. */
+export async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const box = document.body.appendChild(Object.assign(document.createElement('textarea'), { value: text, className: 'offscreen' }));
+    box.select();
+    document.execCommand('copy');
+    box.remove();
+  }
+}
+
 /** Panelden çıkmadan önce (yalnızca masaüstü): çalışan sunucular sorulur. */
 export async function confirmQuit(names, mustAsk) {
   if (names.length && mustAsk

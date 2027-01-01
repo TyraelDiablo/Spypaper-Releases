@@ -291,3 +291,9 @@ b.info, b.purple { color: var(--c); } .nowrap, .nowrap * { white-space: nowrap; 
   .topbar .badge { padding: 7px; font-size: 0; gap: 0; } .back { padding-inline: 8px; }
   input:not([type=checkbox], [type=radio], [type=range]), select, textarea { font-size: max(16px, 1rem); }
 }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; } fieldset.plain:not(.halves) { display: flex; flex-direction: column; gap: 14px; } fieldset.guard:disabled { opacity: .5; } .guard > .card { height: 100%; }
+.form div > small { display: block; margin-top: 3px; } .card h4 { font-size: .92rem; color: var(--text-muted); font-weight: 600; } input.short { width: 5rem; }
+.tunnel-log { margin: 0; min-height: 8rem; max-height: 18rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--rs); padding: 9px 12px; direction: ltr; text-align: start; }
+.address p { overflow-wrap: anywhere; user-select: text; } .claim { border: 1px solid var(--accent); border-radius: var(--rs); padding: 12px; gap: 8px; } .claim a { overflow-wrap: anywhere; }
+.btn.playit { background: #13575c; color: #fff; border-color: transparent; } .btn.playit:hover { background: #1b737a; } .backends td { vertical-align: middle; } .backends td input:not([type=checkbox]) { width: 100%; min-width: 8rem; }
+.offscreen { position: fixed; inset: 0 auto auto 0; opacity: 0; pointer-events: none; }

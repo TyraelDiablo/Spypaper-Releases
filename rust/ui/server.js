@@ -23,11 +23,15 @@ import { PluginsPage } from './pages/plugins.js';
 import { SettingsPage } from './pages/settings.js';
 import { TasksPage } from './pages/tasks.js';
 import { TeamsPage } from './pages/teams.js';
+import { GeyserPage } from './pages/geyser.js';
+import { GuardPage } from './pages/guard.js';
+import { TunnelPage } from './pages/tunnel.js';
+import { VelocityPage } from './pages/velocity.js';
 
 // Taşınmış sayfalar; diğerleri 3. aşamada eklenecek
 const READY = {
-  AdminPage, ConfigsPage, ConsolePage, DangerPage, DashboardPage, DiscordPage, FilesPage, LogsPage, MaintenancePage, NotesPage, PlayersPage, PluginsPage,
-  SettingsPage, TasksPage, TeamsPage,
+  AdminPage, ConfigsPage, ConsolePage, DangerPage, DashboardPage, DiscordPage, FilesPage, GeyserPage, GuardPage, LogsPage, MaintenancePage,
+  NotesPage, PlayersPage, PluginsPage, SettingsPage, TasksPage, TeamsPage, TunnelPage, VelocityPage,
 };
 const Missing = () => html`<${Empty} icon="clock" title=${t('Bu sayfa henüz hazır değil')}>${t("3.1 geliştiriliyor; bu sayfa sonraki derlemelerden birinde gelecek. Şimdilik Spypaper 3.0'ı kullan.")}</${Empty}>`;
 

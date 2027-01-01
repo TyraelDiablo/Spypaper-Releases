@@ -132,9 +132,23 @@ impl Net {
 
     /// Yanıtın durum kodunu ve gövdesini verir; 4xx/5xx hata sayılmaz. `agent`: sitenin istediği tarayıcı kimliği.
     pub(crate) fn post_any(&self, url: &str, agent: &str, body: &Value) -> std::result::Result<(u16, Vec<u8>), String> {
+        self.post_with(url, agent, None, body)
+    }
+
+    /// `auth`: Authorization başlığı.
+    pub(crate) fn post_with(
+        &self,
+        url: &str,
+        agent: &str,
+        auth: Option<&str>,
+        body: &Value,
+    ) -> std::result::Result<(u16, Vec<u8>), String> {
         let (real, _) = self.address(url);
-        let req = self.agent.post(&real).header("User-Agent", agent).header("Content-Type", "application/json");
-        let req = req.config().http_status_as_error(false).timeout_global(Some(Duration::from_secs(15))).build();
+        let mut req = self.agent.post(&real).header("User-Agent", agent).header("Content-Type", "application/json");
+        if let Some(a) = auth {
+            req = req.header("Authorization", a);
+        }
+        let req = req.config().http_status_as_error(false).timeout_global(Some(Duration::from_secs(20))).build();
         let r = req.send(body.to_string()).map_err(|e| reason(&e))?;
         Ok((r.status().as_u16(), read_small(r)?))
     }

@@ -4,10 +4,12 @@ use crate::danger::Danger;
 use crate::discord::Discord;
 use crate::error::Text;
 use crate::gamelang::{self, GameLang};
+use crate::guard::Guard;
 use crate::logtrans::LogTranslator;
 use crate::logwatch::LogWatcher;
 use crate::maintenance::Maintenance;
 use crate::metrics::Metrics;
+use crate::packhost::PackHost;
 use crate::perf::Perf;
 use crate::perfhist::{PerfHistory, Values};
 use crate::players::Players;
@@ -37,6 +39,7 @@ pub struct App {
     pub plugins: PluginStore,
     pub pregen: Pregen,
     pub discord: Discord,
+    pub guard: Guard,
     pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
@@ -61,7 +64,7 @@ struct Watchdog {
 }
 
 impl App {
-    pub fn new(profile: ServerProfile, lang: &Lang) -> Arc<Self> {
+    pub fn new(profile: ServerProfile, lang: &Lang, packs: &PackHost) -> Arc<Self> {
         let server = ServerProcess::new(profile.clone());
         let logs = Arc::new(Mutex::new(LogWatcher::new(&profile.path())));
         let player_locales: Arc<Mutex<HashMap<String, String>>> = Arc::default();
@@ -75,7 +78,7 @@ impl App {
         });
         let l = lang.clone();
         server.before_start(move |path| match velocity::apply_pending(path) {
-            Ok(()) => Vec::new(),
+            Ok(_) => Vec::new(),
             Err(e) => vec![l.text(&e)],
         });
         let pregen = Pregen::default();
@@ -111,6 +114,7 @@ impl App {
             plugins: PluginStore::new(profile),
             pregen,
             discord,
+            guard: Guard::new(&server, lang, packs),
             server,
             logs,
             player_locales,
@@ -195,6 +199,7 @@ impl App {
             }
         }
         self.pregen.tick(&self.server, || self.online_players().len());
+        self.guard.tick();
         self.watch_crashes(Instant::now());
     }
 
