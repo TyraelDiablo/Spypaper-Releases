@@ -72,8 +72,10 @@ class ContentPage(Page):
         left.add(self.list, 1)
         self.btn_del = button("Sil", "danger", self.delete)
         left.add(row(self.btn_del, None))
-        left.add(label("Yeni blok eklenemez; veri paketleri yalnızca tablo, müzik diski ve var olan eşyaların "
-                       "değiştirilmiş hallerini ekleyebilir.", "Muted", wrap=True))
+        java_lbl = label("Yeni blok eklenemez; veri paketleri yalnızca tablo, müzik diski ve var olan eşyaların "
+                         "değiştirilmiş hallerini ekleyebilir.", "Muted", wrap=True)
+        left.add(java_lbl)
+        self.java_only = [java_lbl]
         body.addWidget(left)
 
         scroll = QScrollArea()
@@ -307,6 +309,7 @@ class ContentPage(Page):
         card.add(box)
         note = label("Doku isteğe bağlı; seçmezsen temel eşyanın görünümü kullanılır (Minecraft 1.21.4+).", "Muted", wrap=True)
         card.add(note)
+        self.java_only.append(note)          # Bedrock'ta doku zorunlu
         box.preview = prev
         return box
 
@@ -447,7 +450,7 @@ class ContentPage(Page):
         for e, sec, amp in self.f_eff:
             for w in (e, sec, amp):
                 w.setVisible(not b)
-        for w in self.share_widgets:
+        for w in self.share_widgets + self.java_only:
             w.setVisible(not b)
 
     def _auto_id(self, text):
