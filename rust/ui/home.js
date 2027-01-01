@@ -7,11 +7,17 @@ import { Button, IconButton, MenuButton, StateBadge, Tabs } from './widgets.js';
 import { PRESETS, tokens } from './theme.js';
 import { ask, error } from './dialogs.js';
 import { serverForm } from './serverform.js';
+import { newServerForm } from './newserver.js';
 import { openServer, startServer, unlocked } from './actions.js';
 
 export async function addServer() {
   const s = await serverForm();
   if (s && (await ask(t('Sunucu Ekle'), t("'{name}' eklendi. Şimdi açılsın mı?", { name: s.name })))) openServer(s);
+}
+
+export async function newServer() {
+  const s = await newServerForm();
+  if (s && (await ask(t('Yeni Sunucu Oluştur'), t("'{name}' oluşturuldu. Şimdi açılsın mı?", { name: s.name })))) openServer(s);
 }
 
 async function removeServer(s) {
@@ -62,7 +68,8 @@ export function Home() {
   return html`<div class="screen">
     <header class="topbar"><${IconButton} icon="menu" size=${20} label=${t('Menü ve ayarlar (Ctrl+,)')} onClick=${() => update({ drawer: true })} />
       <img src="logo.svg" width="28" height="28" alt="" /><h1 class="grow">Spypaper</h1>
-      <${Button} kind="primary" title=${t('Var olan bir sunucu klasörünü ekle')} onClick=${addServer}>${t('Var Olanı Ekle')}</${Button}></header>
+      <${Button} class="wide-only" title=${t('Var olan bir sunucu klasörünü ekle')} onClick=${addServer}>${t('Var Olanı Ekle')}</${Button}>
+      <${Button} kind="primary" title=${t('Sunucu yazılımını indirip sıfırdan bir sunucu kur')} onClick=${newServer}>${t('Yeni Sunucu Oluştur')}</${Button}></header>
     <main class="home">
       <h2 class="hello">${greeting()}</h2>
       <p class="muted">${list.length ? t('{n} kayıtlı sunucu · {on} çalışıyor', { n: list.length, on: list.filter(running).length })

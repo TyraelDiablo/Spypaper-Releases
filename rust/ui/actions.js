@@ -3,6 +3,7 @@ import { call, native } from './api.js';
 import { t } from './i18n.js';
 import { go } from './state.js';
 import { ask, choose, error, prompt, warn } from './dialogs.js';
+import { javaManager } from './java.js';
 
 /** `fn`i çalıştırır; sunucunun PIN'i gerekiyorsa sorup yineler. PIN girilmezse undefined. */
 export async function unlocked(s, fn, why = '') {
@@ -41,8 +42,9 @@ export async function startServer(s, extra = {}) {
   if (r.need === 'java') {
     const text = r.major == null ? t('Seçili Java ({path}) bulunamadı.', { path: r.path || 'java' })
       : t('Bu sunucu Java {req} ya da daha yenisini gerektiriyor ama seçili Java {n}. Sunucu büyük olasılıkla açılmayacak.', { req: r.required, n: r.major });
-    const go2 = await choose('warning', t('Java'), text, [[t('İptal'), 'primary'], [t('Yine de Başlat'), 'ghost']], 0);
-    return go2 === 1 && startServer(s, { ...extra, any_java: true });
+    const pick = await choose('warning', t('Java'), text, [[t('İptal'), 'ghost'], [t('Yine de Başlat'), 'ghost'], [t('Java Yöneticisini Aç'), 'primary']]);
+    if (pick === 2) return (await javaManager(s)) && startServer(s, extra);
+    return pick === 1 && startServer(s, { ...extra, any_java: true });
   }
   return true;
 }

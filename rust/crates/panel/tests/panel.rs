@@ -4,11 +4,14 @@ use serde_json::{json, Value};
 use spypaper_core::auth::{totp, PanelAuth};
 use spypaper_core::Settings;
 use spypaper_panel::{Panel, Session};
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::fs;
 use std::path::Path;
 use std::sync::Mutex;
 use std::time::Duration;
+
+#[path = "../../core/tests/common/mod.rs"]
+mod common;
 
 struct Env {
     dir: tempfile::TempDir,
@@ -155,6 +158,170 @@ fn servers_are_added_edited_and_removed() {
     assert!(Path::new(&b).join("server.jar").exists() && e.ok("servers", json!({})) == json!([]));
 }
 
+/// İş bitene kadar sorar; sonuç ya da hata.
+fn finish(e: &Env, id: &Value) -> Value {
+    for _ in 0..200 {
+        let r = e.call("job", json!({"id": id}));
+        if r["ok"].get("got").is_none() {
+            return r;
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+    panic!("iş bitmedi");
+}
+
+fn site(builds: &str) -> common::Web {
+    let api = "https://fill.papermc.io/v3/projects/paper";
+    let page = |s: String| common::Page::from(s.into_bytes());
+    common::serve(HashMap::from([
+        (api.into(), page(r#"{"versions": {"1.21": ["1.21.4", "1.21.4-rc1", "1.21"], "1.8": ["1.8.8"]}}"#.into())),
+        (format!("{api}/versions/1.21.4/builds"), page(builds.into())),
+        ("https://s/paper.jar".into(), page("jar".into())),
+    ]))
+}
+
+const BUILD: &str = r#"[{"id": 7, "channel": "KANAL", "downloads": {"server:default":
+    {"name": "paper-1.21.4-7.jar", "url": "https://s/ADRES", "size": 3, "checksums": {}}}}]"#;
+
+fn order(path: &Path, more: Value) -> Value {
+    let mut v = json!({"kind": "paper", "version": "1.21.4", "name": "Yeni", "path": path, "ram": "4G", "port": 25570,
+        "max_players": 8, "motd": "Merhaba\nop=Ali", "gamemode": "creative", "difficulty": "hard", "online_mode": true,
+        "whitelist": true, "seed": "123", "level_type": "minecraft:flat", "structures": false, "eula": true});
+    v.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+    v
+}
+
+#[test]
+fn a_new_server_is_downloaded_and_registered() {
+    let e = env();
+    let web = site(&BUILD.replace("KANAL", "STABLE").replace("ADRES", "paper.jar"));
+    e.panel.use_mirror(&web.base);
+    assert_eq!(e.ok("versions", json!({"kind": "paper"})), json!([["1.21.4", 21], ["1.21", 21], ["1.8.8", 8]]));
+    let dir = e.dir.path().join("Sunucular").join("Yeni");
+    for bad in [json!({"eula": false}), json!({"kind": "x"}), json!({"name": " "}), json!({"ram": "4G -jar x"})] {
+        assert_eq!(e.code("create", order(&dir, bad)), "error");
+    }
+    for bad in [json!({"port": 80}), json!({"seed": "a b"}), json!({"gamemode": "x\ny=1"}), json!({"path": "goreli"})] {
+        let id = e.ok("create", order(&dir, bad.clone()));
+        assert!(finish(&e, &id)["err"].is_string(), "{bad}");
+    }
+    assert!(!dir.exists());
+    let id = e.ok("create", order(&dir, json!({})));
+    let s = finish(&e, &id)["ok"]["done"]["server"].clone();
+    assert_eq!((s["name"].as_str(), s["jar_name"].as_str()), (Some("Yeni"), Some("paper-1.21.4-7.jar")));
+    assert_eq!(fs::read_to_string(dir.join("paper-1.21.4-7.jar")).unwrap(), "jar");
+    let props = fs::read_to_string(dir.join("server.properties")).unwrap();
+    for line in
+        ["motd=Merhaba op=Ali", "server-port=25570", "level-seed=123", "level-type=minecraft:flat", "white-list=true"]
+    {
+        assert!(props.lines().any(|l| l == line), "{line}\n{props}");
+    }
+    assert!(fs::read_to_string(dir.join("eula.txt")).unwrap().contains("eula=true"));
+    // dolu klasöre kurulmaz ve içindekilere dokunulmaz
+    let id = e.ok("create", order(&dir, json!({})));
+    assert!(finish(&e, &id)["err"].is_string() && dir.join("eula.txt").exists());
+    assert_eq!(e.ok("servers", json!({})).as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn a_failed_installation_leaves_nothing_behind() {
+    let e = env();
+    let web = site(&BUILD.replace("KANAL", "ALPHA").replace("ADRES", "yok.jar"));
+    e.panel.use_mirror(&web.base);
+    let dir = e.dir.path().join("bos");
+    fs::create_dir(&dir).unwrap();
+    let id = e.ok("create", order(&dir, json!({})));
+    assert!(finish(&e, &id)["ok"]["done"]["experimental"].is_string());
+    let id = e.ok("create", order(&dir, json!({"experimental": true})));
+    assert!(finish(&e, &id)["err"].as_str().unwrap().contains("404"));
+    assert!(dir.is_dir() && fs::read_dir(&dir).unwrap().next().is_none());
+    assert_eq!(e.ok("servers", json!({})), json!([]));
+    assert_eq!(e.code("job", json!({"id": "999"})), "error");
+}
+
+#[test]
+fn settings_page_checks_before_writing() {
+    let e = env();
+    let path = e.folder("a");
+    let file = Path::new(&path).join("server.properties");
+    fs::write(&file, "# not\nmotd=A\npvp=true\n").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let p = |v: Value| {
+        let mut o = json!({"server": id});
+        o.as_object_mut().unwrap().extend(v.as_object().unwrap().clone());
+        o
+    };
+    let d = e.ok("server.settings", p(json!({})));
+    assert_eq!(d["props"], json!([["motd", "A"], ["pvp", "true"]]));
+    for bad in [
+        json!({"ram_max": "4"}),
+        json!({"ram_max": "4G -jar x"}),
+        json!({"ram_max": "ğ"}),
+        json!({"ram_min": "8G", "ram_max": "4096M"}),
+        json!({"java_args": "-jar x.jar"}),
+        json!({"props": {"yeni-ayar": "1"}}),
+    ] {
+        let mut v = bad.clone();
+        v["props"]["motd"] = json!("B");
+        assert_eq!(e.code("server.save_settings", p(v)), "error", "{bad}");
+    }
+    assert_eq!(fs::read_to_string(&file).unwrap(), "# not\nmotd=A\npvp=true\n");
+    e.ok(
+        "server.save_settings",
+        p(json!({"ram_max": "6G", "backup_keep": 5, "auto_restart": true, "props": {"motd": "B\nx=1"}})),
+    );
+    assert_eq!(fs::read_to_string(&file).unwrap(), "# not\nmotd=B x=1\npvp=true\n");
+    let d = e.ok("server.settings", p(json!({})));
+    assert_eq!((&d["ram_max"], &d["backup_keep"], &d["auto_restart"]), (&json!("6G"), &json!(5), &json!(true)));
+    for bad in ["", "AAAA", "iVBORw0KGgo="] {
+        assert_eq!(e.code("server.set_icon", p(json!({"png": bad}))), "error");
+    }
+    let b = json!({"dimension": "minecraft:overworld", "x": 0, "z": 0, "size": 100, "form": {"x1": 5}});
+    assert_eq!(e.ok("server.border", p(b)), json!(["worldborder center 0.0 0.0", "worldborder set 100.0"]));
+    assert_eq!(e.ok("server.settings", p(json!({})))["border"]["x1"], 5);
+    assert_eq!(e.code("server.border", p(json!({"dimension": "x", "remove": true}))), "error");
+    // güvenli mod Yüksek: salt okunur
+    e.ok("server.safe_mode", p(json!({"level": 3})));
+    for m in ["save_settings", "set_icon", "border", "use_java", "get_java"] {
+        assert_eq!(
+            e.code(&format!("server.{m}"), p(json!({"remove": true, "dimension": "minecraft:overworld"}))),
+            "error",
+            "{m}"
+        );
+    }
+}
+
+#[test]
+fn log_page_reads_only_the_listed_files() {
+    let e = env();
+    let path = e.folder("a");
+    let logs = Path::new(&path).join("logs");
+    fs::create_dir(&logs).unwrap();
+    let line = |t: &str, m: &str| format!("[{t}] [Server thread/INFO]: {m}\n");
+    let live = logs.join("latest.log");
+    fs::write(&live, line("10:00:00", "Ali joined the game") + &line("10:00:01", "sıradan satır")).unwrap();
+    let gz = fs::File::create(logs.join("2026-01-02-1.log.gz")).unwrap();
+    let mut gz = flate2::write::GzEncoder::new(gz, flate2::Compression::fast());
+    std::io::Write::write_all(&mut gz, line("09:00:00", "<Veli> selam").as_bytes()).unwrap();
+    gz.finish().unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let get = |file: &str, gen: Value, after: u64| {
+        e.ok("server.events", json!({"server": id, "file": file, "gen": gen, "after": after}))
+    };
+    let a = get("", Value::Null, 0);
+    assert_eq!((a["total"].as_u64(), a["events"].as_array().unwrap().len()), (Some(2), 1));
+    assert_eq!((&a["events"][0][1], &a["events"][0][2]), (&json!("join"), &json!("Ali")));
+    let mut f = fs::OpenOptions::new().append(true).open(&live).unwrap();
+    std::io::Write::write_all(&mut f, line("10:00:02", "Ali left the game").as_bytes()).unwrap();
+    let b = get("", a["gen"].clone(), 2);
+    assert_eq!((b["events"].as_array().unwrap().len(), &b["events"][0][1]), (1, &json!("leave")));
+    assert_eq!(e.ok("server.log_files", json!({"server": id})), json!([["2026-01-02-1.log.gz", "02.01.2026"]]));
+    assert_eq!(get("2026-01-02-1.log.gz", Value::Null, 0)["events"][0][3], "<Veli> selam");
+    for bad in ["../server.jar", "latest.log", "/etc/passwd"] {
+        assert_eq!(e.code("server.events", json!({"server": id, "file": bad})), "error", "{bad}");
+    }
+}
+
 /// Arayüzdeki her metnin çevirisi olmalı (yeniler: src/tools/translations/99_ui.tsv).
 #[test]
 fn every_ui_text_is_translated() {
@@ -185,11 +352,11 @@ fn every_ui_text_is_translated() {
     }
     // listelerde duran başlık ve açıklamalar
     let sentence = |t: &str| t.chars().next().is_some_and(char::is_uppercase) && !t.ends_with("Page") && t != "Java";
-    for f in ["nav.js", "theme.js", "serverform.js", "pages/dashboard.js"] {
+    for f in ["nav.js", "theme.js", "serverform.js", "pages/dashboard.js", "pages/logs.js"] {
         take(&data, &fs::read_to_string(root.join("../../ui").join(f)).unwrap(), &sentence);
     }
-    for f in ["call.rs", "lib.rs", "dashboard.rs"] {
-        take(&rust, &fs::read_to_string(root.join("src").join(f)).unwrap(), &|_| true);
+    for f in fs::read_dir(root.join("src")).unwrap().flatten() {
+        take(&rust, &fs::read_to_string(f.path()).unwrap(), &|_| true);
     }
     // özel adlar, kısaltmalar ve MODDED listesi çevrilmez
     let fixed = [

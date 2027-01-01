@@ -31,6 +31,20 @@ export async function call(method, params = {}) {
   throw new ApiError(r.err, r.code);
 }
 
+/** Uzun işi izler (indirme, kurulum): bitince sonucunu döndürür, başarısızsa hata fırlatır. Bağlantı koparsa bekler. */
+export async function watch(id, step) {
+  for (;;) {
+    try {
+      const r = await call('job', { id });
+      if ('done' in r) return r.done;
+      step(r);
+    } catch (e) {
+      if (e.code !== 'offline') throw e;
+    }
+    await new Promise((f) => setTimeout(f, 400));
+  }
+}
+
 /** Tarayıcı oturumu: penceresiz sürümün ekrana yazdığı tek kullanımlık kod. */
 export const login = (code) => post('/login', { code });
 

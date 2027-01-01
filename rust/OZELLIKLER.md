@@ -110,8 +110,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; sayfalar: Dashboard, Canlı Konsol, Notlar.
-- Kısmen: `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `sleep` (kapanış ekranı var, uyku modu yok), `auth_dialog` (açma var, kurulum yok).
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar.
+- Kısmen: `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `sleep` (kapanış ekranı var, uyku modu yok), `auth_dialog` (açma var, kurulum yok).
 - Gerisi 3. ve 4. aşamada.
 
 | Python | Satır | Ne yapıyor |

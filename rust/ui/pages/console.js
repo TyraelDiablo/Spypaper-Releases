@@ -1,7 +1,7 @@
 // Canlı Konsol. Binlerce satır aktığı için satırlar Preact ile değil doğrudan çizilir.
 import { html, useEffect, useRef, useState } from '../vendor/preact.js';
 import { call, on } from '../api.js';
-import { t } from '../i18n.js';
+import { fold, t } from '../i18n.js';
 import { S, running } from '../state.js';
 import { Button, Icon, IconButton, MenuButton, Toggle } from '../widgets.js';
 import { error } from '../dialogs.js';
@@ -68,7 +68,7 @@ function Find({ box, close, version }) {
     list[i]?.scrollIntoView({ block: 'center' });
   };
   const search = (keep) => {
-    const norm = (x) => (exact ? x : x.toLocaleLowerCase(document.documentElement.lang));
+    const norm = (x) => (exact ? x : fold(x));
     const want = norm(text);
     const list = [];
     for (const row of box.current.children) {
@@ -166,7 +166,7 @@ export function ConsolePage({ s }) {
   return html`<div class="console-page">
     <div class="console" ref=${box} role="log" aria-live="off" aria-label=${t('Canlı Konsol')} tabindex="0"></div>
     ${find && html`<${Find} box=${box} version=${version} close=${() => { setFind(false); input.current.focus(); }} />`}
-    <form class="row" onSubmit=${submit}><input class="grow mono" ref=${input} onKeyDown=${history} autocomplete="off" autocapitalize="off" spellcheck="false"
+    <form class="row" onSubmit=${submit}><input class="grow mono" ref=${input} onKeyDown=${history} autocomplete="off" autocapitalize="off" spellcheck=${false}
         aria-label=${t('Komut')} placeholder=${t('Komut yaz (örn. say merhaba, time set day)')} />
       <${Button} kind="primary" type="submit">${t('Gönder')}</${Button}>
       ${!s.proxy && html`<${MenuButton} up items=${weather} title=${t('Havayı değiştir')}>${t('Hava ▾')}</${MenuButton}>`}

@@ -23,7 +23,7 @@ function Browser({ start, done }) {
   </${Frame}>`;
 }
 
-const pickFolder = (start) => (desktop ? native('pick_folder', { start, title: t('Minecraft Sunucu Klasörünü Seçin') })
+export const pickFolder = (start, title = t('Minecraft Sunucu Klasörünü Seçin')) => (desktop ? native('pick_folder', { start, title })
   : open((done) => html`<${Browser} start=${start} done=${done} />`));
 
 function Form({ s, done }) {
@@ -75,11 +75,11 @@ function Form({ s, done }) {
     <p class="muted">${t("Sunucunun klasörünü seç: server.jar, Paper/Purpur/Fabric jar'ı ya da Forge/NeoForge kurulumu otomatik algılanır.")}</p>
     <form id="server-form" class="form" onSubmit=${save}>
       <label for="sf-name">${t('Ad')}</label><input id="sf-name" value=${f.name} onInput=${put('name')} placeholder=${t('örn. Survival Sunucusu')} />
-      <label for="sf-path">${t('Klasör')}</label><div><div class="row"><input id="sf-path" class="grow" value=${f.path} onInput=${put('path')} spellcheck="false" />
+      <label for="sf-path">${t('Klasör')}</label><div><div class="row"><input id="sf-path" class="grow" value=${f.path} onInput=${put('path')} spellcheck=${false} />
         <${Button} onClick=${browse}>${t('Gözat')}</${Button}></div>${what && html`<p class="muted">${what}</p>`}</div>
-      <label for="sf-jar">${t('Jar dosyası')}</label><input id="sf-jar" list="jars" value=${f.jar_name} onInput=${put('jar_name')} spellcheck="false" />
+      <label for="sf-jar">${t('Jar dosyası')}</label><input id="sf-jar" list="jars" value=${f.jar_name} onInput=${put('jar_name')} spellcheck=${false} />
       <datalist id="jars">${found?.jars.map((j) => html`<option key=${j} value=${j} />`)}</datalist>
-      <label for="sf-java">${t('Java')}</label><input id="sf-java" value=${f.java_path} onInput=${put('java_path')} spellcheck="false" />
+      <label for="sf-java">${t('Java')}</label><input id="sf-java" value=${f.java_path} onInput=${put('java_path')} spellcheck=${false} />
       <label for="sf-ram">${t('RAM (min / max)')}</label><div class="row"><input id="sf-ram" value=${f.ram_min} onInput=${put('ram_min')} /><input aria-label=${t('RAM (min / max)')} value=${f.ram_max} onInput=${put('ram_max')} /></div>
       <h3>${t('Güvenlik')}</h3>
       <label for="sf-safe">${t('Güvenli mod')}</label><${Select} id="sf-safe" value=${f.safe_mode} onChange=${put('safe_mode')} options=${levels().map((l) => [l.value, `${l.name} — ${l.info}`])} />

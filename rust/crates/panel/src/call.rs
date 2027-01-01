@@ -1,9 +1,10 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
-use crate::{dashboard, languages, Panel, Session, Slot};
+use crate::{create, dashboard, javas, languages, logs, props, Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Map, Value};
 use spypaper_core::auth::{Method, PanelAuth};
-use spypaper_core::error::{Error, Text};
+use spypaper_core::creator;
+use spypaper_core::error::Error;
 use spypaper_core::java;
 use spypaper_core::safemode::{self, Verdict};
 use spypaper_core::{bedrock, detect, ServerProfile};
@@ -45,25 +46,25 @@ impl From<Error> for Fail {
     }
 }
 
-fn fail<T>(text: &'static str) -> Res<T> {
+pub(crate) fn fail<T>(text: &'static str) -> Res<T> {
     Err(Error::new(text).into())
 }
 
-type Res<T = Value> = Result<T, Fail>;
+pub(crate) type Res<T = Value> = Result<T, Fail>;
 
 /// İstek parametreleri.
-struct Args<'a>(&'a Value);
+pub(crate) struct Args<'a>(pub &'a Value);
 
 impl Args<'_> {
-    fn text(&self, key: &str) -> &str {
+    pub fn text(&self, key: &str) -> &str {
         self.0[key].as_str().unwrap_or("").trim()
     }
 
-    fn flag(&self, key: &str) -> bool {
+    pub fn flag(&self, key: &str) -> bool {
         self.0[key].as_bool().unwrap_or(false)
     }
 
-    fn int(&self, key: &str) -> i64 {
+    pub fn int(&self, key: &str) -> i64 {
         self.0[key].as_i64().unwrap_or(0)
     }
 }
@@ -110,7 +111,7 @@ fn valid_pin(pin: &str) -> bool {
 }
 
 /// Klasör seçiciden gelen yol; `\\?\` öneki atılır, sondaki ayraç kalmaz.
-fn clean_path(p: &str) -> String {
+pub(crate) fn clean_path(p: &str) -> String {
     let p = p.trim().trim_matches('"');
     let p = p.strip_prefix(r"\\?\").unwrap_or(p);
     let cut = p.trim_end_matches(['/', '\\']);
@@ -163,6 +164,14 @@ impl Panel {
             "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
             "add" => self.add(a),
             "browse" => Ok(browse(a.text("path"))),
+            "new_server" => Ok(create::form(self)),
+            "versions" => create::versions(self, a),
+            "create" => create::start(self, a),
+            "job" => self.job_state(a.text("id")),
+            "job_cancel" => {
+                self.0.jobs.cancel(a.text("id"));
+                Ok(Value::Null)
+            }
             _ => fail("Bilinmeyen istek."),
         }
     }
@@ -228,7 +237,7 @@ impl Panel {
     }
 
     // ---- sunucular
-    fn summary(&self, p: &ServerProfile) -> Value {
+    pub(crate) fn summary(&self, p: &ServerProfile) -> Value {
         let path = p.path();
         let exists = path.is_dir();
         let sw = if exists { detect::software(&path) } else { detect::Software::default() };
@@ -255,7 +264,7 @@ impl Panel {
         })
     }
 
-    fn servers_changed(&self) {
+    pub(crate) fn servers_changed(&self) {
         self.0.bus.send(&json!({"t": "servers"}));
     }
 
@@ -365,6 +374,19 @@ impl Panel {
                 p.set("notes", text)?;
                 Ok(Value::Null)
             }
+            "events" => logs::events(&self.0, &slot, a),
+            "log_files" => Ok(logs::files(&slot)),
+            "settings" => Ok(props::load(p, &slot)),
+            "save_settings" => props::save(p, &slot, a),
+            "set_icon" => {
+                props::set_icon(p, a)?;
+                self.servers_changed();
+                Ok(Value::Null)
+            }
+            "border" => props::border(p, a),
+            "javas" => Ok(javas::list(self, p)),
+            "use_java" => javas::choose(p, a),
+            "get_java" => javas::download(self, p),
             _ => fail("Bilinmeyen istek."),
         }
     }
@@ -372,11 +394,11 @@ impl Panel {
     /// Eksik bir şey varsa başlatmaz, neyin gerektiğini döndürür: `{"need": "eula"}` / `{"need": "java", …}`.
     fn start_server(&self, p: &ServerProfile, slot: &Slot, a: &Args) -> Res {
         let path = p.path();
-        if !bedrock::is_bedrock(&path) && !detect::is_proxy(&path) && !eula_accepted(&path) {
+        if !bedrock::is_bedrock(&path) && !detect::is_proxy(&path) && !creator::eula_accepted(&path) {
             if !a.flag("eula") {
                 return Ok(json!({"need": "eula"}));
             }
-            accept_eula(&path)?;
+            creator::accept_eula(&path)?;
         }
         if !a.flag("any_java") {
             if let Some(need) = java::check(p).filter(|n| !n.is_met()) {
@@ -435,7 +457,7 @@ impl Panel {
 }
 
 /// Güvenli mod Yüksek ise değişiklik yapılmaz.
-fn writable(p: &ServerProfile) -> Res<()> {
+pub(crate) fn writable(p: &ServerProfile) -> Res<()> {
     if safe_level(p) >= 3 {
         return fail("Güvenli mod (Yüksek) açık: değişiklik yapılamaz.");
     }
@@ -479,7 +501,7 @@ fn send(p: &ServerProfile, slot: &Arc<Slot>, a: &Args) -> Res {
 }
 
 /// Sunucu simgesi, sayfaya gömülebilir hâlde.
-fn icon(path: &Path) -> Option<String> {
+pub(crate) fn icon(path: &Path) -> Option<String> {
     let file = path.join("server-icon.png");
     let small = fs::metadata(&file).ok().is_some_and(|m| m.len() < 300_000);
     let data = small.then(|| fs::read(file).ok())??;
@@ -515,20 +537,4 @@ fn browse(path: &str) -> Value {
         .collect();
     dirs.sort_by_key(|(n, _)| n.to_lowercase());
     json!({"path": here, "parent": here.parent().unwrap_or(Path::new("")), "dirs": dirs})
-}
-
-// ------------------------------------------------------------------ EULA
-fn eula_accepted(path: &Path) -> bool {
-    let text = fs::read(path.join("eula.txt")).unwrap_or_default();
-    let text = String::from_utf8_lossy(&text).to_lowercase().replace([' ', '\t'], "");
-    text.lines().any(|l| l.trim() == "eula=true")
-}
-
-/// Yalnızca kullanıcı sözleşmeyi açıkça kabul edince yazılır.
-fn accept_eula(path: &Path) -> Result<(), Text> {
-    let text = format!(
-        "#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://aka.ms/MinecraftEULA).\n#{} (Spypaper)\neula=true\n",
-        chrono::Local::now().format("%a %b %d %H:%M:%S %Y")
-    );
-    fs::write(path.join("eula.txt"), text).map_err(|e| Error::new("Kaydedilemedi: {e}").with("e", e))
 }

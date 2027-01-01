@@ -13,7 +13,7 @@ fn hours(t: NaiveTime) -> f64 {
     (t - NaiveTime::MIN).num_seconds() as f64 / 3600.0
 }
 
-fn event_text(p: &Inner, app: &App, e: &LogEvent) -> String {
+pub fn event_text(p: &Inner, app: &App, e: &LogEvent) -> String {
     let translate = p.settings.get("translate_logs").as_bool().unwrap_or(true);
     if translate && !matches!(e.kind, Kind::Chat | Kind::Cmd) {
         let msg = e.raw.split_once("]: ").map_or(e.text.as_str(), |(_, m)| m);

@@ -13,7 +13,7 @@ use crate::players::Players;
 use crate::plugins::PluginStore;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
-use crate::{backup::Backups, playermsg, properties::Properties, Lang, ServerProcess, ServerProfile, State};
+use crate::{backup::Backups, playermsg, properties::Properties, velocity, Lang, ServerProcess, ServerProfile, State};
 use chrono::NaiveDateTime;
 use std::collections::HashMap;
 use std::path::Path;
@@ -63,6 +63,11 @@ impl App {
                 true // konsolda gösterilmez
             }
             None => false,
+        });
+        let l = lang.clone();
+        server.before_start(move |path| match velocity::apply_pending(path) {
+            Ok(()) => Vec::new(),
+            Err(e) => vec![l.text(&e)],
         });
         let (s2, l2) = (server.clone(), logs.clone());
         let online = move || {

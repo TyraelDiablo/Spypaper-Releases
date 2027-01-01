@@ -10,10 +10,12 @@ import { startServer, unlocked } from './actions.js';
 import { levels } from './serverform.js';
 import { ConsolePage } from './pages/console.js';
 import { DashboardPage } from './pages/dashboard.js';
+import { LogsPage } from './pages/logs.js';
 import { NotesPage } from './pages/notes.js';
+import { SettingsPage } from './pages/settings.js';
 
 // Taşınmış sayfalar; diğerleri 3. aşamada eklenecek
-const READY = { ConsolePage, DashboardPage, NotesPage };
+const READY = { ConsolePage, DashboardPage, LogsPage, NotesPage, SettingsPage };
 const Missing = () => html`<${Empty} icon="clock" title=${t('Bu sayfa henüz hazır değil')}>${t("3.1 geliştiriliyor; bu sayfa sonraki derlemelerden birinde gelecek. Şimdilik Spypaper 3.0'ı kullan.")}</${Empty}>`;
 
 const clamp = (w) => Math.max(NAV_WIDTH.min, Math.min(NAV_WIDTH.max, Math.round(w)));

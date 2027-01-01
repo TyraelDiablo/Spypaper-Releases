@@ -6,7 +6,7 @@ import { S, go, running, setSetting, update, useS } from './state.js';
 import { Icon, IconButton, Select, Toggle } from './widgets.js';
 import { PRESETS } from './theme.js';
 import { dialogOpen, error, info } from './dialogs.js';
-import { addServer } from './home.js';
+import { addServer, newServer } from './home.js';
 import { openServer } from './actions.js';
 import { editLayout } from './layout.js';
 
@@ -51,6 +51,7 @@ export function Drawer() {
       <div class="drawer-body">
         <h4>${t('Gezinme')}</h4>
         <${Item} icon="house" onClick=${() => { close(); go(); }}>${t('Ana Ekran')}</${Item}>
+        <${Item} icon="circle-plus" onClick=${() => { close(); newServer(); }}>${t('Yeni Sunucu Oluştur')}</${Item}>
         <${Item} icon="folder-open" onClick=${() => { close(); addServer(); }}>${t('Var Olanı Ekle')}</${Item}>
         ${recent.map((x) => html`<${Item} key=${x.id} icon=${html`<i class="dot ${running(x) ? 'accent' : 'muted-c'}"></i>`} onClick=${() => { close(); openServer(x); }}>${x.name}</${Item}>`)}
 

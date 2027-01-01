@@ -45,6 +45,7 @@
 
 Karar (8 Aralık; 1 Ocak'ta 4.0 yerine 3.1 oldu): 3.0 Python'da bitirilip yayınlanır; 3.1 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
 Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.0.x'i (Python) kullanır; hata düzeltmeleri 3.0.1, 3.0.2… olarak çıkar.
+- [ ] **3.0.x — dünya sınırı:** merkez tam sayı gönderildiği için Minecraft yarım blok kaydırıyor ("0" -> 0.5; "0.0" yazılmalı) ve 26.x'te kayıtlı sınır okunamıyor (`dimensions/minecraft/overworld/data/minecraft/world_border.dat`). 3.1'de düzeltildi.
 
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
@@ -53,6 +54,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] log çevirisi, TPS ölçümü, oyuncu verileri (NBT), panel doğrulaması, yazılım indirme/güncelleme, Java bulma/kurma.
 - [x] Aşama 2 — arayüz iskeleti (rust/ui + crates/panel + crates/desktop; Dashboard, Canlı Konsol ve Notlar da geldi): kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
+  - [x] Yeni Sunucu Oluştur (hazır haritalar hariç), Java Yöneticisi, Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları hariç), Günlük.
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

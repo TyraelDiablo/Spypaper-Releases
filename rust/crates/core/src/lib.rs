@@ -11,6 +11,7 @@ pub mod attach;
 pub mod auth;
 pub mod backup;
 pub mod bedrock;
+pub mod creator;
 pub mod danger;
 pub mod detect;
 pub mod error;
@@ -39,6 +40,8 @@ pub mod server;
 pub mod settings;
 pub mod software;
 mod util;
+mod velocity;
+pub mod worldborder;
 
 pub use app::App;
 pub use error::{Error, Result, Text};

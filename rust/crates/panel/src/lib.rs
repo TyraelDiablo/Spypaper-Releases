@@ -6,7 +6,12 @@
 pub mod assets;
 mod bus;
 mod call;
+mod create;
 mod dashboard;
+mod javas;
+mod jobs;
+mod logs;
+mod props;
 mod slot;
 
 use bus::Bus;
@@ -15,12 +20,13 @@ use serde_json::{json, Value};
 use slot::{Console, Slot, Usage};
 use spypaper_core::auth::{Limiter, PanelAuth};
 use spypaper_core::i18n::{Translator, LANGUAGES};
+use spypaper_core::net::Net;
 use spypaper_core::{App, Error, Lang, ServerProfile, Settings};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Receiver;
-use std::sync::{Arc, Condvar, Mutex, Weak};
+use std::sync::{Arc, Condvar, Mutex, OnceLock, Weak};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -51,6 +57,10 @@ struct Inner {
     bus: Bus,
     /// Yanlış şifre, kod ve PIN denemeleri; bütün oturumlar için ortaktır.
     limiter: Mutex<Limiter>,
+    /// İndirme ve kurulum gibi uzun işler.
+    jobs: jobs::Jobs,
+    /// Testlerde indirme sitelerinin yerine geçen sunucu.
+    mirror: OnceLock<String>,
     /// Yeni konsol satırı var mı?
     dirty: (Mutex<bool>, Condvar),
 }
@@ -65,6 +75,8 @@ impl Panel {
             slots: Mutex::default(),
             bus: Bus::default(),
             limiter: Mutex::default(),
+            jobs: Default::default(),
+            mirror: OnceLock::new(),
             dirty: Default::default(),
         };
         let me = Self(Arc::new(inner));
@@ -113,6 +125,19 @@ impl Panel {
 
     pub fn lang(&self) -> &Lang {
         &self.0.lang
+    }
+
+    #[doc(hidden)]
+    pub fn use_mirror(&self, base: &str) {
+        let _ = self.0.mirror.set(base.to_owned());
+    }
+
+    pub(crate) fn net(&self) -> Net {
+        let net = Net::new(&text_of(&self.0.settings, "update_contact"));
+        match self.0.mirror.get() {
+            Some(m) => net.with_mirror(m),
+            None => net,
+        }
     }
 
     pub fn subscribe(&self) -> Receiver<BusEvent> {
