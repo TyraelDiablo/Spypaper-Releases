@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "{file} niet gevonden, voorwerpnamen worden in het Engels getoond. Je kunt het klaarzetten met ‘Spelbestanden ophalen’.",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "{file} geïnstalleerd; de server staat nu open voor spelers zonder licentie. Geldt na een herstart.",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "{file} geïnstalleerd. Bruikbaar na een herstart van de server.",
+  "{file} okunamadı: {e}": "{file} kon niet worden gelezen: {e}",
   "{host} adresine bağlanılamadı: {e}": "Kan geen verbinding maken met {host}: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} gaf een onverwacht antwoord: {e}",
   "{h} sa {m} dk": "{h} u {m} min",

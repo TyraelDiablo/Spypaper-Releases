@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "{file} tapılmadı, əşya adları ingiliscə göstərilir. “Oyun fayllarını al” ilə hazırlaya bilərsən.",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "{file} quruldu və server lisenziyasız oyunçulara açıldı. Server yenidən başlayanda qüvvəyə minir.",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "{file} quruldu. Server yenidən başlayanda istifadə edilə bilər.",
+  "{file} okunamadı: {e}": "{file} oxuna bilmədi: {e}",
   "{host} adresine bağlanılamadı: {e}": "{host} ünvanına qoşulmaq mümkün olmadı: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} gözlənilməz cavab verdi: {e}",
   "{h} sa {m} dk": "{h} s {m} dəq",

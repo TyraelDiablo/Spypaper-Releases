@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "{file} が見つからないため、アイテム名は英語で表示されます。「ゲームファイルを取得」で用意できます。",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "{file} を導入し、非正規版プレイヤーにも開放しました。再起動後に反映されます。",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "{file} を導入しました。サーバー再起動後に使えます。",
+  "{file} okunamadı: {e}": "{file} を読み取れませんでした：{e}",
   "{host} adresine bağlanılamadı: {e}": "{host} に接続できません: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} から予期しない応答がありました: {e}",
   "{h} sa {m} dk": "{h}時間 {m}分",

@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "{file} not found, item names are shown in English. You can prepare it with “Get Game Files”.",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "{file} installed and the server is now open to unlicensed players. It takes effect after a restart.",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "{file} installed. It can be used after the server restarts.",
+  "{file} okunamadı: {e}": "Could not read {file}: {e}",
   "{host} adresine bağlanılamadı: {e}": "Could not connect to {host}: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} returned an unexpected response: {e}",
   "{h} sa {m} dk": "{h} h {m} min",

@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "Nie znaleziono {file}, nazwy przedmiotów są po angielsku. Możesz go przygotować przyciskiem „Pobierz pliki gry”.",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "Zainstalowano {file}; serwer przyjmuje teraz graczy bez licencji. Zadziała po restarcie.",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "Zainstalowano {file}. Będzie dostępny po restarcie serwera.",
+  "{file} okunamadı: {e}": "Nie udało się odczytać {file}: {e}",
   "{host} adresine bağlanılamadı: {e}": "Nie można połączyć się z {host}: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} zwrócił nieoczekiwaną odpowiedź: {e}",
   "{h} sa {m} dk": "{h} godz. {m} min",

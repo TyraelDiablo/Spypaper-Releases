@@ -16,12 +16,12 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from core import N_, remote as R
+from core import N_, ServerError, remote as R
 from core.gamefiles import status as gf_status
 from . import i18n, icons
 from .i18n import t
 from .theme import TOKENS
-from .widgets import button, label
+from .widgets import button, err_text, label
 
 
 class _Invoker(QObject):
@@ -156,8 +156,6 @@ class RemoteController(QObject):
         if not prof or not prof.exists:
             return t("Sunucu klasörü bulunamadı.")
         app = self.ctl.app_for(sid)
-        from core import ServerError
-        from .widgets import err_text
         try:
             if action == "start":
                 if app.server.is_running:
@@ -215,7 +213,10 @@ class RemoteController(QObject):
             return t("Sunucu klasörü bulunamadı.")
         m = self.ctl.app_for(sid).maintenance
         if on and not m.active:
-            m.enable(wait=False)
+            try:
+                m.enable(wait=False)
+            except ServerError as e:
+                return err_text(e)
         elif not on and m.active:
             m.disable()
         self.ctl.remote_changed(sid)

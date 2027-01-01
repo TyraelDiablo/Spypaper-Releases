@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "لم يُعثر على {file}، لذا تظهر أسماء العناصر بالإنجليزية. يمكنك تجهيزه عبر «الحصول على ملفات اللعبة».",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "ثُبّت {file} وفُتح الخادم للاعبين غير المرخّصين. يسري بعد إعادة التشغيل.",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "ثُبّت {file}. يمكن استخدامه بعد إعادة تشغيل الخادم.",
+  "{file} okunamadı: {e}": "تعذّرت قراءة {file}: {e}",
   "{host} adresine bağlanılamadı: {e}": "تعذّر الاتصال بـ {host}: {e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "أعاد {host} استجابة غير متوقعة: {e}",
   "{h} sa {m} dk": "{h} س {m} د",

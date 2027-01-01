@@ -3520,6 +3520,7 @@
   "{file} bulunamadı, eşya adları İngilizce gösteriliyor. “Oyun Dosyalarını Al” ile hazırlayabilirsin.": "未找到 {file}，物品名称以英文显示。可通过“获取游戏文件”准备。",
   "{file} kuruldu ve sunucu lisanssız oyunculara açıldı. Sunucuyu yeniden başlatınca geçerli olur.": "已安装 {file}，服务器已对非正版玩家开放。重启后生效。",
   "{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.": "已安装 {file}，重启服务器后可用。",
+  "{file} okunamadı: {e}": "无法读取 {file}：{e}",
   "{host} adresine bağlanılamadı: {e}": "无法连接到 {host}：{e}",
   "{host} beklenmeyen bir yanıt verdi: {e}": "{host} 返回了意外的响应：{e}",
   "{h} sa {m} dk": "{h} 小时 {m} 分钟",
