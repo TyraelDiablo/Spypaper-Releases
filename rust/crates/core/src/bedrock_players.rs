@@ -451,7 +451,7 @@ mod tests {
     fn world(dir: &Path) -> ServerProcess {
         let db = dir.join("worlds/Dünya/db");
         fs::create_dir_all(&db).unwrap();
-        let file = fs::File::open(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/bedrock_db.zip")).unwrap();
+        let file = fs::File::open(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/bedrock_db.bin")).unwrap();
         zip::ZipArchive::new(file).unwrap().extract(&db).unwrap();
         fs::write(dir.join("server.properties"), "level-name=Dünya\n").unwrap();
         fs::write(dir.join("bedrock_server"), "").unwrap();
