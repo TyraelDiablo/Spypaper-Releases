@@ -16,6 +16,7 @@ mod dashboard;
 mod discord;
 mod extras;
 mod files;
+mod game;
 mod javas;
 mod jobs;
 mod logs;
@@ -382,6 +383,11 @@ impl Inner {
 
     fn set_language(&self, code: &str) {
         self.lang.set(translator(code, &self.base));
+        self.load_game_lang();
+    }
+
+    /// Minecraft'ın dil dosyaları değişti: açık sunucular yeniden okur.
+    fn load_game_lang(&self) {
         for s in self.slots.lock().unwrap().values() {
             s.app.load_game_lang(&self.base);
         }

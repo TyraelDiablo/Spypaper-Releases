@@ -92,3 +92,5 @@ Bilerek farklı olanlar:
 - İçerik Editörü'nde vazgeçilen düzenleme dosya bırakmaz; resimler ve model içerikle birlikte kaydedilir.
 - Canlı ekleme Fabric, NeoForge ve vanilla'da da çalışır (3.0'da yalnızca Bukkit sunucularında çalışıyordu).
 - Doku ekranında dokunmatik için Döndür ve Voksel Ekle araçları var; Oyundan Al yalnızca panelin çalıştığı bilgisayardaki Minecraft'ı okur.
+- Mod Dil Dosyaları'nda yalnızca sunucunun kendi klasörlerindeki jar'lar açılır; çeviride olmayan sayı ve evet/hayır ayarları korunur.
+- Oyun Dosyaları: dosyaların özeti (SHA-1) denetlenir, iptal edilebilir; bitince açık sunucular yeni adları hemen kullanır.

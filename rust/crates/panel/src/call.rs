@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, bots, content, copies, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods,
-    network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
+    bds, bots, content, copies, create, danger, dashboard, discord, extras, files, game, javas, languages, logs, map,
+    mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -193,6 +193,8 @@ impl Panel {
             "uninstall" => system::remove_program(self, a),
             "wizard" => system::wizard(self, a),
             "wizard_save" => system::wizard_save(self, a),
+            "gamefiles" => Ok(game::files(self, a)),
+            "gamefiles_make" => game::make(self, a),
             "legal" => Ok(system::legal(self)),
             "sleep" => self.sleep(session, &auth, a),
             "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
@@ -593,6 +595,12 @@ impl Panel {
             "pack_set" => content::set_pack(&slot, a),
             "pack_sha1" => content::pack_sha1(self, a),
             "pack_versions" => content::pack_versions(self, a),
+            "modlang" => game::scan(&slot, a),
+            "modlang_open" => game::open(&slot, a),
+            "modlang_save" => game::save(&slot, a),
+            "modlang_restore" => game::restore(&slot, a),
+            "modlang_export" => game::export(&slot, a),
+            "modlang_read" => game::read(a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),

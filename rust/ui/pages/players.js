@@ -9,6 +9,7 @@ import { command } from '../actions.js';
 import { Face } from '../faces.js';
 import { skinForm } from '../skin.js';
 import { Hud } from '../hud.js';
+import { gameFiles } from '../gamefiles.js';
 import { distance } from '../units.js';
 
 const VIEWS = [['inventory', 'Envanter'], ['armor', 'Zırh'], ['ender', 'Ender Sandığı'], ['offhand', '2. El'], ['stats', 'İstatistikler'], ['homes', 'Evler']];
@@ -249,7 +250,7 @@ export function PlayersPage({ s }) {
         ${view === 'homes' ? html`<${Homes} key=${p.uuid} s=${s} p=${p} up=${up} setHomes=${(homes) => setP((o) => ({ ...o, homes }))} />`
           : view === 'stats' ? html`<${Stats} s=${s} p=${p} />`
             : d ? html`<${Items} s=${s} rows=${d[view]} empty=${NOTHING[view]} />` : html`<p class="muted none">${t('Veri dosyası okunamadı')}</p>`}
-        ${p.lang.status !== 'ok' && !['homes', 'stats'].includes(view) && html`<p class="muted">${t("Eşya adları ve ikonlar için oyun dosyaları eksik. Şimdilik Spypaper 3.0'da “Oyun Dosyalarını Al” ile hazırlayıp Translation ve Icons klasörlerini bu programın yanına koyabilirsin.")}</p>`}</${Card}>`}
+        ${p.lang.status !== 'ok' && !['homes', 'stats'].includes(view) && html`<div class="row wrap"><p class="muted grow">${t('Eşya adları ve ikonlar için oyun dosyaları eksik.')}</p><${Button} onClick=${() => gameFiles(s.id)}>${t('Oyun Dosyalarını Al')}</${Button}></div>`}</${Card}>`}
 </div>
   </div>`;
 }

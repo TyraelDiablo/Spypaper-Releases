@@ -472,7 +472,7 @@
   ],
   [
    "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
-   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-02T02:14:35\",\n            \"id\": \"20abc96a33\"\n        }\n    ],\n    \"last_server\": \"20abc96a33\"\n}"
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-02T02:34:34\",\n            \"id\": \"9f4a37fb4f\"\n        }\n    ],\n    \"last_server\": \"9f4a37fb4f\"\n}"
   ],
   [
    "{\"server_path\": \"\", \"language\": \"de\"}",
@@ -1067,63 +1067,63 @@
    ""
   ],
   "en": [
-   3999,
+   4004,
    "The server is already running!"
   ],
   "de": [
-   3999,
+   4004,
    "Der Server läuft bereits!"
   ],
   "fr": [
-   3999,
+   4004,
    "Le serveur tourne déjà !"
   ],
   "es": [
-   3999,
+   4004,
    "¡El servidor ya está en marcha!"
   ],
   "pt_BR": [
-   3999,
+   4004,
    "O servidor já está em execução!"
   ],
   "it": [
-   3999,
+   4004,
    "Il server è già in esecuzione!"
   ],
   "nl": [
-   3999,
+   4004,
    "De server draait al!"
   ],
   "pl": [
-   3999,
+   4004,
    "Serwer już działa!"
   ],
   "ru": [
-   3999,
+   4004,
    "Сервер уже запущен!"
   ],
   "uk": [
-   3999,
+   4004,
    "Сервер уже працює!"
   ],
   "az": [
-   3999,
+   4004,
    "Server artıq işləyir!"
   ],
   "ja": [
-   3999,
+   4004,
    "サーバーは既に実行中です！"
   ],
   "ko": [
-   3999,
+   4004,
    "서버가 이미 실행 중입니다!"
   ],
   "zh_CN": [
-   3999,
+   4004,
    "服务器已在运行！"
   ],
   "ar": [
-   3999,
+   4004,
    "الخادم يعمل بالفعل!"
   ]
  },
@@ -1917,11 +1917,11 @@
  "pin": [
   [
    "1234",
-   "8e8bac8d9a3a9f102f9a4659c7b8b499$3e4301c6945fe5d9a61ba411e79010da8f40522c5896587781eeb3f3a4d22514"
+   "da1c4ffe1b91323a96fe1a2f987669c9$e4882796429f1b0226fc0d864bd5e065a38db2d153a748bcddb321c7cc9c1911"
   ],
   [
    "ğüşİ",
-   "c6121914718dee0833fa02e5b6e3d80f$f96575386309e210043f2148dbb34e6b7c92fc9c87f2c225abc6ace46725fdae"
+   "96a00d39192ae8551810b74c41eae2b1$3845f76fac81f727704d6abd25316d4e01cffa1780c0f2c43eb78e8c24aa3a5d"
   ]
  ],
  "tasks": [
@@ -7300,7 +7300,7 @@
    ],
    [
     {
-     "password": "7a3441e6715f156066e809e60fd5addf$e42af3d6acdc2f2ac33c8ab72c1c781036961028c0c44f4f4ae2b95ed08a26c7",
+     "password": "768e8d208ef84569ef81144d745d81ad$2c1a4388d6a12c6f674598f87bc8503177e20b7b2b92ce56d68b6e3d6f70c328",
      "question": {},
      "totp": {},
      "on_start": false,
@@ -7444,7 +7444,7 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "5675b4dc31696e06683b662f7182e436$92f800ee1d5d7f38474cb76eb779d9dc20a08424ca3b150aa34ecfbd291330c3"
+      "a": "3dfbaae7418d66bfaa6e7b2d395f5d94$1905e589b6a8aa892f3948b969511b2d6bffd5a34cb12f19d6605a53bef78e69"
      },
      "totp": {},
      "on_start": false,
@@ -7590,8 +7590,8 @@
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "0689e2de93f1bdd6d2bb96501a0b12bb$8f20ce647a62f520977469795d3c2a5c49a49b65830f4bf04d0330cbe806c4c9",
-       "b05c1a76b9593b19eb53f0a202f1678b$78aaed39ba413464f1a415743fec63435cd1b7acea9b89b9878b487d6d14d217"
+       "bf67e79ded3c848bb5f1494334478eb8$776705ada7936b27d933ab4c89ace2acf994738d67dcae1be94bbfa289090476",
+       "faa3ac3a4ec53fa6abd5afb08fc19e22$f5fb00968acc20fa17a186a820aeb12e8f6f50df60b0fa4fc081032896be30fb"
       ]
      },
      "on_start": false,
@@ -7732,10 +7732,10 @@
    ],
    [
     {
-     "password": "3e12d842adede891da1ee6f441dd1b4d$8427de9b48282445b8cc4b4be0c2b33cab1b6094b334ede6a8213bb24380045d",
+     "password": "36722646fde3d9832ac7a1dd0fb6a682$3ee17a69b93d33fd739a7c362db8016753f2f101e8fd7e05abf3e751b920bb51",
      "question": {
       "q": "x",
-      "a": "7be592daa915db958dc0b4e8d8266e93$4db537a697290221afd0a03d194e19548decf902365b70ff59ff54961ef7de03"
+      "a": "9d2985dda85db5edd03ad262408c832b$732b67e2290f929f22aec9580684ff4098cda0a0cd39a520f5130dfb14cdd046"
      },
      "totp": {},
      "on_start": false,
@@ -7876,13 +7876,13 @@
    ],
    [
     {
-     "password": "12068323f40660a72a08df0783f848a5$c3c23d7f7b81ccbd96b0aa3d24392d7a7492ece832f450b56e62b1ac0124c783",
+     "password": "08ba24b8cc93ee493a42e78e023139cb$ad38c1e083c4ebef67cc82dc61355d3a32730b8660687148da0b09f3045f22d7",
      "question": {},
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "d4af479f7abd54c3280ea36b21ed434e$4af1c8e32ea0a7a28e96f4901a37c52e47572bbcb671795f2f0cbbf007adc554",
-       "6ce2abc56295b0531f18773856147604$46c9e5ef45313794f8852c80a5d76e23f8bddde72e406c6f86d4700545c7055c"
+       "15b557143701fb3960827553dd6f7d64$16590cf12ababd2a8585fb93b7269f1d937abbfff4674b43b4530af719cff74f",
+       "df58ad9779077561270626619e000afb$ca2efef557eef5c54ecaa0935fd8250b30a6baf3c18187b39e0f657fc83cca1e"
       ]
      },
      "on_start": false,
@@ -8026,13 +8026,13 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "bb48e0c199a7070cd57bbc7c23770ff8$b185a3df0af40d0867e5a89e240a178556166da55305af669d6e686f0530064a"
+      "a": "c51978b02714b6ab1798c5fc7c8aaa0b$3523e3fe402dca8f770ac9418374376baf851a627064d899841e9f7f420a01a9"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "854858c2103e365e3741aefa24ec1f92$f03849c53889e522dbccc7825335d1e8ebef3ae246d917bb64b0ba3689d7d28b",
-       "fc636d5d6c2720b1f6d0a1b78ee57710$123b3328dfd6ea539228fe6f20475fbdd5e3ea412c7737c7a01d80ac9f8a8877"
+       "41192debae75519144cc68444bd29862$21c28d535cbbbdac70ee783ed6b9a54ca37bef6ee5f4a7801df5798527f06e1d",
+       "9a005c5f7c536f28dd61d182efe1fdf1$ea54afd5aff274b94a6c0188ff731f8065cb09d3e37fb88c89045f4ec5196e4d"
       ]
      },
      "on_start": false,
@@ -8173,16 +8173,16 @@
    ],
    [
     {
-     "password": "0b095718ee85ef609ac80d7e6b2a03ac$e8445c5b18e9cc65c76a5eea04b3a35be1c189e334c8aac1882cf818387173a5",
+     "password": "a558c7dc3f75d357d3a93a62c7774139$616425f8f83df7bff8a88fb1f67832587a41da7f627cbede8d63155f438bc99a",
      "question": {
       "q": "x",
-      "a": "d906e4eef96ae132b67058b8884c7650$6d342b265f6dbdd52c0247dc4e17b88d92613108c9b85cb1263879d1b54b34fc"
+      "a": "f221e2fb5c2f3409758e10b82ed7fe96$d63c95f8939e8b0978db898f640d162671c940e927a1de801bd78661d3ae3b55"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "d0959c4017de268c82a3d13c3ec870dc$64abeba84ad457a7d824f189778f119658cfa46ba86afdef53b31f4530660ad9",
-       "7c2af66fd6bc4dcf8fc60db71cd03d53$0aee0b720363fa87ad1bbd01364f0cd999f0eea58702c2b24abc466c69d2757e"
+       "051036e49f817c73b23a843f7c9460d3$c70dd7a3cdc716d2e409337988b5401d0f19b8951d00ea2ca9cea87ccc662c7b",
+       "b15b03322f902c098e3f3414a132efec$5b2dbac9e1d5305780b69485aa32c687d58953ce7084c4885d322a22a5079382"
       ]
      },
      "on_start": false,
@@ -8325,35 +8325,35 @@
   "answers": [
    [
     "Straße",
-    "a78e06f5c581d191c1754c66cf116a9c$bb3013de337af4aa34926f9b0608a48a1a6354e6bc85dc2582534ca35a34cc8d"
+    "7aa2d45b2ffce0f7ec6a6b043a7741e6$6c17c2e776f0fc41cfe885d93cd1e7d62a1140766e0355e31dfea146ee5112d8"
    ],
    [
     "ΟΔΟΣ",
-    "17fbbbfd2b6d9ef1c3e8c79595e78c6b$047610121a2622f84a191731cca1d3e0f09b6ae60078f91fa494b7dcb9ca37db"
+    "9dcf0d821ece0c9a6cf3c9eda2e0d166$469048ba86deb035eb83a3ec0fa58af129afe2cbbcdaa18fb5181bbfc652a3b9"
    ],
    [
     "ﬁ x",
-    "df9657228e02beb055628d752254cda4$a0d9cbb8e82523502dbd2258514d47e0d47a8fbd7d28e1efa90521ca557219c3"
+    "054fc04ee1e02440ff5e2a052bbabeb0$c081787e09d7749dac0078994b20334d0e44b5a1b5bebddb2913454c7e9e5079"
    ],
    [
     "İIıi",
-    "4cf03328cf9d80c54b6565ab6e621add$086c4f3e69120891d814943c8199e0c0009c67164e6e696ddcb7d94f2e748bfa"
+    "c126e068480da9deefb9d8c0b9dd989c$45e7fa82df475dde3146d0b372ff6e14742996242ccfc8881f1564dce0ad1886"
    ],
    [
     "ÇĞ  Ş",
-    "3233b7fba4547b3c16712695c9baf412$ec045d703df1ff49a381c52ce3821c69d1d0d9201913711409372addc8cbeef1"
+    "a5142c4c836fe7e7f8273af0d3760ef3$8df547f94072fe44d849dcdf59c94ca0cece8f1ee17c35e1537ffbc267d9b4b7"
    ],
    [
     "ẞ",
-    "76c15d7d4a715ae7a9f297a4ab5805f6$06b196f78a9e77212afad65f755301e7439b634385160aef97f6a060961659e9"
+    "ff73b8c978f832ec799aac87d9dee8c8$66458f276bd7988938a0c8a10f0437ebcd2aa7e86868d02fd68a7959d6c33900"
    ],
    [
     "Ａ１",
-    "b4d8e4d3943a874dc7940199e6afb328$32651f8d0d60022ead84f26662d33141e886499bb01e06e40b4624edce72af14"
+    "71b7f61b4054368ee1bc12e0ef177fcb$a3b2598123216378f9d6d9896b64f7a8e962387c2f4676ea34d5cf5a8dc7bc4c"
    ],
    [
     "Ёлка",
-    "c956b71b2ab8f8d21565fdbb31c16498$6f4c99c43caaa5f89fca12aaec488a87fe5001f677b2f19389128d56f94d415b"
+    "493be903b7b329a62e2840af1abcc42d$acb6cff348c2d3d2475e71b83f3f22a1ec17e25e201ddbea17d50d09788f3516"
    ]
   ],
   "totp": [
@@ -16871,11 +16871,11 @@
        "header": {
         "name": "Spypaper",
         "description": "Spypaper content",
-        "uuid": "204bc903-65b4-54a6-b73f-7a68e2ef5961",
+        "uuid": "7bebec63-c845-55ad-8044-ee93d460431f",
         "version": [
          1,
          2998,
-         754
+         774
         ],
         "min_engine_version": [
          1,
@@ -16886,11 +16886,11 @@
        "modules": [
         {
          "type": "resources",
-         "uuid": "a45e74a9-dab6-50ad-b755-da2430ee8c19",
+         "uuid": "052625c2-4664-5b75-a622-c11669fba116",
          "version": [
           1,
           2998,
-          754
+          774
          ]
         }
        ]
@@ -17990,11 +17990,11 @@
        "header": {
         "name": "Spypaper",
         "description": "Spypaper content",
-        "uuid": "f15a19a0-c224-5687-a151-b2db1d4a3d60",
+        "uuid": "4aece7d9-6abc-5f58-82eb-206237642ad8",
         "version": [
          1,
          2998,
-         754
+         774
         ],
         "min_engine_version": [
          1,
@@ -18005,11 +18005,11 @@
        "modules": [
         {
          "type": "resources",
-         "uuid": "8ce6858c-8a56-5810-adab-788fbf0e8f4c",
+         "uuid": "ce33eb81-07d8-5870-a344-76278d7c53d9",
          "version": [
           1,
           2998,
-          754
+          774
          ]
         }
        ]
@@ -18130,7 +18130,7 @@
       "version": [
        1,
        2998,
-       754
+       774
       ]
      }
     ],
@@ -18140,7 +18140,7 @@
       "version": [
        1,
        2998,
-       754
+       774
       ]
      }
     ],
@@ -18153,7 +18153,7 @@
       "version": [
        1,
        2998,
-       754
+       774
       ],
       "min_engine_version": [
        1,
@@ -18168,7 +18168,7 @@
        "version": [
         1,
         2998,
-        754
+        774
        ]
       }
      ],
@@ -18178,7 +18178,7 @@
        "version": [
         1,
         2998,
-        754
+        774
        ]
       }
      ]
@@ -18482,7 +18482,7 @@
       "version": [
        1,
        2998,
-       754
+       774
       ],
       "min_engine_version": [
        1,
@@ -18497,7 +18497,7 @@
        "version": [
         1,
         2998,
-        754
+        774
        ]
       }
      ]
@@ -19310,5 +19310,446 @@
     ]
    ]
   ]
+ },
+ "modlang": {
+  "jars": {
+   "mods/fabric.jar": {
+    "fabric.mod.json": "{\"name\": \"Güzel Mod\"}",
+    "assets/x/lang/en_us.json": "{\"item.x.a\": \"A %s\", \"item.x.b\": \"B\", \"item.x.c\": \"\"}",
+    "assets/x/lang/tr_tr.json": "{\"item.x.a\": \"Ğ %s\", \"eski\": \"E\"}",
+    "assets/y/lang/en_US.json": "// yorum\n{\"a\": \"1\", \"b\": \"2\",}",
+    "assets/x/lang/de_de.json": "{}"
+   },
+   "mods/forge.jar": {
+    "META-INF/mods.toml": "displayName = \"Forge Modu\"",
+    "assets/z/lang/en_us.json": "{\"tek\": \"x\"}",
+    "assets/q/lang/en_us.json": "{\"k\": \"v\", \"k2\": \"v2\"}"
+   },
+   "mods/bos.jar": {
+    "a.txt": "x"
+   },
+   "plugins/eklenti.jar": {
+    "plugin.yml": "name: Eklenti\nmain: x\n",
+    "lang/en.yml": "a: Hello\nb:\n  c: '&aWorld'\n  n: 5\n  l:\n  - bir\n  - iki\nacik: yes\n",
+    "lang/de.yml": "a: Hallo\nb: {c: Welt}\n"
+   },
+   "plugins/ceviri.jar": {
+    "plugin.yml": "name: 'Ceviri'\n",
+    "locales/locale.json": "{\"a\": {\"b\": \"x\"}, \"c\": \"y\"}",
+    "locales/locale_de.json": "{}",
+    "locales/locale_pt_BR.json": "{}",
+    "messages_en.yml": "x.y: 1a\nz: 'on'\n",
+    "en_US.json": "{\"a\": \"b\", \"c\": \"d\"}",
+    "fr_FR.json": "{}",
+    "config.yml": "a: b\nc: d\n",
+    "messages.yml": "a: b\nc: d\n"
+   }
+  },
+  "copy": {
+   "plugins/Eklenti/lang/tr.yml": "a: Merhaba\n"
+  },
+  "scan": {
+   "tr_tr": [
+    [
+     "Güzel Mod",
+     "fabric.jar",
+     5,
+     3,
+     [
+      [
+       "assets/x/lang/en_us.json",
+       "assets/x/lang/tr_tr.json",
+       true,
+       "x",
+       {
+        "item.x.a": "A %s",
+        "item.x.b": "B",
+        "item.x.c": ""
+       },
+       {
+        "item.x.a": "Ğ %s",
+        "eski": "E"
+       },
+       1,
+       {
+        "item.x.a": "YENİ",
+        "eski": "E"
+       }
+      ],
+      [
+       "assets/y/lang/en_US.json",
+       "assets/y/lang/tr_TR.json",
+       true,
+       "y",
+       {
+        "a": "1",
+        "b": "2"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ"
+       }
+      ]
+     ]
+    ],
+    [
+     "Forge Modu",
+     "forge.jar",
+     2,
+     2,
+     [
+      [
+       "assets/q/lang/en_us.json",
+       "assets/q/lang/tr_tr.json",
+       true,
+       "q",
+       {
+        "k": "v",
+        "k2": "v2"
+       },
+       {},
+       1,
+       {
+        "k": "YENİ"
+       }
+      ]
+     ]
+    ],
+    [
+     "Ceviri",
+     "ceviri.jar",
+     8,
+     8,
+     [
+      [
+       "en_US.json",
+       "tr_TR.json",
+       false,
+       "en_US.json",
+       {
+        "a": "b",
+        "c": "d"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ",
+        "c": "d"
+       }
+      ],
+      [
+       "locales/locale.json",
+       "locales/locale_tr.json",
+       false,
+       "locales/locale.json",
+       {
+        "a.b": "x",
+        "c": "y"
+       },
+       {},
+       1,
+       {
+        "a.b": "YENİ",
+        "c": "y"
+       }
+      ],
+      [
+       "messages.yml",
+       "messages_tr.yml",
+       false,
+       "messages.yml",
+       {
+        "a": "b",
+        "c": "d"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ",
+        "c": "d"
+       }
+      ],
+      [
+       "messages_en.yml",
+       "messages_tr.yml",
+       false,
+       "messages_en.yml",
+       {
+        "x.y": "1a",
+        "z": "on"
+       },
+       {},
+       1,
+       {
+        "x.y": "YENİ",
+        "z": "on"
+       }
+      ]
+     ]
+    ],
+    [
+     "Eklenti",
+     "eklenti.jar",
+     3,
+     2,
+     [
+      [
+       "lang/en.yml",
+       "lang/tr.yml",
+       false,
+       "lang/en.yml",
+       {
+        "a": "Hello",
+        "b.c": "&aWorld",
+        "b.l": "bir\niki"
+       },
+       {
+        "a": "Merhaba"
+       },
+       1,
+       {
+        "a": "YENİ",
+        "b.c": "&aWorld",
+        "b.l": "bir\niki"
+       }
+      ]
+     ]
+    ]
+   ],
+   "pt_br": [
+    [
+     "Güzel Mod",
+     "fabric.jar",
+     5,
+     4,
+     [
+      [
+       "assets/x/lang/en_us.json",
+       "assets/x/lang/pt_br.json",
+       true,
+       "x",
+       {
+        "item.x.a": "A %s",
+        "item.x.b": "B",
+        "item.x.c": ""
+       },
+       {},
+       1,
+       {
+        "item.x.a": "YENİ"
+       }
+      ],
+      [
+       "assets/y/lang/en_US.json",
+       "assets/y/lang/pt_BR.json",
+       true,
+       "y",
+       {
+        "a": "1",
+        "b": "2"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ"
+       }
+      ]
+     ]
+    ],
+    [
+     "Forge Modu",
+     "forge.jar",
+     2,
+     2,
+     [
+      [
+       "assets/q/lang/en_us.json",
+       "assets/q/lang/pt_br.json",
+       true,
+       "q",
+       {
+        "k": "v",
+        "k2": "v2"
+       },
+       {},
+       1,
+       {
+        "k": "YENİ"
+       }
+      ]
+     ]
+    ],
+    [
+     "Ceviri",
+     "ceviri.jar",
+     8,
+     8,
+     [
+      [
+       "en_US.json",
+       "pt_BR.json",
+       false,
+       "en_US.json",
+       {
+        "a": "b",
+        "c": "d"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ",
+        "c": "d"
+       }
+      ],
+      [
+       "locales/locale.json",
+       "locales/locale_pt_br.json",
+       false,
+       "locales/locale.json",
+       {
+        "a.b": "x",
+        "c": "y"
+       },
+       {},
+       1,
+       {
+        "a.b": "YENİ",
+        "c": "y"
+       }
+      ],
+      [
+       "messages.yml",
+       "messages_pt_br.yml",
+       false,
+       "messages.yml",
+       {
+        "a": "b",
+        "c": "d"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ",
+        "c": "d"
+       }
+      ],
+      [
+       "messages_en.yml",
+       "messages_pt_br.yml",
+       false,
+       "messages_en.yml",
+       {
+        "x.y": "1a",
+        "z": "on"
+       },
+       {},
+       1,
+       {
+        "x.y": "YENİ",
+        "z": "on"
+       }
+      ]
+     ]
+    ],
+    [
+     "Eklenti",
+     "eklenti.jar",
+     3,
+     3,
+     [
+      [
+       "lang/en.yml",
+       "lang/pt_br.yml",
+       false,
+       "lang/en.yml",
+       {
+        "a": "Hello",
+        "b.c": "&aWorld",
+        "b.l": "bir\niki"
+       },
+       {},
+       1,
+       {
+        "a": "YENİ",
+        "b.c": "&aWorld",
+        "b.l": "bir\niki"
+       }
+      ]
+     ]
+    ]
+   ]
+  },
+  "tokens": [
+   [
+    "A %s",
+    "B %s",
+    true
+   ],
+   [
+    "%1$s %d",
+    "%d %1$s",
+    true
+   ],
+   [
+    "§aX",
+    "X",
+    false
+   ],
+   [
+    "&cA &AB",
+    "&aA &cB",
+    true
+   ],
+   [
+    "{0} {player}",
+    "{player} {0}",
+    true
+   ],
+   [
+    "<red>x</red>",
+    "<red>x",
+    false
+   ],
+   [
+    "%player% a",
+    "%PLAYER% b",
+    true
+   ],
+   [
+    "a\nb",
+    "a b",
+    false
+   ],
+   [
+    "x",
+    "",
+    true
+   ],
+   [
+    "%",
+    "%%",
+    false
+   ]
+  ]
+ },
+ "icons": {
+  "files": {
+   "assets/minecraft/textures/block/t.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABMUlEQVR42hXMwbRFIQBA0YvwEEIIIYQQQgghhBBCCCGEEELI4P/dYK8zO9/3tb8fgUgiU6g0OoPJYnO4fN/PgEAkkSlUGp3BZLE53N8bBAMCkUSmUGl0BpPF5nDDG0QDAjG2L2mmUGl0BpPF5nDjGyQDApFEplBpdAaTxeZw0xtkAwKRRKZQaXQGk8XmcPMbFAMCkUSmUGl0BpPF5nDLG1QDApFEplBpdAaTxeZw6xs0AwKRRKZQaXQGk8XmcNsbdAMCkUSmUGl0BpPF5nD7GwwDApFEplBpdAaTxeZwxxtMAwKRRKZQaXQGk8XmcOcbLAMCkUSmUGl0BpPF5nDXG2wDApFEplBpdAaTxeZw9xscAwKRRKZQaXQGk8XmcM8bXAMCkUSmUGl0BpPF5nBv+/sHFFtuIAXdzQcAAAAASUVORK5CYII=",
+   "assets/minecraft/models/item/cube.json": "eyJlbGVtZW50cyI6IFt7ImZyb20iOiBbMCwgMCwgMF0sICJ0byI6IFsxNiwgMTYsIDE2XSwgImZhY2VzIjogeyJub3J0aCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJzb3V0aCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJlYXN0IjogeyJ0ZXh0dXJlIjogIiNhbGwifSwgIndlc3QiOiB7InRleHR1cmUiOiAiI2FsbCJ9LCAidXAiOiB7InRleHR1cmUiOiAiI2FsbCJ9LCAiZG93biI6IHsidGV4dHVyZSI6ICIjYWxsIn19fV0sICJ0ZXh0dXJlcyI6IHsiYWxsIjogIm1pbmVjcmFmdDpibG9jay90In19",
+   "assets/minecraft/items/cube.json": "eyJtb2RlbCI6IHsidHlwZSI6ICJtaW5lY3JhZnQ6Y29uZGl0aW9uIiwgIm9uX2ZhbHNlIjogeyJ0eXBlIjogIm1pbmVjcmFmdDptb2RlbCIsICJtb2RlbCI6ICJpdGVtL2N1YmUifX19",
+   "assets/minecraft/models/item/slab.json": "eyJlbGVtZW50cyI6IFt7ImZyb20iOiBbMCwgMCwgMF0sICJ0byI6IFsxNiwgOCwgMTZdLCAiZmFjZXMiOiB7Im5vcnRoIjogeyJ0ZXh0dXJlIjogIiNhbGwiLCAicm90YXRpb24iOiA5MH0sICJzb3V0aCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJlYXN0IjogeyJ0ZXh0dXJlIjogIiNhbGwiLCAidXYiOiBbMTYsIDQsIDIsIDEyXX0sICJ3ZXN0IjogeyJ0ZXh0dXJlIjogIiNhbGwifSwgInVwIjogeyJ0ZXh0dXJlIjogIiNhbGwiLCAidGludGluZGV4IjogMH0sICJkb3duIjogeyJ0ZXh0dXJlIjogIiNhbGwifX19XSwgInRleHR1cmVzIjogeyJhbGwiOiAibWluZWNyYWZ0OmJsb2NrL3QifX0=",
+   "assets/minecraft/items/slab.json": "eyJtb2RlbCI6IHsidHlwZSI6ICJtaW5lY3JhZnQ6Y29uZGl0aW9uIiwgIm9uX2ZhbHNlIjogeyJ0eXBlIjogIm1pbmVjcmFmdDptb2RlbCIsICJtb2RlbCI6ICJpdGVtL3NsYWIifX19",
+   "assets/minecraft/models/item/stairs.json": "eyJkaXNwbGF5IjogeyJndWkiOiB7InJvdGF0aW9uIjogWzMwLCAxMzUsIDBdfX0sICJlbGVtZW50cyI6IFt7ImZyb20iOiBbMCwgMCwgMF0sICJ0byI6IFsxNiwgOCwgMTZdLCAiZmFjZXMiOiB7Im5vcnRoIjogeyJ0ZXh0dXJlIjogIiNhbGwifSwgInNvdXRoIjogeyJ0ZXh0dXJlIjogIiNhbGwifSwgImVhc3QiOiB7InRleHR1cmUiOiAiI2FsbCJ9LCAid2VzdCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJ1cCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJkb3duIjogeyJ0ZXh0dXJlIjogIiNhbGwifX19LCB7ImZyb20iOiBbOCwgOCwgMF0sICJ0byI6IFsxNiwgMTYsIDE2XSwgImZhY2VzIjogeyJub3J0aCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJzb3V0aCI6IHsidGV4dHVyZSI6ICIjYWxsIn0sICJlYXN0IjogeyJ0ZXh0dXJlIjogIiNhbGwifSwgIndlc3QiOiB7InRleHR1cmUiOiAiI2FsbCJ9LCAidXAiOiB7InRleHR1cmUiOiAiI2FsbCJ9LCAiZG93biI6IHsidGV4dHVyZSI6ICIjYWxsIn19LCAic2hhZGUiOiBmYWxzZX1dLCAidGV4dHVyZXMiOiB7ImFsbCI6ICJtaW5lY3JhZnQ6YmxvY2svdCJ9fQ==",
+   "assets/minecraft/items/stairs.json": "eyJtb2RlbCI6IHsidHlwZSI6ICJtaW5lY3JhZnQ6Y29uZGl0aW9uIiwgIm9uX2ZhbHNlIjogeyJ0eXBlIjogIm1pbmVjcmFmdDptb2RlbCIsICJtb2RlbCI6ICJpdGVtL3N0YWlycyJ9fX0=",
+   "assets/minecraft/models/item/flat.json": "eyJwYXJlbnQiOiAibWluZWNyYWZ0Oml0ZW0vZ2VuZXJhdGVkIiwgInRleHR1cmVzIjogeyJsYXllcjAiOiAiI2FsbCIsICJhbGwiOiAibWluZWNyYWZ0OmJsb2NrL3QifX0=",
+   "assets/minecraft/items/flat.json": "eyJtb2RlbCI6IHsidHlwZSI6ICJtaW5lY3JhZnQ6Y29uZGl0aW9uIiwgIm9uX2ZhbHNlIjogeyJ0eXBlIjogIm1pbmVjcmFmdDptb2RlbCIsICJtb2RlbCI6ICJpdGVtL2ZsYXQifX19"
+  },
+  "icons": {
+   "cube": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAE60lEQVR4nO2bMYgbRxSGf8VptJxgIW5sMFyaUxU4uC6NBKkFV7u6TtgQEMSVwbBgcEhhuCqgVIKEpA0orbHUpBM2Nhjk6uDg1ORgQMbGgbApbp52dvR2dnZ3ZmRjv0Y782Zn5v925s3O3C3w2XZnQiSpEEm6yz60dtGoOJOiY5mW+ftxErw/QRsUz5WnHWfCc9cADgOCCNKQmOWHuYjLrwGgHwCE1wbEJElRJBbaFDCUO/EIwkvF4lQTDl6sOgVM5Sg98gDCaYUiYYIbI5YVbvJp5RKHIJxUJEZ8VDcFulo+rf5TByAaVSBO7KJ6Lri58GnlJg1A1LpRHBcIL4nqzn1a23/WAFHpBtG3XM5gjurOfRqwWQUQVgXFfs3lLLRPK3dmAcJYQMSOlrPQPq3PwgCCdQh4Ws5C+7bKbYNgAAxTgRvGBhovZ6F9EsRpvMAI05zmL7cBADFW6AB4iRtXlciaRKxQoQY+At+jeIGIE8oC6ABYX11+I0H8LkcE18Am8HyAvgf9BdqqtgjA2zIABAEZiCFWAICfFBCbOcY0vmvfD8eLvJ6ix182AnQQDyWI7wtA5CLwDnx3T0qEt2uOAD09kSCOKVgq803vWAjfychCeIHxACxBPJEx4oABkeukJ99gxMxx1QzCyfgpoIrm8rT0awmira0aeqd132x2tS4f9pO0yn3fJVpUtxFOZS7LABSJ5vK09DuscB3AP5bL5+F+kgqDWP2+byc1nrghAIIFsCd/32Qil8txq3tzmG2ESkBcxwpfA3jqaPk8nDV44qYyxhGggVhejFtH3WFaZUQMZLD8tebyefC8RnCrGAfKY8Ae0D0apsvFuMX6uTwtfVeCeGS5fN468yC8YCpYx4DukZwCb3g/m6elf5Qg7hQsn1+JcMLJykcAMyKAZiB+k6tGbzMiPMxx3d90BPgAMccKPVwUd9KjcDLzqzDTaR8gggln6rV7FebyXIH4z9xBX8LJvtjK6WjXHcZvKrOnwLCto73dyfPLaSsnRi8TaWL1dNE9mtXaDFmVsR0R77W2I+D8XDm1cfHEXW2HvYFgOnnrYJCa/LWE144BPkFc2+5kTrwn4WTNRoALELYiXAh3FgNcgtD/QyiQcLJGByJOQBR10rNwsvLtMDyDUN8DijrtQnjlV+FQIEwd9CiczGo7DHgE8S/TKx/CKx+IhAJh6qRH4WTNt8M295SlQwj3vh22uYdLq3+oCCicrPoI8AEihPDGMcAXCDUeBBRO1vxAxAWIUMJrvwpzea5AlOzXfQkn2z4Q6Y2zvXidA5GyAxKuDHeYoeeVHYgwhyp6mdFouvUfMfwI6I1bawCduTwK9zkiyvYADp74fUY4mXEztJYgur5BMJ12IfyhQTiZeTcobSmnxZEPEB6EP7YQTmYFgGwhQfRdgiBzIPznCsLJKgEgm0kQAxcgHAif1BBOVgsA2VSCuN0EBFkN4dMGwsmcfjAxnA9T0tcBsLfOrje/6/wq2Ht19aexiDS3M53EIIryeU8cCCfz8snMPQmC4lyHAUF5GwBtRbD8bUdZOgLwt0PhZF4/mnosp8ZGuAJiMwJeaCNAPnEo6dcehJMF+WzuFwYEC0B54gBw7lE4WdAPJ/9QQFA86L24AKL8CLgMIJxsJ5/O/qUEy96zbAS8DSj8g7D5fJjidLDTj6c/efsfrsHW5Q7dUZgAAAAASUVORK5CYII=",
+   "slab": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAEZUlEQVR4nO2aMWgUQRSG/4iChj0sLGKjphIsTtLYBGURLQQvXZp0gpADsZCNlSAiopURbYIJBGxEBAvBpNPiEA7BRhQbOyMELFLIHbJbncXu25udnZ19u7czsZgfDm7v35ud/7uZ93KXBZycnJycnJycnJycnJycnJycnKwp2G6Pgu32aD/nMLUfFw1eJ6G9+DhMXl+7+s36fKxeMNgUPm1vHBweEAnnbVoEYeVCwbOC4AAiTziQvJcWQBi9QPAwu79DIWwmeIn3xiAIIwMHN9sjCCHC1vh5hPHehxxc44UA3hsA0eiAwTUpOMaBIgBoabyC94WSFwH42CCIRgYKFhVVXQwney2NJ3UGFSTyPjcAYqIBgiuMqq4IlHqtvKcMrhsfwNcJQNR6Y3C+RlWXJp3xWtkxZIDcrvGjBohKbwjmGqjq0qTF89DKQuKOH0reTgUQrBOD41JxY1ZubVWXJi0G5HaNXIGUvD8MENoTAq+kqtfwyibN6RqqzqDzQg0IpRGgYlVneKVVndE1OJ1B6ylAHMil73XTfR4O4wcARMP4UdUTn8vnsscYxI+yMcq8pwsLuW+eB+UXWgCe9OYBADf8fkySBvGEAalSF3ih5EUFXuRVGIMgtPjjwwMePZ/FtBxUB4C01psHBsD1Tl8/acELJS8q8NK9r/BKxxBAFI0PD7j7dhZHxHCZAwYA0uZWvCIWO339pAsgiV66NxVeKHlFY6ReAiLtGom38mk2G0ARvBCApz4PAPDmVQyiszQGoZy0wst0BskLJS9SebrxExA3vpcEV+yDHIAyCACwlYC4LIBQThrZvSl7oeRFHE8B7NrP6sELAdBqGjBAvN+IQVxY7ucmnQkueaHkRXW8IbCwV7LHNcFJpTWAA+LjRlwsz63ou4ZcnXe+xH15Zq49qlLVL+1JVZ0TvAAGqwiCCeLzarwizq70WZ1h5nh7FGpaq/y++UOzOCJ+WZggOIkNgMQB8XV1HhgCJ+9lu0ZpVS/w5k408IkXdILKAEgcEDv34xUxc6961wCA02dqFDdmcFJtACQOiN+3YxBHH5d3DQyBE+cMBOfWgLIwReKA+JOAOPw43zUwBI5dtBecNPEKkMUBMejGILCerIiLBvb4JDVgYBPE7m7xJA0GJ2lXgA0QA1gMzvlTWBXYJIiBOFGLwUk5AL6/PtUTfhQRZQyEpeC3br3L/SKk/DLk++tTAGAFhBzEQPA7iuAkJQBSCmLLHIhUBoI/0AQnaQGQ/E4C4pUBEAaCrzKCk1gASP6SQRANBF+rEJxUCQApBbHRAIgGgr+oEZxUCwDJX24QRI3g7yYITpoIACkFsVoDRI3gHxoITmoEAMlfmQAEI3i/weAko/cI9e7HIAbJr7b0cz4dA8Dyqfi7wLTAYDoJTsc/DAQnWblLrHc7AZEci0AyAJLg9MH/MhicZPU+wRSEAGDp1C4wnV0BexaCk/blTtFed7wiOmfGK+CvxeD/hXrd7ghP8/+xdbKof/YDTKaLx+CQAAAAAElFTkSuQmCC",
+   "stairs": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAFJ0lEQVR4nO2aP4gbRxTGvwshQcKCra9SCKSzUXBnCBakzYErQwIBQcCCVALXIVMl7bbuVLkLCJQqEJAbdwJBqhgEgoAFAcPAwQkOglLovd3ZtzP7Z3Z27wp9oNPOvNnd+X775o90As4666yzzjrrrLMaSGl1VFod77ofPrpocnJsmNbJH0ANVaPrdimvjs4dxgFAG8dqdP9B1OrgQqS5dhiHzjCBGt9fEJU6ttHqmPHnMiuMy5ia3D8QhR3aCeNOszrzVhpTs/sDwtoRTaleashirk5MqbsHYemAOiYp7jJkjv0AMRXfHQgrAACIAOx27hm+aPb3jal59yDyN4zUEfoEAARis8o2cc7+gWJq0R0IOwAyziAYxmphtBMzftEy6BtTq/ZB5G8wzGdApNNjAFjMjfY1lkHfmNq1B8IOwJEBEsQ8TjsJOAwFjCkdHkQxAEcGmOUIgFKWTjdcIguXT4QDkb/QiAAIk7KOyyao2Sz8EmmLaQBxIAgfOyPsTBfUiXIcn6omk3T4gCa6TFPP2Ma4ZSh9lKuJxF0iYCMnIUsbszyfA4tF+rgic07R6XHV2ILMZ+4XSHkADlObnbrI3bgExGp1emUMWYy7YjG9rNefhfkCplIGjMbGzWTccU4G3ub0gjmvWIxzbEavwutrABN1xKQZiMpzQALBMf6tdaK8253eh1QfGRNdBGAsTrOCNg6TCfIZ9c1jB5kHUGKitFyhjTm5AcBQPuQC44nEZAkA4IdUYwdZfRVoAQSktyrGI+NNp9kDE8TotJtFhR2kPQPqmAgBoobxROaexARh7iZpW4+CHaR9FfCY6ErLgc+JAOxW6iIBocXmTZsPQR35Y75UHsB2HdaEzzUAjEbFbSKLcVmWsTfTaQ6CfQ7YrnEL4JPPH6c3R4tDA9m68dBo5hoeO2A8TL+6M1cUiB3k79M9BlajNgA9AIfT4e12jWsAUdsgpFFN216ZAaJYtnX+VRq3ULBnQI/eCcQHGhatgJCKgJUoyzhfR87+XP5uus+e43r8VgB9ADd0LEC8bwOEPK9i2bYMflVmvHIG9OndAWJHIEYhQEhVXRKNp/6Zh3GWeyOEchDvtmv0ADxsAkK2c5VFXQTgUDbGC4yz7EMAhmlbnQDx13aNPoDHPiCkKmyC/j3sMZgaFVWMP7Dfzp0BHiDWlBFP6oCQ9QV1Hw573JoVDYyz7MsgUlM+IN5SRjyrAsImEdOHPf4zK3yMO4aDOwMCgPiDJsvnRSBMCePXh3227wGNs8rngAAglgTiexcIYfxAxhMvIYzXzoAWQPxGIH6QIEi3ZPzTOiY8jbPqzwEBQLymOWLCINoY440zoAMQ8+0auLys1+lAxlnFW2FLp9sA0Zlx760wWgRhdqpD46z8FyKzZfr1Ud/oNKtnmLW1KYvb6gaWTj4Q5mWbsrKl7unTV7mvxuwZMFte3ADox1fHpMNoKSNsxqWJOmVL3TcW46zCD0M3XYFAO8a/LTDOKv40SPqHhsUXbYBowfiLCsZZlQCw3hGIUUgQrADGX9YwzqoFgLUhEE9CgAhg/GcP4ywvAKy3BOLrJiBYHsZfNTDOagSA9SeBuPIB4WH8dQDjrCAAWEsC8bwOCFYF48uAxlmt/g7vRwLBnvsEomewmT06fRYw9ywDOuAFYt2CcVYnv8h8SSDYdO/GAYCMM4i/WzTO6vS3uT8ZGdHHaWjMHl0Cg2wGvO/AOOtOfqX9S3x1TDLgyzQDrjs0fi8Ux1dHvMn/x/asDvU/7IGtkouwvSAAAAAASUVORK5CYII=",
+   "flat": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA9hAAAPYQGoP6dpAAAAy0lEQVR4nO3XsQ3CMAAFUQcxAKNkhIyWEbMRtAEqqqfgu87d6WR/ycsY+3OceIx3/v18G5NTAC2guX89ismY/gYUQAto2gAtoCmAFtD8vAHHsS/n87a+/yWuxvQ3oABaQPPzBqzbtd/8J9PfgAJoAU1/AS2gKYAW0LQBWkBTAC2gaQO0gKYAWkDTBmgBTQG0gKYN0AKaAmgBTRugBTQF0AKaNkALaAqgBTRtgBbQFEALaNoALaApgBbQtAFaQFMALaBpA7SApgBaQPMCHGoJ/AKMlnEAAAAASUVORK5CYII="
+  }
  }
 }

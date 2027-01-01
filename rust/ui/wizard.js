@@ -4,9 +4,12 @@ import { call, desktop, native } from './api.js';
 import { fold, t } from './i18n.js';
 import { S, update } from './state.js';
 import { Button, Select, Tabs } from './widgets.js';
+import { gameFiles } from './gamefiles.js';
 import { Frame, ask, error, open } from './dialogs.js';
 
 const SHOWN = 300; // listede aynı anda çizilen satır
+/** Spypaper dil kodu -> Minecraft dil kodu: de_AT -> de_at, ja -> ja_jp */
+const mcCode = (c) => (!c || c.includes('_') ? c : `${c}_${{ ja: 'jp', ko: 'kr', uk: 'ua', ar: 'sa', en: 'us' }[c] ?? c}`);
 const slots = (s) => [...new Set(s.match(/\{[a-zA-Z_]\w*\}/g) ?? [])].sort().join();
 
 function Wizard({ d, done }) {
@@ -82,7 +85,7 @@ function Wizard({ d, done }) {
     e.preventDefault();
   };
   return html`<${Frame} title="Spypaper Language Wizard" wide onClose=${close} footer=${html`<span class="grow path">${html`<bdi class=${msg ? msg[0] : 'muted'}>${msg ? msg[1] : t('{done} / {total} metin çevrildi', { done: count, total: rows.length })}</bdi>`}</span>
-      ${desktop && html`<${Button} onClick=${() => native('open_folder', { path: d.folder }).catch(error)}>${t('Klasörü Aç')}</${Button}>`}<${Button} onClick=${close}>${t('Kapat')}</${Button}><${Button} kind="primary" disabled=${!changed} onClick=${save}>${t('Kaydet')}</${Button}>`}>
+      <${Button} title=${t('Eşya adları da bu dilde görünsün')} onClick=${() => gameFiles('', mcCode(code.trim().toLowerCase()))}>${t('Oyun Dosyaları')}</${Button}>${desktop && html`<${Button} onClick=${() => native('open_folder', { path: d.folder }).catch(error)}>${t('Klasörü Aç')}</${Button}>`}<${Button} onClick=${close}>${t('Kapat')}</${Button}><${Button} kind="primary" disabled=${!changed} onClick=${save}>${t('Kaydet')}</${Button}>`}>
     <p class="muted">${t("Spypaper'ı kendi diline çevir. Çeviriler panelin yanındaki Languages klasörüne dil_ÜLKE.json olarak kaydedilir (ör. de_AT.json); istersen dosyayı VS Code'da da düzenleyebilirsin. Kaydedince dil, ☰ menüsündeki dil listesinde görünür.")}</p>
     <div class="fields"><label class="field">${t('Dil')}<${Select} value=${pick} options=${options} onChange=${async (v) => { if (!changed || (await ask(t('Kaydet'), t('Değişiklikler kaydedilsin mi?')) ? await save() : true)) setPick(v); }} /></label>
       <label class="field">${t('Kod')}<input class="mono" placeholder="de_AT" maxlength="8" disabled=${!!pick} value=${code} onInput=${(e) => setCode(e.target.value)} /></label>

@@ -795,3 +795,36 @@ fn contents_are_checked_saved_and_packed() {
     assert_eq!(e.ok("server.spymod_toggle", json!({"server": id, "id": "death_coords"}))["on"], false);
     assert!(e.call("server.spymod_toggle", json!({"server": id, "id": "yok"}))["err"].is_string());
 }
+
+#[test]
+fn language_pages_only_touch_their_own_jars() {
+    let e = env();
+    let path = e.folder("a");
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let jar = |p: &Path| {
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        let mut z = zip::ZipWriter::new(fs::File::create(p).unwrap());
+        z.start_file("assets/x/lang/en_us.json", zip::write::SimpleFileOptions::default()).unwrap();
+        std::io::Write::write_all(&mut z, br#"{"a": "A", "b": "B"}"#).unwrap();
+        z.finish().unwrap();
+    };
+    let (own, other) = (Path::new(&path).join("mods/x.jar"), e.dir.path().join("baska/y.jar"));
+    jar(&own);
+    jar(&other);
+    let q = |p: &Path, lang: &str| json!({"server": id, "lang": lang, "path": p, "file": "x", "texts": {"a": "Ç"}});
+    let list = e.ok("server.modlang", json!({"server": id, "lang": "tr_tr"}))["list"].clone();
+    assert_eq!((list.as_array().unwrap().len(), &list[0]["missing"]), (1, &json!(2)));
+    assert_eq!(e.ok("server.modlang_save", q(&own, "tr_tr"))["n"], 1);
+    assert_eq!(e.ok("server.modlang_open", q(&own, "tr_tr"))["text"], json!({"a": "Ç"}));
+    for (m, p) in [
+        ("modlang_open", q(&other, "tr_tr")),
+        ("modlang_save", q(&other, "tr_tr")),
+        ("modlang_open", q(&own, "../x")),
+        ("modlang_restore", q(&other, "tr_tr")),
+    ] {
+        assert_eq!(e.code(&format!("server.{m}"), p), "error", "{m}");
+    }
+    let bad = json!({"server": id, "lang": "tr_tr", "folder": e.dir.path().join("yok")});
+    assert_eq!(e.code("server.modlang", bad), "error");
+    assert_eq!(e.code("gamefiles_make", json!({"langs": "../x", "remote": false})), "error");
+}

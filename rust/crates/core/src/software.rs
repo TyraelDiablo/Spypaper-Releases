@@ -15,7 +15,7 @@ use std::sync::LazyLock;
 
 const PAPER_API: &str = "https://fill.papermc.io/v3/projects";
 const PURPUR_API: &str = "https://api.purpurmc.org/v2/purpur";
-const VANILLA: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+pub(crate) const VANILLA: &str = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
 const FABRIC: &str = "https://meta.fabricmc.net/v2/versions";
 const FORGE_PROMOS: &str = "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json";
 const FORGE_MAVEN: &str = "https://maven.minecraftforge.net/net/minecraftforge/forge";

@@ -42,13 +42,13 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `esplora_skills` | 281 | Esplora yetenekleri (skills) ve eğik çizgi komutları, samimiyet ayarları. | ⬜ |
 | `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ✅ `explorer` |
 | `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
-| `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ⬜ |
+| `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ✅ |
 | `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
 | `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ✅ |
 | `guard` | 488 | Hile Koruması: panelden yapılabilen korumalar. | ✅ |
 | `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ✅ |
 | `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ✅ |
-| `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ⬜ |
+| `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ✅ |
 | `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
 | `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ✅ |
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
@@ -64,7 +64,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `maptext` | 194 | Hazır haritaların içindeki yazıları (tabelalar, veri paketi mesajları) kurulum sırasında panel diline çevirir. | ⬜ |
 | `modcompat` | 279 | Mod uyumluluğu: sunucu yeni Minecraft sürümüne geçince, desteklemediğini açıkça bildiren modları devre dışı bırakır. | ✅ |
 | `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ✅ |
-| `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ⬜ |
+| `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ✅ |
 | `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ✅ |
 | `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
 | `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ✅ |

@@ -54,6 +54,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] **3.0.x — Yapılandırma:** YAML'daki `<<` birleştirmesi hata sanılıyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — Bedrock Bağlantısı:** sunucu adında `"`, `#` ya da `:` olunca Geyser'ın config.yml'si bozuluyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — İçerik Editörü, canlı ekleme:** Fabric, NeoForge ve vanilla'da `minecraft:reload` diye bir komut yok (yalnızca Bukkit tanır); yeni içerik "canlı eklendi" denmesine rağmen yeniden başlatana kadar gelmiyor. `reload` gönderilmeli. 3.1'de düzeltildi.
+- [ ] **3.0.x — Mod Dil Dosyaları:** YAML'da sayı ya da `yes`/`on` gibi bir anahtar varsa kaydetme hata veriyor; sayı ve evet/hayır değerleri de çeviri dosyasından düşüyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — Botlar (Fabric/Carpet):** getirilen botun işi (vur, sağ tıkla) uygulanmıyor: komut bot girmeden gidiyor ("Can only manipulate existing players"). İşi Uygula ile çalışıyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — Botlar (Fabric/Carpet):** listeden silinen bot aynı adla yeniden eklenemiyor ("gerçek bir oyuncunun adı"): Carpet kimliği küçük harfli addan üretiyor. 3.1'de düzeltildi.
 
@@ -75,6 +76,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] Konsol önerileri, sunucu kopyası ve şablonu, panel doğrulaması kurulumu, ayar dosyası dışa/içe aktarma, güncelleme, açılışta başlatma, kaldırma, Language Wizard (yapay zekâ düğmeleri Esplora ile), kılavuz, tur, yenilikler, yasal metinler
   - [ ] Yayından önce: 3.1'in üçüncü taraf bildirimi (Rust paketleri, Preact, htm) ve gizlilik metni güncellenecek
   - [x] İçerik Editörü (doku ve 3B tasarım ekranı, ses dönüştürme, Java paketleri ve Bedrock add-on), Kaynak Paketi ve Spypaper Modları sekmeleri
+  - [x] Mod Dil Dosyaları sayfası ve Oyun Dosyaları penceresi (dil dosyaları, 3B modelden çizilen ikonlar)
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

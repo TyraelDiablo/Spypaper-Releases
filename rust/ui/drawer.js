@@ -1,4 +1,5 @@
 // ☰ ile açılan ayarlar çekmecesi.
+import { gameFiles } from './gamefiles.js';
 import { html, useEffect, useRef, useState } from './vendor/preact.js';
 import { call, desktop, emit, native, openLink } from './api.js';
 import { t } from './i18n.js';
@@ -97,6 +98,7 @@ export function Drawer() {
         <${Item} icon="circle-help" onClick=${run(guide)}>${t('Kullanım Kılavuzu')}</${Item}>
         ${desktop && html`<${Item} icon="folder-open" onClick=${() => native('open_folder', { path: me.base }).catch(error)}>${t('Panel klasörünü aç')}</${Item}>`}
         ${LINKS.map(([text, url]) => html`<${Item} key=${url} icon="external-link" onClick=${() => openLink(url)}>${t(text)}</${Item}>`)}
+        <${Item} icon="package" onClick=${run(gameFiles, servers[0]?.id)}>${t('Oyun Dosyaları (dil ve ikon)')}</${Item}>
         <${Item} icon="save" onClick=${run(exportConfig)}>${t('Ayarları dışa aktar (config.json)')}</${Item}>
         <${Item} icon="folder-open" onClick=${run(importConfig)}>${t('Ayarları içe aktar (config.json)')}</${Item}>
         <${Item} icon="circle-arrow-up" onClick=${run(checkUpdate, false)}>${t('Güncellemeleri şimdi denetle')}</${Item}>
