@@ -1,6 +1,7 @@
 //! Dünya yedekleri: backups/world_backup_YYYYMMDD_HHMMSS.zip (core/files.py: BackupManager).
 use crate::bedrock::is_bedrock;
 use crate::properties::Properties;
+use crate::server::BackingUp;
 use crate::{Error, Event, Result, ServerProcess, State};
 use std::fs::{self, File};
 use std::io::{self, BufWriter};
@@ -182,6 +183,7 @@ impl Backups {
 pub struct SavePause {
     server: ServerProcess,
     resume: bool,
+    _busy: BackingUp,
 }
 
 impl SavePause {
@@ -190,7 +192,7 @@ impl SavePause {
     }
 
     pub fn with_limit(server: &ServerProcess, limit: Duration) -> Self {
-        let mut me = Self { server: server.clone(), resume: false };
+        let mut me = Self { server: server.clone(), resume: false, _busy: server.backing_up() };
         if server.state() != State::Running || !server.can_send() {
             return me;
         }

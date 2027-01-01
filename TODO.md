@@ -48,6 +48,8 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] **3.0.x — dünya sınırı:** merkez tam sayı gönderildiği için Minecraft yarım blok kaydırıyor ("0" -> 0.5; "0.0" yazılmalı) ve 26.x'te kayıtlı sınır okunamıyor (`dimensions/minecraft/overworld/data/minecraft/world_border.dat`). 3.1'de düzeltildi.
 - [ ] **3.0.x — iletişim bilgisi:** "yalnızca PaperMC'ye gönderilir" deniyor ama `updater.user_agent(contact)` Mojang, Purpur, Forge, Fabric ve Adoptium isteklerinde de kullanılıyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — süreli ban:** süreli bandan sonra verilen kalıcı ban, ilk süre dolunca kalkıyor (`core/sanctions.py` eski kaydı kapatmıyor). 3.1'de düzeltildi.
+- [ ] **3.0.x — dünya temizliği:** 26.x'te doğma noktası `spawn.pos`'a taşındığı için okunamıyor, sessizce 0,0 çevresi korunuyor; doğma noktası uzaktaysa orası silinebilir. 3.1'de düzeltildi (okunamazsa temizlik yapılmaz).
+- [ ] **3.0.x — görev tablosu:** "Açık" sütunu diğer dillerde açık tema anlamında çevriliyor (Light, Hell…); `Etkin` kullanılmalı. 3.1'de düzeltildi.
 
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
@@ -58,6 +60,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
   - [x] Yeni Sunucu Oluştur (hazır haritalar hariç), Java Yöneticisi, Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları hariç), Günlük.
   - [x] Oyuncular (Skin Değiştir ve Şifresini Sıfırla hariç), Whitelist & Ban, Eklentiler/Modlar ve Modrinth (Kaynak Paketi ve Spypaper Modları hariç), uyumsuz mod denetimi.
+  - [x] Bakım & Yedek (Google Drive ve harita dışa aktarma hariç), Chunky ile ön yükleme, Zamanlanmış Görevler (Esplora raporu hariç), Tehlikeli Bölge (Dünyayı Taslakla Değiştir hariç).
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

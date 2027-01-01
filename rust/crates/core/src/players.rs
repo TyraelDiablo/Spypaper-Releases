@@ -316,7 +316,7 @@ pub struct Players {
 }
 
 /// Adlar: UUID -> ad.
-type Names = HashMap<String, String>;
+pub type Names = HashMap<String, String>;
 
 impl Players {
     pub fn new(server_path: &Path) -> Self {
@@ -350,7 +350,7 @@ impl Players {
     }
 
     /// usercache.json, sonra latest.log'daki giriş satırları.
-    fn names(&self) -> Names {
+    pub fn names(&self) -> Names {
         let mut names = Names::new();
         let cache = read_text(&self.path.join("usercache.json")).ok().and_then(|t| serde_json::from_str(&t).ok());
         if let Some(Value::Array(list)) = cache {

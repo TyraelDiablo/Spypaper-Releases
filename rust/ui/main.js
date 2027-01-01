@@ -2,7 +2,7 @@
 import { html, render, useEffect, useLayoutEffect, useState } from './vendor/preact.js';
 import { call, desktop, listen, login, native, on } from './api.js';
 import { greeting, setStrings, t } from './i18n.js';
-import { S, go, loadLanguage, loadServers, readRoute, update, useS } from './state.js';
+import { S, go, loadLanguage, loadServers, readRoute, server, update, useS } from './state.js';
 import { applyTheme } from './theme.js';
 import { Button } from './widgets.js';
 import { Dialogs, dialogOpen, error, warn } from './dialogs.js';
@@ -90,7 +90,7 @@ function App() {
   if (!s.boot) return html`<div class="gate">${s.failed && html`<form class="card"><h1>Spypaper</h1><p>${s.failed}</p><${Button} kind="primary" onClick=${begin}>↻</${Button}></form>`}</div>`;
   if (s.boot.locked) return html`<${Lock} lock=${s.boot.lock} />`;
   const greet = intro && s.settings.show_intro && !s.settings.reduce_motion && !sessionStorage.getItem('intro');
-  return html`${s.view ? html`<${ServerPanel} key=${s.view.id} ...${s.view} />` : html`<${Home} />`}<${Drawer} /><${Dialogs} />
+  return html`${s.view && server(s.view.id) ? html`<${ServerPanel} key=${s.view.id} ...${s.view} />` : html`<${Home} />`}<${Drawer} /><${Dialogs} />
     ${s.offline && html`<div class="offline" role="alert">${t("Spypaper'a bağlanılamıyor; yeniden deneniyor…")}</div>`}
     ${greet && html`<${Intro} done=${() => { sessionStorage.setItem('intro', '1'); setIntro(false); }} />`}${closing && html`<${Outro} />`}`;
 }

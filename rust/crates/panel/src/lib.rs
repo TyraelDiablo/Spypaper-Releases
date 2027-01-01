@@ -7,6 +7,7 @@ pub mod assets;
 mod bus;
 mod call;
 mod create;
+mod danger;
 mod dashboard;
 mod javas;
 mod jobs;
@@ -15,6 +16,8 @@ mod mods;
 mod people;
 mod props;
 mod slot;
+mod tasks;
+mod upkeep;
 
 use bus::Bus;
 pub use bus::BusEvent;
@@ -46,6 +49,8 @@ const LINE_BATCH: Duration = Duration::from_millis(40);
 pub struct Session {
     unlocked: bool,
     pins: HashSet<String>,
+    /// Tehlikeli Bölge'si açılmış sunucular ve son kullanım.
+    danger: HashMap<String, Instant>,
 }
 
 #[derive(Clone)]
@@ -124,6 +129,10 @@ impl Panel {
 
     pub fn settings(&self) -> &Settings {
         &self.0.settings
+    }
+
+    pub(crate) fn base(&self) -> &Path {
+        &self.0.base
     }
 
     pub fn lang(&self) -> &Lang {

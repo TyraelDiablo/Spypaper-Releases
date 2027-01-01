@@ -76,7 +76,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
 | `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ⬜ |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ⬜ |
-| `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ⬜ |
+| `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ✅ `pregen` |
 | `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ⬜ |
 | `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ⬜ |
 | `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ✅ `safemode` |
@@ -97,7 +97,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ⬜ |
 | `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |
 | `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ⬜ |
-| `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ⬜ |
+| `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |
 | `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ⬜ |
 | `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ⬜ |
 | `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ⬜ |

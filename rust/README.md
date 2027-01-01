@@ -53,6 +53,9 @@ Bilerek farklı olanlar:
 - 4 KB'tan uzun RCON yanıtları tam okunur.
 - Tehlikeli Bölge'de hiçbir işlem yarıda kalmaz: silinecek klasörler önce kenara alınır (biri kullanımdaysa hepsi yerine döner),
   yedek önce geçici klasöre açılıp denetlenir, eski dünya en son silinir. Güvenlik yedeğine tek dosya bile giremezse işlem yapılmaz.
+- Tehlikeli Bölge'nin kilidi ve ad onayı arayüzde değil programda denetlenir (tarayıcıdan gelen istek de geçemez). İşlem ya da yedek sürerken
+  sunucu başlatılamaz, ikinci işlem başlamaz; görevlerin yedeği işlemin bitmesini bekler.
+- Dünya temizliği doğma noktasını okuyamazsa çalışmaz; silinecekler önizlemeden sonra yeniden hesaplanır, bozuk bölge dosyasına dokunulmaz.
 - Dünya alt klasördeyse (`worlds/ana`, Bedrock) geri yükleme yalnızca o dünyayı değiştirir, yanındakilere dokunmaz.
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
 - Yeni sunucu kurulumu yarıda kalırsa (baştan boş olan) klasör yeniden boşaltılır; aynı yere yeniden denenebilir. Sürüme uyan Java bulunursa sunucuya kendiliğinden seçilir, kullanılmayan bir port önerilir.

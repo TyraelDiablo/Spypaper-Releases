@@ -24,6 +24,8 @@ struct Now {
     got: u64,
     total: u64,
     log: String,
+    /// Sayılan bayt değil dosya.
+    files: bool,
     done: Option<Res>,
 }
 
@@ -33,6 +35,12 @@ impl Job {
         let mut n = self.now.lock().unwrap();
         (n.got, n.total) = (got, total);
         !self.cancelled.load(Ordering::SeqCst)
+    }
+
+    /// Dosya dosya ilerleyen, yarıda kesilemeyen işler (yedek, geri yükleme).
+    pub fn step(&self, i: usize, n: usize) {
+        let mut now = self.now.lock().unwrap();
+        (now.got, now.total, now.files) = (i as u64, n as u64, true);
     }
 
     pub fn log(&self, line: &str) {
@@ -84,7 +92,7 @@ impl Panel {
         match &n.done {
             Some(Ok(v)) => Ok(json!({"done": v})),
             Some(Err(e)) => Err(e.clone()),
-            None => Ok(json!({"got": n.got, "total": n.total, "log": n.log})),
+            None => Ok(json!({"got": n.got, "total": n.total, "log": n.log, "files": n.files})),
         }
     }
 }

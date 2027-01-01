@@ -32,7 +32,7 @@ pub enum Action {
 }
 
 impl Action {
-    const ALL: [(Action, &'static str, &'static str); 7] = [
+    pub const ALL: [(Action, &'static str, &'static str); 7] = [
         (Action::Restart, "restart", "Yeniden başlat"),
         (Action::Stop, "stop", "Durdur"),
         (Action::Start, "start", "Başlat"),
@@ -54,6 +54,20 @@ impl Action {
     pub fn label(self) -> &'static str {
         self.row().2
     }
+}
+
+/// Hazır görevler: ad (çeviri anahtarı) ve görev. Duyurunun metni de çeviri anahtarıdır.
+pub fn presets() -> Vec<(&'static str, Task)> {
+    let daily = |action, time| Task { time, ..Task::new(action) };
+    let every = |action, every| Task { interval: true, every, ..Task::new(action) };
+    let hello = "Sunucumuza hoş geldin! Kurallar için /rules yaz.";
+    vec![
+        ("Her gece 04:00'te yeniden başlat", Task { countdown: true, ..daily(Action::Restart, (4, 0)) }),
+        ("Her 6 saatte bir yedek al", every(Action::Backup, 360)),
+        ("Her 30 dakikada bir duyuru", Task { message: hello.into(), ..every(Action::Announce, 30) }),
+        ("Her gece 03:55'te yedek al", daily(Action::Backup, (3, 55))),
+        ("Her sabah 09:00'da Esplora raporu", daily(Action::Report, (9, 0))),
+    ]
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -196,7 +210,7 @@ struct Inner {
 #[derive(Clone)]
 pub struct Scheduler(Arc<Inner>);
 
-pub(crate) fn local_now() -> NaiveDateTime {
+pub fn local_now() -> NaiveDateTime {
     chrono::Local::now().naive_local()
 }
 

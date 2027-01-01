@@ -11,6 +11,7 @@ use crate::perf::Perf;
 use crate::perfhist::{PerfHistory, Values};
 use crate::players::Players;
 use crate::plugins::PluginStore;
+use crate::pregen::Pregen;
 use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
@@ -33,6 +34,7 @@ pub struct App {
     pub server: ServerProcess,
     pub logs: Arc<Mutex<LogWatcher>>,
     pub plugins: PluginStore,
+    pub pregen: Pregen,
     pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
@@ -74,6 +76,9 @@ impl App {
             Ok(()) => Vec::new(),
             Err(e) => vec![l.text(&e)],
         });
+        let pregen = Pregen::default();
+        let p = pregen.clone();
+        server.on_line(move |line| p.feed(line));
         let (l, p) = (lang.clone(), profile.clone());
         server.before_start(move |path| check_mods(&p, path, &l));
         let (s2, l2) = (server.clone(), logs.clone());
@@ -95,6 +100,7 @@ impl App {
             metrics: Mutex::default(),
             game_lang: RwLock::default(),
             plugins: PluginStore::new(profile),
+            pregen,
             server,
             logs,
             player_locales,
@@ -178,6 +184,7 @@ impl App {
                 eprintln!("[performans] {}: {e}", self.profile().name());
             }
         }
+        self.pregen.tick(&self.server, || self.online_players().len());
         self.watch_crashes(Instant::now());
     }
 

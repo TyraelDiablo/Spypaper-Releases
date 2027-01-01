@@ -10,15 +10,18 @@ import { startServer, unlocked } from './actions.js';
 import { levels } from './serverform.js';
 import { AdminPage } from './pages/admin.js';
 import { ConsolePage } from './pages/console.js';
+import { DangerPage } from './pages/danger.js';
 import { DashboardPage } from './pages/dashboard.js';
 import { LogsPage } from './pages/logs.js';
+import { MaintenancePage } from './pages/maintenance.js';
 import { NotesPage } from './pages/notes.js';
 import { PlayersPage } from './pages/players.js';
 import { PluginsPage } from './pages/plugins.js';
 import { SettingsPage } from './pages/settings.js';
+import { TasksPage } from './pages/tasks.js';
 
 // Taşınmış sayfalar; diğerleri 3. aşamada eklenecek
-const READY = { AdminPage, ConsolePage, DashboardPage, LogsPage, NotesPage, PlayersPage, PluginsPage, SettingsPage };
+const READY = { AdminPage, ConsolePage, DangerPage, DashboardPage, LogsPage, MaintenancePage, NotesPage, PlayersPage, PluginsPage, SettingsPage, TasksPage };
 const Missing = () => html`<${Empty} icon="clock" title=${t('Bu sayfa henüz hazır değil')}>${t("3.1 geliştiriliyor; bu sayfa sonraki derlemelerden birinde gelecek. Şimdilik Spypaper 3.0'ı kullan.")}</${Empty}>`;
 
 const clamp = (w) => Math.max(NAV_WIDTH.min, Math.min(NAV_WIDTH.max, Math.round(w)));

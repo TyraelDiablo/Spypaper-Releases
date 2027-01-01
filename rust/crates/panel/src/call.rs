@@ -1,5 +1,6 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
-use crate::{create, dashboard, javas, languages, logs, mods, people, props, Panel, Session, Slot};
+use crate::{create, danger, dashboard, javas, languages, logs, mods, people, props, tasks, upkeep};
+use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Map, Value};
 use spypaper_core::auth::{Method, PanelAuth};
@@ -181,7 +182,7 @@ impl Panel {
     }
 
     /// Şifre, kod ya da PIN denemesi; art arda yanlışta bekletir.
-    fn guess(&self, check: impl FnOnce() -> spypaper_core::Result<()>) -> Res<()> {
+    pub(crate) fn guess(&self, check: impl FnOnce() -> spypaper_core::Result<()>) -> Res<()> {
         let now = Instant::now();
         let wait = self.0.limiter.lock().unwrap().wait(now).as_secs();
         if wait > 0 {
@@ -409,6 +410,22 @@ impl Panel {
             "modrinth" => mods::search(self, a),
             "modrinth_versions" => mods::versions(self, &slot, a),
             "modrinth_install" => mods::install(self, &slot, a),
+            "upkeep" => Ok(upkeep::load(&slot)),
+            "maintenance" => upkeep::maintenance(&slot, a),
+            "maintenance_plan" => upkeep::save_plan(&slot, a),
+            "backup" => upkeep::backup(self, &slot),
+            "pregen" => upkeep::pregen(&slot, a),
+            "pregen_install" => upkeep::pregen_install(self, &slot),
+            "tasks" => Ok(tasks::list(&slot)),
+            "task_save" => tasks::save(&slot, a),
+            "task_toggle" => tasks::toggle(&slot, a),
+            "task_remove" => tasks::remove(&slot, a),
+            "task_run" => tasks::run(&slot, a),
+            "danger" => Ok(danger::load(session, p, &slot)),
+            "danger_unlock" => danger::unlock(self, session, p, a),
+            "danger_lock" => danger::lock(session, p),
+            "danger_players" => danger::players(session, p, &slot, a),
+            "danger_act" => danger::act(session, self, p, &slot, a),
             "javas" => Ok(javas::list(self, p)),
             "use_java" => javas::choose(p, a),
             "get_java" => javas::download(self, p),
@@ -443,6 +460,7 @@ impl Panel {
             if self.is_running(p) {
                 return fail("Sunucu çalışırken klasör değiştirilemez!");
             }
+            self.idle(p)?;
             self.check_folder(&path, Some(p.id()))?;
         }
         let fields = fields(a, Some(p))?;
@@ -474,6 +492,20 @@ impl Panel {
         if self.is_running(p) {
             return fail("Sunucu çalışırken listeden kaldırılamaz.");
         }
+        self.idle(p)?;
+        self.forget(p)
+    }
+
+    /// Dosyalarında süren bir işlem (geri yükleme, silme…) varsa hata.
+    fn idle(&self, p: &ServerProfile) -> Res<()> {
+        match self.0.slots.lock().unwrap().get(p.id()) {
+            Some(s) => Ok(s.app.server.check_idle()?),
+            None => Ok(()),
+        }
+    }
+
+    /// Sunucuyu listeden çıkarır; dosyalarına dokunmaz.
+    pub(crate) fn forget(&self, p: &ServerProfile) -> Res {
         self.0.slots.lock().unwrap().remove(p.id());
         self.0.settings.remove_server(p.id())?;
         self.servers_changed();

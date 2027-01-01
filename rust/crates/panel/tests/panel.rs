@@ -478,6 +478,136 @@ fn plugins_are_uploaded_installed_and_updated() {
     assert!(up("b.jar", b"PK")["err"].is_string());
 }
 
+/// Geri alınamaz işlemler arayüze güvenmez: kilit, ad onayı ve durum burada denetlenir.
+#[test]
+fn danger_zone_checks_every_step() {
+    let e = env();
+    let path = e.folder("a");
+    let sp = Path::new(&path);
+    let put = |f: &str| {
+        let f = sp.join(f);
+        fs::create_dir_all(f.parent().unwrap()).unwrap();
+        fs::write(f, "x").unwrap();
+    };
+    fs::write(sp.join("server.properties"), "level-name=world\nlevel-seed=42\n").unwrap();
+    for f in
+        ["world/level.dat", "world/region/r.0.0.mca", "world/playerdata/a.dat", "world_nether/DIM-1/region/r.0.0.mca"]
+    {
+        put(f);
+    }
+    let id = e.ok("add", json!({"path": path, "name": "Ana Sunucu"}))["id"].clone();
+    let p = |v: Value| {
+        let mut v = v;
+        v["server"] = id.clone();
+        v
+    };
+    let why = |m: &str, v: Value| e.call(m, p(v))["err"].as_str().unwrap_or("").to_owned();
+    let reset = json!({"op": "reset", "dims": ["nether"], "seed_mode": "random", "backup": true, "name": "Ana Sunucu"});
+    assert_eq!(e.ok("server.danger", p(json!({}))), json!({"open": false, "pin": false}));
+    assert!(why("server.danger_act", reset.clone()).contains("kilitli"));
+    assert!(why("server.danger_players", json!({"file": "x.zip"})).contains("kilitli"));
+    assert!(why("server.danger_unlock", json!({"answer": "ana sunucu"})).contains("eşleşmiyor"));
+    e.ok("server.danger_unlock", p(json!({"answer": "Ana Sunucu"})));
+    assert_eq!(e.ok("server.danger", p(json!({})))["open"], true);
+    // başka bir oturum için kilitli kalır
+    let other = e.panel.call(&Mutex::default(), "server.danger", &p(json!({})));
+    assert_eq!(other["ok"]["open"], false);
+
+    let act = |v: Value| finish(&e, &e.ok("server.danger_act", p(v)))["ok"]["done"].clone();
+    let with = |k: &str, v: Value| {
+        let mut r = reset.clone();
+        r[k] = v;
+        r
+    };
+    assert!(why("server.danger_act", with("name", json!(""))).contains("aynı değil"));
+    assert!(why("server.danger_act", with("dims", json!([]))).contains("boyut"));
+    assert!(why("server.danger_act", with("dims", json!(["../.."]))).contains("Geçersiz"));
+    e.ok("server.safe_mode", p(json!({"level": 3})));
+    assert!(why("server.danger_act", reset.clone()).contains("Güvenli mod"));
+    e.ok("server.safe_mode", p(json!({"level": 0})));
+    assert!(sp.join("world_nether").exists());
+
+    let r = act(reset);
+    assert_eq!(r["n"], 1);
+    assert!(!sp.join("world_nether").exists() && sp.join("world/level.dat").exists());
+    assert!(fs::read_to_string(sp.join("server.properties")).unwrap().contains("level-seed=\n"));
+    let back = json!({"op": "restore", "mode": "parts", "file": r["backup"], "dims": ["nether"], "name": "Ana Sunucu"});
+    assert_eq!(act(back), json!({"n": 1, "backup": null}));
+    assert!(sp.join("world_nether/DIM-1/region/r.0.0.mca").exists());
+    assert_eq!(act(json!({"op": "players", "name": "Ana Sunucu"})), json!({"n": 1}));
+    assert!(!sp.join("world/playerdata").exists());
+
+    e.ok("server.danger_lock", p(json!({})));
+    assert!(why("server.danger_act", json!({"op": "delete", "name": "Ana Sunucu"})).contains("kilitli"));
+    // PIN varsa ad yetmez; panel açılışında girilmiş PIN de bu kilidi açmaz
+    e.ok("server.edit", p(json!({"path": path, "pin_on": true, "pin": "1234"})));
+    assert!(why("server.danger_unlock", json!({"answer": "Ana Sunucu"})).contains("PIN"));
+    e.ok("server.danger_unlock", p(json!({"answer": "1234"})));
+    #[cfg(not(windows))] // Windows'ta Geri Dönüşüm Kutusu'na gider; testte çöp bırakmasın
+    {
+        assert_eq!(act(json!({"op": "delete", "name": "Ana Sunucu"})), json!({"recycled": false}));
+        assert!(!sp.exists() && e.dir.path().join("config.json").exists());
+        assert_eq!(e.ok("servers", json!({})), json!([]));
+    }
+}
+
+#[test]
+fn backups_plans_and_tasks_are_checked() {
+    let e = env();
+    let path = e.folder("a");
+    fs::create_dir_all(Path::new(&path).join("world")).unwrap();
+    fs::write(Path::new(&path).join("world/level.dat"), "x").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let p = |mut v: Value| {
+        v["server"] = id.clone();
+        v
+    };
+    let why = |m: &str, v: Value| e.call(m, p(v))["err"].as_str().unwrap_or("").to_owned();
+    let r = finish(&e, &e.ok("server.backup", p(json!({}))));
+    let d = e.ok("server.upkeep", p(json!({})));
+    assert_eq!((&d["backups"][0]["name"], &r["ok"]["done"]["skipped"]), (&r["ok"]["done"]["file"], &json!(0)));
+
+    let plan = json!({"enabled": true, "days": [], "time": "04:30", "duration": 1, "backup": false});
+    assert!(why("server.maintenance_plan", json!({"plan": plan})).contains("gün"));
+    let plan = json!({"enabled": true, "days": [0, 1, 2, 3, 4, 5, 6], "time": "04:30", "duration": 1, "backup": false});
+    let d = e.ok("server.maintenance_plan", p(json!({"plan": plan})));
+    assert!(d["plan"]["duration"] == 5 && d["next"].as_str().unwrap().ends_with("04:30"));
+    assert!(!e.ok("server.maintenance", p(json!({"on": true})))["active"].is_null());
+    assert_eq!(e.ok("server.upkeep", p(json!({})))["active"], true);
+    assert_eq!(e.ok("server.maintenance", p(json!({"on": false})))["active"], false);
+
+    let d = e.ok("server.tasks", p(json!({})));
+    assert!(d["presets"].as_array().unwrap().iter().all(|x| x[1]["action"] != "report"));
+    let task = |more: Value| {
+        let mut t = d["blank"].clone();
+        more.as_object().unwrap().iter().for_each(|(k, v)| t[k] = v.clone());
+        json!({"task": t})
+    };
+    for (t, text) in [
+        (json!({"days": []}), "gün"),
+        (json!({"mode": "interval", "every": 4}), "en az 5"),
+        (json!({"mode": "interval", "every": 1441}), "en fazla 24"),
+        (json!({"action": "announce", "message": " "}), "mesaj"),
+        (json!({"action": "command", "command": ""}), "komut"),
+    ] {
+        assert!(why("server.task_save", task(t.clone())).contains(text), "{t}");
+    }
+    let mut risky = task(json!({"action": "command", "command": "say a\nstop\nop Ali", "name": "Gece"}));
+    assert!(!e.ok("server.task_save", p(risky.clone()))["risky"].as_array().unwrap().is_empty());
+    assert_eq!(e.ok("server.tasks", p(json!({})))["tasks"], json!([]));
+    risky["confirmed"] = json!(true);
+    let d = e.ok("server.task_save", p(risky));
+    let t = json!({"id": d["tasks"][0]["task"]["id"]});
+    assert_eq!(d["tasks"][0]["title"], "Gece");
+    let r = e.ok("server.task_run", p(t.clone()));
+    assert!(r["status"].as_str().unwrap().contains("kapalı") && r["list"]["tasks"][0]["last"] != d["tasks"][0]["last"]);
+    let mut off = t.clone();
+    off["on"] = json!(false);
+    assert_eq!(e.ok("server.task_toggle", p(off))["tasks"][0]["next"], Value::Null);
+    assert_eq!(e.ok("server.task_remove", p(t.clone()))["tasks"], json!([]));
+    assert!(why("server.task_run", t).contains("bulunamadı"));
+}
+
 /// Arayüzdeki her metnin çevirisi olmalı (yeniler: src/tools/translations/99_ui.tsv).
 #[test]
 fn every_ui_text_is_translated() {

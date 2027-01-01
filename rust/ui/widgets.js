@@ -100,9 +100,9 @@ export function MenuButton({ items, children, up, ...rest }) {
       : html`<hr key=${i} />`)}</div>`}</div>`;
 }
 
-/** İlerleme çubuğu; toplam bilinmiyorsa hareketli. */
-export const Progress = ({ got = 0, total = 0 }) => html`<div class="progress"><progress max="1" value=${total ? got / total : null}></progress>
-  <span class="muted">${got > 0 && `${(got / 1048576).toFixed(1)}${total ? ` / ${(total / 1048576).toFixed(1)}` : ''} MB`}</span></div>`;
+/** İlerleme çubuğu; toplam bilinmiyorsa hareketli. `files`: bayt değil dosya sayısı. */
+export const Progress = ({ got = 0, total = 0, files }) => html`<div class="progress"><progress max="1" value=${total ? got / total : null}></progress>
+  <span class="muted">${got > 0 && files ? `${got} / ${total}` : got > 0 && `${(got / 1048576).toFixed(1)}${total ? ` / ${(total / 1048576).toFixed(1)}` : ''} MB`}</span></div>`;
 
 export const Empty = ({ icon = 'info', title, children }) => html`<div class="empty"><${Icon} name=${icon} size=${34} /><h3>${title}</h3><p class="muted">${children}</p></div>`;
 

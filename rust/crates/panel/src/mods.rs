@@ -14,14 +14,14 @@ use std::sync::{Arc, Mutex};
 /// Arayüzden yüklenebilen en büyük dosya.
 const MAX_UPLOAD: u64 = 512 * 1024 * 1024;
 
-struct About {
+pub(crate) struct About {
     modded: bool,
-    mc: String,
+    pub mc: String,
     kind: &'static str,
-    loaders: Vec<&'static str>,
+    pub loaders: Vec<&'static str>,
 }
 
-fn about(slot: &Slot) -> About {
+pub(crate) fn about(slot: &Slot) -> About {
     let p = slot.app.profile();
     let modded = detect::is_modded(&p.path());
     let sw = detect::software(&p.path());

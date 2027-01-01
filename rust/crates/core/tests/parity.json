@@ -472,7 +472,7 @@
   ],
   [
    "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
-   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T23:07:14\",\n            \"id\": \"a4e1b0598e\"\n        }\n    ],\n    \"last_server\": \"a4e1b0598e\"\n}"
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T23:38:35\",\n            \"id\": \"0771495746\"\n        }\n    ],\n    \"last_server\": \"0771495746\"\n}"
   ],
   [
    "{\"server_path\": \"\", \"language\": \"de\"}",
@@ -1067,63 +1067,63 @@
    ""
   ],
   "en": [
-   3942,
+   3952,
    "The server is already running!"
   ],
   "de": [
-   3942,
+   3952,
    "Der Server läuft bereits!"
   ],
   "fr": [
-   3942,
+   3952,
    "Le serveur tourne déjà !"
   ],
   "es": [
-   3942,
+   3952,
    "¡El servidor ya está en marcha!"
   ],
   "pt_BR": [
-   3942,
+   3952,
    "O servidor já está em execução!"
   ],
   "it": [
-   3942,
+   3952,
    "Il server è già in esecuzione!"
   ],
   "nl": [
-   3942,
+   3952,
    "De server draait al!"
   ],
   "pl": [
-   3942,
+   3952,
    "Serwer już działa!"
   ],
   "ru": [
-   3942,
+   3952,
    "Сервер уже запущен!"
   ],
   "uk": [
-   3942,
+   3952,
    "Сервер уже працює!"
   ],
   "az": [
-   3942,
+   3952,
    "Server artıq işləyir!"
   ],
   "ja": [
-   3942,
+   3952,
    "サーバーは既に実行中です！"
   ],
   "ko": [
-   3942,
+   3952,
    "서버가 이미 실행 중입니다!"
   ],
   "zh_CN": [
-   3942,
+   3952,
    "服务器已在运行！"
   ],
   "ar": [
-   3942,
+   3952,
    "الخادم يعمل بالفعل!"
   ]
  },
@@ -1917,11 +1917,11 @@
  "pin": [
   [
    "1234",
-   "6816184b7137e4ead28cf61abfda0687$f9e4a7dcf3a81d6b6f27ceafd4cd412f49a083481ced897031064145cec1ccd8"
+   "d4f0b740bfd50d00db6b5a5ceb3062bc$d9c37fcd26d1c0703e600abcd04da7bf55ccf28f778694681e118552dad76c40"
   ],
   [
    "ğüşİ",
-   "31f004bbedb1d46b22a9aadc9e030841$f396448ec8b62ef2a7b7ca783486fa0d2c2b2159c7355dffad38bd2a316aadf0"
+   "15fcf07ddeaee9bc434172ce572355c0$85c817031eeeae9c03cd77de735a405f574d8feed416379b5354440a70793087"
   ]
  ],
  "tasks": [
@@ -7300,7 +7300,7 @@
    ],
    [
     {
-     "password": "4a039b2a2f9517008f32603389f3201d$90fa081cb84319b0024c2a523066e2a223e908368e39aacecc7e72556ba9baaf",
+     "password": "555355da63cea2982583534595086611$dc1cfaed92c965c9566838d800c6c571c7be56ef1b62e98ab27bdd3aafc398d1",
      "question": {},
      "totp": {},
      "on_start": false,
@@ -7444,7 +7444,7 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "e044be6785b56ee9dc65e7a25c8737fd$a15103fc0677d04bf7c10a45b3551cc050cb70f2166891eda307e3b05c328c34"
+      "a": "5d4590dbafeedce25ec39be1da07e483$afa4ef07090675a27f47b5a0c35c6a7c534d247b66da7d046fb263208cbfc23a"
      },
      "totp": {},
      "on_start": false,
@@ -7590,8 +7590,8 @@
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "0007e26fe81e421ce94a6334f2c66fc6$52ff741346ddd0588dc392ccfe6bc38e280e1567a33026f38c5c2dd433eef339",
-       "30bbe72c44b8ac2c9adc37829804e38f$26a88225f5ad502adfc0c7b40214c717ce281fd03e9e977ac4a5f0c5f46a17cd"
+       "4bba2175ab008bf9b5a999290c0965e3$02a290002487da5b6cb6189aa9fd691fad8e2fa2d5acb18d3942697a67d0e56b",
+       "8ab4eca8beb36dc56962535cc058ec5d$bedf1399bc44d045d2af91a87510880c1a3303bacbec81ad4decb8ed95430cb2"
       ]
      },
      "on_start": false,
@@ -7732,10 +7732,10 @@
    ],
    [
     {
-     "password": "46546e3e9331d5033aa5b82771293f1c$ba303ee352ebdc65e30e7eeaaa78fdde013bd850386d82eb783f311712552906",
+     "password": "223ddf433ce519cdc7efc34fa3d7212c$4474b8bbdde93a2267729d4e55c075ada288b9d801fd59f44440c891716465e8",
      "question": {
       "q": "x",
-      "a": "7cb41c8e439350aad8d66ceaab6a40d0$c3503a5999c1f9ed489af70c149045c2a15f6ec03705149721d2bce1d8091d2a"
+      "a": "365a62c00d23bae1d8a5aff7a5ddc19b$f64f0ab55eb6286a7a159db1541283da8c9c318bdc0c2f7f4a0385c18fab88af"
      },
      "totp": {},
      "on_start": false,
@@ -7876,13 +7876,13 @@
    ],
    [
     {
-     "password": "f9c22ba7df6873a44469469c4ec59328$39650a7f46cb1f099cc5a19966ebba17fb1fe6f8a6e48eb294f2566cb0639cd3",
+     "password": "e56a2187662ce0300b7bee3b2fe93ea6$039ae00367c7e82d075eb0a0f729c9e59dc348ca84d5e4b5153928fc08fd1465",
      "question": {},
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "1783a95a82da64c8eb97ce0254a4986f$6c62521a71daa2f20ca9cb08f98b25762e632b656b869d334f8f4b0f22fcdc66",
-       "0cdd708f7f5aa5918655daf7cfac2d71$3cb7e50c036496e2d284909f4e792ef0e343910b2677739c0efb2c1a6731ce84"
+       "4981363bd263ef816ee463dc7c284069$67d6c3a820230f47847911e29fa38bad2215ed4985bf3a3a6b95bdd69f460fa2",
+       "5e86b7904c0644365bed1b30d9eb17d9$6c573c69ef580d468ed0a2ed55559356be69a49ca5d7bc506a520cd05f58e613"
       ]
      },
      "on_start": false,
@@ -8026,13 +8026,13 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "e0bc8f9f91d01dd1d71ccead3306fd94$7e79f0663bc08377b7b7f71458b4a3a3b7507f266801b7013cd5ee8e470d7055"
+      "a": "020f601e0d9d3996890600a7319be31c$f66a6e3e17e5a0547bdc2e84b1f67a3807cf285e25b4d58bf4847420e9a54ddf"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "ac316402a93a32af007dabe58c456296$48465d336c1753a4fbcd0f1005c4328f2659f1fa37fefa7faa5cc0f6cb96ef3c",
-       "d16c8ffbb06889f8c834bf7c58a9008e$19ab3d8efa236d85f23b2a0858f630e6cbab89b1840901d8abcdfeb2e3556653"
+       "60bdaba92d49cdc0405bbcc7143871c1$b71f2e097083941db3e67136d7efda7b7b15da2dd0e7f5ff88dfae040d3b9b6c",
+       "b49fa73ab9bba93de64c625ce374af21$f651ee223c168800ccb5a582d45214b669b9afd0a9961e9e0506cb0443136949"
       ]
      },
      "on_start": false,
@@ -8173,16 +8173,16 @@
    ],
    [
     {
-     "password": "9bc7fcea8a4da7a6ae384a9cb617e15a$86319228ee712a861e8c2b341d0713b94b44b47e44276c02f718f24c56fed21c",
+     "password": "1b278fe1b6ccf6c0d830174f119a377c$f31452d4a1621cdba9d88137c34d8f711f55dd2d3bbecb22149755a23c683ec7",
      "question": {
       "q": "x",
-      "a": "6e2952fdbbea3aeeceeaba8c03e7f6ec$7ba4a51e86f19da43a351451b9618e725d95599e7a4f656ad3d98a5b374b750a"
+      "a": "33d19f1e14559fdbb2c738c2691b6e20$56b9819cc37aaf3e12b0cdc41dfb901bed4ef9da2c55cba8213ad3b570a1ad8b"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "085f696c66ebb738b5b0ec3fd4aec156$2ff923f15c709451650184f688520104bf86d65f4ae578e3a3adce208c98bd82",
-       "aa50a12cda0292fc527d96dd4b18385a$64a42001d5d5fc093c6013096fbf40c49b42da0f5e0790b29757bf4c5293440f"
+       "5c48d1c87acf8a1e28f44908af15af7e$3b1bd0995a9176a10fe7a81c3e221f86ad5d0add05b9c1d224d6b4a1ef3f21a4",
+       "5d93c9e7e34d75bfb15eeddc8f8d9452$42bcb45e0a6bf0bc322924cbc5c6136ada29608e2c057428c436521a9c1540bc"
       ]
      },
      "on_start": false,
@@ -8325,35 +8325,35 @@
   "answers": [
    [
     "Straße",
-    "00b7ef48a088e99dfaf5a1fab778eef8$7c0faab96fe8e49fcd8c80124e4e1fd826750e06f8b1c73bde37811fd4c6833a"
+    "d9f0cb253e3be15524c6b934b3c0e38e$7ad12bc4ca48d5ddc64eab8c52f6dbdcf4e6626f9bee22a9d66ee8288f6d37f2"
    ],
    [
     "ΟΔΟΣ",
-    "79282c2953c1bd32eb881e1ec8b83921$8de7600a47dc982caa4f9e2339d1e52251ed4c6facbb866af043c1aaf7186852"
+    "d6d0f31f4fcee1ee6ffac57abf6cd086$a765b79a26f30e54c1241221e578453737c56014fc4d571bbd70e502ca966d5d"
    ],
    [
     "ﬁ x",
-    "db692a9a93d59eb5136513ab6fd1363b$6d941031082306c3d49abb257f2bb438ba6d458695572f4149d590bbca11187d"
+    "b045aba648eed29ab44257ba828c09ed$d10d94df86c53c5a01d8fcdae4fae1920a537542eb5f79b573646030fe30c381"
    ],
    [
     "İIıi",
-    "ac21e6d7b9318f7424d6629ac974b312$36857460cacb5e8d302075c7c5fcf47f6a9063142505920cf0bf872fb509f136"
+    "be9dd64ac124027b9782ec44a086465a$514657719347b6c874802346e89322c7826d6ba68125e66e8b8974521eeb6458"
    ],
    [
     "ÇĞ  Ş",
-    "a2936dcc01faeca63b00bd9db49bd4a4$eeca100211c03f7040a0295aec739afc9ea37e1c4f9793cb571307be16bbb63c"
+    "efbfdb06973ed4accc4b0ad13c6cdb4c$f9ad55e19b3224afd9becdbe3beaf724cf3f66d4843ad4cce5ef1cb7d59bb5e3"
    ],
    [
     "ẞ",
-    "1fccac8a720e3362e550256fbb700716$fcc926fccbc6e150d5d09a427afcd7dbbb478048a1c6c2234a744728897dd8a8"
+    "ce6c62017bbc87c73bfdd8ea61c9df87$25922f7b24d5387573a251deaab6986762dd5dad34b0797a128c905862139975"
    ],
    [
     "Ａ１",
-    "8762deeb33cbc91efe64a5fb44e96370$a8a3d1a1758641c47ac60a789ad9622b99a7fd2938686860c68a0d80fddf12c5"
+    "23c989ca28e7a3857f05e20dbb0ef31f$5c5c4e069d600e54e96ba057fd75502a21dd9e2e3abfaf80a6a7c856768016c1"
    ],
    [
     "Ёлка",
-    "254ab35af7cf6343c11b898f4bfc3a02$d67a1256affcf744e1db5348d64d8df5e104fcbb5bd558a7c2cbd4c679b42a54"
+    "ab4cf6b87a6bed82d0fb4e3156f36f3d$25cee3a2f5f097bdfbd444bea589305a8229c9e98a2045c658d52efd85fad0ff"
    ]
   ],
   "totp": [

@@ -77,6 +77,10 @@ struct Running {
 
 struct St {
     state: State,
+    /// Tehlikeli Bölge dosyalarla uğraşırken sunucu (görev ya da çökme bekçisiyle de) başlatılamaz.
+    held: bool,
+    /// Süren yedekler; bitmeden dosyalara dokunulmaz.
+    backups: usize,
     proc: Option<Running>,
     history: VecDeque<String>,
     pending: Vec<String>,
@@ -93,6 +97,26 @@ struct Inner {
     subs: Mutex<Vec<Sender<Event>>>,
 }
 
+pub(crate) struct Hold(ServerProcess);
+
+impl Drop for Hold {
+    fn drop(&mut self) {
+        self.0.st().held = false;
+    }
+}
+
+pub(crate) struct BackingUp(ServerProcess);
+
+impl Drop for BackingUp {
+    fn drop(&mut self) {
+        self.0.st().backups -= 1;
+    }
+}
+
+fn busy() -> Error {
+    Error::new("Sunucunun dosyalarında bir işlem sürüyor; bitmesini bekle.")
+}
+
 /// Kopyalanabilir; bütün kopyalar aynı sunucuyu yönetir.
 #[derive(Clone)]
 pub struct ServerProcess(Arc<Inner>);
@@ -101,6 +125,8 @@ impl ServerProcess {
     pub fn new(profile: ServerProfile) -> Self {
         let st = St {
             state: State::Stopped,
+            held: false,
+            backups: 0,
             proc: None,
             history: VecDeque::new(),
             pending: Vec::new(),
@@ -231,12 +257,53 @@ impl ServerProcess {
         self.emit(Event::Line(line));
     }
 
+    /// Sunucuyu kapalı tutar; dönen değer bırakılınca yeniden başlatılabilir. Sunucu açıksa ya da başka bir iş
+    /// sürüyorsa hata.
+    pub(crate) fn hold(&self) -> Result<Hold> {
+        let mut st = self.st();
+        if st.state != State::Stopped {
+            return Err(Error::new("Önce sunucuyu durdur."));
+        }
+        if st.backups > 0 {
+            return Err(Error::new("Yedek alınıyor; bitmesini bekle."));
+        }
+        if std::mem::replace(&mut st.held, true) {
+            return Err(busy());
+        }
+        Ok(Hold(self.clone()))
+    }
+
+    /// Yedek sürerken dünya silinmesin ya da değiştirilmesin. Dosyalarda süren bir işlem varsa bitmesini bekler.
+    pub(crate) fn backing_up(&self) -> BackingUp {
+        loop {
+            let mut st = self.st();
+            if !st.held {
+                st.backups += 1;
+                return BackingUp(self.clone());
+            }
+            drop(st);
+            thread::sleep(Duration::from_millis(200));
+        }
+    }
+
+    /// Dosyalarda süren bir işlem ya da yedek varsa hata.
+    pub fn check_idle(&self) -> Result<()> {
+        let st = self.st();
+        if st.held || st.backups > 0 {
+            return Err(busy());
+        }
+        Ok(())
+    }
+
     // ---- başlatma
     pub fn start(&self) -> Result<()> {
         {
             let mut st = self.st();
             if st.state != State::Stopped {
                 return Err(Error::new("Sunucu zaten çalışıyor!"));
+            }
+            if st.held {
+                return Err(busy());
             }
             st.state = State::Starting; // ikinci bir start() araya giremesin
             st.pending.clear();

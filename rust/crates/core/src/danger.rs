@@ -5,6 +5,8 @@
 use crate::backup::Backups;
 use crate::bedrock;
 use crate::properties::Properties;
+use crate::server::Hold;
+use crate::trim::{self, Keep};
 use crate::util::short_id;
 use crate::{Error, Result, ServerProcess};
 use regex::Regex;
@@ -76,15 +78,14 @@ impl Danger {
         Self { server: server.clone(), sp: server.profile().path() }
     }
 
-    fn stopped(&self) -> Result<()> {
-        if self.server.is_running() {
-            return Err(Error::new("Önce sunucuyu durdur."));
-        }
+    /// Dönen değer yaşadıkça sunucu başlatılamaz ve ikinci bir işlem başlayamaz.
+    fn stopped(&self) -> Result<Hold> {
+        let hold = self.server.hold()?;
         // Spypaper'ın haberi olmadan açık kalmış sunucu da dünyayı kullanıyor olabilir
         if crate::attach::find_process(&self.sp).is_some() {
             return Err(Error::new("Önce sunucuyu durdur."));
         }
-        Ok(())
+        Ok(hold)
     }
 
     /// Dünya klasörü (sunucu klasörüne göre, `/` ile).
@@ -127,7 +128,7 @@ impl Danger {
 
     /// Seçilen boyutları siler. Silinen klasörleri ve (istendiyse) yedeği döndürür.
     pub fn reset_world(&self, dims: &[Dimension], seed: Seed, backup: bool) -> Result<(Vec<PathBuf>, Option<PathBuf>)> {
-        self.stopped()?;
+        let _hold = self.stopped()?;
         if dims.is_empty() {
             return Err(Error::new("En az bir boyut seç."));
         }
@@ -154,7 +155,7 @@ impl Danger {
 
     /// Oyuncu verilerini siler: envanter, konum, istatistik, ilerlemeler. Dünyaya dokunmaz.
     pub fn reset_players(&self) -> Result<Vec<PathBuf>> {
-        self.stopped()?;
+        let _hold = self.stopped()?;
         let base = self.sp.join(self.level()?);
         let dirs: Vec<PathBuf> = PLAYER_DIRS.iter().map(|d| base.join(d)).filter(|p| p.is_dir()).collect();
         remove_all(&self.sp, &dirs)?;
@@ -179,7 +180,7 @@ impl Danger {
         safety: bool,
         progress: impl FnMut(usize, usize),
     ) -> Result<(Vec<String>, Option<PathBuf>)> {
-        self.stopped()?;
+        let _hold = self.stopped()?;
         let mut z = self.open_backup(name)?;
         let all = members(&mut z)?;
         let tops: BTreeSet<&str> = all.iter().map(|m| m.name.split('/').next().unwrap()).collect();
@@ -208,7 +209,7 @@ impl Danger {
         safety: bool,
         progress: impl FnMut(usize, usize),
     ) -> Result<(usize, Option<PathBuf>)> {
-        self.stopped()?;
+        let _hold = self.stopped()?;
         let level = self.level()?;
         let flat = |u: &str| u.replace('-', "").to_lowercase();
         let only: Option<Vec<String>> = parts.players.as_ref().map(|l| l.iter().map(|u| flat(u)).collect());
@@ -272,10 +273,44 @@ impl Danger {
         Ok(set.into_iter().collect())
     }
 
+    fn trim_plan(&self, minutes: u32, radius: u32, progress: impl FnMut(usize, usize)) -> Result<trim::Plan> {
+        let level = self.level()?;
+        let dirs = ["", "_nether", "_the_end"].map(|s| self.sp.join(format!("{level}{s}")));
+        // korunacak yer bilinmeden silinmez
+        let (x, z) = trim::spawn(&dirs[0])
+            .ok_or_else(|| Error::new("Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı."))?;
+        Ok(trim::plan(&dirs, minutes, Keep { x, z, radius: radius.into() }, progress))
+    }
+
+    /// Temizlikte silinecekler; hiçbir şey değişmez.
+    pub fn trim_preview(&self, minutes: u32, radius: u32, progress: impl FnMut(usize, usize)) -> Result<trim::Plan> {
+        let _hold = self.stopped()?;
+        self.trim_plan(minutes, radius, progress)
+    }
+
+    /// Dünyayı temizler. Plan yeniden çıkarılır: önizlemeden sonra sunucu açılıp oralarda oynanmış olabilir.
+    /// (silinen chunk, kazanılan bayt, güvenlik yedeği)
+    pub fn trim(
+        &self,
+        minutes: u32,
+        radius: u32,
+        safety: bool,
+        mut progress: impl FnMut(usize, usize),
+    ) -> Result<(usize, u64, Option<PathBuf>)> {
+        let _hold = self.stopped()?;
+        let plan = self.trim_plan(minutes, radius, &mut progress)?;
+        if plan.chunks == 0 {
+            return Ok((0, 0, None));
+        }
+        let bk = if safety { self.backups().safety("before_trim")? } else { None };
+        let saved = trim::apply(&plan, progress).map_err(io_err)?;
+        Ok((plan.chunks, saved, bk))
+    }
+
     /// Sunucu klasörünü siler: Windows'ta Geri Dönüşüm Kutusu'na taşır, diğer sistemlerde kalıcı siler.
     /// `own`: Spypaper'ın kendi klasörü; onu içeren bir klasör silinmez.
     pub fn delete_server(&self, own: &Path) -> Result<Deleted> {
-        self.stopped()?;
+        let _hold = self.stopped()?;
         if self.sp.as_os_str().is_empty() || !self.sp.is_dir() {
             return Ok(Deleted::Missing);
         }

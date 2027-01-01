@@ -253,6 +253,8 @@ fn live_sites_answer() {
     let (hits, total) = modrinth::search(&net, &q).unwrap();
     let id = hits.iter().find(|h| h["slug"] == "lithium").expect("lithium")["id"].as_str().unwrap().to_owned();
     let all = modrinth::versions(&net, &id, &loaders, mc).unwrap();
+    let chunky = modrinth::versions(&net, spypaper_core::pregen::PROJECT, &loaders, "").unwrap();
+    assert!(chunky.iter().any(|v| v.file.to_lowercase().starts_with("chunky") && v.file.ends_with(".jar")));
     println!("modrinth: {total} sonuç, {} sürüm", all.len());
     let mods = d.path().join("mods");
     let old = modrinth::install(&net, &mods, all.last().unwrap(), &loaders, mc, &mut |_, _| true).unwrap();
