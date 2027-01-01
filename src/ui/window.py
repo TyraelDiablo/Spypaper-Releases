@@ -90,7 +90,13 @@ BUNDLES = [
     [SettingsPage, BedrockSettingsPage, ConfigsPage, FilesPage],
     [GeyserPage, TunnelPage], [TasksPage, DiscordPage], [GuardPage, DangerPage],
 ]
-BUNDLE_OF = {c: b for b in BUNDLES for c in b}    # kenar çubuğu en az / en çok / varsayılan genişlik
+# Bedrock (vanilla) sunucuda sayfaların çoğu yok; kalanlar tek başına sekme olmasın diye ayrı gruplanır
+BEDROCK_BUNDLES = [
+    [DashboardPage, NotesPage], [ConsolePage, LogsPage],
+    [BedrockAddonsPage, ContentPage],
+    [BedrockSettingsPage, TunnelPage, FilesPage],
+    [MaintenancePage, TasksPage, DiscordPage],
+]
 
 
 class SideGrip(QWidget):
@@ -217,6 +223,8 @@ class ServerPanel(QWidget):
         if soft == "Vanilla":     # vanilla eklenti/mod yükleyemez
             self.hidden = set(self.hidden) | {PAGES.index(PluginsPage), PAGES.index(ModTransPage)}
         from core.bedrock import is_bedrock
+        bundles = BEDROCK_BUNDLES if is_bedrock(app.config.server_path) else BUNDLES
+        self.bundle_of = {c: b for b in bundles for c in b}
         if is_bedrock(app.config.server_path):    # Bedrock (vanilla): Java dünyasına, eklentiye ve NBT'ye bağlı sayfalar yok
             self.hidden = set(self.hidden) | {PAGES.index(c) for c in (       # harita: Chunker + BlueMap CLI ile
                 PlayersPage, TeamsPage, AdminPage, BotsPage, ModTransPage, SettingsPage,
@@ -259,7 +267,7 @@ class ServerPanel(QWidget):
         self.collapsed = set(ctl.settings.get("nav_collapsed") or [])
         self.group_btns, self.group_pages = {}, {}
         self.tabbed = set()                              # alt sekmeye taşınan (kenar çubuğunda görünmeyen) sayfalar
-        for b in BUNDLES:
+        for b in bundles:
             vis = [PAGES.index(c) for c in b if c in PAGES and PAGES.index(c) not in self.hidden]
             self.tabbed |= set(vis[1:])
         for key, title, classes in GROUPS:
@@ -449,7 +457,7 @@ class ServerPanel(QWidget):
             self.toggle_group(key, open_=True)
         changed = self.stack.currentIndex() != i
         self.current = i
-        members = [PAGES.index(c) for c in BUNDLE_OF.get(PAGES[i], [PAGES[i]])
+        members = [PAGES.index(c) for c in self.bundle_of.get(PAGES[i], [PAGES[i]])
                    if PAGES.index(c) not in self.hidden] or [i]
         self.nav.button(members[0]).setChecked(True)
         self.subtabs.blockSignals(True)

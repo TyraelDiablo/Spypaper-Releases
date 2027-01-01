@@ -101,6 +101,7 @@ def block_json(c, per_face):
     comps = {"minecraft:display_name": c["name"],
              "minecraft:destructible_by_mining": {"seconds_to_destroy": max(0.0, float(c.get("hardness", 1.5)))},
              "minecraft:destructible_by_explosion": {"explosion_resistance": max(0.0, float(c.get("hardness", 1.5)) * 3)},
+             "minecraft:geometry": "minecraft:geometry.full_block",      # 1.21.80+: material_instances ile birlikte şart
              "minecraft:material_instances": mats}
     light = int(c.get("light", 0) or 0)
     if light > 0:
@@ -138,10 +139,36 @@ def recipe_json(c):
         "pattern": rows, "key": key, "result": {"item": f"spypaper:{c['id']}", "count": max(1, int(rec.get("count", 1)))}}}
 
 
-def _faces(path):
-    """Altı yüzlük yan yana PNG -> {yüz: png baytı}. Qt olmadan: QImage'a gerek yok, content._face_png kullanılır."""
+def _face_fill(path):
+    """Yüz şeridindeki her yüzün boyalı piksel sayısı: {yüz: 0..256}."""
+    from .content import _png_rgba
+    with open(path, "rb") as f:
+        _w, _h, rows = _png_rgba(f.read())
+    return {f: sum(1 for r in rows[:16] for x in range(n * 16, n * 16 + 16) if r[x * 4 + 3] > 0)
+            for n, f in enumerate(FACES)}
+
+
+def _faces(path, main):
+    """Altı yüzlük yan yana PNG -> {yüz: png baytı}. Hiç boyanmamış yüz oyunda görünmez olurdu; ana doku konur."""
     from .content import _face_png
-    return {f: _face_png(path, n) for n, f in enumerate(FACES)}
+    fill = _face_fill(path)
+    with open(main, "rb") as f:
+        whole = f.read()
+    return {f: (_face_png(path, n) if fill[f] else whole) for n, f in enumerate(FACES)}
+
+
+def face_notes(items, src):
+    """Bilgi: [(ad, hiç boyanmamış yüz sayısı, yarım boyalı yüz sayısı)] (yalnızca eksiği olan bloklar)."""
+    out = []
+    for c in items:
+        p = os.path.join(src, c.get("faces") or "")
+        if c.get("type") != "block" or not c.get("faces") or not os.path.isfile(p):
+            continue
+        fill = _face_fill(p).values()
+        empty, part = sum(1 for x in fill if x == 0), sum(1 for x in fill if 0 < x < 256)
+        if empty or part:
+            out.append((c.get("name") or c["id"], empty, part))
+    return out
 
 
 def build(server_path, items, src):
@@ -176,7 +203,7 @@ def build(server_path, items, src):
         if c["type"] == "block":
             faces = c.get("faces") and os.path.isfile(os.path.join(src, c["faces"]))
             if faces:
-                for f, data in _faces(os.path.join(src, c["faces"])).items():
+                for f, data in _faces(os.path.join(src, c["faces"]), tex).items():
                     _write(os.path.join(rp, "textures", "spypaper", "blocks", f"{i}_{f}.png"), data)
                     terrain_tex[f"spypaper_{i}_{f}"] = {"textures": f"textures/spypaper/blocks/{i}_{f}"}
             else:

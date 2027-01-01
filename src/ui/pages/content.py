@@ -1028,6 +1028,12 @@ class ContentPage(Page):
             msg = [t("Bedrock add-on'u oluşturuldu ve dünyada açıldı: {n} içerik.", n=n)]
             if skipped:
                 msg.append(t("Atlananlar (dokusu yok ya da Bedrock'ta desteklenmiyor): {list}", list=", ".join(skipped)))
+            for name, empty, part in BA.face_notes(items, C.content_dir(sp)):
+                if empty:
+                    msg.append(t("{name}: boyanmamış {n} yüze ana doku kondu.", name=name, n=empty))
+                if part:
+                    msg.append(t("{name}: {n} yüz yarım boyalı; boş pikseller oyunda saydam görünür. Tasarla… "
+                                 "ekranında tamamlayabilirsin.", name=name, n=part))
             msg.append(t("Değişiklikler sunucu yeniden başlayınca gelir; oyuncular girerken paketi kendileri indirir."))
             self.info("\n".join(msg))
             self._pack_status()
