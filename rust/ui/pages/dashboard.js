@@ -1,17 +1,18 @@
 // Gösterge paneli.
 import { html, useEffect, useState } from '../vendor/preact.js';
-import { call } from '../api.js';
+import { call, openLink, watch } from '../api.js';
 import { duration, t } from '../i18n.js';
 import { usePoll, useS } from '../state.js';
-import { Card, Tabs, Toggle } from '../widgets.js';
+import { Button, Card, Progress, Tabs, Toggle } from '../widgets.js';
 import { BarChart, LineChart } from '../charts.js';
-import { error } from '../dialogs.js';
+import { error, info } from '../dialogs.js';
+import { copy } from '../actions.js';
 
 /** Panel Düzeni'nde gizlenebilen kartlar. */
 export const CARDS = [
   ['online', 'Çevrimiçi'], ['joins', 'Bugün Giren'], ['deaths', 'Bugün Ölüm'], ['chat', 'Sohbet Mesajı'], ['lag', 'Gecikme Uyarısı'],
   ['uptime', 'Çalışma Süresi'], ['online_chart', 'Çevrimiçi Oyuncular'], ['feed', 'Son Olaylar'], ['hourly', 'Saatlik Etkinlik'],
-  ['week', 'Son 7 Gün'], ['resources', 'Sunucu Kaynakları'], ['perf', 'Performans (TPS / MSPT)'], ['top', 'En çok oynayanlar'],
+  ['week', 'Son 7 Gün'], ['resources', 'Sunucu Kaynakları'], ['perf', 'Performans (TPS / MSPT)'], ['spark', 'Kasma Analizi (spark)'], ['top', 'En çok oynayanlar'],
 ];
 const DAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 const two = (n) => String(Math.floor(n)).padStart(2, '0');
@@ -51,6 +52,38 @@ function Performance({ s }) {
         title=${t("Spypaper sunucuya 15 saniyede bir tps/mspt (ya da tick query) komutunu gönderir; yanıtlar konsolda gösterilmez ama sunucunun latest.log dosyasına yazılır.")} /></div></${Card}>`;
 }
 
+function Spark({ s }) {
+  const [d, reload] = usePoll('server.spark', { server: s.id }, 3000, ['state', 'sync']);
+  const [job, setJob] = useState(null);
+  const title = t('Kasma Analizi (spark)');
+  const r = d?.report ?? {};
+  const up = s.state === 'running';
+  const text = !d ? '' : !d.supported ? t('spark bu sunucu yazılımında yok (Paper, Purpur, Folia, Fabric, NeoForge ya da Forge gerekir).')
+    : r.busy ? t('Ölçülüyor… ({n} sn). Bu sırada sunucuyu normal kullanmaya devam et.', { n: d.seconds })
+      : !d.installed ? t('spark kurulu değil. Kurduktan sonra sunucuyu yeniden başlat.')
+        : r.url ? t('Rapor hazır: {url}', { url: r.url })
+          : r.failed ? t("spark raporu gelmedi. Konsolda spark'ın ne dediğine bak; spark yeni kurulduysa sunucuyu yeniden başlatmak gerekir.")
+            : up ? t('Hazır. Kasma olduğu bir anda ölçmek en iyi sonucu verir.') : t('Ölçüm için sunucu açık olmalı.');
+  const install = async () => {
+    setJob({});
+    try {
+      const file = await watch(await call('server.spark_install', { server: s.id }), setJob);
+      info(title, t('{file} kuruldu. Sunucuyu yeniden başlatınca kullanılabilir.', { file }));
+      reload();
+    } catch (e) {
+      error(e);
+    }
+    setJob(null);
+  };
+  return html`<${Card} title=${title} sub=${t("Sunucu neden kasıyor? spark 60 saniye ölçer; hangi mod, eklenti, varlık ya da chunk'ın zaman yediğini gösteren bir rapor bağlantısı verir.")}>
+    <p class=${r.failed ? 'warn' : 'muted'} role="status">${text}</p>${job && html`<${Progress} ...${job} />`}
+    ${d?.supported && html`<div class="row wrap">${d.installed ? html`<${Button} kind="primary" disabled=${!up || r.busy} onClick=${() => call('server.spark_run', { server: s.id }).then(reload, error)}>${t('Kasmayı Ölç (60 sn)')}</${Button}>`
+      : html`<${Button} kind="primary" disabled=${!!job} onClick=${install}>${t("spark'ı Kur")}</${Button}>`}
+      ${r.url && html`<${Button} onClick=${() => openLink(r.url)}>${t('Raporu Aç')}</${Button}><${Button} onClick=${() => copy(r.url)}>${t('Bağlantıyı Kopyala')}</${Button}>`}</div>`}
+    ${r.health?.length > 0 && html`<details><summary>spark health</summary><pre class="mono">${r.health.join('\n')}</pre></details>`}
+    <p class="muted">${t("Not: spark raporu spark.lucko.me'ye yüklenir; bağlantıyı bilen görebilir. Raporda oyuncu verisi değil, yalnızca performans verisi bulunur.")}</p></${Card}>`;
+}
+
 export function DashboardPage({ s }) {
   const { settings } = useS();
   const off = new Set(settings.dashboard_hidden ?? []);
@@ -88,6 +121,7 @@ export function DashboardPage({ s }) {
         <p class="muted">${use?.ram != null ? `RAM ${use.ram.toFixed(2)} GB  ·  CPU %${use.cpu.toFixed(0)}` : t('Sunucu kapalı.')}</p></${Card}>`}
     </div>
     ${has('perf') && !s.bedrock && !s.proxy && html`<${Performance} s=${s} />`}
+    ${has('spark') && !s.bedrock && !s.proxy && html`<${Spark} s=${s} />`}
     ${has('top') && d?.top.length > 0 && html`<p class="muted">${t('En çok oynayanlar (bugün):')} ${d.top.map(([name, sec], i) => html`${i > 0 && '   ·   '}<b class="text">${name}</b> ${duration(sec)}`)}</p>`}
   </div>`;
 }

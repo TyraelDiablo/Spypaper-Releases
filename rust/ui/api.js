@@ -84,7 +84,7 @@ export function on(type, fn) {
   handlers.get(type).add(fn);
   return () => handlers.get(type).delete(fn);
 }
-const emit = (e) => handlers.get(e.t)?.forEach((fn) => fn(e));
+export const emit = (e) => handlers.get(e.t)?.forEach((fn) => fn(e));
 
 let source;
 export function listen() {

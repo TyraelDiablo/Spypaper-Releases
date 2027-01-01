@@ -84,3 +84,5 @@ Bilerek farklı olanlar:
 - Bekleyen Özel yetki, oyuncuya başka yetki verilince silinir (3.0 sonradan yine uygular).
 - Getirilen Carpet botunun işi, bot sunucuya girince verilir (3.0'da komut bot girmeden gidip kayboluyor).
 - Bedrock haritası 8105 portunda yayınlanır; Java sunucusunun BlueMap'iyle (8100) aynı anda açık olabilir. Harita paneldeyken telefondan da açılır: "localhost" yerine panelin çalıştığı bilgisayarın adresi kullanılır.
+- Uyku modu panel kilidi gibidir: PIN girilmeden çekirdek hiçbir veri vermez (3.0'da yalnızca ekranın üstüne örtü çekilir). Java değiştirmek gerekirse güncelleme onu da seçer ya da indirir.
+- Kopyada deneme ve güncelleme sürerken sunucu başlatılamaz; asıl klasörün adı ve ayarları ancak kurulum bitince değişir.

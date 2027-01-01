@@ -12,6 +12,7 @@ mod create;
 mod danger;
 mod dashboard;
 mod discord;
+mod extras;
 mod files;
 mod javas;
 mod jobs;
@@ -26,6 +27,7 @@ mod proxy;
 mod slot;
 mod tasks;
 mod teams;
+mod upgrade;
 mod upkeep;
 
 use bus::Bus;
@@ -60,6 +62,8 @@ const LINE_BATCH: Duration = Duration::from_millis(40);
 #[derive(Default)]
 pub struct Session {
     unlocked: bool,
+    /// Uyku modunda: PIN ya da panel doğrulaması girilene kadar hiçbir şey gösterilmez.
+    asleep: bool,
     pins: HashSet<String>,
     /// Tehlikeli Bölge'si açılmış sunucular ve son kullanım.
     danger: HashMap<String, Instant>,
@@ -185,7 +189,8 @@ impl Panel {
 
     /// Oturum panel kilidini açmış mı (kilit yoksa her zaman)?
     pub fn is_open(&self, session: &Mutex<Session>) -> bool {
-        session.lock().unwrap().unlocked || !PanelAuth::new(&self.0.settings).enabled()
+        let s = session.lock().unwrap();
+        !s.asleep && (s.unlocked || !PanelAuth::new(&self.0.settings).enabled())
     }
 
     /// Bu oturum olayı görebilir mi?

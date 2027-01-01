@@ -1,15 +1,16 @@
 // Başlangıç: ayarlar ve dil yüklenir, sonra ana ekran ya da sunucu paneli çizilir.
-import { html, render, useEffect, useLayoutEffect, useState } from './vendor/preact.js';
+import { html, render, useEffect, useLayoutEffect, useRef, useState } from './vendor/preact.js';
 import { call, desktop, listen, login, native, on } from './api.js';
 import { greeting, setStrings, t } from './i18n.js';
 import { S, go, loadLanguage, loadServers, readRoute, server, update, useS } from './state.js';
 import { applyTheme } from './theme.js';
 import { Button } from './widgets.js';
-import { Dialogs, dialogOpen, error, warn } from './dialogs.js';
+import { Dialogs, dialogOpen, error, info, warn } from './dialogs.js';
 import { confirmQuit, openServer } from './actions.js';
 import { Home } from './home.js';
 import { ServerPanel } from './server.js';
 import { Drawer } from './drawer.js';
+import { SleepInfo } from './sleep.js';
 
 /** Açılışta kısa karşılama; tıklama ya da bir tuş atlatır. */
 function Intro({ done }) {
@@ -38,19 +39,22 @@ const Outro = () => html`<div class="intro outro"><p><span>Have fun with your </
 /** Panel doğrulaması. */
 function Lock({ lock }) {
   const [forgot, setForgot] = useState(!lock.password && !!lock.question);
-  const [f, setF] = useState({ password: '', answer: '', code: '' });
+  const [f, setF] = useState({ password: '', answer: '', code: '', pin: '' });
   const [msg, setMsg] = useState('');
+  const box = useRef();
+  useEffect(() => box.current.querySelector('input')?.focus(), [forgot]);
   const put = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = async (e) => {
     e.preventDefault();
     try {
-      await call('unlock', forgot ? { ...f, password: '' } : { ...f, answer: '' });
+      await call(lock.sleep ? 'wake' : 'unlock', forgot ? { ...f, password: '' } : { ...f, answer: '' });
       await begin();
     } catch (x) {
       setMsg(x.message);
     }
   };
-  return html`<div class="gate"><form class="card" onSubmit=${submit}><img src="logo.svg" width="56" height="56" alt="" /><h1>Spypaper</h1>
+  return html`<div class="gate" ref=${box}><form class="card" onSubmit=${submit}>${lock.sleep ? html`<${SleepInfo} />` : html`<img src="logo.svg" width="56" height="56" alt="" /><h1>Spypaper</h1>`}
+    ${lock.pin && html`<label class="field">${t('Uyku modundan çıkmak için PIN gir.')}<input autofocus type="password" inputmode="numeric" autocomplete="off" value=${f.pin} onInput=${put('pin')} /></label>`}
     ${forgot ? html`<label class="field">${lock.question}<input autofocus value=${f.answer} autocomplete="off" onInput=${put('answer')} /></label>`
       : lock.password && html`<label class="field">${t('Şifre')}<input autofocus type="password" autocomplete="current-password" value=${f.password} onInput=${put('password')} /></label>`}
     ${lock.totp && html`<label class="field">${t('Doğrulama kodu')}<input autofocus=${!lock.password} inputmode="numeric" autocomplete="one-time-code" value=${f.code} onInput=${put('code')} /></label>`}
@@ -84,11 +88,12 @@ function App() {
   const [intro, setIntro] = useState(true);
   const [closing, setClosing] = useState(false);
   useLayoutEffect(() => on('closing', async (e) => {
+    if (S.boot?.lock?.sleep) return info(t('Uyku Modu'), t('Uyku modundan çıkmak için PIN gir.'));
     setClosing(await confirmQuit(e.running, S.settings.confirm_on_close ?? true));
   }), []);
   if (s.stage === 'login') return html`<${Login} />`;
   if (!s.boot) return html`<div class="gate">${s.failed && html`<form class="card"><h1>Spypaper</h1><p>${s.failed}</p><${Button} kind="primary" onClick=${begin}>↻</${Button}></form>`}</div>`;
-  if (s.boot.locked) return html`<${Lock} lock=${s.boot.lock} />`;
+  if (s.boot.locked) return html`<${Lock} key=${s.boot.lock.sleep} lock=${s.boot.lock} /><${Dialogs} />${closing && html`<${Outro} />`}`;
   const greet = intro && s.settings.show_intro && !s.settings.reduce_motion && !sessionStorage.getItem('intro');
   return html`${s.view && server(s.view.id) ? html`<${ServerPanel} key=${s.view.id} ...${s.view} />` : html`<${Home} />`}<${Drawer} /><${Dialogs} />
     ${s.offline && html`<div class="offline" role="alert">${t("Spypaper'a bağlanılamıyor; yeniden deneniyor…")}</div>`}
@@ -96,7 +101,7 @@ function App() {
 }
 
 let listening = false;
-async function begin() {
+export async function begin() {
   try {
     const boot = await call('boot');
     setStrings(boot.language, await call('strings'));

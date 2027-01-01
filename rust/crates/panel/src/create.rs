@@ -45,7 +45,7 @@ fn kind(a: &Args) -> Res<Kind> {
     }
 }
 
-fn required_java(k: Kind, version: &str) -> Option<u32> {
+pub(crate) fn required_java(k: Kind, version: &str) -> Option<u32> {
     match k {
         Kind::Velocity => Some(21),
         k if k.is_bedrock() => None,

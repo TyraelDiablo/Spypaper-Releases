@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, bots, create, danger, dashboard, discord, files, javas, languages, logs, map, mods, network, people, props,
-    protect, proxy, tasks, teams, upkeep,
+    bds, bots, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods, network, people,
+    props, protect, proxy, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -157,11 +157,17 @@ impl Panel {
         let auth = PanelAuth::new(&self.0.settings);
         let locked = !self.is_open(session);
         match method {
-            "boot" => return Ok(self.boot(&auth, locked)),
+            "boot" => return Ok(self.boot(&auth, locked, session.lock().unwrap().asleep)),
             "strings" => return Ok(json!(self.0.lang.get().table())),
             "unlock" => {
                 self.guess(|| auth.check(a.text("password"), a.text("answer"), a.text("code")))?;
                 session.lock().unwrap().unlocked = true;
+                return Ok(Value::Null);
+            }
+            "asleep" if session.lock().unwrap().asleep => return Ok(self.asleep()),
+            "wake" => {
+                self.guess(|| self.wake(&auth, a))?;
+                session.lock().unwrap().asleep = false;
                 return Ok(Value::Null);
             }
             _ if locked => return Err(Fail { code: Code::Locked, text: Error::new("Panel kilitli.") }),
@@ -175,6 +181,7 @@ impl Panel {
         match method {
             "servers" => Ok(Value::Array(self.0.settings.servers().iter().map(|p| self.summary(p)).collect())),
             "set" => self.set(a.text("key"), &a.0["value"]),
+            "sleep" => self.sleep(session, &auth, a),
             "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
             "add" => self.add(a),
             "editors" => Ok(files::editors()),
@@ -207,7 +214,50 @@ impl Panel {
         done.map_err(Fail::from)
     }
 
-    fn boot(&self, auth: &PanelAuth, locked: bool) -> Value {
+    /// Uyku modundan panel doğrulamasıyla mı çıkılır? Yoksa ayrı bir uyku PIN'i kullanılır.
+    fn sleep_uses_auth(auth: &PanelAuth) -> bool {
+        auth.enabled() && auth.on_sleep()
+    }
+
+    fn wake(&self, auth: &PanelAuth, a: &Args) -> spypaper_core::Result<()> {
+        if Self::sleep_uses_auth(auth) {
+            return auth.check(a.text("password"), a.text("answer"), a.text("code"));
+        }
+        let pin = self.0.settings.get("sleep_pin_hash");
+        let ok = safemode::verify_pin(a.text("pin"), pin.as_str().unwrap_or(""));
+        ok.then_some(()).ok_or_else(|| Error::new("PIN yanlış."))
+    }
+
+    /// Ekranı kilitler; sunucular çalışmaya devam eder. Uyku PIN'i henüz yoksa `{"need": "pin"}` döner.
+    fn sleep(&self, session: &Mutex<Session>, auth: &PanelAuth, a: &Args) -> Res {
+        let pin = self.0.settings.get("sleep_pin_hash");
+        if !Self::sleep_uses_auth(auth) && pin.as_str().unwrap_or("").is_empty() {
+            if a.text("pin").is_empty() {
+                return Ok(json!({"need": "pin"}));
+            }
+            if !valid_pin(a.text("pin")) {
+                return fail("PIN 4-12 rakamdan oluşmalı.");
+            }
+            self.0.settings.set("sleep_pin_hash", safemode::hash_pin(a.text("pin")))?;
+        }
+        let mut s = session.lock().unwrap();
+        s.asleep = true;
+        s.danger.clear();
+        Ok(json!({}))
+    }
+
+    /// Uyku ekranındaki satırlar: `[ad, çalışıyor mu, oyuncu sayısı, TPS]`.
+    fn asleep(&self) -> Value {
+        let row = |p: ServerProfile| {
+            let slot = self.slot(&p);
+            let on = slot.app.server.is_running();
+            let tps = slot.app.perf.latest().filter(|_| on).and_then(|v| v.tps);
+            json!([p.name(), on, if on { slot.app.online_players().len() } else { 0 }, tps])
+        };
+        self.0.settings.servers().into_iter().map(row).collect()
+    }
+
+    fn boot(&self, auth: &PanelAuth, locked: bool, asleep: bool) -> Value {
         let s = &self.0.settings;
         let mut out = json!({
             "version": spypaper_core::VERSION,
@@ -218,8 +268,13 @@ impl Panel {
             "locked": locked,
         });
         if locked {
+            if asleep && !Self::sleep_uses_auth(auth) {
+                out["lock"] = json!({"sleep": true, "pin": true});
+                return out;
+            }
             let m = auth.methods();
             out["lock"] = json!({
+                "sleep": asleep,
                 "password": m.contains(&Method::Password),
                 "totp": m.contains(&Method::Totp),
                 "question": if m == [Method::Totp] { None } else { auth.question() },
@@ -497,6 +552,20 @@ impl Panel {
             "map_accept" => map::accept(self, &slot),
             "map_structures" => map::structures(&slot, a),
             "map_update" => map::update(self, &slot),
+            "cards" => extras::cards(&slot),
+            "height" => extras::set_height(self, &slot, a),
+            "login" => extras::set_login(self, &slot, a),
+            "reset_password" => extras::reset_password(&slot, a),
+            "messages" => extras::messages(self, &slot, a),
+            "skin_state" => Ok(extras::skin_state(&slot, a)),
+            "skin_install" => extras::skin_install(self, &slot),
+            "skin_set" => extras::skin_set(&slot, a),
+            "spark" => Ok(extras::spark_state(&slot)),
+            "spark_run" => extras::spark_run(&slot),
+            "spark_install" => extras::spark_install(self, &slot),
+            "software" => Ok(upgrade::load(&slot)),
+            "software_check" => upgrade::check(self, &slot, a),
+            "software_install" => upgrade::install(self, &slot, a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),

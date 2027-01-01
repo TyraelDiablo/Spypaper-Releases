@@ -24,6 +24,8 @@ struct Now {
     got: u64,
     total: u64,
     log: String,
+    /// Çok adımlı işte şu an yapılan.
+    stage: String,
     /// Sayılan bayt değil dosya.
     files: bool,
     done: Option<Res>,
@@ -46,6 +48,12 @@ impl Job {
     pub fn step(&self, i: usize, n: usize) {
         let mut now = self.now.lock().unwrap();
         (now.got, now.total, now.files) = (i as u64, n as u64, true);
+    }
+
+    /// Yeni adım: ilerleme baştan başlar.
+    pub fn stage(&self, text: &str) {
+        let mut n = self.now.lock().unwrap();
+        *n = Now { stage: text.to_owned(), ..Now::default() };
     }
 
     pub fn log(&self, line: &str) {
@@ -97,7 +105,7 @@ impl Panel {
         match &n.done {
             Some(Ok(v)) => Ok(json!({"done": v})),
             Some(Err(e)) => Err(e.clone()),
-            None => Ok(json!({"got": n.got, "total": n.total, "log": n.log, "files": n.files})),
+            None => Ok(json!({"got": n.got, "total": n.total, "log": n.log, "stage": n.stage, "files": n.files})),
         }
     }
 }

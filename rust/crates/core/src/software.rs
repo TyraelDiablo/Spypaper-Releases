@@ -125,6 +125,10 @@ fn version_key(v: &str) -> Vec<i64> {
     v.split(['.', '-']).map(|x| x.parse().unwrap_or(-1)).collect()
 }
 
+pub(crate) fn newer(a: &str, b: &str) -> bool {
+    version_key(a) > version_key(b)
+}
+
 fn newest_first(list: impl IntoIterator<Item = String>) -> Vec<String> {
     let set: HashSet<String> = list.into_iter().collect();
     let mut v: Vec<String> = set.into_iter().collect();

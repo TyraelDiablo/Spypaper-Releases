@@ -33,6 +33,12 @@ async function load(server, uuid, name) {
   }
 }
 
+/** Skin değişti: resim yeniden sorulur. */
+export function forgetSkin(s, { uuid, name }) {
+  known.delete(uuid);
+  load(s.id, uuid, name);
+}
+
 export function Face({ s, uuid, name, size = 24, online }) {
   const [, redraw] = useState(0);
   useEffect(() => {

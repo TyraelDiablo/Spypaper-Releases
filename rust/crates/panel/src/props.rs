@@ -28,7 +28,7 @@ pub fn load(p: &ServerProfile, slot: &Slot) -> Value {
 }
 
 /// "4G" ya da "4096M" -> MB
-fn megabytes(v: &str) -> Option<u64> {
+pub(crate) fn megabytes(v: &str) -> Option<u64> {
     let (n, unit) = v.split_at(v.len().checked_sub(1).filter(|i| v.is_char_boundary(*i))?);
     let n: u64 = n.parse().ok().filter(|n| *n > 0)?;
     match unit {

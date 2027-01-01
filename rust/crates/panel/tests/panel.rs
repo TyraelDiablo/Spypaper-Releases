@@ -57,7 +57,7 @@ fn a_locked_panel_gives_nothing_away() {
     auth.set_totp("JBSWY3DPEHPK3PXP", &[]).unwrap();
     let boot = e.ok("boot", json!({}));
     assert_eq!(boot["locked"], true);
-    assert_eq!(boot["lock"], json!({"password": true, "totp": true, "question": null}));
+    assert_eq!(boot["lock"], json!({"sleep": false, "password": true, "totp": true, "question": null}));
     assert!(boot.get("settings").is_none());
     let rx = e.panel.subscribe();
     for (m, p) in
@@ -82,6 +82,35 @@ fn a_locked_panel_gives_nothing_away() {
     assert!(e.panel.is_open(&Mutex::new(e.panel.desktop_session())));
     auth.set_when(true, true).unwrap();
     assert!(!e.panel.is_open(&Mutex::new(e.panel.desktop_session())));
+}
+
+#[test]
+fn a_sleeping_panel_needs_its_pin() {
+    let e = env();
+    e.ok("add", json!({"path": e.folder("a"), "name": "A"}));
+    assert_eq!(e.ok("sleep", json!({}))["need"], "pin");
+    assert_eq!(e.code("sleep", json!({"pin": "12"})), "error");
+    assert_eq!(e.code("asleep", json!({})), "error"); // uyanıkken yok
+    e.ok("sleep", json!({"pin": "1234"}));
+    assert_eq!(e.ok("boot", json!({}))["lock"], json!({"sleep": true, "pin": true}));
+    assert_eq!(e.ok("asleep", json!({})), json!([["A", false, 0, null]]));
+    for m in ["servers", "sleep", "strings2"] {
+        assert_eq!(e.code(m, json!({"pin": "1234"})), "locked");
+    }
+    // panel kilidini açan istek uykudan çıkarmaz
+    e.call("unlock", json!({}));
+    assert_eq!(e.code("servers", json!({})), "locked");
+    assert_eq!(e.code("wake", json!({"pin": "4321"})), "error");
+    e.ok("wake", json!({"pin": "1234"}));
+    assert_eq!(e.ok("sleep", json!({})), json!({})); // PIN artık var
+    e.ok("wake", json!({"pin": "1234"}));
+    // panel doğrulaması kuruluysa PIN'in yerine geçer
+    PanelAuth::new(e.panel.settings()).set_password("sifre123").unwrap();
+    e.ok("unlock", json!({"password": "sifre123"}));
+    e.ok("sleep", json!({}));
+    assert_eq!(e.code("wake", json!({"pin": "1234"})), "error");
+    e.ok("wake", json!({"password": "sifre123"}));
+    assert_eq!(e.ok("servers", json!({})).as_array().unwrap().len(), 1);
 }
 
 #[test]

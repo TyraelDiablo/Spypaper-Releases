@@ -22,7 +22,7 @@ a { color: var(--accent); }
 .path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
 [dir=rtl] .path { text-align: right; }
 .accent { --c: var(--accent); } .danger { --c: var(--danger); } .warn { --c: var(--warn); } .info { --c: var(--info); } .purple { --c: var(--purple); } .muted-c { --c: var(--text-muted); }
-b.accent, b.danger, b.warn, p.danger, .big { color: var(--c); }
+b.accent, b.danger, b.warn, p.danger, p.warn, .big { color: var(--c); }
 * { scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
 
 /* --- düğmeler --- */
@@ -97,7 +97,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 [dir=rtl] .topbar { padding: 10px 12px 10px 22px; }
 .topbar h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-inline: 6px; }
 .safe { color: var(--c); }
-.light .safe, .light b.warn, .light b.accent { color: color-mix(in srgb, var(--c) 65%, #000); }
+.light .safe, .light b.warn, .light p.warn, .light b.accent { color: color-mix(in srgb, var(--c) 65%, #000); }
 [dir=rtl] .back .icon, [dir=rtl] .nav-group .icon { transform: scaleX(-1); }
 
 /* --- ana ekran --- */
@@ -301,5 +301,6 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; } fieldset.plai
 .form.wide { grid-template-columns: minmax(9rem, 16rem) 1fr; align-items: start; } .form.wide > label { padding-top: 6px; } .form label.accent { color: var(--c); }
 .form .toggle input { width: auto; }
 @media (max-width: 700px) { .form.wide { grid-template-columns: 1fr; gap: 4px; } .form.wide > div { margin-bottom: 10px; } .form.wide > label { padding-top: 0; } }
-.map { flex: 1; width: 100%; min-height: 60vh; border: 1px solid var(--border); border-radius: var(--r); background: #000; } .center { display: grid; place-items: center; flex: 1; } .center > .card { max-width: 620px; text-align: center; } .center .row { justify-content: center; } .map-log { min-height: 1.4em; overflow-wrap: anywhere; }
+.map { flex: 1; width: 100%; min-height: 60vh; border: 1px solid var(--border); border-radius: var(--r); background: #000; } .center { display: grid; place-items: center; flex: 1; } .center > .card { max-width: 620px; text-align: center; } .center > .card .row { justify-content: center; } .map-log { min-height: 1.4em; overflow-wrap: anywhere; }
 .hearts .icon { display: inline-block; vertical-align: -1px; } .plain-list { list-style: none; }
+.sleep-info time { font-size: 4rem; font-weight: 300; line-height: 1.1; } .sleep-info p { margin: 0 0 14px; } .sleep-info ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; } .sleep-info li { display: flex; align-items: center; gap: 10px; padding: 7px 2px; text-align: start; border-top: 1px solid var(--border); }

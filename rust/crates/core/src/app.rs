@@ -20,9 +20,10 @@ use crate::pregen::Pregen;
 use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
+use crate::spark::Spark;
 use crate::{
-    backup::Backups, bedrock_players, detect, modcompat, playermsg, properties::Properties, software, velocity, Lang,
-    ServerProcess, ServerProfile, State,
+    backup::Backups, bedrock_players, blame, detect, height, modcompat, playermsg, properties::Properties, software,
+    velocity, Lang, ServerProcess, ServerProfile, State,
 };
 use chrono::NaiveDateTime;
 use std::collections::HashMap;
@@ -44,6 +45,7 @@ pub struct App {
     pub guard: Guard,
     pub bots: Bots,
     pub map: LiveMap,
+    pub spark: Spark,
     pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
@@ -89,6 +91,10 @@ impl App {
         server.before_start(move |path| match bedrock_players::apply_pending(path) {
             Ok(()) => Vec::new(),
             Err(e) => vec![l.text(&e)],
+        });
+        server.before_start(|path| {
+            height::refresh_lava(path);
+            Vec::new()
         });
         let me = server.downgrade();
         server.on_line(move |line| {
@@ -139,6 +145,7 @@ impl App {
             guard,
             bots,
             map,
+            spark: Spark::new(&server),
             server,
             logs,
             player_locales,
@@ -263,7 +270,11 @@ impl App {
         }
         if w.handled != run {
             w.handled = run;
-            if !self.server.crashed() || !truthy(&self.profile().get("auto_restart")) {
+            if !self.server.crashed() {
+                return;
+            }
+            self.blame();
+            if !truthy(&self.profile().get("auto_restart")) {
                 return;
             }
             w.crashes.retain(|t| now.duration_since(*t) < CRASH_WINDOW);
@@ -288,6 +299,24 @@ impl App {
                 self.server.note(&self.lang.text(&e));
             }
         }
+    }
+
+    /// Çökmenin olası sebebini konsola yazar.
+    fn blame(&self) {
+        let path = self.profile().path();
+        let found = blame::suspects(&blame::crash_text(&path, &self.server.history()), &path);
+        if found.is_empty() {
+            return;
+        }
+        let why = |s: &blame::Suspect| match s.named {
+            true => self.lang.t("hatada adı geçiyor"),
+            false => self.lang.text(&Text::new("yığın izinde {n} kez").with("n", s.score)),
+        };
+        let names: Vec<String> = found.iter().map(|s| format!("{} ({})", s.file, why(s))).collect();
+        let text = Text::new(
+            "Çökmenin olası sebebi: {names}. Bu eklentiyi/modu güncellemeyi ya da geçici olarak kaldırmayı dene.",
+        );
+        self.server.note(&self.lang.text(&text.with("names", names.join(", "))));
     }
 }
 

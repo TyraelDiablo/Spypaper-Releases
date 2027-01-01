@@ -472,7 +472,7 @@
   ],
   [
    "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
-   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-02T01:11:05\",\n            \"id\": \"8a4a336c73\"\n        }\n    ],\n    \"last_server\": \"8a4a336c73\"\n}"
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-02T01:43:26\",\n            \"id\": \"fa7be1d322\"\n        }\n    ],\n    \"last_server\": \"fa7be1d322\"\n}"
   ],
   [
    "{\"server_path\": \"\", \"language\": \"de\"}",
@@ -1067,63 +1067,63 @@
    ""
   ],
   "en": [
-   3978,
+   3981,
    "The server is already running!"
   ],
   "de": [
-   3978,
+   3981,
    "Der Server läuft bereits!"
   ],
   "fr": [
-   3978,
+   3981,
    "Le serveur tourne déjà !"
   ],
   "es": [
-   3978,
+   3981,
    "¡El servidor ya está en marcha!"
   ],
   "pt_BR": [
-   3978,
+   3981,
    "O servidor já está em execução!"
   ],
   "it": [
-   3978,
+   3981,
    "Il server è già in esecuzione!"
   ],
   "nl": [
-   3978,
+   3981,
    "De server draait al!"
   ],
   "pl": [
-   3978,
+   3981,
    "Serwer już działa!"
   ],
   "ru": [
-   3978,
+   3981,
    "Сервер уже запущен!"
   ],
   "uk": [
-   3978,
+   3981,
    "Сервер уже працює!"
   ],
   "az": [
-   3978,
+   3981,
    "Server artıq işləyir!"
   ],
   "ja": [
-   3978,
+   3981,
    "サーバーは既に実行中です！"
   ],
   "ko": [
-   3978,
+   3981,
    "서버가 이미 실행 중입니다!"
   ],
   "zh_CN": [
-   3978,
+   3981,
    "服务器已在运行！"
   ],
   "ar": [
-   3978,
+   3981,
    "الخادم يعمل بالفعل!"
   ]
  },
@@ -1917,11 +1917,11 @@
  "pin": [
   [
    "1234",
-   "b97c73e3274dbad58a8925ef5e92aa76$c22cf352c32f1748e7ff8b9b8b93dffb6f2f8ac6ad8c6e68984a454bef2182af"
+   "1e4d6c02a2fb87956877c68a91298412$61fb6675cb830f33d2c01a4002fe68fbeb04021d0f51797af6983c8fd27ac8dc"
   ],
   [
    "ğüşİ",
-   "d9d3f33cf92c367dfcf9e85ffe11d71e$e28286574a33d2fea29829dedf5ac7df0e923bfd00aa5ddf794cdbf5fd325269"
+   "0567a3dd722c4ca473a7ae903845e830$3cd2454e39d0b4681578bdd387adff7409b3ca27b70b60e81458f18db161597e"
   ]
  ],
  "tasks": [
@@ -7300,7 +7300,7 @@
    ],
    [
     {
-     "password": "75df9ad15cfd9fa9c5f287eece98b6bf$7b7c4a6d20d06cdaabcf94fa99d8be2c273de2b8594c3066ac4c24285bc842eb",
+     "password": "75e72be1eb262c39df9fda7267221d5e$1036430bd9fc06368773d886c0093dce774cb8a6be37ecabb9003bf387d0228b",
      "question": {},
      "totp": {},
      "on_start": false,
@@ -7444,7 +7444,7 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "6823395b0f2dbb6bcca80c8d754b5d4b$10f6ba650909665c35215be46e4be10b97f3ec456fdbc2a50ff972ab50d6e82e"
+      "a": "07c5cf252e5816242d87de40196fcafb$03f378a9429a44556de55974c072d7fcabd0807816ea75296e2fbaa2caa960a6"
      },
      "totp": {},
      "on_start": false,
@@ -7590,8 +7590,8 @@
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "01a8abb50f13e61d7c3290a9707bfb12$f6ff4a92a5804fbd53e8075d15a82bcce095349efdfc792298376e758313ad20",
-       "ee1263453ba83d9c1a993f2e6a9ca43a$375ce594c3d16062841bb5bd0ac19d7e13771efdb386ccb4b30e3834aa5d5df0"
+       "b45d37271fad36aead411c3d156835b6$d764791d9cb8a628c21836cc2f8b91dd70ca78e871aa594ee231001202306070",
+       "43e0b13a8eaf210edb5bfcee1603d5d0$1d52f15fe8d613f5fcbd1fe83d5aa2eee40ec926238ca181260a39ef86da1f74"
       ]
      },
      "on_start": false,
@@ -7732,10 +7732,10 @@
    ],
    [
     {
-     "password": "e787b5402cfde05c341671267a2cd6ed$91be8847ae695362acfd25b70f057a1a55cccc69aada83ef777f6e132864ab94",
+     "password": "6520f597da0ccb537503289fbbdca493$a9576594e68a30f190e41f66df465d65b41f54b84e77937741db7e400f1ada2a",
      "question": {
       "q": "x",
-      "a": "e72a8d58d125f426be5c6caf50b6f734$9372e6aac99e2d4ce9c6a525b1ed565624cbfbececb56a7c12447c92c043b5cd"
+      "a": "363da4f87a0ef2ee4bd375666e3b6dfd$cc51fda9fa185db9294967642d84289f2059992821db42e7b64ccd1fb6391e9b"
      },
      "totp": {},
      "on_start": false,
@@ -7876,13 +7876,13 @@
    ],
    [
     {
-     "password": "e5235e9e0af686471a82ddb85565b13b$8098cddc47a029516a54707913debba7073514db904082ab3694638f2fa54c17",
+     "password": "9a5342e4fd7d635422f2d26a37a1db7c$6ad1e27cb0b6595da3fbd332e2c8ac740c635d145d6b4392f7811861327d90b4",
      "question": {},
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "49420fde75a72131a6219d48d0043146$a5afa8d9120fd42912251f6fb7260534103fe075f5482983c4999f1490c703d4",
-       "f177bde62789e5b114434b8333d310c9$c3332e470b3233f7ec28c8f04b9e7f731c78463610bb2827f81455ad760cdf89"
+       "6edf8024241d40a52b9f47d38eeadfae$01296f7d51729668ae2178080f5ba58241d73a3711068c7b476bebbc644e2065",
+       "45c2209c9f27315bfcf4d6d4d5d3c219$9d2954b58c665bde8c9044d9bd09981e23eb4945f3fadac6416a8b94a530590a"
       ]
      },
      "on_start": false,
@@ -8026,13 +8026,13 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "76d6a9c1d36242e15b68d0f5e692fa3b$ee452ac741d6c2fb89b1c0f7f03edb5c8cf9358109c7a5c70640abdaa6a99be3"
+      "a": "5bb1f302bc2ab8ae4e31107da315a497$d84fc64f989b03ec09ea02fd699e905d56931d04e6221140437380bdc48553c9"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "ab7a76638ede9a2048c6f9b54a487d55$f66403040e5382f2a162f4682f5a2db999f34c4bff2ec328247953e4945a3186",
-       "536a5778c8c86e0b941c6cc54e3bab52$af908c2b1d054cded2fe060e3aa462a8039f99bc3c334660072174e46ea0f03c"
+       "ce12cfe78b6af3681246aef3cd78eea8$57c812f818d4a53b11829f8098cc4f833400a872b75c046722662cda86037a15",
+       "91c8f193a735fd59bb9f2d8599fb6071$47a88bc32db11ef5223f3bcfaee3d665f1f2c7f1e7fe3e4fdfa7c052a785f8fe"
       ]
      },
      "on_start": false,
@@ -8173,16 +8173,16 @@
    ],
    [
     {
-     "password": "accaf5021a746f53c6c75153101566c0$f191febff508a4282379c37a9128204872881f15324f5a0761b398fd83a94572",
+     "password": "0ee73eba4455ac4704bbf94431bb98cd$57d024ec7451647e4a942b22911e6b73b2c890ecf619fc627c1d86971901a0cd",
      "question": {
       "q": "x",
-      "a": "555771d910774120c88168aebc15eb8d$74124c5aee9363faa8bd8541596c88f47759b59c134cdae7d42adf31135242d5"
+      "a": "53b542adb040dd31e9486c256f01d55a$6648bb24608fcc0e4c47359b23fa771798d6f5de7b404609d2e424e792eda6bb"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "8aef35cd0e53b550bccba27a136f3e90$ac227f6c79c328af10cee4b72af4ee2687382920d27944a8147d5640ff3c085c",
-       "f25c9de10e41b111d2e26cf836210762$ae9cc947be47c9de498008e8a4d17898124900bc693a86e892209fb33c3080f7"
+       "c41ec74c6644ab901fec1b7f631381f2$fb41b374ba4e4ae50e2fafd2c965ca22d1e46effcdc73713b6ffac3c6980e450",
+       "8ab49f4d139e37bc747b1ec8735ac9e3$504d4b17a1c15409763f2c9ec3dc62ed40e72912fcf2c6b78c2d11ccf7d01235"
       ]
      },
      "on_start": false,
@@ -8325,35 +8325,35 @@
   "answers": [
    [
     "Straße",
-    "c17b67ae09fee80de9498d903ba1af8f$3f4c86c499f1927af1c3b06e57b890bb56323132cf844e51ffdb213e2cade016"
+    "1423716eab4d9805117915ace6124074$f66263a118e84a75fa867928c7ef1aa9a9506b4c82a452ac8f2130646f0be6b8"
    ],
    [
     "ΟΔΟΣ",
-    "70040eee5e21331ec208062726cf6f07$ab663de7bd22757ea3d1636cf661c6e2bb411b19b4a85f32834c36c7fb7990af"
+    "fb7ee087b10d001cb4f072b0950f7065$45afe58fce6544dc541b47ad4f8eb1877494895bc36dcfc362b9d9c78be5b3ac"
    ],
    [
     "ﬁ x",
-    "fcacc7ff2b506bdb68b8871aaf83a987$455f6bdfe9f281c8f6d3dfc327a557131f15dcfa1a05c8599d19f8098fe82e18"
+    "f56051c2bac040caef70f0db1de7b4f0$7680fa824433516816ddf003c53c4fa86f9effade4d48fb00cda9b25b620b971"
    ],
    [
     "İIıi",
-    "d66a4669d7f170722607b315fda4fde0$bf3ab5eee4473782d79469b8fac0d2dc9efff3bfe59c628941e16dd85e446a07"
+    "8ddeb818bd9dcc4866c3670e540160eb$a1d63cd06ae162d753ea008e71df1febc65d67b88ce2bded4cf3930fc3fac04e"
    ],
    [
     "ÇĞ  Ş",
-    "25868580a7562fca2efc3e9665f6083c$66d6eca05ab69572801dec8168e83a9ca06497b83d2919ae3a00db59a575796e"
+    "9b633314840430e5aa1cbc732149ef62$a3e0a00d63bcb23935944d20329fae0edcf6dbe3ae564df096a31538d8f491c4"
    ],
    [
     "ẞ",
-    "8043916854b35caa864d1b0a79cce724$f5235aa4a0815f8b696dcc7de6c3099e4276b7917729f35018550627b59dc559"
+    "fe08cd51804a46158bad36480d8be4e9$89445e40342444fe93e45b5b37f78712e6c38996592c9da74868e13aa5e0aeaf"
    ],
    [
     "Ａ１",
-    "6595891217edbd76f635567543821d0c$c9dbb58bc9816fa96733d616b79e7c41a65fbb9ccbd7d63a786b734cb12ca94a"
+    "d2ec86578fdf5a8da563cf64e5eccd4b$eb4af352f112a4cf7f3a85188baad70e1a8c200d5f3b347632f51f3a5593d765"
    ],
    [
     "Ёлка",
-    "587aeb79b90fca74a0dbf415c8bead7f$33b44f5475bba6b6783d177ffe65e7eaa451c61d7058b3d8a3a67b36168e175a"
+    "532388048f420c782da5947aa2bb53c0$0ef880e4398e4f1f45e90824c615732dc00275b30704677e509e60a118553fc6"
    ]
   ],
   "totp": [
@@ -12450,5 +12450,2272 @@
     }
    }
   ]
- }
+ },
+ "suggest": [
+  [
+   "java",
+   "",
+   [
+    [
+     [
+      "advancement ",
+      "advancement grant <oyuncu> everything",
+      "Başarımları verir ya da alır"
+     ],
+     [
+      "attribute ",
+      "attribute <oyuncu> <özellik> get",
+      "Özellik değerini görür ya da değiştirir"
+     ],
+     [
+      "ban ",
+      "ban <oyuncu> [sebep]",
+      "Oyuncuyu yasaklar"
+     ],
+     [
+      "ban-ip ",
+      "ban-ip <hedef> [sebep]",
+      "IP adresini yasaklar"
+     ],
+     [
+      "banlist ",
+      "banlist",
+      "Yasaklı listesini gösterir"
+     ],
+     [
+      "clear ",
+      "clear [oyuncu] [eşya] [miktar]",
+      "Envanteri temizler"
+     ],
+     [
+      "damage ",
+      "damage <oyuncu> <sayı>",
+      "Hasar verir"
+     ],
+     [
+      "datapack ",
+      "datapack list",
+      "Veri paketlerini yönetir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "java",
+   "g",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ],
+     [
+      "gamerule ",
+      "gamerule <kural> [değer]",
+      "Oyun kuralını görür ya da değiştirir"
+     ],
+     [
+      "give ",
+      "give <oyuncu> <eşya> [miktar]",
+      "Oyuncuya eşya verir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "java",
+   "gam",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ],
+     [
+      "gamerule ",
+      "gamerule <kural> [değer]",
+      "Oyun kuralını görür ya da değiştirir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "java",
+   "gamemode",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ]
+    ],
+    [
+     "gamemode <oyun modu> [oyuncu]",
+     []
+    ]
+   ]
+  ],
+  [
+   "java",
+   "/give",
+   [
+    [
+     [
+      "give ",
+      "give <oyuncu> <eşya> [miktar]",
+      "Oyuncuya eşya verir"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     []
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give ",
+   [
+    [
+     [
+      "give Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "give Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "give @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "give @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "give @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "give @s ",
+      "@s",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give A",
+   [
+    [
+     [
+      "give Ali ",
+      "Ali",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give Ali ",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ],
+     [
+      "give Ali minecraft:stone ",
+      "minecraft:stone",
+      "<eşya>"
+     ],
+     [
+      "give Ali minecraft:diorite ",
+      "minecraft:diorite",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give Ali dia",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give Ali minecraft:dia",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "give Ali x ",
+   [
+    [],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "[miktar]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "tp ",
+   [
+    [
+     [
+      "tp Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "tp Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "tp @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "tp @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "tp @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "tp @s ",
+      "@s",
+      "<oyuncu>"
+     ],
+     [
+      "tp ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <hedef>",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "tp Ali ~ ~",
+   [
+    [
+     [
+      "tp Ali ~ ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <x y z>",
+     [
+      "<x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "tp Ali ~ ~ ~",
+   [
+    [
+     [
+      "tp Ali ~ ~ ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <x y z>",
+     [
+      "<x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "tp Ali ~ ~ ~ ",
+   [
+    [],
+    [
+     "tp <oyuncu> <x y z>",
+     []
+    ]
+   ]
+  ],
+  [
+   "java",
+   "tp Ali ",
+   [
+    [
+     [
+      "tp Ali Ali ",
+      "Ali",
+      "<hedef>"
+     ],
+     [
+      "tp Ali Veli ",
+      "Veli",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @a ",
+      "@a",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @p ",
+      "@p",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @r ",
+      "@r",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @s ",
+      "@s",
+      "<hedef>"
+     ],
+     [
+      "tp Ali ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <hedef>",
+     [
+      "<hedef>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "title Ali ",
+   [
+    [
+     [
+      "title Ali title ",
+      "title",
+      "sabit"
+     ],
+     [
+      "title Ali subtitle ",
+      "subtitle",
+      "sabit"
+     ],
+     [
+      "title Ali actionbar ",
+      "actionbar",
+      "sabit"
+     ],
+     [
+      "title Ali clear ",
+      "clear",
+      "sabit"
+     ],
+     [
+      "title Ali reset ",
+      "reset",
+      "sabit"
+     ],
+     [
+      "title Ali times ",
+      "times",
+      "sabit"
+     ]
+    ],
+    [
+     "title <oyuncu> title <mesaj>",
+     [
+      "title"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "title Ali times 1 ",
+   [
+    [],
+    [
+     "title <oyuncu> times <giriş> <kalış> <çıkış>",
+     [
+      "<kalış>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "effect give Ali s",
+   [
+    [
+     [
+      "effect give Ali speed ",
+      "speed",
+      "<efekt>"
+     ],
+     [
+      "effect give Ali slowness ",
+      "slowness",
+      "<efekt>"
+     ],
+     [
+      "effect give Ali strength ",
+      "strength",
+      "<efekt>"
+     ],
+     [
+      "effect give Ali saturation ",
+      "saturation",
+      "<efekt>"
+     ],
+     [
+      "effect give Ali slow_falling ",
+      "slow_falling",
+      "<efekt>"
+     ]
+    ],
+    [
+     "effect give <oyuncu> <efekt> [saniye] [güç] [parçacıkları gizle]",
+     [
+      "<efekt>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "effect ",
+   [
+    [
+     [
+      "effect give ",
+      "give",
+      "sabit"
+     ],
+     [
+      "effect clear ",
+      "clear",
+      "sabit"
+     ]
+    ],
+    [
+     "effect give <oyuncu> <efekt> [saniye] [güç] [parçacıkları gizle]",
+     [
+      "give"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "gamerule do",
+   [
+    [
+     [
+      "gamerule doDaylightCycle ",
+      "doDaylightCycle",
+      "<kural>"
+     ],
+     [
+      "gamerule doEntityDrops ",
+      "doEntityDrops",
+      "<kural>"
+     ],
+     [
+      "gamerule doFireTick ",
+      "doFireTick",
+      "<kural>"
+     ],
+     [
+      "gamerule doImmediateRespawn ",
+      "doImmediateRespawn",
+      "<kural>"
+     ],
+     [
+      "gamerule doInsomnia ",
+      "doInsomnia",
+      "<kural>"
+     ],
+     [
+      "gamerule doLimitedCrafting ",
+      "doLimitedCrafting",
+      "<kural>"
+     ],
+     [
+      "gamerule doMobLoot ",
+      "doMobLoot",
+      "<kural>"
+     ],
+     [
+      "gamerule doMobSpawning ",
+      "doMobSpawning",
+      "<kural>"
+     ]
+    ],
+    [
+     "gamerule <kural> [değer]",
+     [
+      "<kural>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "gamerule keep",
+   [
+    [
+     [
+      "gamerule keepInventory ",
+      "keepInventory",
+      "<kural>"
+     ]
+    ],
+    [
+     "gamerule <kural> [değer]",
+     [
+      "<kural>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "time set ",
+   [
+    [
+     [
+      "time set day ",
+      "day",
+      "<zaman>"
+     ],
+     [
+      "time set noon ",
+      "noon",
+      "<zaman>"
+     ],
+     [
+      "time set night ",
+      "night",
+      "<zaman>"
+     ],
+     [
+      "time set midnight ",
+      "midnight",
+      "<zaman>"
+     ]
+    ],
+    [
+     "time set <zaman>",
+     [
+      "<zaman>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "time ",
+   [
+    [
+     [
+      "time set ",
+      "set",
+      "sabit"
+     ],
+     [
+      "time add ",
+      "add",
+      "sabit"
+     ],
+     [
+      "time query ",
+      "query",
+      "sabit"
+     ]
+    ],
+    [
+     "time set <zaman>",
+     [
+      "set"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "say merhaba d",
+   [
+    [],
+    [
+     "say <mesaj>",
+     [
+      "<mesaj>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "execute in ",
+   [
+    [
+     [
+      "execute in minecraft:overworld ",
+      "minecraft:overworld",
+      "<boyut>"
+     ],
+     [
+      "execute in minecraft:the_nether ",
+      "minecraft:the_nether",
+      "<boyut>"
+     ],
+     [
+      "execute in minecraft:the_end ",
+      "minecraft:the_end",
+      "<boyut>"
+     ]
+    ],
+    [
+     "execute in <boyut> run <komut>",
+     [
+      "<boyut>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "execute in the_n",
+   [
+    [
+     [
+      "execute in minecraft:the_nether ",
+      "minecraft:the_nether",
+      "<boyut>"
+     ]
+    ],
+    [
+     "execute in <boyut> run <komut>",
+     [
+      "<boyut>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "yok ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "whitelist add ",
+   [
+    [
+     [
+      "whitelist add Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "whitelist add Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "whitelist add @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "whitelist add @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "whitelist add @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "whitelist add @s ",
+      "@s",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "whitelist add <oyuncu>",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "weather rain ",
+   [
+    [],
+    [
+     "weather rain [süre]",
+     [
+      "[süre]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "worldborder set 10 ",
+   [
+    [],
+    [
+     "worldborder set <sayı> [saniye]",
+     [
+      "[saniye]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "fill 1 2 3 4 5 ",
+   [
+    [
+     [
+      "fill 1 2 3 4 5 ~ ~ ~ ",
+      "~ ~ ~",
+      "<bitiş x y z>"
+     ]
+    ],
+    [
+     "fill <başlangıç x y z> <bitiş x y z> <blok>",
+     [
+      "<bitiş x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "xp add Ali 5 ",
+   [
+    [
+     [
+      "xp add Ali 5 levels ",
+      "levels",
+      "sabit"
+     ],
+     [
+      "xp add Ali 5 points ",
+      "points",
+      "sabit"
+     ]
+    ],
+    [
+     "xp add <oyuncu> <sayı> levels",
+     [
+      "levels"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "setblock ~ ~ ~ st",
+   [
+    [
+     [
+      "setblock ~ ~ ~ minecraft:stone ",
+      "minecraft:stone",
+      "<blok>"
+     ]
+    ],
+    [
+     "setblock <x y z> <blok>",
+     [
+      "<blok>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "locate ",
+   [
+    [
+     [
+      "locate structure ",
+      "structure",
+      "sabit"
+     ],
+     [
+      "locate biome ",
+      "biome",
+      "sabit"
+     ]
+    ],
+    [
+     "locate structure <yapı>",
+     [
+      "structure"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "allow",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "ability Ali ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "mobevent ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "structure save a ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "@",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "java",
+   "GIVE ",
+   [
+    [
+     [
+      "GIVE Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @s ",
+      "@s",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "summon w",
+   [
+    [
+     [
+      "summon wolf ",
+      "wolf",
+      "<varlık>"
+     ],
+     [
+      "summon wither ",
+      "wither",
+      "<varlık>"
+     ],
+     [
+      "summon warden ",
+      "warden",
+      "<varlık>"
+     ],
+     [
+      "summon witch ",
+      "witch",
+      "<varlık>"
+     ]
+    ],
+    [
+     "summon <varlık> [x y z]",
+     [
+      "<varlık>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "enchant Ali pr",
+   [
+    [
+     [
+      "enchant Ali protection ",
+      "protection",
+      "<büyü>"
+     ],
+     [
+      "enchant Ali projectile_protection ",
+      "projectile_protection",
+      "<büyü>"
+     ]
+    ],
+    [
+     "enchant <oyuncu> <büyü> [seviye]",
+     [
+      "<büyü>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "java",
+   "  ",
+   [
+    [
+     [
+      "advancement ",
+      "advancement grant <oyuncu> everything",
+      "Başarımları verir ya da alır"
+     ],
+     [
+      "attribute ",
+      "attribute <oyuncu> <özellik> get",
+      "Özellik değerini görür ya da değiştirir"
+     ],
+     [
+      "ban ",
+      "ban <oyuncu> [sebep]",
+      "Oyuncuyu yasaklar"
+     ],
+     [
+      "ban-ip ",
+      "ban-ip <hedef> [sebep]",
+      "IP adresini yasaklar"
+     ],
+     [
+      "banlist ",
+      "banlist",
+      "Yasaklı listesini gösterir"
+     ],
+     [
+      "clear ",
+      "clear [oyuncu] [eşya] [miktar]",
+      "Envanteri temizler"
+     ],
+     [
+      "damage ",
+      "damage <oyuncu> <sayı>",
+      "Hasar verir"
+     ],
+     [
+      "datapack ",
+      "datapack list",
+      "Veri paketlerini yönetir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "java",
+   "tell  Ali ",
+   [
+    [],
+    [
+     "tell <oyuncu> <mesaj>",
+     [
+      "<mesaj>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "",
+   [
+    [
+     [
+      "ability ",
+      "ability <oyuncu> <yetenek> [true/false]",
+      "Oyuncu yeteneğini ayarlar (uçma, sessiz, dünya kurucu; Education özelliği gerekebilir)"
+     ],
+     [
+      "allowlist ",
+      "allowlist add <oyuncu>",
+      "İzin listesini yönetir"
+     ],
+     [
+      "alwaysday ",
+      "alwaysday [true/false]",
+      "Gün döngüsünü durdurur"
+     ],
+     [
+      "camera ",
+      "camera <oyuncu> clear",
+      "Oyuncunun kamerasını yönetir"
+     ],
+     [
+      "camerashake ",
+      "camerashake add <oyuncu> [şiddet] [saniye] [sallanma türü]",
+      "Kamerayı sallar"
+     ],
+     [
+      "changesetting ",
+      "changesetting allow-cheats <true/false>",
+      "Sunucu ayarını değiştirir"
+     ],
+     [
+      "clear ",
+      "clear [oyuncu] [eşya] [veri değeri] [miktar]",
+      "Envanteri temizler"
+     ],
+     [
+      "clearspawnpoint ",
+      "clearspawnpoint [oyuncu]",
+      "Oyuncunun doğma noktasını siler"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "g",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ],
+     [
+      "gamerule ",
+      "gamerule <kural> [değer]",
+      "Oyun kuralını görür ya da değiştirir"
+     ],
+     [
+      "give ",
+      "give <oyuncu> <eşya> [miktar] [veri değeri]",
+      "Oyuncuya eşya verir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "gam",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ],
+     [
+      "gamerule ",
+      "gamerule <kural> [değer]",
+      "Oyun kuralını görür ya da değiştirir"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "gamemode",
+   [
+    [
+     [
+      "gamemode ",
+      "gamemode <oyun modu> [oyuncu]",
+      "Oyun modunu değiştirir"
+     ]
+    ],
+    [
+     "gamemode <oyun modu> [oyuncu]",
+     []
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "/give",
+   [
+    [
+     [
+      "give ",
+      "give <oyuncu> <eşya> [miktar] [veri değeri]",
+      "Oyuncuya eşya verir"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     []
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give ",
+   [
+    [
+     [
+      "give Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "give Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "give @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "give @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "give @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "give @e ",
+      "@e",
+      "<oyuncu>"
+     ],
+     [
+      "give @s ",
+      "@s",
+      "<oyuncu>"
+     ],
+     [
+      "give @initiator ",
+      "@initiator",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give A",
+   [
+    [
+     [
+      "give Ali ",
+      "Ali",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give Ali ",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ],
+     [
+      "give Ali minecraft:stone ",
+      "minecraft:stone",
+      "<eşya>"
+     ],
+     [
+      "give Ali minecraft:diorite ",
+      "minecraft:diorite",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give Ali dia",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give Ali minecraft:dia",
+   [
+    [
+     [
+      "give Ali minecraft:diamond ",
+      "minecraft:diamond",
+      "<eşya>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<eşya>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "give Ali x ",
+   [
+    [],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "[miktar]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "tp ",
+   [
+    [
+     [
+      "tp Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "tp Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "tp @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "tp @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "tp @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "tp @e ",
+      "@e",
+      "<oyuncu>"
+     ],
+     [
+      "tp @s ",
+      "@s",
+      "<oyuncu>"
+     ],
+     [
+      "tp @initiator ",
+      "@initiator",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <hedef>",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "tp Ali ~ ~",
+   [
+    [
+     [
+      "tp Ali ~ ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <x y z>",
+     [
+      "<x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "tp Ali ~ ~ ~",
+   [
+    [
+     [
+      "tp Ali ~ ~ ~ ~ ~ ",
+      "~ ~ ~",
+      "<x y z>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <x y z>",
+     [
+      "<x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "tp Ali ~ ~ ~ ",
+   [
+    [],
+    [
+     "tp <oyuncu> <x y z>",
+     []
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "tp Ali ",
+   [
+    [
+     [
+      "tp Ali Ali ",
+      "Ali",
+      "<hedef>"
+     ],
+     [
+      "tp Ali Veli ",
+      "Veli",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @a ",
+      "@a",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @p ",
+      "@p",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @r ",
+      "@r",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @e ",
+      "@e",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @s ",
+      "@s",
+      "<hedef>"
+     ],
+     [
+      "tp Ali @initiator ",
+      "@initiator",
+      "<hedef>"
+     ]
+    ],
+    [
+     "tp <oyuncu> <hedef>",
+     [
+      "<hedef>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "title Ali ",
+   [
+    [
+     [
+      "title Ali title ",
+      "title",
+      "sabit"
+     ],
+     [
+      "title Ali subtitle ",
+      "subtitle",
+      "sabit"
+     ],
+     [
+      "title Ali actionbar ",
+      "actionbar",
+      "sabit"
+     ],
+     [
+      "title Ali clear ",
+      "clear",
+      "sabit"
+     ],
+     [
+      "title Ali reset ",
+      "reset",
+      "sabit"
+     ],
+     [
+      "title Ali times ",
+      "times",
+      "sabit"
+     ]
+    ],
+    [
+     "title <oyuncu> title <mesaj>",
+     [
+      "title"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "title Ali times 1 ",
+   [
+    [],
+    [
+     "title <oyuncu> times <giriş> <kalış> <çıkış>",
+     [
+      "<kalış>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "effect give Ali s",
+   [
+    [],
+    [
+     "effect <oyuncu> <efekt> [saniye] [güç] [parçacıkları gizle]",
+     [
+      "[saniye]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "effect ",
+   [
+    [
+     [
+      "effect Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "effect Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "effect @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "effect @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "effect @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "effect @e ",
+      "@e",
+      "<oyuncu>"
+     ],
+     [
+      "effect @s ",
+      "@s",
+      "<oyuncu>"
+     ],
+     [
+      "effect @initiator ",
+      "@initiator",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "effect <oyuncu> <efekt> [saniye] [güç] [parçacıkları gizle]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "gamerule do",
+   [
+    [
+     [
+      "gamerule dodaylightcycle ",
+      "dodaylightcycle",
+      "<kural>"
+     ],
+     [
+      "gamerule doentitydrops ",
+      "doentitydrops",
+      "<kural>"
+     ],
+     [
+      "gamerule dofiretick ",
+      "dofiretick",
+      "<kural>"
+     ],
+     [
+      "gamerule doimmediaterespawn ",
+      "doimmediaterespawn",
+      "<kural>"
+     ],
+     [
+      "gamerule doinsomnia ",
+      "doinsomnia",
+      "<kural>"
+     ],
+     [
+      "gamerule dolimitedcrafting ",
+      "dolimitedcrafting",
+      "<kural>"
+     ],
+     [
+      "gamerule domobloot ",
+      "domobloot",
+      "<kural>"
+     ],
+     [
+      "gamerule domobspawning ",
+      "domobspawning",
+      "<kural>"
+     ]
+    ],
+    [
+     "gamerule <kural> [değer]",
+     [
+      "<kural>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "gamerule keep",
+   [
+    [
+     [
+      "gamerule keepinventory ",
+      "keepinventory",
+      "<kural>"
+     ]
+    ],
+    [
+     "gamerule <kural> [değer]",
+     [
+      "<kural>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "time set ",
+   [
+    [
+     [
+      "time set day ",
+      "day",
+      "<zaman>"
+     ],
+     [
+      "time set noon ",
+      "noon",
+      "<zaman>"
+     ],
+     [
+      "time set night ",
+      "night",
+      "<zaman>"
+     ],
+     [
+      "time set midnight ",
+      "midnight",
+      "<zaman>"
+     ]
+    ],
+    [
+     "time set <zaman>",
+     [
+      "<zaman>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "time ",
+   [
+    [
+     [
+      "time set ",
+      "set",
+      "sabit"
+     ],
+     [
+      "time add ",
+      "add",
+      "sabit"
+     ],
+     [
+      "time query ",
+      "query",
+      "sabit"
+     ]
+    ],
+    [
+     "time set <zaman>",
+     [
+      "set"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "say merhaba d",
+   [
+    [],
+    [
+     "say <mesaj>",
+     [
+      "<mesaj>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "execute in ",
+   [
+    [
+     [
+      "execute in overworld ",
+      "overworld",
+      "<boyut>"
+     ],
+     [
+      "execute in nether ",
+      "nether",
+      "<boyut>"
+     ],
+     [
+      "execute in the_end ",
+      "the_end",
+      "<boyut>"
+     ]
+    ],
+    [
+     "execute in <boyut> run <komut>",
+     [
+      "<boyut>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "execute in the_n",
+   [
+    [],
+    [
+     "execute in <boyut> run <komut>",
+     [
+      "<boyut>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "yok ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "whitelist add ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "weather rain ",
+   [
+    [],
+    [
+     "weather rain [süre]",
+     [
+      "[süre]"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "worldborder set 10 ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "fill 1 2 3 4 5 ",
+   [
+    [
+     [
+      "fill 1 2 3 4 5 ~ ~ ~ ",
+      "~ ~ ~",
+      "<bitiş x y z>"
+     ]
+    ],
+    [
+     "fill <başlangıç x y z> <bitiş x y z> <blok> [kip]",
+     [
+      "<bitiş x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "xp add Ali 5 ",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "setblock ~ ~ ~ st",
+   [
+    [
+     [
+      "setblock ~ ~ ~ minecraft:stone ",
+      "minecraft:stone",
+      "<blok>"
+     ]
+    ],
+    [
+     "setblock <x y z> <blok> [kip]",
+     [
+      "<blok>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "locate ",
+   [
+    [
+     [
+      "locate structure ",
+      "structure",
+      "sabit"
+     ],
+     [
+      "locate biome ",
+      "biome",
+      "sabit"
+     ],
+     [
+      "locate village ",
+      "village",
+      "<yapı>"
+     ],
+     [
+      "locate ancient_city ",
+      "ancient_city",
+      "<yapı>"
+     ],
+     [
+      "locate bastion_remnant ",
+      "bastion_remnant",
+      "<yapı>"
+     ],
+     [
+      "locate buried_treasure ",
+      "buried_treasure",
+      "<yapı>"
+     ],
+     [
+      "locate end_city ",
+      "end_city",
+      "<yapı>"
+     ],
+     [
+      "locate fortress ",
+      "fortress",
+      "<yapı>"
+     ]
+    ],
+    [
+     "locate structure <yapı>",
+     [
+      "structure"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "allow",
+   [
+    [
+     [
+      "allowlist ",
+      "allowlist add <oyuncu>",
+      "İzin listesini yönetir"
+     ]
+    ],
+    [
+     "allowlist add <oyuncu>",
+     []
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "ability Ali ",
+   [
+    [
+     [
+      "ability Ali mayfly ",
+      "mayfly",
+      "<yetenek>"
+     ],
+     [
+      "ability Ali mute ",
+      "mute",
+      "<yetenek>"
+     ],
+     [
+      "ability Ali worldbuilder ",
+      "worldbuilder",
+      "<yetenek>"
+     ]
+    ],
+    [
+     "ability <oyuncu> <yetenek> [true/false]",
+     [
+      "<yetenek>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "mobevent ",
+   [
+    [
+     [
+      "mobevent minecraft:pillager_patrols_event ",
+      "minecraft:pillager_patrols_event",
+      "<olay>"
+     ],
+     [
+      "mobevent minecraft:wandering_trader_event ",
+      "minecraft:wandering_trader_event",
+      "<olay>"
+     ],
+     [
+      "mobevent events_enabled ",
+      "events_enabled",
+      "<olay>"
+     ]
+    ],
+    [
+     "mobevent <olay> [true/false]",
+     [
+      "<olay>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "structure save a ",
+   [
+    [
+     [
+      "structure save a ~ ~ ~ ",
+      "~ ~ ~",
+      "<başlangıç x y z>"
+     ]
+    ],
+    [
+     "structure save <ad> <başlangıç x y z> <bitiş x y z>",
+     [
+      "<başlangıç x y z>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "@",
+   [
+    [],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "GIVE ",
+   [
+    [
+     [
+      "GIVE Ali ",
+      "Ali",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE Veli ",
+      "Veli",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @a ",
+      "@a",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @p ",
+      "@p",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @r ",
+      "@r",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @e ",
+      "@e",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @s ",
+      "@s",
+      "<oyuncu>"
+     ],
+     [
+      "GIVE @initiator ",
+      "@initiator",
+      "<oyuncu>"
+     ]
+    ],
+    [
+     "give <oyuncu> <eşya> [miktar] [veri değeri]",
+     [
+      "<oyuncu>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "summon w",
+   [
+    [
+     [
+      "summon wolf ",
+      "wolf",
+      "<varlık>"
+     ],
+     [
+      "summon wither ",
+      "wither",
+      "<varlık>"
+     ],
+     [
+      "summon warden ",
+      "warden",
+      "<varlık>"
+     ],
+     [
+      "summon witch ",
+      "witch",
+      "<varlık>"
+     ]
+    ],
+    [
+     "summon <varlık> [x y z]",
+     [
+      "<varlık>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "enchant Ali pr",
+   [
+    [
+     [
+      "enchant Ali protection ",
+      "protection",
+      "<büyü>"
+     ],
+     [
+      "enchant Ali projectile_protection ",
+      "projectile_protection",
+      "<büyü>"
+     ]
+    ],
+    [
+     "enchant <oyuncu> <büyü> [seviye]",
+     [
+      "<büyü>"
+     ]
+    ]
+   ]
+  ],
+  [
+   "bedrock",
+   "  ",
+   [
+    [
+     [
+      "ability ",
+      "ability <oyuncu> <yetenek> [true/false]",
+      "Oyuncu yeteneğini ayarlar (uçma, sessiz, dünya kurucu; Education özelliği gerekebilir)"
+     ],
+     [
+      "allowlist ",
+      "allowlist add <oyuncu>",
+      "İzin listesini yönetir"
+     ],
+     [
+      "alwaysday ",
+      "alwaysday [true/false]",
+      "Gün döngüsünü durdurur"
+     ],
+     [
+      "camera ",
+      "camera <oyuncu> clear",
+      "Oyuncunun kamerasını yönetir"
+     ],
+     [
+      "camerashake ",
+      "camerashake add <oyuncu> [şiddet] [saniye] [sallanma türü]",
+      "Kamerayı sallar"
+     ],
+     [
+      "changesetting ",
+      "changesetting allow-cheats <true/false>",
+      "Sunucu ayarını değiştirir"
+     ],
+     [
+      "clear ",
+      "clear [oyuncu] [eşya] [veri değeri] [miktar]",
+      "Envanteri temizler"
+     ],
+     [
+      "clearspawnpoint ",
+      "clearspawnpoint [oyuncu]",
+      "Oyuncunun doğma noktasını siler"
+     ]
+    ],
+    null
+   ]
+  ],
+  [
+   "bedrock",
+   "tell  Ali ",
+   [
+    [],
+    [
+     "tell <oyuncu> <mesaj>",
+     [
+      "<mesaj>"
+     ]
+    ]
+   ]
+  ]
+ ]
 }

@@ -7,6 +7,7 @@ import { Button, Card, Empty, Icon, Select, Tabs } from '../widgets.js';
 import { Frame, ask, error, info, open } from '../dialogs.js';
 import { command } from '../actions.js';
 import { Face } from '../faces.js';
+import { skinForm } from '../skin.js';
 import { Hud } from '../hud.js';
 import { distance } from '../units.js';
 
@@ -207,6 +208,10 @@ export function PlayersPage({ s }) {
     }
     await command(s, 'server.player_act', { uuid: p.uuid, action, ...more });
   };
+  const resetPassword = async () => {
+    if (!(await ask(t('Şifresini Sıfırla'), t('{name} oyuncusunun şifresi silinsin mi? Bir sonraki girişte /register ile yeni şifre koyar.', { name: p.name })))) return;
+    if (await command(s, 'server.reset_password', { name: p.name })) info(t('Şifresini Sıfırla'), t('{name} oyuncusunun şifresi sıfırlandı.', { name: p.name }));
+  };
   const remove = async () => {
     const text = t('{name} oyuncu listesinden silinsin mi? Envanteri, konumu, istatistikleri ve başarımları silinir; tekrar girerse sıfırdan başlar. Dosyalar sunucu klasöründeki spypaper_deleted_players klasörüne taşınır, istersen geri koyabilirsin.', { name: p.name });
     if (!(await ask(t('Listeden Sil'), text, { danger: true }))) return;
@@ -237,12 +242,14 @@ export function PlayersPage({ s }) {
         ${d && html`<${Hud} s=${s} d=${d} />`}</${Card}>
       <${Card} title=${t('İşlemler')} sub=${t('Sunucu açıkken seçili oyuncuya uygulanır')}><div class="row wrap">
         ${ACTIONS.map(([key, text, kind]) => html`<${Button} key=${key} kind=${kind} disabled=${!up} onClick=${() => act(key)}>${t(text)}</${Button}>`)}
+        <${Button} onClick=${() => skinForm(s, p)}>${t('Skin Değiştir')}</${Button}>
+        <${Button} disabled=${!up} onClick=${resetPassword}>${t('Şifresini Sıfırla')}</${Button}>
         <${Button} kind="danger" disabled=${p.online} onClick=${remove}>${t('Listeden Sil')}</${Button}></div></${Card}>
       <${Card}><div class="scroll-x"><${Tabs} value=${view} onChange=${setView} items=${VIEWS.map(([k, n]) => [k, t(n)])} /></div>
         ${view === 'homes' ? html`<${Homes} key=${p.uuid} s=${s} p=${p} up=${up} setHomes=${(homes) => setP((o) => ({ ...o, homes }))} />`
           : view === 'stats' ? html`<${Stats} s=${s} p=${p} />`
             : d ? html`<${Items} s=${s} rows=${d[view]} empty=${NOTHING[view]} />` : html`<p class="muted none">${t('Veri dosyası okunamadı')}</p>`}
         ${p.lang.status !== 'ok' && !['homes', 'stats'].includes(view) && html`<p class="muted">${t("Eşya adları ve ikonlar için oyun dosyaları eksik. Şimdilik Spypaper 3.0'da “Oyun Dosyalarını Al” ile hazırlayıp Translation ve Icons klasörlerini bu programın yanına koyabilirsin.")}</p>`}</${Card}>`}
-      <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: [t('Skin Değiştir'), t('Şifresini Sıfırla')].join(', ') })}</p></div>
+</div>
   </div>`;
 }

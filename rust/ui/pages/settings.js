@@ -7,6 +7,8 @@ import { Button, Card, Empty, Select, Toggle } from '../widgets.js';
 import { error, info, warn } from '../dialogs.js';
 import { sendCommand } from '../actions.js';
 import { javaManager } from '../java.js';
+import { ExtraCards } from '../cards.js';
+import { softwareForm } from '../software.js';
 import { length, num } from '../units.js';
 import { AGES, Motd, splitAge, withAge } from '../motd.js';
 
@@ -108,6 +110,10 @@ export function SettingsPage({ s }) {
     setD((o) => ({ ...o, java_path: v.java_path }));
     put('java_path')(v.java_path);
   };
+  const software = async () => {
+    await softwareForm(s);
+    await load().catch(error);
+  };
   const setIcon = async (e) => {
     const [img] = e.target.files;
     e.target.value = '';
@@ -142,14 +148,15 @@ export function SettingsPage({ s }) {
         ${text('bluemap_url', t('BlueMap adresi'))}
         ${text('backup_keep', t('Saklanacak yedek'), { type: 'number', min: 0, max: 999, title: t('Yeni yedek alınınca en eski yedekler silinir') + ` (0: ${t('Sınırsız')})` })}</div>
         <${Toggle} label=${t('Çökünce otomatik yeniden başlat')} title=${t('Sunucu durdurulmadan kapanırsa 10 saniye sonra yeniden başlatılır. 10 dakikada 3 kez çökerse durur.')} checked=${f.auto_restart} onChange=${put('auto_restart')} /></${Card}></div>
+    <${Card} title=${t('Sunucu Yazılımı')} sub=${[s.software, s.version].filter(Boolean).join(' ')} actions=${html`<${Button} onClick=${software}>${t('Güncelle')}</${Button}>`} />
     <${BorderCard} s=${s} d=${d} />
+    <${ExtraCards} s=${s} />
     <${Card} title="server.properties" sub=${t('Değişikliklerin çoğu sunucu yeniden başlatılınca geçerli olur')}
       actions=${html`<input type="search" value=${query} onInput=${(e) => setQuery(e.target.value)} placeholder=${t('Ayar ara…')} aria-label=${t('Ayar ara…')} onKeyDown=${(e) => e.key === 'Enter' && e.preventDefault()} />`}>
       ${d.props ? html`<div class="props">${shown.map(([k, old]) => html`<label key=${k} class="prop ${props[k] !== old ? 'changed' : ''}"><span class="mono muted">${k}</span>
           ${isBool(old) ? html`<${Toggle} checked=${props[k].toLowerCase() === 'true'} onChange=${(v) => prop(k, (v ? 'true' : 'false') === old.toLowerCase() ? old : String(v))} />`
             : html`<input class="mono" spellcheck=${false} autocomplete="off" value=${props[k]} onInput=${(e) => prop(k, e.target.value)} />`}</label>`)}</div>`
         : html`<p class="muted">${t('server.properties bulunamadı. Sunucuyu bir kez başlatın.')}</p>`}</${Card}>
-    <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: [t('Yapı Yüksekliği'), t('Oyunculara Giden Mesajlar'), t('Lisanssız oyuncular')].join(', ') })}</p>
     <div class="save-bar"><${Button} disabled=${!dirty || busy} onClick=${() => load().catch(error)}>${t('Geri Al')}</${Button}>
       <${Button} kind="primary" type="submit" disabled=${!dirty || busy}>${t('Kaydet')}</${Button}></div>
   </form>`;

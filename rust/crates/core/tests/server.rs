@@ -2,9 +2,12 @@
 //! böylece testler üç işletim sisteminde de Java olmadan çalışır.
 mod common;
 
+use spypaper_core::error::Text;
+use spypaper_core::net::{Check, Net};
 use spypaper_core::perf::Status;
 use spypaper_core::scheduler::{Action, Task};
 use spypaper_core::software::{self, Build, Kind};
+use spypaper_core::upgrade::{self, Options, Outcome, Watch};
 use spypaper_core::{attach, backup::SavePause, App, Event, Lang, ServerProcess, Settings, State};
 use std::fs::{self, OpenOptions};
 use std::io::{BufRead, Read, Write};
@@ -26,7 +29,7 @@ fn main() {
     if args.iter().any(|a| a == "uyu") {
         return std::thread::sleep(Duration::from_secs(20));
     }
-    let tests: [(&str, fn()); 15] = [
+    let tests: [(&str, fn()); 16] = [
         ("lifecycle", lifecycle),
         ("chat_cannot_change_state", chat_cannot_change_state),
         ("crash_is_reported", crash_is_reported),
@@ -42,6 +45,7 @@ fn main() {
         ("watchdog_restarts_after_a_crash", watchdog_restarts_after_a_crash),
         ("tps_is_measured_quietly", tps_is_measured_quietly),
         ("loader_is_installed", loader_is_installed),
+        ("updates_are_tried_on_a_copy", updates_are_tried_on_a_copy),
     ];
     for (name, f) in tests {
         let t = Instant::now();
@@ -66,6 +70,11 @@ fn fake_server(args: &[String]) {
         }
     };
     say("Starting minecraft server version 26.4.1");
+    let jar = args.iter().find(|a| a.ends_with(".jar")).and_then(|a| fs::read_to_string(a).ok());
+    if jar.is_some_and(|t| t == "bozuk") {
+        println!("[12:00:01 ERROR]: Could not load 'plugins/Dukkan-2.1.jar' in folder 'plugins'");
+        std::process::exit(1);
+    }
     if has("-Dcok=1") {
         std::process::exit(3);
     }
@@ -666,4 +675,73 @@ fn loader_is_installed() {
     assert_eq!(old, (Ok("forge-1.16.5-36.2.34.jar".into()), false));
     let (e, kept) = run(Kind::Forge, "bozuk", "1.16.5", "1", "bozuk-installer.jar");
     assert!(e.unwrap_err().to_string().contains("çıkış kodu 4") && kept); // eski jar yerinde kalır
+}
+
+#[derive(Default)]
+struct Steps(Mutex<Vec<String>>);
+
+impl Watch for Steps {
+    fn progress(&self, _: u64, _: u64) -> bool {
+        true
+    }
+    fn files(&self, _: usize, _: usize) {}
+    fn stage(&self, text: Text) {
+        self.0.lock().unwrap().push(text.to_string());
+    }
+    fn log(&self, _: &str) {}
+    fn alive(&self) -> bool {
+        true
+    }
+}
+
+/// Yeni yazılım önce kopyada açılır: açılmazsa asıl sunucu olduğu gibi kalır.
+fn updates_are_tried_on_a_copy() {
+    let e = setup("");
+    let sp = e.path();
+    for (f, text) in [
+        ("server.properties", "level-name=world\nserver-port=25565\n"),
+        ("plugins/Dukkan-2.1.jar", "x"),
+        ("world/level.dat", "x"),
+        ("world_nether/DIM-1/region/r.0.0.mca", "x"),
+        ("logs/latest.log", "x"),
+    ] {
+        fs::create_dir_all(sp.join(f).parent().unwrap()).unwrap();
+        fs::write(sp.join(f), text).unwrap();
+    }
+    let app = app_of(&e);
+    app.profile().set("jar_name", "paper-26.4-5.jar").unwrap();
+    fs::rename(sp.join("server.jar"), sp.join("paper-26.4-5.jar")).unwrap();
+    let pages = [("https://s/iyi.jar", "iyi"), ("https://s/bozuk.jar", "bozuk")];
+    let web = common::serve(pages.map(|(u, b)| (u.to_owned(), b.as_bytes().to_vec().into())).into());
+    let net = Net::new("").with_mirror(&web.base);
+    let build = |name: &str| Build {
+        kind: Kind::Fabric,
+        version: "26.4".into(),
+        label: "0.18".into(),
+        url: format!("https://s/{name}.jar"),
+        file: "fabric-server-mc.26.4-loader.0.18-launcher.1.jar".into(),
+        check: Check::None,
+        size: 0,
+        beta: false,
+    };
+    let java = app.profile().text("java_path");
+    let o = Options { migrate: true, trial: true, backup: true };
+    let steps = Steps::default();
+    match upgrade::run(&net, &app, &build("bozuk"), &java, o, &steps).unwrap() {
+        Outcome::TrialFailed { lines, .. } => assert!(lines[0].contains("Could not load 'plugins/Dukkan")),
+        r => panic!("{r:?}"),
+    }
+    assert_eq!(app.profile().text("jar_name"), "paper-26.4-5.jar");
+    assert!(sp.join("plugins/Dukkan-2.1.jar").is_file() && !sp.join("backups").exists());
+    assert!(!fs::read_dir(e.dir.path()).unwrap().flatten().any(|d| d.file_name().to_string_lossy().contains("trial")));
+
+    let Outcome::Done { jar, moved } = upgrade::run(&net, &app, &build("iyi"), &java, o, &steps).unwrap() else {
+        panic!("deneme başarısız")
+    };
+    assert_eq!((app.profile().text("jar_name"), jar.starts_with("fabric-server")), (jar.clone(), true));
+    assert!(moved.unwrap().join("plugins/Dukkan-2.1.jar").is_file());
+    assert!(sp.join("world/DIM-1/region/r.0.0.mca").is_file() && sp.join("backups/jars").is_dir());
+    assert!(fs::read_to_string(sp.join("server.properties")).unwrap().contains("server-port=25565"));
+    assert!(steps.0.lock().unwrap().iter().any(|s| s.starts_with("Deneme başarılı")));
+    assert!(app.server.check_idle().is_ok());
 }

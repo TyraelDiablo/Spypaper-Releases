@@ -21,7 +21,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `bedrock_players` | 309 | Bedrock oyuncu verileri: dünya veritabanından (LevelDB) salt okunur oyuncu bilgisi, izin listesi ve yetkiler. | ✅ |
 | `bedrock_props` | 128 | Bedrock server.properties: BDS dosyasındaki açıklamalardan (yorum satırları, "Allowed values") ayar formu üretir. | ✅ |
 | `bedrock_structures` | 120 | Bedrock: yapı yerleri dünya dosyasına yazılmaz. | ✅ |
-| `blame` | 126 | Çökme ya da açılış hatasında suçlu eklenti/mod tahmini. | ⬜ |
+| `blame` | 126 | Çökme ya da açılış hatasında suçlu eklenti/mod tahmini. | ✅ |
 | `bluemap` | 190 | BlueMap: algılama, Modrinth'ten otomatik kurulum ve yapılandırma. | ✅ |
 | `bots` | 274 | Bot oyuncular: panelden sunucuya sahte oyuncu (fake player) koymak. | ✅ |
 | `botwatch` | 99 | Bot izleme: çalışan sunucudaki bir botun canlı durumu. | ✅ |
@@ -46,7 +46,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
 | `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ✅ |
 | `guard` | 488 | Hile Koruması: panelden yapılabilen korumalar. | ✅ |
-| `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ⬜ |
+| `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ✅ |
 | `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ✅ |
 | `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ⬜ |
 | `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
@@ -68,7 +68,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ✅ |
 | `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
 | `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ⬜ |
-| `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ⬜ |
+| `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ✅ |
 | `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ✅ |
 | `perf` | 226 | TPS / MSPT ölçümü. | ✅ `perf` |
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
@@ -85,18 +85,18 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `secrets` | 64 | API anahtarlarını config.json'da düz metin tutmamak için. | ✅ `secrets` |
 | `server` | 382 | Minecraft sunucu sürecini başlatma, durdurma ve komut gönderme. | ✅ `server`, `logline` |
 | `skins` | 132 | Oyuncu kafaları: Mojang'dan skin indirip yüz (8x8 + şapka katmanı) çıkarır, diske önbellekler. | ✅ |
-| `skinsr` | 89 | Oyuncu skin'i: SkinsRestorer eklentisi/modu üzerinden (yalnızca o sunucuda geçerli). | ⬜ |
+| `skinsr` | 89 | Oyuncu skin'i: SkinsRestorer eklentisi/modu üzerinden (yalnızca o sunucuda geçerli). | ✅ |
 | `software` | 357 | Sunucu yazılımı sağlayıcıları: Paper, Purpur, Vanilla, Fabric, Forge, NeoForge. | ✅ `software` |
-| `spark` | 73 | Kasma analizi: spark profilcisi. | ⬜ |
+| `spark` | 73 | Kasma analizi: spark profilcisi. | ✅ |
 | `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ⬜ |
 | `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ⬜ |
 | `srvtemplate` | 196 | Sunucu şablonu (.spytemplate): bir sunucunun ayarlarını başka bir sunucuya taşımak için. | ⬜ |
 | `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ✅ |
 | `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ✅ |
-| `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ⬜ |
+| `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ✅ |
 | `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ✅ `teams` |
 | `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |
-| `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ⬜ |
+| `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ✅ |
 | `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |
 | `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ✅ |
 | `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ⬜ |
@@ -110,8 +110,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar.
-- Kısmen: Oyuncular (Skin Değiştir ve Şifresini Sıfırla yok), Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `sleep` (kapanış ekranı var, uyku modu yok), `auth_dialog` (açma var, kurulum yok).
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`.
+- Kısmen: Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `auth_dialog` (açma var, kurulum yok).
 - Gerisi 3. ve 4. aşamada.
 
 | Python | Satır | Ne yapıyor |

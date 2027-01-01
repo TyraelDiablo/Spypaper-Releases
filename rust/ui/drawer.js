@@ -1,6 +1,6 @@
 // ☰ ile açılan ayarlar çekmecesi.
 import { html, useEffect, useRef, useState } from './vendor/preact.js';
-import { call, desktop, native, openLink } from './api.js';
+import { call, desktop, emit, native, openLink } from './api.js';
 import { t } from './i18n.js';
 import { S, go, running, setSetting, update, useS } from './state.js';
 import { Icon, IconButton, Select, Toggle } from './widgets.js';
@@ -9,6 +9,7 @@ import { dialogOpen, error, info } from './dialogs.js';
 import { addServer, newServer } from './home.js';
 import { openServer } from './actions.js';
 import { editLayout } from './layout.js';
+import { sleep } from './sleep.js';
 
 const LINKS = [['Paper belgeleri', 'https://docs.papermc.io/paper'], ['Fabric belgeleri', 'https://docs.fabricmc.net/'],
   ['NeoForge belgeleri', 'https://docs.neoforged.net/'], ['BlueMap belgeleri', 'https://bluemap.bluecolored.de/wiki/']];
@@ -84,6 +85,7 @@ export function Drawer() {
 
         <h4>${t('Diğer')}</h4>
         ${LINKS.map(([text, url]) => html`<${Item} key=${url} icon="external-link" onClick=${() => openLink(url)}>${t(text)}</${Item}>`)}
+        <${Item} icon="lock" onClick=${() => { close(); sleep().then((ok) => ok && emit({ t: 'sync' }), error); }}>${t('Uyku Modu')}</${Item}>
         <${Item} icon="info" onClick=${about}>${t('Hakkında')}</${Item}>
         ${desktop && html`<${Item} icon="x" onClick=${() => native('ask_quit')}>${t("Spypaper'ı Kapat")}</${Item}>`}
         <p class="muted">Spypaper v${boot.version}</p>
