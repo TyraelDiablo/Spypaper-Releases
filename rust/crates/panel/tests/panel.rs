@@ -753,3 +753,45 @@ fn every_ui_text_is_translated() {
     assert!(all.len() > 200, "{}", all.len());
     assert!(missing.is_empty(), "çevirisi yok: {missing:#?}");
 }
+
+#[test]
+fn contents_are_checked_saved_and_packed() {
+    let e = env();
+    let path = e.folder("a");
+    let dir = Path::new(&path);
+    fs::write(dir.join("paper-1.21.8-1.jar"), "").unwrap();
+    fs::write(dir.join("server.properties"), "level-name=world\nresource-pack=\n").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A", "jar_name": "paper-1.21.8-1.jar"}))["id"].clone();
+    // 1×1 kırmızı PNG
+    let png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==";
+    let item = json!({"type": "tool", "id": "kilic", "name": "Kılıç", "base": "diamond_sword", "damage": 7, "speed": 1.6,
+        "recipe": {"enabled": false, "count": 1, "grid": ["", "", "", "", "", "", "", "", ""]}});
+    let save = |item: &Value, old: &str, files: Value| {
+        e.call("server.content_save", json!({"server": id, "item": item, "old": old, "files": files}))
+    };
+    assert!(save(&item, "", json!({"texture": "bozuk"}))["err"].is_string());
+    let bad = json!({"type": "tool", "id": "../x", "name": "x", "base": "stick"});
+    assert!(save(&bad, "", json!({"texture": png}))["err"].is_string());
+    assert!(!dir.join("spypaper_content").exists() && !dir.join("x_item.png").exists());
+
+    let r = save(&item, "", json!({"texture": png}));
+    assert_eq!(r["ok"]["items"][0]["texture"], "kilic_item.png", "{r}");
+    assert!(save(&item, "", json!({}))["err"].is_string(), "aynı kimlik");
+    let seen = e.ok("server.content_files", json!({"server": id, "id": "kilic"}));
+    assert!(seen["texture"].as_str().unwrap().starts_with("data:image/png;base64,"));
+    let share = json!({"server": id, "enabled": true, "address": "127.0.0.1", "port": 1, "required": false});
+    assert!(e.call("server.content_share", share.clone())["err"].is_string(), "paket yokken paylaşılamaz");
+
+    let b = e.ok("server.content_build", json!({"server": id}));
+    assert_eq!((&b["pack"], &b["shared"], &b["live"]), (&json!(true), &json!(false), &json!(false)), "{b}");
+    assert!(dir.join("world/datapacks/spypaper_content/pack.mcmeta").is_file());
+    let mut odd = share;
+    odd["address"] = json!("a b/c");
+    assert!(e.call("server.content_share", odd)["err"].is_string());
+    assert_eq!(e.ok("server.content_delete", json!({"server": id, "id": "kilic"}))["items"], json!([]));
+
+    let on = e.ok("server.spymod_toggle", json!({"server": id, "id": "death_coords"}));
+    assert_eq!(on["on"], true);
+    assert_eq!(e.ok("server.spymod_toggle", json!({"server": id, "id": "death_coords"}))["on"], false);
+    assert!(e.call("server.spymod_toggle", json!({"server": id, "id": "yok"}))["err"].is_string());
+}

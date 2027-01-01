@@ -76,7 +76,7 @@ pub fn set(p: &ServerProfile, changes: &[(&str, Value)]) -> Result<()> {
     p.set("guard", Value::Object(s))
 }
 
-pub(crate) fn active(p: &ServerProfile, module: &str) -> bool {
+pub fn active(p: &ServerProfile, module: &str) -> bool {
     let s = Settings::of(p);
     s.on(module) && !s.on("allow_cheats")
 }

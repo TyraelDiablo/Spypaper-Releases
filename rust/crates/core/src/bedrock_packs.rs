@@ -23,7 +23,7 @@ const ENCRYPTED: [u8; 4] = [0xfc, 0xb9, 0xcf, 0x9b];
 /// Zip bombasına karşı: bir paketin açılmış hâli.
 const MAX_UNPACKED: u64 = 1024 * 1024 * 1024;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Default, Serialize)]
 pub struct Pack {
     /// Sunucu klasörüne göre yer: "behavior_packs/ad"
     pub id: String,
@@ -45,6 +45,13 @@ pub struct Pack {
     pub min_engine: String,
     /// Dünyada açıksa 1'den başlayan sırası.
     pub order: Option<usize>,
+}
+
+impl Pack {
+    /// Spypaper'ın yazdığı paket.
+    pub(crate) fn own(kind: &'static str, uuid: String, version: [u64; 3]) -> Self {
+        Self { kind, uuid, version, ..Self::default() }
+    }
 }
 
 fn fail(e: io::Error) -> Error {

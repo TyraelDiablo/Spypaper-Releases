@@ -86,12 +86,21 @@ function MessagesCard({ s, m, done }) {
     done(r);
     if (running(s)) info(t('Oyunculara Giden Mesajlar'), t(AFTER));
   }, error);
+  const refresh = async () => {
+    try {
+      const r = await call('server.content_build', { server: s.id });
+      const text = r.problem ? `${r.problem.name}: ${r.problem.text}` : r.shared ? t('Kaynak paketi yenilendi ve paylaşılıyor.') : t("Paket hazır ama paylaşılmıyor. İçerik Editörü'nden paylaşımı aç.");
+      await info(t('Oyunculara Giden Mesajlar'), text);
+    } catch (e) {
+      error(e);
+    }
+  };
   return html`<${Card} title=${t('Oyunculara Giden Mesajlar')} sub=${t('Uyarılar, geri sayımlar ve atma mesajları her oyuncunun kendi oyun dilinde')}>
     <p class="muted">${t("Paper, Purpur ve Folia'da SpypaperMessages eklentisi oyuncunun oyun dilini bilir ve uyarıları ve atma mesajlarını o dilde gönderir (16 dil ve Language Wizard'la yaptığın diller; olmayanlar İngilizce). Eklenti yoksa uyarılar sunucunun Spypaper kaynak paketinden çevrilir, atma mesajları panel dilinde ve İngilizce gider.")}</p>
     <p>${t('Kaynak paketi paylaşımı (eklentisiz uyarılar için): {s}', { s: m.pack ? t('açık') : t("kapalı (İçerik Editörü'nden açılır)") })}</p>
     <p>${m.plugin == null ? t('Atma mesajları: panel dilinde + İngilizce (bu sunucu türü eklenti yükleyemez).')
       : t('Uyarı ve atma mesajları: {s}', { s: m.plugin ? t('oyuncunun dilinde (SpypaperMessages eklentisi)') : t('panel dilinde + İngilizce. Oyuncunun dilinde olması için eklentiyi kur.') })}</p>
-    ${m.plugin != null && html`<div class="row"><${Button} onClick=${toggle}>${m.plugin ? t('Eklentiyi Kaldır') : t('Eklentiyi Kur')}</${Button}></div>`}</${Card}>`;
+    <div class="row wrap">${m.plugin != null && html`<${Button} onClick=${toggle}>${m.plugin ? t('Eklentiyi Kaldır') : t('Eklentiyi Kur')}</${Button}>`}<${Button} onClick=${refresh}>${t('Kaynak Paketini Yenile')}</${Button}></div></${Card}>`;
 }
 
 /** Türe uymayan kartlar gösterilmez. */

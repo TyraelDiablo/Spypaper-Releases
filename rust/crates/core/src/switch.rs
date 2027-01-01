@@ -7,7 +7,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-fn is_bukkit(k: Kind) -> bool {
+pub fn is_bukkit(k: Kind) -> bool {
     matches!(k, Kind::Paper | Kind::Purpur | Kind::Folia)
 }
 

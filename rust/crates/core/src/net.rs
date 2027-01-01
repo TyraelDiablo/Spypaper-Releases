@@ -265,3 +265,20 @@ fn reason(e: &ureq::Error) -> String {
         e => e.to_string(),
     }
 }
+/// Bu bilgisayarın ağdaki adresleri: önce ev ağı, sonra Tailscale (100.64/10), sonra genel adres.
+pub fn local_addresses() -> Vec<std::net::IpAddr> {
+    use std::net::IpAddr;
+    let all = sysinfo::Networks::new_with_refreshed_list();
+    let rank = |ip: &IpAddr| match ip {
+        IpAddr::V4(v) if v.is_loopback() || v.is_link_local() || v.is_unspecified() => None,
+        IpAddr::V4(v) if v.octets()[0] == 100 && v.octets()[1] & 0xc0 == 64 => Some(1),
+        IpAddr::V4(v) if v.is_private() => Some(if v.octets()[0] == 172 { 2 } else { 0 }), // 172 çoğunlukla Docker ve WSL
+        IpAddr::V4(_) => Some(3),
+        IpAddr::V6(_) => None,
+    };
+    let ips = all.values().flat_map(|n| n.ip_networks()).map(|n| n.addr);
+    let mut out: Vec<(i32, IpAddr)> = ips.filter_map(|ip| Some((rank(&ip)?, ip))).collect();
+    out.sort();
+    out.dedup();
+    out.into_iter().map(|x| x.1).collect()
+}

@@ -14,8 +14,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `auth` | 209 | Panel doğrulaması: Spypaper'a erişim için şifre, güvenlik sorusu ve kimlik doğrulama uygulaması (TOTP). | ✅ `auth` |
 | `autostart` | 40 | Windows açılınca Spypaper'ı başlatma (HKCU\...\Run). | ✅ |
 | `bedrock` | 181 | Bedrock Dedicated Server (BDS): Mojang'ın resmi Bedrock sunucusu. | ✅ `bedrock` (indirme/güncelleme dahil) |
-| `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ⬜ |
-| `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ⬜ |
+| `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ✅ |
+| `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ✅ |
 | `bedrock_map` | 255 | Bedrock için harita: dünyanın kopyası Chunker (The Hive, MIT) ile Java biçimine çevrilir, çevrilen dünyayı BlueMap CLI (MIT) çizer ve kendi web sunucusuyla gösterir. | ✅ |
 | `bedrock_packs` | 321 | Bedrock add-on'ları: davranış (behavior) ve kaynak (resource) paketleri. | ✅ |
 | `bedrock_players` | 309 | Bedrock oyuncu verileri: dünya veritabanından (LevelDB) salt okunur oyuncu bilgisi, izin listesi ve yetkiler. | ✅ |
@@ -29,7 +29,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `commands` | 457 | Konsol komut önerileri: Minecraft (Java) sunucu komutlarının sözdizimi ve tamamlama motoru. | ✅ |
 | `config` | 446 | Uygulama ayarları ve kayıtlı sunucu profilleri (config.json). | ✅ `settings`, `detect` |
 | `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ✅ `configs` |
-| `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
+| `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ✅ |
 | `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ✅ |
 | `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ✅ |
 | `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
@@ -50,7 +50,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ✅ |
 | `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ⬜ |
 | `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
-| `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ⬜ |
+| `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ✅ |
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
 | `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ✅ `java` |
 | `langwizard` | 168 | Spypaper Language Wizard: kullanıcıların Spypaper arayüzünü kendi dillerine çevirmesi. | ✅ |
@@ -67,7 +67,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ⬜ |
 | `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ✅ |
 | `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
-| `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ⬜ |
+| `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ✅ |
 | `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ✅ |
 | `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ✅ |
 | `perf` | 226 | TPS / MSPT ölçümü. | ✅ `perf` |
@@ -88,14 +88,14 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `skinsr` | 89 | Oyuncu skin'i: SkinsRestorer eklentisi/modu üzerinden (yalnızca o sunucuda geçerli). | ✅ |
 | `software` | 357 | Sunucu yazılımı sağlayıcıları: Paper, Purpur, Vanilla, Fabric, Forge, NeoForge. | ✅ `software` |
 | `spark` | 73 | Kasma analizi: spark profilcisi. | ✅ |
-| `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ⬜ |
-| `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ⬜ |
+| `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ✅ |
+| `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ✅ |
 | `srvtemplate` | 196 | Sunucu şablonu (.spytemplate): bir sunucunun ayarlarını başka bir sunucuya taşımak için. | ✅ |
 | `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ✅ |
 | `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ✅ |
 | `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ✅ |
 | `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ✅ `teams` |
-| `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |
+| `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ✅ |
 | `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ✅ |
 | `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |
 | `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ✅ |
@@ -103,7 +103,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ✅ |
 | `updater` | 162 | Paper sunucu jar'ını PaperMC Fill API (v3) üzerinden günceller. | ✅ `software`, `net` |
 | `velocity` | 210 | Velocity proxy: velocity.toml okuma/düzenleme ve arka uç (Paper) sunucularını proxy'ye bağlama. | ✅ |
-| `voxel` | 104 | 16×16×16 voksel (küçük küp) modeller: kaydetme ve Minecraft eşya modeline (elements) dönüştürme. | ⬜ |
+| `voxel` | 104 | 16×16×16 voksel (küçük küp) modeller: kaydetme ve Minecraft eşya modeline (elements) dönüştürme. | ✅ |
 | `worldborder` | 86 | Dünya sınırı: koordinatlardan /worldborder komutları. | ✅ |
 
 ## Arayüz (`src/ui`)

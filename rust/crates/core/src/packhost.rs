@@ -147,8 +147,8 @@ fn hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()
 }
 
-/// Adresten türetilen sabit kimlik (UUID v5, Python'daki `uuid5(NAMESPACE_URL, …)`).
-fn pack_id(name: &str) -> String {
+/// Addan türetilen sabit kimlik (UUID v5, Python'daki `uuid5(NAMESPACE_URL, …)`).
+pub(crate) fn uuid5(name: &str) -> String {
     const URL: [u8; 16] = [0x6b, 0xa7, 0xb8, 0x11, 0x9d, 0xad, 0x11, 0xd1, 0x80, 0xb4, 0, 0xc0, 0x4f, 0xd4, 0x30, 0xc8];
     let mut b: [u8; 20] = Sha1::new().chain_update(URL).chain_update(name).finalize().into();
     b[6] = b[6] & 0x0f | 0x50;
@@ -182,7 +182,7 @@ pub fn share(p: &ServerProfile, host: &PackHost, announce: bool) -> Result<bool>
             ("resource-pack", &url),
             ("resource-pack-sha1", &sha),
             ("require-resource-pack", if must { "true" } else { "false" }),
-            ("resource-pack-id", &pack_id(&format!("{url}{sha}"))),
+            ("resource-pack-id", &uuid5(&format!("{url}{sha}"))),
         ])?;
     }
     Ok(true)
@@ -220,7 +220,7 @@ mod tests {
             assert!(get(port, bad).starts_with("HTTP/1.1 404"), "{bad}");
         }
         assert_eq!(host.downloads(p.id()).len(), 1);
-        assert_eq!(pack_id("http://example.com/"), "0a300ee9-f9e4-5697-a51a-efc7fafaba67");
+        assert_eq!(uuid5("http://example.com/"), "0a300ee9-f9e4-5697-a51a-efc7fafaba67");
         p.set("content_share", serde_json::json!({})).unwrap();
         assert!(!share(&p, &host, false).unwrap() && get(port, &path).starts_with("HTTP/1.1 404"));
     }

@@ -8,6 +8,7 @@ mod bds;
 mod bots;
 mod bus;
 mod call;
+mod content;
 mod copies;
 mod create;
 mod danger;

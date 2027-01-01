@@ -22,8 +22,8 @@ const ACTIONS = [
 const SLOTS = new Set(['Miğfer', 'Göğüslük', 'Pantolon', 'Bot', '2. El']);
 
 /** Eşya ikonları: bir kez sorulur, bulunmayan boş kalır. */
-const icons = new Map();
-function useIcons(s, ids) {
+export const icons = new Map();
+export function useIcons(s, ids) {
   const [, redraw] = useState(0);
   const key = ids.join();
   useEffect(() => {

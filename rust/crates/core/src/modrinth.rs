@@ -176,6 +176,26 @@ fn version(v: &Value) -> Option<Version> {
     })
 }
 
+/// Kaynak paketinin sürümleri; sunucuya adresi ve SHA-1 özeti yazılır.
+pub fn resource_packs(net: &Net, project: &str, mc: &str) -> Result<Vec<Value>> {
+    if !is_id(project) {
+        return Err(Error::new("Modrinth'te bulunamadı."));
+    }
+    let q = [("game_versions", json!([mc]).to_string())];
+    let v = get(net, &format!("/project/{project}/version"), if mc.is_empty() { &[] } else { &q })?;
+    let one = |v: &Value| {
+        let files = v["files"].as_array()?;
+        let f = files.iter().find(|f| f["primary"] == true).or(files.first())?;
+        f["url"].as_str().filter(|u| u.starts_with(CDN))?;
+        let date: String = v["date_published"].as_str().unwrap_or("").chars().take(10).collect();
+        Some(
+            json!({"id": v["id"], "number": v["version_number"], "kind": v["version_type"], "mc": v["game_versions"], "date": date,
+            "file": f["filename"], "size": f["size"], "url": f["url"], "sha1": f["hashes"]["sha1"]}),
+        )
+    };
+    Ok(v.as_array().into_iter().flatten().filter_map(one).take(200).collect())
+}
+
 /// Projenin sürümleri, en yeni önce.
 pub fn versions(net: &Net, project: &str, loaders: &[String], mc: &str) -> Result<Vec<Version>> {
     if !is_id(project) {

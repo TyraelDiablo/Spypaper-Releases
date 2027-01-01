@@ -89,3 +89,6 @@ Bilerek farklı olanlar:
 - Sunucu şablonundaki dosyalar yalnızca plugins, config ve defaultconfigs klasörlerine yazılır. Ayarlar içe aktarılınca Spypaper'ı kapatıp açmak gerekmez.
 - Panel doğrulaması kuruluyken her değişiklik (yalnızca var olan yöntem değil) önce geçerli doğrulamayı ister; beş dakika içinde yeniden sorulmaz.
 - Bilgisayar açılınca başlatma Linux ve macOS'ta da var.
+- İçerik Editörü'nde vazgeçilen düzenleme dosya bırakmaz; resimler ve model içerikle birlikte kaydedilir.
+- Canlı ekleme Fabric, NeoForge ve vanilla'da da çalışır (3.0'da yalnızca Bukkit sunucularında çalışıyordu).
+- Doku ekranında dokunmatik için Döndür ve Voksel Ekle araçları var; Oyundan Al yalnızca panelin çalıştığı bilgisayardaki Minecraft'ı okur.

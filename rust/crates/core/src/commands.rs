@@ -154,6 +154,11 @@ pub fn suggest(text: &str, ctx: &Context, tr: &Translator) -> Suggestions {
     out
 }
 
+/// Java'nın efekt (`effect`), büyü (`enchant`) ya da varlık (`entity`) adları.
+pub fn list(what: &str) -> Vec<&'static str> {
+    strings(&DATA[what]).collect()
+}
+
 /// Çevirisi olması gereken bütün metinler (testler için).
 #[doc(hidden)]
 pub fn texts() -> Vec<String> {

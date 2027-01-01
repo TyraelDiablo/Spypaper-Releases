@@ -1,6 +1,7 @@
 //! Eklentiler / Modlar sayfası: yüklü dosyalar ve Modrinth.
 use crate::bds;
 use crate::call::{fail, writable, Args, Fail, Res};
+use crate::content::{self, SOUND};
 use crate::copies;
 use crate::slot::Slot;
 use crate::{Panel, Session};
@@ -94,7 +95,11 @@ fn loaders(a: &Args) -> Vec<String> {
 pub fn search(p: &Panel, a: &Args) -> Res {
     let q = Query {
         text: a.text("q").into(),
-        kind: if a.text("type") == "mod" { "mod" } else { "plugin" }.into(),
+        kind: match a.text("type") {
+            k @ ("mod" | "resourcepack") => k,
+            _ => "plugin",
+        }
+        .into(),
         version: a.text("mc").into(),
         loaders: loaders(a),
         sort: a.text("sort").into(),
@@ -181,6 +186,8 @@ impl Panel {
         let slot = self.slot(&p);
         self.answer(if name.to_lowercase().ends_with(EXT) {
             copies::template_upload(self, &slot, body)
+        } else if name.ends_with(SOUND) {
+            content::sound_upload(&slot, name, body)
         } else {
             save_upload(&slot, name, body)
         })
@@ -191,7 +198,7 @@ impl Panel {
 pub fn upload_check(slot: &Slot, a: &Args) -> Res {
     writable(slot.app.profile())?;
     let (name, lower) = (a.text("name"), a.text("name").to_lowercase());
-    if lower.ends_with(EXT) {
+    if lower.ends_with(EXT) || lower.ends_with(SOUND) {
         return Ok(json!({"exists": false}));
     }
     let bedrock = bedrock::is_bedrock(&slot.app.profile().path());

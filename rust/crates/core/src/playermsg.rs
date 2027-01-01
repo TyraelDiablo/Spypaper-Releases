@@ -82,9 +82,9 @@ const LOCALES: [(&str, &[&str]); 16] = [
 /// Spypaper'ın kendi eklentisi (kaynağı: `plugins/`); bot motoru da içindedir.
 static PLUGIN: &[u8] = include_bytes!("../../../../src/ui/assets/plugins/SpypaperMessages.jar");
 
-/// Eklentinin okuduğu tablo: dil, anahtar, metin. `codes`: Türkçe dışındaki diller; yerleşik olmayanlar (Language
-/// Wizard'la yapılanlar) aynı bölgede yerleşik olandan üstündür.
-fn table(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> String {
+/// Minecraft dil kodu -> çeviri. `codes`: Türkçe dışındaki diller; yerleşik olmayanlar (Language Wizard'la yapılanlar)
+/// aynı bölgede yerleşik olandan üstündür.
+fn by_locale(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> std::collections::BTreeMap<String, Translator> {
     let mut out: std::collections::BTreeMap<String, Translator> = std::collections::BTreeMap::new();
     let built_in = |c: &str| LOCALES.iter().find(|(l, _)| *l == c).map(|(_, f)| *f);
     let (own, other): (Vec<&str>, Vec<&str>) =
@@ -96,11 +96,26 @@ fn table(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> String {
             None => drop(out.insert(c.to_lowercase(), t)),
         }
     }
+    out
+}
+
+/// Eklentinin okuduğu tablo: dil, anahtar, metin.
+fn table(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> String {
     let plain = |s: &str| s.replace(['\n', '\t'], " ");
     let line = |(loc, t): (&String, &Translator)| {
         MESSAGES.iter().map(|(k, tr)| format!("{loc}\tspypaper.{k}\t{}\n", plain(t.t(tr)))).collect::<String>()
     };
-    out.iter().map(line).collect()
+    by_locale(codes, texts).iter().map(line).collect()
+}
+
+/// Kaynak paketine giren dil dosyaları: eklenti yoksa uyarıları oyuncunun oyunu bunlardan çevirir.
+pub fn pack_files(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> Vec<(String, Vec<u8>)> {
+    let file = |(loc, t): (String, Translator)| {
+        let all: serde_json::Map<String, Value> =
+            MESSAGES.iter().map(|(k, tr)| (format!("spypaper.{k}"), t.t(tr).into())).collect();
+        (format!("assets/spypaper/lang/{loc}.json"), Value::Object(all).to_string().into_bytes())
+    };
+    by_locale(codes, texts).into_iter().map(file).collect()
 }
 
 /// Eklentiyi kurar ya da bu sürümdekine yeniler; metinlerini de yazar. Sunucu kapalıyken çağrılır.

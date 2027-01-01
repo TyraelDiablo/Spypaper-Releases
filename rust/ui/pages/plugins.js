@@ -5,6 +5,7 @@ import { t } from '../i18n.js';
 import { running } from '../state.js';
 import { Button, Card, Empty, Progress, Select, Tabs } from '../widgets.js';
 import { ask, error, info, warn } from '../dialogs.js';
+import { ResourcePack, SpyMods } from '../packs.js';
 
 const size = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const short = (n) => new Intl.NumberFormat(document.documentElement.lang, { notation: 'compact', maximumFractionDigits: 1 }).format(n);
@@ -77,7 +78,8 @@ function Installed({ s, d, setD }) {
   </${Card}>`;
 }
 
-function Modrinth({ s, d, setD }) {
+/** pack verilirse kaynak paketleri listelenir ve seçilen sürüm ona bildirilir. */
+function Modrinth({ s, d, setD, pack }) {
   const [q, setQ] = useState('');
   const [f, setF] = useState({ mc: d.mc, loaders: d.loaders, sort: 'relevance' });
   const [r, setR] = useState({ hits: [], total: 0 });
@@ -87,7 +89,7 @@ function Modrinth({ s, d, setD }) {
   const [ver, setVer] = useState('');
   const [job, setJob] = useState(null);
   const mine = useRef(0);
-  const filter = { mc: f.mc.trim(), loaders: f.loaders, type: d.type };
+  const filter = { mc: f.mc.trim(), loaders: pack ? [] : f.loaders, type: pack ? 'resourcepack' : d.type };
 
   const search = async (more) => {
     const n = ++mine.current;
@@ -104,7 +106,7 @@ function Modrinth({ s, d, setD }) {
     }
   };
   useEffect(() => { search(); }, [f]);
-  const load = (h) => call('server.modrinth_versions', { server: s.id, id: h.id, ...filter });
+  const load = (h) => call(pack ? 'server.pack_versions' : 'server.modrinth_versions', { server: s.id, id: h.id, ...filter });
   useEffect(() => {
     if (!pick) return;
     let on = true;
@@ -119,6 +121,7 @@ function Modrinth({ s, d, setD }) {
 
   const v = Array.isArray(versions) ? versions.find((x) => x.id === ver) : null;
   const install = async () => {
+    if (pack) return pack(v, pick.title);
     setJob({});
     try {
       const x = await watch(await call('server.modrinth_install', { server: s.id, id: pick.id, version: ver, ...filter }), setJob);
@@ -136,7 +139,7 @@ function Modrinth({ s, d, setD }) {
   return html`<form class="row wrap" onSubmit=${(e) => { e.preventDefault(); search(); }}>
       <input type="search" class="grow" value=${q} onInput=${(e) => setQ(e.target.value)} placeholder=${t("Modrinth'te ara…")} aria-label=${t("Modrinth'te ara…")} />
       <input class="mc" list="mc-list" value=${f.mc} placeholder=${t('Tüm sürümler')} title=${t('Minecraft sürümü')} aria-label=${t('Minecraft sürümü')} onChange=${(e) => setF({ ...f, mc: e.target.value })} /><datalist id="mc-list">${d.mc && html`<option value=${d.mc} />`}</datalist>
-      <${Select} value=${f.loaders.join()} options=${loaders} onChange=${(l) => setF({ ...f, loaders: l.split(',') })} aria-label=${t('Yazılım')} />
+      ${!pack && html`<${Select} value=${f.loaders.join()} options=${loaders} onChange=${(l) => setF({ ...f, loaders: l.split(',') })} aria-label=${t('Yazılım')} />`}
       <${Select} value=${f.sort} options=${d.sorts.map(([k, n]) => [k, t(n)])} onChange=${(sort) => setF({ ...f, sort })} aria-label=${t('Sırala')} />
       <${Button} kind="primary" type="submit">${t('Ara')}</${Button}></form>
     <div class="store"><${Card}><div class="hits">${r.hits.map((h) => html`<button type="button" key=${h.id} aria-pressed=${h.id === pick?.id} onClick=${() => setPick(h)}>
@@ -149,9 +152,10 @@ function Modrinth({ s, d, setD }) {
         <label class="field">${t('Sürüm')}${Array.isArray(versions) && versions.length ? html`<${Select} value=${ver} onChange=${setVer} options=${versions.map((x) => [x.id, `${x.number}${x.kind === 'release' ? '' : ` (${x.kind})`}  ·  ${x.mc.slice(-3).join(', ')}  ·  ${x.date}`])} />`
           : html`<span>${versions === null ? t('Sürümler yükleniyor…') : versions.length ? versions : t('Bu sürüm ve yükleyici için dosya yok')}</span>`}</label>
         ${v && html`<p class="muted pre">${[t('Dosya: {name} ({size} MB)', { name: v.file, size: (v.size / 1048576).toFixed(1) }), v.deps > 0 && t('Gerekli {n} bağımlılık da kurulacak.', { n: v.deps }), v.installed && t('Bu dosya zaten yüklü.'),
-          pick.type === 'mod' && pick.client_side === 'required' && t('Oyuncuların da bu modu kurması gerekir.')].filter(Boolean).join('\n')}</p>`}
+          pick.type === 'mod' && pick.client_side === 'required' && t('Oyuncuların da bu modu kurması gerekir.'), pack && t('Değişiklik sunucu yeniden başlatılınca geçerli olur.'),
+          pack && v.size > 250 * 1048576 && t('Kaynak paketi çok büyük (en fazla 250 MB).')].filter(Boolean).join('\n')}</p>`}
         ${job && html`<${Progress} ...${job} />`}
-        <div class="row wrap"><${Button} kind="primary" disabled=${!v || !!job} onClick=${install}>${t('Yükle')}</${Button}><${Button} icon="external-link" onClick=${() => openLink(`https://modrinth.com/${pick.type}/${pick.slug || pick.id}`)}>${t("Modrinth'te Aç")}</${Button}></div>`}</${Card}></div>`;
+        <div class="row wrap"><${Button} kind="primary" disabled=${!v || !!job} onClick=${install}>${pack ? t('Sunucu paketi yap') : t('Yükle')}</${Button}><${Button} icon="external-link" onClick=${() => openLink(`https://modrinth.com/${pick.type}/${pick.slug || pick.id}`)}>${t("Modrinth'te Aç")}</${Button}></div>`}</${Card}></div>`;
 }
 
 export function PluginsPage({ s }) {
@@ -159,7 +163,7 @@ export function PluginsPage({ s }) {
   const [tab, setTab] = useState('have');
   useEffect(() => { call('server.plugins', { server: s.id }).then(setD, error); }, [s.id, tab, s.state]);
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
-  return html`<div class="stack tall"><${Tabs} value=${tab} onChange=${setTab} items=${[['have', t('Yüklü')], ['store', 'Modrinth']]} />
-    ${tab === 'have' ? html`<${Installed} s=${s} d=${d} setD=${setD} />` : html`<${Modrinth} s=${s} d=${d} setD=${setD} />`}
-    <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: [t('Kaynak Paketi'), t('Spypaper Modları')].join(', ') })}</p></div>`;
+  return html`<div class="stack tall"><${Tabs} value=${tab} onChange=${setTab} items=${[['have', t('Yüklü')], ['store', 'Modrinth'], ['pack', t('Kaynak Paketi')], ['spy', t('Spypaper Modları')]]} />
+    ${tab === 'have' ? html`<${Installed} s=${s} d=${d} setD=${setD} />` : tab === 'store' ? html`<${Modrinth} key="store" s=${s} d=${d} setD=${setD} />`
+      : tab === 'pack' ? html`<${ResourcePack} s=${s} store=${(use) => html`<${Modrinth} key="pack" s=${s} d=${d} pack=${use} />`} />` : html`<${SpyMods} s=${s} />`}</div>`;
 }

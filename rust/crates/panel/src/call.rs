@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, bots, copies, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods, network,
-    people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
+    bds, bots, content, copies, create, danger, dashboard, discord, extras, files, javas, languages, logs, map, mods,
+    network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -578,6 +578,21 @@ impl Panel {
             "template_save" => copies::template_save(self, &slot, a),
             "template_apply" => copies::template_apply(self, &slot, a),
             "suggest" => Ok(people::suggest(self, &slot, a)),
+            "content" => Ok(content::load(&slot)),
+            "content_files" => Ok(content::files(&slot, a)),
+            "content_save" => content::save(&slot, a),
+            "content_delete" => content::delete(&slot, a),
+            "content_song" => content::song(self, &slot, a),
+            "content_build" => content::build(self, &slot),
+            "content_share" => content::share(self, &slot, a),
+            "content_give" => content::give(&slot, a),
+            "content_game" => content::game(a),
+            "spymods" => content::mods(&slot),
+            "spymod_toggle" => content::mod_toggle(self, &slot, a),
+            "pack" => Ok(content::pack(&slot)),
+            "pack_set" => content::set_pack(&slot, a),
+            "pack_sha1" => content::pack_sha1(self, a),
+            "pack_versions" => content::pack_versions(self, a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),
