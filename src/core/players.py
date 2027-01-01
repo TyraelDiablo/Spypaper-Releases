@@ -1,5 +1,6 @@
 """Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik."""
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -68,7 +69,9 @@ def hyphenate(u):
 
 
 def offline_uuid(name):
-    return str(uuid.uuid3(uuid.NAMESPACE_DNS, f"OfflinePlayer:{name}")).lower()
+    """Sunucunun lisanssız (online-mode=false) oyuncuya verdiği UUID: Java'daki nameUUIDFromBytes."""
+    h = hashlib.md5(f"OfflinePlayer:{name}".encode("utf-8")).digest()
+    return str(uuid.UUID(bytes=h, version=3))
 
 
 def floodgate_uuid(name):
@@ -457,10 +460,18 @@ class PlayerService:
             except Exception as e:
                 print(f"Log okuma hatası: {e}")
 
+    def level(self):
+        """Dünya klasörünün sunucuya göre yolu: server.properties'teki level-name."""
+        from .danger import DangerError, level_name
+        from .files import ServerProperties
+        try:
+            return level_name(ServerProperties(self.server_path))
+        except (DangerError, OSError, ValueError):
+            return "world"
+
     def _find_data_files(self):
-        found = {}
-        for sub in (("world", "playerdata"), ("world", "players", "data"),
-                    ("world", "players"), ("playerdata",)):
+        found, lv = {}, self.level()
+        for sub in ((lv, "playerdata"), (lv, "players", "data"), (lv, "players"), ("playerdata",)):
             d = os.path.join(self.server_path, *sub)
             if os.path.isdir(d):
                 for fn in os.listdir(d):
@@ -484,8 +495,9 @@ class PlayerService:
         return None
 
     def stats_file(self, u):
+        lv = self.level()
         for name in (hyphenate(u), u.replace("-", "")):
-            for sub in (("world", "stats"), ("world", "players", "stats")):
+            for sub in ((lv, "stats"), (lv, "players", "stats")):
                 p = os.path.join(self.server_path, *sub, f"{name}.json")
                 if os.path.exists(p):
                     return p
@@ -522,11 +534,11 @@ class PlayerService:
         dest = os.path.join(self.server_path, "spypaper_deleted_players",
                             f"{player.name}_{u[:8]}_{_t.strftime('%Y%m%d-%H%M%S')}")
         files = []
-        dat = self.data_files.get(u) or player.path
+        dat = self.data_files.get(u) or player.data_file
         if dat:
             files += [dat, dat + "_old", dat[:-4] + ".dat_old"]
-        for sub in (("world", "stats"), ("world", "players", "stats"), ("world", "advancements"),
-                    ("world", "players", "advancements")):
+        lv = self.level()
+        for sub in ((lv, "stats"), (lv, "players", "stats"), (lv, "advancements"), (lv, "players", "advancements")):
             files.append(os.path.join(self.server_path, *sub, f"{u}.json"))
         n = 0
         for f in dict.fromkeys(files):
