@@ -1,6 +1,6 @@
 # TODO
 
-## 2.9 (yayından önce düzelt)
+## 2.9
 
 - [x] **İçerik Editörü → Bedrock (Geyser):** çözüldü (4 Aralık). İki neden: (1) Türkçe Windows'ta Java dili tr → Geyser "definition"ı "defınıtıon" okuyordu; sunucu artık `-Duser.language=en` ile başlıyor. (2) Bedrock paket sürüm parçası 65535'i aşıyordu (938722) → istemci "Bir hata oluştu"; sürüm artık iki küçük parçaya bölünüyor.
 - [ ] **Bedrock haritası ile Java BlueMap port çakışması (8100):** başka sunucu başlarken Bedrock harita sunucusu artık kapatılıyor (test et). İkisi aynı anda açıksa Bedrock haritası açılmıyor → Bedrock haritasına ayrı port düşün.

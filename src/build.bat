@@ -16,6 +16,14 @@ if not errorlevel 1 (
 rem Google Drive istemci bilgileri depoda tutulmaz; varsa exe'ye eklenir (bkz. core/gdrive.py).
 set "EXTRA="
 if exist "gdrive_client.json" set "EXTRA=--add-data gdrive_client.json;."
+if not exist "gdrive_client.json" (
+  echo.
+  echo UYARI: gdrive_client.json bu klasörde yok. Bu exe'de Google Drive yedeği ÇALIŞMAZ.
+  echo Yayınlamadan önce dosyayı src klasörüne geri koyup yeniden derleyin.
+  echo Yine de derlemek için bir tuşa basın, vazgeçmek için pencereyi kapatın.
+  echo.
+  pause
+)
 
 uv run --python 3.12 --with pyinstaller --with nbtlib --with pyside6 --with psutil --with pyyaml --with segno --with soundfile pyinstaller --clean -y --noconsole --onefile --collect-all nbtlib --collect-all _soundfile_data --collect-binaries numpy --collect-submodules numpy._core --hidden-import numpy._core._multiarray_umath --name Spypaper --add-data "locales;locales" --add-data "legal;legal" --add-data "ui/icons;ui/icons" --add-data "ui/assets;ui/assets" --add-data "remote_web;remote_web" --icon "ui/assets/spypaper.ico" %EXTRA% ^
   --exclude-module PySide6.QtPdf --exclude-module PySide6.QtPdfWidgets ^
