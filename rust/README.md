@@ -5,7 +5,10 @@ Spypaper'ın Rust ile yeniden yazımı. **Henüz kullanıma hazır değil**; yay
 | Crate | Ne |
 |---|---|
 | `crates/core` | Çekirdek: ayarlar, sunucu algılama, başlat/durdur, konsol, yedek, görevler, oyuncu verileri, TPS, yazılım ve Java indirme… Pencere bilmez. |
-| `crates/headless` | Penceresiz sürüm. Şimdilik küçük bir komut satırı; web paneli sonraki aşamada (ekransız Linux, Termux). |
+| `crates/panel` | Arayüzün istekleri (`call`) ve olayları; kilit, PIN ve güvenli mod denetimi. Arayüzü ve çevirileri içinde taşır. |
+| `crates/desktop` | Masaüstü penceresi (Tauri). |
+| `crates/headless` | Penceresiz sürüm: `serve` paneli tarayıcıda açar (ekransız Linux, Termux); ayrıca küçük bir komut satırı. |
+| `ui` | Arayüz: düz HTML/CSS/JS (Preact + htm). Derleme adımı ve Node.js gerekmez; pencere ve tarayıcı aynısını kullanır. |
 
 Nelerin bittiği: [OZELLIKLER.md](OZELLIKLER.md) · Plan: [../TODO.md](../TODO.md)
 
@@ -18,9 +21,19 @@ cd rust
 cargo test
 cargo run -p spypaper-headless -- --config deneme.json add "C:\Sunucular\Deneme"
 cargo run -p spypaper-headless -- --config deneme.json run Deneme
+cargo run -p spypaper-headless -- serve              # panel tarayıcıda
+cargo build --release -p spypaper-desktop            # target/release/Spypaper(.exe)
 ```
 
-Denerken 3.0'ın `config.json`'ını değil ayrı bir dosya ver: iki sürüm aynı dosyaya aynı anda yazmasın.
+Linux'ta pencere için: `apt install libwebkit2gtk-4.1-dev librsvg2-dev`. Arayüz dosyası değişince yeniden derle (programa gömülüdür).
+
+Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk açılışta kopyasını alır (`config-3.1-dev.json`) ve onunla çalışır.
+
+## Tarayıcı sürümünün güvenliği (`serve`)
+
+- Varsayılan olarak yalnızca aynı cihazdan erişilir (127.0.0.1:8766). `--host 0.0.0.0` ev ağına açar; bağlantı şifresizdir, internete açma.
+- Her tarayıcı, programın ekrana yazdığı tek kullanımlık kodla bir kez giriş yapar; oturum 30 gün sürer. Ayarlarda çerezin kendisi değil özeti durur.
+- Panel Doğrulaması kuruluysa her açılışta ayrıca sorulur. PIN'li sunucunun konsolu, PIN'i girmemiş oturuma gönderilmez.
 
 ## Python sürümüyle aynı davranış
 
@@ -42,6 +55,8 @@ Bilerek farklı olanlar:
   yedek önce geçici klasöre açılıp denetlenir, eski dünya en son silinir. Güvenlik yedeğine tek dosya bile giremezse işlem yapılmaz.
 - Dünya alt klasördeyse (`worlds/ana`, Bedrock) geri yükleme yalnızca o dünyayı değiştirir, yanındakilere dokunmaz.
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
+- Sunucu PIN'i arayüzde değil çekirdekte denetlenir: PIN girilmeden o sunucuya hiçbir istek geçmez.
+- Oyunun panel dilindeki dosyası yoksa log satırı İngilizce kalmaz, hazır tablodan çevrilir.
 - Güvenli mod Bedrock'un `allowlist` ve `permission` komutlarını da tehlikeli sayar.
 - Çökme bekçisi çekirdektedir: pencere olmadan da çalışır.
 - İndirilen dosya tamamlanıp doğrulanana kadar `.part` adıyla durur; eski sunucu dosyası ancak kurulum bitince yedeğe taşınır.

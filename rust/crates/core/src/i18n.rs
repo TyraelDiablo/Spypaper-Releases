@@ -1,7 +1,7 @@
 //! Çeviri. Anahtar Türkçe metnin kendisidir; eksik çeviri önce İngilizceye, sonra Türkçeye düşer (ui/i18n.py).
 use crate::util::read_text;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
 
 pub const LANGUAGES: [(&str, &str); 16] = [
@@ -74,11 +74,18 @@ pub struct Translator {
 }
 
 impl Translator {
-    /// `dirs`: sırayla okunan klasörler (gömülü `locales`, sonra exe'nin yanındaki `Languages`); sonraki öncekini ezer.
+    /// `dirs`: sırayla okunan klasörler; sonraki öncekini ezer.
     pub fn load(lang: &str, dirs: &[PathBuf]) -> Self {
+        Self::build(lang, &|code| {
+            dirs.iter().filter_map(|d| read_text(&d.join(std::format!("{code}.json"))).ok()).collect()
+        })
+    }
+
+    /// `texts(kod)`: o dilin JSON dosyalarının içeriği (önce gömülü olan, sonra kullanıcınınki; sonraki öncekini ezer).
+    pub fn build(lang: &str, texts: &dyn Fn(&str) -> Vec<String>) -> Self {
         let read = |table: &mut HashMap<String, String>, code: &str| {
-            for d in dirs {
-                merge(table, &d.join(std::format!("{code}.json")));
+            for t in texts(code) {
+                merge(table, code, &t);
             }
         };
         let mut english = HashMap::new();
@@ -95,6 +102,11 @@ impl Translator {
 
     pub fn lang(&self) -> &str {
         &self.lang
+    }
+
+    /// Arayüze gönderilen çeviri tablosu (Türkçede boştur: metinler zaten Türkçe).
+    pub fn table(&self) -> &HashMap<String, String> {
+        &self.table
     }
 
     pub fn len(&self) -> usize {
@@ -148,10 +160,9 @@ impl Lang {
     }
 }
 
-fn merge(table: &mut HashMap<String, String>, path: &Path) {
-    let Ok(text) = read_text(path) else { return };
-    let Ok(serde_json::Value::Object(map)) = serde_json::from_str(&text) else {
-        eprintln!("[i18n] okunamadı: {}", path.display());
+fn merge(table: &mut HashMap<String, String>, code: &str, text: &str) {
+    let Ok(serde_json::Value::Object(map)) = serde_json::from_str(text.trim_start_matches('\u{feff}')) else {
+        eprintln!("[i18n] okunamadı: {code}.json");
         return;
     };
     for (k, v) in map {

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Arayüz yalnızca olay dinler ve main.rs'teki komutları çağırır; dosya, kabuk ve ağ erişimi yoktur.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

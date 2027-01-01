@@ -1,8 +1,10 @@
-//! Spypaper'ın penceresiz sürümü. Şimdilik çekirdeği denemek için küçük bir komut satırı; web paneli sonraki aşamada.
+//! Spypaper'ın penceresiz sürümü: paneli tarayıcıda açar (`serve`) ya da tek tek komut çalıştırır.
+mod web;
+
 use spypaper_core::java::{self, JavaManager};
 use spypaper_core::net::Net;
 use spypaper_core::software::{self, Kind, Latest};
-use spypaper_core::{backup::SavePause, detect, i18n::Translator, App, Event, Lang, ServerProfile, Settings, State};
+use spypaper_core::{backup::SavePause, detect, App, Event, Lang, ServerProfile, Settings, State};
 use std::io::BufRead;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -12,6 +14,9 @@ use std::sync::Arc;
 const HELP: &str = "\
 Kullanım: spypaper-headless [--config DOSYA] KOMUT
 
+  serve [--port N] [--host ADRES]
+                       paneli tarayıcıda açılacak biçimde çalıştırır; giriş adresini ekrana yazar.
+                       Varsayılan: yalnızca bu cihazdan, 8766. Ctrl+C sunucuları durdurup çıkar
   list                 kayıtlı sunucular
   add KLASÖR [AD]      sunucu klasörünü listeye ekler
   detect KLASÖR        klasördeki yazılım, sürüm ve başlatılabilir dosyalar
@@ -26,7 +31,8 @@ Kullanım: spypaper-headless [--config DOSYA] KOMUT
                        sunucu yazılımını indirir ve kurar (sürüm verilmezse en yenisi)
   java SUNUCU          sunucuya uygun Java'yı seçer, yoksa indirir
 
-SUNUCU: listedeki ad ya da kimlik. --config verilmezse programın yanındaki config.json kullanılır.";
+SUNUCU: listedeki ad ya da kimlik. --config verilmezse programın yanındaki ayar dosyası kullanılır
+(geliştirme sürümünde config.json'ın kopyası: config-3.1-dev.json).";
 
 type Res<T> = Result<T, String>;
 
@@ -47,6 +53,13 @@ fn main() -> ExitCode {
             detect_dir(Path::new(dir));
             Ok(())
         }
+        ["serve", rest @ ..] => match serve_options(rest) {
+            Some((host, port)) => open(config).and_then(|s| serve(s, &host, port)),
+            None => {
+                println!("{HELP}");
+                return ExitCode::from(2);
+            }
+        },
         ["list"] => open(config).map(|s| list(&s)),
         ["add", dir] => open(config).and_then(|s| add(&s, dir, "")),
         ["add", dir, name] => open(config).and_then(|s| add(&s, dir, name)),
@@ -76,23 +89,69 @@ fn main() -> ExitCode {
     }
 }
 
-fn base_dir() -> PathBuf {
-    std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_owned)).unwrap_or_default()
-}
-
 fn open(config: Option<PathBuf>) -> Res<Settings> {
-    let s = Settings::open(config.unwrap_or_else(|| base_dir().join("config.json"))).map_err(|e| e.to_string())?;
+    let s = Settings::open(config.unwrap_or_else(spypaper_panel::config_path)).map_err(|e| e.to_string())?;
     if let Some(p) = s.broken_copy() {
         eprintln!("Ayar dosyası okunamadı; kopyası: {}", p.display());
     }
     Ok(s)
 }
 
-/// Exe'nin yanındaki locales/ ve Languages/ klasörleri.
 fn language(s: &Settings) -> Lang {
-    let lang = s.get("language");
-    let dirs = [base_dir().join("locales"), base_dir().join("Languages")];
-    Lang::new(Translator::load(lang.as_str().unwrap_or("tr"), &dirs))
+    Lang::new(spypaper_panel::translator(s.get("language").as_str().unwrap_or("tr"), &home(s)))
+}
+
+fn serve_options(rest: &[&str]) -> Option<(String, u16)> {
+    let (mut host, mut port) = ("127.0.0.1".to_owned(), 8766);
+    for pair in rest.chunks(2) {
+        match pair {
+            ["--port", n] => port = n.parse().ok()?,
+            ["--host", h] => host = h.parse::<std::net::IpAddr>().ok()?.to_string(),
+            _ => return None,
+        }
+    }
+    Some((host, port))
+}
+
+/// Panel tarayıcıda. Ctrl+C: Spypaper'ın başlattığı sunucular düzgünce durdurulur, sonra çıkılır.
+fn serve(s: Settings, host: &str, port: u16) -> Res<()> {
+    let ip: std::net::IpAddr = host.parse().map_err(|_| host.to_owned())?;
+    let server = tiny_http::Server::http((ip, port)).map_err(|e| format!("{host}:{port} açılamadı: {e}"))?;
+    let shown = if ip.is_unspecified() {
+        "127.0.0.1".into()
+    } else if ip.is_ipv6() {
+        format!("[{ip}]")
+    } else {
+        ip.to_string()
+    };
+    let panel = spypaper_panel::Panel::new(s);
+    panel.start();
+    let web = web::Web::new(panel.clone(), format!("http://{shown}:{port}"));
+    println!("Spypaper çalışıyor. Tarayıcıda aç:\n  {}", web.invite());
+    if !ip.is_loopback() {
+        println!(
+            "DİKKAT: panel ağdaki diğer cihazlara açık ve bağlantı şifresiz (HTTP). Yalnızca güvendiğin ev ağında ya da \
+             VPN ile kullan; internete açma."
+        );
+    }
+    println!("Kapatmak için Ctrl+C.");
+    let presses = AtomicU32::new(0);
+    ctrlc::set_handler(move || {
+        if presses.fetch_add(1, Ordering::SeqCst) > 0 {
+            std::process::exit(1);
+        }
+        let panel = panel.clone();
+        std::thread::spawn(move || {
+            if !panel.running().is_empty() {
+                println!("Sunucular durduruluyor… (beklemeden çıkmak için yeniden Ctrl+C)");
+            }
+            let ok = panel.stop_all(std::time::Duration::from_secs(60), false);
+            std::process::exit(i32::from(!ok));
+        });
+    })
+    .map_err(|e| e.to_string())?;
+    web.run(&server);
+    Ok(())
 }
 
 fn find(s: &Settings, who: &str) -> Res<ServerProfile> {

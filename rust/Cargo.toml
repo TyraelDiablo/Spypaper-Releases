@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["crates/core", "crates/headless"]
+members = ["crates/core", "crates/panel", "crates/headless", "crates/desktop"]
+# Masaüstü penceresi Linux'ta WebKitGTK ister ve Android'de derlenmez; düz "cargo build/test" onu atlar
+default-members = ["crates/core", "crates/panel", "crates/headless"]
 
 [workspace.package]
 version = "3.1.0-dev.1"

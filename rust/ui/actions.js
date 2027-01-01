@@ -1,0 +1,76 @@
+// Birden çok ekranın kullandığı sunucu işlemleri.
+import { call, native } from './api.js';
+import { t } from './i18n.js';
+import { go } from './state.js';
+import { ask, choose, error, prompt, warn } from './dialogs.js';
+
+/** `fn`i çalıştırır; sunucunun PIN'i gerekiyorsa sorup yineler. PIN girilmezse undefined. */
+export async function unlocked(s, fn, why = '') {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e.code !== 'pin') throw e;
+  }
+  let text = t("'{name}' PIN ile korunuyor.", { name: s.name }) + (why && '\n' + why);
+  for (;;) {
+    const pin = await prompt(t('PIN gerekli'), text, { type: 'password', mode: 'numeric' });
+    if (pin === null) return undefined;
+    try {
+      await call('server.unlock', { server: s.id, pin });
+      return await fn();
+    } catch (e) {
+      text = e.message;
+    }
+  }
+}
+
+export const openServer = (s) => unlocked(s, async () => {
+  await call('server.open', { server: s.id });
+  go(s.id);
+}).catch(error);
+
+/** Başlatır; EULA ve Java soruları yanıtlanınca yineler. Başladıysa true. */
+export async function startServer(s, extra = {}) {
+  const r = await call('server.start', { server: s.id, ...extra });
+  if (r.need === 'eula') {
+    const text = t("Sunucuyu çalıştırmak için Minecraft Son Kullanıcı Lisans Sözleşmesi'ni (EULA) kabul etmen gerekir.")
+      + '\n\nhttps://aka.ms/MinecraftEULA\n\n' + t('Sözleşmeyi okudun ve kabul ediyor musun?');
+    const yes = await choose('question', t('Minecraft EULA'), text, [[t('İptal'), 'ghost'], [t('Kabul Ediyorum'), 'primary']]);
+    return yes === 1 && startServer(s, { ...extra, eula: true });
+  }
+  if (r.need === 'java') {
+    const text = r.major == null ? t('Seçili Java ({path}) bulunamadı.', { path: r.path || 'java' })
+      : t('Bu sunucu Java {req} ya da daha yenisini gerektiriyor ama seçili Java {n}. Sunucu büyük olasılıkla açılmayacak.', { req: r.required, n: r.major });
+    const go2 = await choose('warning', t('Java'), text, [[t('İptal'), 'primary'], [t('Yine de Başlat'), 'ghost']], 0);
+    return go2 === 1 && startServer(s, { ...extra, any_java: true });
+  }
+  return true;
+}
+
+/** Kullanıcının komutu: güvenli mod gerekirse sorar. Gönderildiyse true. */
+export async function sendCommand(s, cmd) {
+  const title = t('Güvenli mod');
+  try {
+    let r = await call('server.send', { server: s.id, cmd });
+    if ('block' in r) {
+      await warn(title, t(r.block) + '\n\n' + cmd);
+      return false;
+    }
+    if ('confirm' in r) {
+      if (!(await ask(title, (r.confirm ? t(r.confirm) + '\n\n' : '') + t('Bu komut gönderilsin mi?') + '\n' + cmd))) return false;
+      r = await call('server.send', { server: s.id, cmd, confirmed: true });
+    }
+    return true;
+  } catch (e) {
+    await error(e);
+    return false;
+  }
+}
+
+/** Panelden çıkmadan önce (yalnızca masaüstü): çalışan sunucular sorulur. */
+export async function confirmQuit(names, mustAsk) {
+  if (names.length && mustAsk
+    && !(await ask(t('Çıkış'), t('Çalışan sunucular durdurulup çıkılsın mı?\n{names}', { names: names.join(', ') })))) return false;
+  native('quit');
+  return true;
+}

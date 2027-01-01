@@ -1,0 +1,19 @@
+[package]
+name = "spypaper-panel"
+description = "Spypaper arayüzünün sunucu tarafı: pencere ve tarayıcı aynı istekleri bununla yapar"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+include_dir = "0.7"
+serde_json = "1"
+spypaper-core = { path = "../core" }
+
+[dev-dependencies]
+regex = "1"
+tempfile = "3"

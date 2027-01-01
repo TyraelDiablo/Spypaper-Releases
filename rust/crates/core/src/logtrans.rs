@@ -314,7 +314,8 @@ fn translate(game: &Game, ui: &i18n::Translator, msg: &str, depth: u8) -> String
         }
     }
     if game.active() {
-        if let Some(out) = from_game(game, msg, &again) {
+        // oyunun bu dildeki çevirisi yoksa (İngilizce kaldıysa) hazır tabloya da bakılır
+        if let Some(out) = from_game(game, msg, &again).filter(|out| out != msg) {
             return out;
         }
     }

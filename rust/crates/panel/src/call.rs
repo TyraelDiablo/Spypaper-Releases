@@ -1,0 +1,534 @@
+//! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
+use crate::{dashboard, languages, Panel, Session, Slot};
+use base64::{engine::general_purpose::STANDARD, Engine};
+use serde_json::{json, Map, Value};
+use spypaper_core::auth::{Method, PanelAuth};
+use spypaper_core::error::{Error, Text};
+use spypaper_core::java;
+use spypaper_core::safemode::{self, Verdict};
+use spypaper_core::{bedrock, detect, ServerProfile};
+use std::fs;
+use std::path::Path;
+use std::sync::{Arc, Mutex};
+use std::thread;
+use std::time::{Duration, Instant};
+
+/// Arayüzün ayrıca davrandığı hatalar.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Code {
+    Error,
+    /// Panel doğrulaması gerekli.
+    Locked,
+    /// Sunucunun PIN'i gerekli.
+    Pin,
+}
+
+impl Code {
+    fn as_str(self) -> &'static str {
+        match self {
+            Code::Error => "error",
+            Code::Locked => "locked",
+            Code::Pin => "pin",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct Fail {
+    pub code: Code,
+    pub text: Error,
+}
+
+impl From<Error> for Fail {
+    fn from(text: Error) -> Self {
+        Self { code: Code::Error, text }
+    }
+}
+
+fn fail<T>(text: &'static str) -> Res<T> {
+    Err(Error::new(text).into())
+}
+
+type Res<T = Value> = Result<T, Fail>;
+
+/// İstek parametreleri.
+struct Args<'a>(&'a Value);
+
+impl Args<'_> {
+    fn text(&self, key: &str) -> &str {
+        self.0[key].as_str().unwrap_or("").trim()
+    }
+
+    fn flag(&self, key: &str) -> bool {
+        self.0[key].as_bool().unwrap_or(false)
+    }
+
+    fn int(&self, key: &str) -> i64 {
+        self.0[key].as_i64().unwrap_or(0)
+    }
+}
+
+/// Arayüzden okunup değiştirilebilen ayarlar. Şifre özetleri, API anahtarları ve sunucu listesi burada değildir.
+const SETTINGS: [&str; 25] = [
+    "language",
+    "theme",
+    "font_scale",
+    "ui_scale",
+    "high_contrast",
+    "reduce_motion",
+    "show_intro",
+    "confirm_on_close",
+    "open_last_on_start",
+    "console_max_lines",
+    "update_contact",
+    "translate_logs",
+    "check_updates",
+    "player_heads",
+    "page_order",
+    "hidden_pages",
+    "page_names",
+    "page_descs",
+    "nav_width",
+    "nav_collapsed",
+    "dashboard_hidden",
+    "units",
+    "last_server",
+    "tour_done",
+    "news_seen",
+];
+
+fn safe_level(p: &ServerProfile) -> i64 {
+    p.get("safe_mode").as_i64().unwrap_or(0).clamp(0, 3)
+}
+
+fn has_pin(p: &ServerProfile) -> bool {
+    !p.text("pin_hash").is_empty()
+}
+
+fn valid_pin(pin: &str) -> bool {
+    (4..=12).contains(&pin.len()) && pin.bytes().all(|b| b.is_ascii_digit())
+}
+
+/// Klasör seçiciden gelen yol; `\\?\` öneki atılır, sondaki ayraç kalmaz.
+fn clean_path(p: &str) -> String {
+    let p = p.trim().trim_matches('"');
+    let p = p.strip_prefix(r"\\?\").unwrap_or(p);
+    let cut = p.trim_end_matches(['/', '\\']);
+    // "C:\" ve "/" kök klasördür
+    if cut.is_empty() || cut.ends_with(':') {
+        p.to_owned()
+    } else {
+        cut.to_owned()
+    }
+}
+
+fn same_folder(a: &Path, b: &Path) -> bool {
+    match (fs::canonicalize(a), fs::canonicalize(b)) {
+        (Ok(a), Ok(b)) => a == b,
+        _ => a == b,
+    }
+}
+
+impl Panel {
+    /// Arayüzün bir isteği. Yanıt `{"ok": …}` ya da `{"err": metin, "code": "error"|"locked"|"pin"}`; metin panel dilindedir.
+    pub fn call(&self, session: &Mutex<Session>, method: &str, params: &Value) -> Value {
+        match self.dispatch(session, method, &Args(params)) {
+            Ok(v) => json!({"ok": v}),
+            Err(f) => json!({"err": self.0.lang.text(&f.text), "code": f.code.as_str()}),
+        }
+    }
+
+    fn dispatch(&self, session: &Mutex<Session>, method: &str, a: &Args) -> Res {
+        let auth = PanelAuth::new(&self.0.settings);
+        let locked = !self.is_open(session);
+        match method {
+            "boot" => return Ok(self.boot(&auth, locked)),
+            "strings" => return Ok(json!(self.0.lang.get().table())),
+            "unlock" => {
+                self.guess(|| auth.check(a.text("password"), a.text("answer"), a.text("code")))?;
+                session.lock().unwrap().unlocked = true;
+                return Ok(Value::Null);
+            }
+            _ if locked => return Err(Fail { code: Code::Locked, text: Error::new("Panel kilitli.") }),
+            _ => {}
+        }
+        if let Some(name) = method.strip_prefix("server.") {
+            let p = self.0.settings.server(a.text("server"));
+            let p = p.ok_or_else(|| Error::new("Sunucu bulunamadı."))?;
+            return self.on_server(session, name, &p, a);
+        }
+        match method {
+            "servers" => Ok(Value::Array(self.0.settings.servers().iter().map(|p| self.summary(p)).collect())),
+            "set" => self.set(a.text("key"), &a.0["value"]),
+            "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
+            "add" => self.add(a),
+            "browse" => Ok(browse(a.text("path"))),
+            _ => fail("Bilinmeyen istek."),
+        }
+    }
+
+    /// Şifre, kod ya da PIN denemesi; art arda yanlışta bekletir.
+    fn guess(&self, check: impl FnOnce() -> spypaper_core::Result<()>) -> Res<()> {
+        let now = Instant::now();
+        let wait = self.0.limiter.lock().unwrap().wait(now).as_secs();
+        if wait > 0 {
+            return Err(Error::new("Çok fazla yanlış deneme. {n} saniye bekle.").with("n", wait + 1).into());
+        }
+        let done = check();
+        let mut l = self.0.limiter.lock().unwrap();
+        match done {
+            Ok(()) => l.ok(),
+            Err(_) => l.failed(now),
+        }
+        done.map_err(Fail::from)
+    }
+
+    fn boot(&self, auth: &PanelAuth, locked: bool) -> Value {
+        let s = &self.0.settings;
+        let mut out = json!({
+            "version": spypaper_core::VERSION,
+            "os": std::env::consts::OS,
+            "languages": languages(&self.0.base),
+            "language": self.0.lang.get().lang(),
+            "theme": s.get("theme"),
+            "locked": locked,
+        });
+        if locked {
+            let m = auth.methods();
+            out["lock"] = json!({
+                "password": m.contains(&Method::Password),
+                "totp": m.contains(&Method::Totp),
+                "question": if m == [Method::Totp] { None } else { auth.question() },
+            });
+            return out;
+        }
+        let all: Map<String, Value> = SETTINGS.iter().map(|k| ((*k).to_owned(), s.get(k))).collect();
+        out["settings"] = Value::Object(all);
+        out["broken_config"] = json!(s.broken_copy());
+        out["safe_levels"] = json!(safemode::LEVELS);
+        out
+    }
+
+    fn set(&self, key: &str, value: &Value) -> Res {
+        if !SETTINGS.contains(&key) {
+            return fail("Bilinmeyen istek.");
+        }
+        // tür değişmesin: bozuk bir istek ayarı bir sonraki açılışta okunamaz yapmasın
+        let old = self.0.settings.get(key);
+        let same = old.is_null() || std::mem::discriminant(&old) == std::mem::discriminant(value);
+        if !same || value.is_null() {
+            return fail("Geçersiz değer.");
+        }
+        self.0.settings.set(key, value.clone())?;
+        if key == "language" {
+            self.0.set_language(value.as_str().unwrap_or("tr"));
+        }
+        self.0.bus.send(&json!({"t": "setting", "key": key, "value": value}));
+        Ok(Value::Null)
+    }
+
+    // ---- sunucular
+    fn summary(&self, p: &ServerProfile) -> Value {
+        let path = p.path();
+        let exists = path.is_dir();
+        let sw = if exists { detect::software(&path) } else { detect::Software::default() };
+        let state = self.0.slots.lock().unwrap().get(p.id()).map_or("stopped", |s| s.app.server.state().as_str());
+        let jar = p.text("jar_name");
+        json!({
+            "id": p.id(),
+            "name": p.name(),
+            "path": path,
+            "exists": exists,
+            "software": sw.name,
+            "version": sw.version,
+            "bedrock": bedrock::is_bedrock(&path),
+            "proxy": exists && detect::is_proxy(&path),
+            "state": state,
+            "pin": has_pin(p),
+            "safe_mode": safe_level(p),
+            "last_opened": p.get("last_opened"),
+            "icon": icon(&path),
+            "jar_name": jar,
+            "java_path": p.text("java_path"),
+            "ram_min": p.text("ram_min"),
+            "ram_max": p.text("ram_max"),
+        })
+    }
+
+    fn servers_changed(&self) {
+        self.0.bus.send(&json!({"t": "servers"}));
+    }
+
+    fn add(&self, a: &Args) -> Res {
+        let path = clean_path(a.text("path"));
+        self.check_folder(&path, None)?;
+        let fields = fields(a, None)?;
+        let p = self.0.settings.add_server(&path, a.text("name"))?;
+        for (k, v) in fields {
+            p.set(k, v)?;
+        }
+        self.slot(&p);
+        self.servers_changed();
+        Ok(self.summary(&p))
+    }
+
+    fn check_folder(&self, path: &str, own: Option<&str>) -> Res<()> {
+        let p = Path::new(path);
+        if !p.is_absolute() || !p.is_dir() {
+            return fail("Geçerli bir klasör seçin.");
+        }
+        for s in self.0.settings.servers() {
+            if Some(s.id()) != own && !s.text("server_path").is_empty() && same_folder(&s.path(), p) {
+                return Err(Error::new("Bu klasör zaten '{name}' olarak kayıtlı.").with("name", s.name()).into());
+            }
+        }
+        Ok(())
+    }
+
+    fn on_server(&self, session: &Mutex<Session>, method: &str, p: &ServerProfile, a: &Args) -> Res {
+        if method == "unlock" {
+            let pin = a.text("pin").to_owned();
+            self.guess(|| {
+                let ok = !has_pin(p) || safemode::verify_pin(&pin, &p.text("pin_hash"));
+                ok.then_some(()).ok_or_else(|| Error::new("PIN yanlış."))
+            })?;
+            session.lock().unwrap().pins.insert(p.id().to_owned());
+            return Ok(Value::Null);
+        }
+        if has_pin(p) && !session.lock().unwrap().pins.contains(p.id()) {
+            let text = Error::new("'{name}' PIN ile korunuyor.").with("name", p.name());
+            return Err(Fail { code: Code::Pin, text });
+        }
+        match method {
+            "edit" => return self.edit(session, p, a),
+            "remove" => return self.remove(p),
+            _ if !p.path().is_dir() => {
+                let e = Error::new("Sunucu klasörü bulunamadı:\n{path}").with("path", p.path().display());
+                return Err(e.into());
+            }
+            _ => {}
+        }
+        let slot = self.slot(p);
+        let srv = &slot.app.server;
+        match method {
+            "open" => {
+                self.0.settings.touch(p.id())?;
+                Ok(self.summary(p))
+            }
+            // PIN'i açık tutan oturum, panelden çıkınca yeniden sorulsun diye kilitler
+            "lock" => {
+                session.lock().unwrap().pins.remove(p.id());
+                Ok(Value::Null)
+            }
+            "start" => self.start_server(p, &slot, a),
+            "stop" => Ok(json!(srv.stop()?)),
+            "restart" => {
+                let (me, slot, id) = (self.clone(), slot.clone(), p.id().to_owned());
+                thread::spawn(move || {
+                    if let Err(e) = slot.app.server.restart(Duration::from_secs(180)) {
+                        me.0.notice(&id, &e);
+                    }
+                });
+                Ok(Value::Null)
+            }
+            "online" => Ok(json!(slot.app.online_players())),
+            "send" => send(p, &slot, a),
+            "safe_mode" => {
+                let (new, old) = (a.int("level").clamp(0, 3), safe_level(p));
+                if new < old && has_pin(p) {
+                    let pin = a.text("pin").to_owned();
+                    self.guess(|| {
+                        let ok = safemode::verify_pin(&pin, &p.text("pin_hash"));
+                        ok.then_some(()).ok_or_else(|| Error::new("PIN yanlış."))
+                    })?;
+                }
+                p.set("safe_mode", new)?;
+                self.servers_changed();
+                Ok(Value::Null)
+            }
+            "console" => {
+                let c = slot.console.lock().unwrap();
+                Ok(json!(self.0.lines(&slot.app, &c, a.int("after").max(0) as u64)))
+            }
+            "dashboard" => Ok(dashboard::today(&self.0, &slot)),
+            "week" => Ok(dashboard::week(&slot)),
+            "usage" => Ok(dashboard::usage(&slot)),
+            "perf" => Ok(dashboard::perf(&slot, a.int("hours"), a.text("key"))),
+            "perf_enabled" => {
+                writable(p)?;
+                p.set("perf_monitor", a.flag("on"))?;
+                Ok(Value::Null)
+            }
+            "notes" => Ok(p.get("notes")),
+            "set_notes" => {
+                let text: String = a.0["text"].as_str().unwrap_or("").chars().take(100_000).collect();
+                p.set("notes", text)?;
+                Ok(Value::Null)
+            }
+            _ => fail("Bilinmeyen istek."),
+        }
+    }
+
+    /// Eksik bir şey varsa başlatmaz, neyin gerektiğini döndürür: `{"need": "eula"}` / `{"need": "java", …}`.
+    fn start_server(&self, p: &ServerProfile, slot: &Slot, a: &Args) -> Res {
+        let path = p.path();
+        if !bedrock::is_bedrock(&path) && !detect::is_proxy(&path) && !eula_accepted(&path) {
+            if !a.flag("eula") {
+                return Ok(json!({"need": "eula"}));
+            }
+            accept_eula(&path)?;
+        }
+        if !a.flag("any_java") {
+            if let Some(need) = java::check(p).filter(|n| !n.is_met()) {
+                let major = need.selected.map(|(_, v)| v);
+                let java = p.text("java_path");
+                return Ok(json!({"need": "java", "required": need.required, "major": major, "path": java}));
+            }
+        }
+        slot.app.server.start()?;
+        Ok(json!({"started": true}))
+    }
+
+    fn edit(&self, session: &Mutex<Session>, p: &ServerProfile, a: &Args) -> Res {
+        let path = clean_path(a.text("path"));
+        let moved = Path::new(&path) != p.path();
+        if moved {
+            if self.is_running(p) {
+                return fail("Sunucu çalışırken klasör değiştirilemez!");
+            }
+            self.check_folder(&path, Some(p.id()))?;
+        }
+        let fields = fields(a, Some(p))?;
+        let name = a.text("name");
+        if !name.is_empty() {
+            p.set("name", name)?;
+        }
+        for (k, v) in fields {
+            if k == "pin_hash" {
+                // PIN'i kendisi koyan oturum hemen dışarıda kalmasın
+                session.lock().unwrap().pins.insert(p.id().to_owned());
+            }
+            p.set(k, v)?;
+        }
+        if moved {
+            p.set("server_path", path.as_str())?;
+            self.0.slots.lock().unwrap().remove(p.id()); // eski klasörün servisleri bırakılır
+            self.slot(p);
+        }
+        self.servers_changed();
+        Ok(self.summary(p))
+    }
+
+    fn is_running(&self, p: &ServerProfile) -> bool {
+        self.0.slots.lock().unwrap().get(p.id()).is_some_and(|s| s.app.server.is_running())
+    }
+
+    fn remove(&self, p: &ServerProfile) -> Res {
+        if self.is_running(p) {
+            return fail("Sunucu çalışırken listeden kaldırılamaz.");
+        }
+        self.0.slots.lock().unwrap().remove(p.id());
+        self.0.settings.remove_server(p.id())?;
+        self.servers_changed();
+        Ok(Value::Null)
+    }
+}
+
+/// Güvenli mod Yüksek ise değişiklik yapılmaz.
+fn writable(p: &ServerProfile) -> Res<()> {
+    if safe_level(p) >= 3 {
+        return fail("Güvenli mod (Yüksek) açık: değişiklik yapılamaz.");
+    }
+    Ok(())
+}
+
+/// Sunucu ekleme/düzenleme formunun alanları. Verilmeyen alan değişmez.
+fn fields(a: &Args, old: Option<&ServerProfile>) -> Res<Vec<(&'static str, Value)>> {
+    let mut out: Vec<(&'static str, Value)> = Vec::new();
+    for k in ["jar_name", "java_path", "ram_min", "ram_max"] {
+        if !a.text(k).is_empty() {
+            out.push((k, a.text(k).into()));
+        }
+    }
+    if let Some(level) = a.0["safe_mode"].as_i64() {
+        out.push(("safe_mode", level.clamp(0, 3).into()));
+    }
+    match a.0["pin_on"].as_bool() {
+        Some(false) => out.push(("pin_hash", "".into())),
+        Some(true) if !a.text("pin").is_empty() || !old.is_some_and(has_pin) => {
+            if !valid_pin(a.text("pin")) {
+                return fail("PIN 4-12 rakamdan oluşmalı.");
+            }
+            out.push(("pin_hash", safemode::hash_pin(a.text("pin")).into()));
+        }
+        _ => {}
+    }
+    Ok(out)
+}
+
+/// Kullanıcının komutu: güvenli mod izin vermiyorsa gönderilmez.
+fn send(p: &ServerProfile, slot: &Arc<Slot>, a: &Args) -> Res {
+    let cmd = a.text("cmd");
+    match safemode::check(safe_level(p), cmd) {
+        Verdict::Block(why) => return Ok(json!({"block": why})),
+        Verdict::Confirm(why) if !a.flag("confirmed") => return Ok(json!({"confirm": why})),
+        _ => {}
+    }
+    slot.app.server.send(cmd)?;
+    Ok(json!({"sent": true}))
+}
+
+/// Sunucu simgesi, sayfaya gömülebilir hâlde.
+fn icon(path: &Path) -> Option<String> {
+    let file = path.join("server-icon.png");
+    let small = fs::metadata(&file).ok().is_some_and(|m| m.len() < 300_000);
+    let data = small.then(|| fs::read(file).ok())??;
+    data.starts_with(b"\x89PNG").then(|| format!("data:image/png;base64,{}", STANDARD.encode(data)))
+}
+
+fn detected(path: &Path) -> Value {
+    let sw = detect::software(path);
+    json!({"exists": path.is_dir(), "software": sw.name, "version": sw.version, "jars": detect::jars(path)})
+}
+
+/// Tarayıcıdaki klasör seçici: alt klasörler. Boş yol: başlangıç noktaları.
+fn browse(path: &str) -> Value {
+    let path = clean_path(path);
+    if path.is_empty() {
+        let mut roots: Vec<String> = std::env::home_dir().iter().map(|h| h.to_string_lossy().into_owned()).collect();
+        if cfg!(windows) {
+            let drives = (b'A'..=b'Z').map(|c| format!("{}:\\", char::from(c)));
+            roots.extend(drives.filter(|d| Path::new(d).is_dir()));
+        } else {
+            roots.push("/".into());
+        }
+        return json!({"path": "", "parent": null, "dirs": roots.iter().map(|r| json!([r, r])).collect::<Vec<_>>()});
+    }
+    let here = Path::new(&path);
+    let mut dirs: Vec<(String, String)> = fs::read_dir(here)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .map(|e| (e.file_name().to_string_lossy().into_owned(), e.path().to_string_lossy().into_owned()))
+        .filter(|(n, _)| !n.starts_with('.') && !n.starts_with('$'))
+        .collect();
+    dirs.sort_by_key(|(n, _)| n.to_lowercase());
+    json!({"path": here, "parent": here.parent().unwrap_or(Path::new("")), "dirs": dirs})
+}
+
+// ------------------------------------------------------------------ EULA
+fn eula_accepted(path: &Path) -> bool {
+    let text = fs::read(path.join("eula.txt")).unwrap_or_default();
+    let text = String::from_utf8_lossy(&text).to_lowercase().replace([' ', '\t'], "");
+    text.lines().any(|l| l.trim() == "eula=true")
+}
+
+/// Yalnızca kullanıcı sözleşmeyi açıkça kabul edince yazılır.
+fn accept_eula(path: &Path) -> Result<(), Text> {
+    let text = format!(
+        "#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://aka.ms/MinecraftEULA).\n#{} (Spypaper)\neula=true\n",
+        chrono::Local::now().format("%a %b %d %H:%M:%S %Y")
+    );
+    fs::write(path.join("eula.txt"), text).map_err(|e| Error::new("Kaydedilemedi: {e}").with("e", e))
+}

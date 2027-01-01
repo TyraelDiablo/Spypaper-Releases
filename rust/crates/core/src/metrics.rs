@@ -7,7 +7,11 @@ pub struct Metrics {
     sys: System,
     /// Önceki ölçüm: süreç, an, o ana kadar harcadığı işlemci süresi (ms).
     last: Option<(u32, Instant, u64)>,
+    cpu: f32,
 }
+
+/// Bundan sık ölçümde yüzde oynak olur: önceki değer döner.
+const MIN_WINDOW: Duration = Duration::from_millis(500);
 
 #[derive(Debug, Clone, Copy)]
 pub struct Sample {
@@ -25,18 +29,22 @@ impl Metrics {
         let p = self.sys.process(id)?;
         let (now, used) = (Instant::now(), p.accumulated_cpu_time());
         // sysinfo'nun kendi yüzdesi bütün işlemcilerin de okunmasını ister; süreden hesaplamak yeterli
-        let cpu = match self.last {
-            Some((old, at, before)) if old == pid && now > at => {
+        match self.last {
+            Some((old, at, _)) if old == pid && now.duration_since(at) < MIN_WINDOW => {}
+            Some((old, at, before)) if old == pid => {
                 let cores = std::thread::available_parallelism().map_or(1, |n| n.get()) as f64;
                 let wall = now.duration_since(at).as_secs_f64() * 1000.0 * cores;
-                (used.saturating_sub(before) as f64 / wall * 100.0).min(100.0) as f32
+                self.cpu = (used.saturating_sub(before) as f64 / wall * 100.0).min(100.0) as f32;
+                self.last = Some((pid, now, used));
             }
-            _ => 0.0,
-        };
-        self.last = Some((pid, now, used));
+            _ => {
+                self.cpu = 0.0;
+                self.last = Some((pid, now, used));
+            }
+        }
         Some(Sample {
             ram_bytes: p.memory(),
-            cpu,
+            cpu: self.cpu,
             started: SystemTime::UNIX_EPOCH + Duration::from_secs(p.start_time()),
         })
     }

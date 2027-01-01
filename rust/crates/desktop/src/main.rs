@@ -1,0 +1,152 @@
+//! Spypaper masaüstü penceresi (Tauri). Arayüz rust/ui, iş mantığı `spypaper-panel`; burada yalnızca pencere,
+//! klasör seçici, bağlantı açma ve çıkış vardır.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use serde_json::Value;
+use spypaper_core::Settings;
+use spypaper_panel::{Panel, Session};
+use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::thread;
+use std::time::{Duration, Instant};
+use tauri::{AppHandle, Emitter, Manager, State, WindowEvent};
+use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
+use tauri_plugin_opener::OpenerExt;
+
+/// Sunucuların kapanması en çok bu kadar beklenir.
+const STOP_LIMIT: Duration = Duration::from_secs(30);
+/// Kapanış ekranı bir an görünüp kaybolmasın.
+const OUTRO: Duration = Duration::from_millis(2600);
+
+struct Desktop {
+    panel: Panel,
+    session: Arc<Mutex<Session>>,
+    /// Arayüz çalışıyor mu? Açılmadıysa çıkış sorusunu soramaz; pencere doğrudan kapanır.
+    ready: AtomicBool,
+    quitting: AtomicBool,
+}
+
+/// Beklemesi olabilen iş (şifre özeti, log okuma, pencere) arayüzü dondurmasın.
+async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> Result<T, String> {
+    tauri::async_runtime::spawn_blocking(f).await.map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn call(d: State<'_, Desktop>, method: String, params: Value) -> Result<Value, String> {
+    d.ready.store(true, Ordering::SeqCst);
+    let (panel, session) = (d.panel.clone(), d.session.clone());
+    blocking(move || panel.call(&session, &method, &params)).await
+}
+
+#[tauri::command]
+async fn pick_folder(app: AppHandle, start: String, title: String) -> Result<Option<String>, String> {
+    blocking(move || {
+        let mut d = app.dialog().file().set_title(title);
+        if Path::new(&start).is_dir() {
+            d = d.set_directory(start);
+        }
+        d.blocking_pick_folder().and_then(|p| p.into_path().ok()).map(|p| p.to_string_lossy().into_owned())
+    })
+    .await
+}
+
+#[tauri::command]
+fn open_link(app: AppHandle, url: String) -> Result<(), String> {
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        return Err(url);
+    }
+    app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
+}
+
+/// Yalnızca listedeki sunucuların klasörleri açılır.
+#[tauri::command]
+fn open_folder(app: AppHandle, d: State<'_, Desktop>, path: String) -> Result<(), String> {
+    let known = d.panel.settings().servers().iter().any(|s| s.path() == Path::new(&path));
+    if !known || !Path::new(&path).is_dir() {
+        return Err(path);
+    }
+    app.opener().open_path(path, None::<&str>).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn set_title(window: tauri::WebviewWindow, text: String) -> Result<(), String> {
+    window.set_title(&text).map_err(|e| e.to_string())
+}
+
+/// Çıkış istenince arayüz sorar; onaylanırsa `quit` çağırır.
+#[tauri::command]
+fn ask_quit(app: AppHandle, d: State<'_, Desktop>) {
+    let _ = app.emit("closing", d.panel.running());
+}
+
+#[tauri::command]
+fn quit(app: AppHandle, d: State<'_, Desktop>) {
+    if d.quitting.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let panel = d.panel.clone();
+    thread::spawn(move || {
+        let t = Instant::now();
+        panel.stop_all(STOP_LIMIT, true);
+        if !panel.settings().get("reduce_motion").as_bool().unwrap_or(false) {
+            thread::sleep(OUTRO.saturating_sub(t.elapsed()));
+        }
+        app.exit(0);
+    });
+}
+
+fn show(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+    }
+}
+
+fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
+    let settings = match Settings::open(spypaper_panel::config_path()) {
+        Ok(s) => s,
+        Err(e) => {
+            // dil ayarı da okunamadığı için ileti olduğu gibi gösterilir
+            app.dialog().message(e.to_string()).title("Spypaper").kind(MessageDialogKind::Error).blocking_show();
+            std::process::exit(1);
+        }
+    };
+    let panel = Panel::new(settings);
+    let session = Arc::new(Mutex::new(panel.desktop_session()));
+    let (events, handle, p, s) = (panel.subscribe(), app.handle().clone(), panel.clone(), session.clone());
+    thread::spawn(move || {
+        for e in events {
+            if p.may_see(&s, &e) {
+                let _ = handle.emit("spy", &*e.json);
+            }
+        }
+    });
+    let p = panel.clone();
+    thread::spawn(move || p.start());
+    app.manage(Desktop { panel, session, ready: false.into(), quitting: false.into() });
+    Ok(())
+}
+
+fn main() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| show(app)))
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_opener::init())
+        .setup(setup)
+        .invoke_handler(tauri::generate_handler![call, pick_folder, open_link, open_folder, set_title, ask_quit, quit])
+        .on_window_event(|w, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                let d = w.state::<Desktop>();
+                if d.ready.load(Ordering::SeqCst) {
+                    api.prevent_close();
+                    if !d.quitting.load(Ordering::SeqCst) {
+                        ask_quit(w.app_handle().clone(), d);
+                    }
+                }
+            }
+        })
+        .run(tauri::generate_context!())
+        .expect("pencere açılamadı");
+}

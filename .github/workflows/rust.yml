@@ -33,6 +33,32 @@ jobs:
       - run: cargo test --locked
       - run: cargo build --locked --release
 
+  # Masaüstü penceresi. Windows exe'si denemek için Actions sayfasından indirilebilir (sürüm değildir).
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update && rustup default stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev librsvg2-dev
+      - run: cargo build --locked --release -p spypaper-desktop -p spypaper-headless
+      - if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spypaper-3.1-deneme-windows
+          path: |
+            rust/target/release/Spypaper.exe
+            rust/target/release/spypaper-headless.exe
+          retention-days: 14
+          if-no-files-found: error
+
   # Gerçek indirme siteleri hâlâ beklenen biçimde mi yanıt veriyor? Bir sitenin o an kapalı olması derlemeyi kırmaz.
   sites:
     runs-on: ubuntu-latest

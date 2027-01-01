@@ -28,3 +28,4 @@ src/cache/
 
 # Rust (3.1)
 rust/target/
+rust/crates/desktop/gen/

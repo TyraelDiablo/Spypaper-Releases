@@ -75,13 +75,24 @@ fn game_language_and_log_translation_match() {
         }
         let t = LogTranslator::new(&ui(s(&c["ui"])));
         t.set_game(g);
+        let table = LogTranslator::new(&ui(s(&c["ui"])));
         for round in 0..2 {
             for r in arr(&c["messages"]) {
-                assert_eq!(t.message(s(&r[0])), s(&r[1]), "{} / {} / {round}", c["code"], c["ui"]);
+                let (msg, python, got) = (s(&r[0]), s(&r[1]), t.message(s(&r[0])));
+                // Bilinçli fark: oyunun dosyasında karşılığı olmadığı için 3.0'ın İngilizce bıraktığı satır
+                // burada hazır tablodan çevrilir.
+                if msg.trim_start_matches("System chat: ") == python && got == table.message(msg) {
+                    continue;
+                }
+                assert_eq!(got, python, "{} / {} / {round}", c["code"], c["ui"]);
             }
         }
         for r in arr(&c["lines"]) {
-            assert_eq!(t.line(s(&r[0])), s(&r[1]));
+            let (line, python, got) = (s(&r[0]), s(&r[1]), t.line(s(&r[0])));
+            if python == line && got == table.line(line) {
+                continue; // aynı bilinçli fark
+            }
+            assert_eq!(got, python);
         }
         for r in arr(&c["titles"]) {
             assert_eq!(t.title(s(&r[0])), s(&r[1]));
