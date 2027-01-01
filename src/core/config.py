@@ -315,15 +315,19 @@ class Settings:
     def __init__(self, path=None):
         self.path = path or os.path.join(get_base_dir(), CONFIG_FILE)
         self.data = json.loads(json.dumps(APP_DEFAULTS))
+        self.broken_copy = ""          # config.json okunamadıysa kenara konan kopyası
         self.load()
 
     def load(self):
         raw = {}
         if os.path.exists(self.path):
             try:
-                with open(self.path, "r", encoding="utf-8") as f:
+                with open(self.path, "r", encoding="utf-8-sig") as f:      # -sig: Not Defteri'nin eklediği BOM
                     raw = json.load(f)
-            except Exception:
+                if not isinstance(raw, dict) or not isinstance(raw.get("servers", []), list):
+                    raise ValueError("config.json")
+            except ValueError as e:                   # bozuk / elle hatalı düzenlenmiş: üzerine yazma, kenara koy
+                self._keep_broken(e)
                 raw = {}
         # eski tek sunuculu format -> profil
         if "server_path" in raw and not raw.get("servers"):
@@ -337,6 +341,13 @@ class Settings:
                 s.setdefault(k, v)
             s.setdefault("id", uuid.uuid4().hex[:10])
         self.save()
+
+    def _keep_broken(self, err):
+        """Okunamayan config.json'ı config.json.bozuk-<tarih> olarak saklar: sunucu listesi kaybolmasın."""
+        self.broken_copy = f"{self.path}.bozuk-{datetime.now():%Y%m%d-%H%M%S}"
+        print(f"[config] okunamadı ({err}); kopyası: {self.broken_copy}")
+        with open(self.path, "rb") as src, open(self.broken_copy, "wb") as dst:
+            dst.write(src.read())
 
     def save(self):
         try:

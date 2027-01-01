@@ -193,6 +193,7 @@
   "Ayar ara…": "ابحث في الإعدادات…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "تغيير الإعدادات متوقف في أذونات البيانات.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "شغّل الخادم مرة واحدة لإنشاء ملفات الإعداد، ثم عد إلى هذه الصفحة.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "تعذّرت قراءة ملف الإعدادات (config.json)، لذلك تبدو قائمة الخوادم فارغة. لم يُحذف الملف، وتوجد نسخة منه هنا:\n{path}\n\nصحّح الخطأ في الملف ثم استعده من ☰ ← «استيراد الإعدادات». لم تُمس مجلدات الخوادم.",
   "Ayar dosyası bulunamadı.": "لم يُعثر على ملفات إعدادات.",
   "Ayar dosyası yedeklenemedi: {0}": "تعذّر نسخ ملف الإعدادات احتياطياً: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "ملف الإعداد {0} غير صحيح، جارٍ التصحيح",

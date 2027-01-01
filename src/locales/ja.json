@@ -193,6 +193,7 @@
   "Ayar ara…": "設定を検索…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "設定変更はデータ権限でオフになっています。",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "設定ファイルを作成するため、サーバーを一度起動してください。その後このページに戻ってください。",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "設定ファイル（config.json）を読み込めなかったため、サーバー一覧が空に見えています。ファイルは削除されておらず、コピーはここにあります：\n{path}\n\nファイルの誤りを直し、☰ →「設定をインポート」で元に戻せます。サーバーフォルダーには変更を加えていません。",
   "Ayar dosyası bulunamadı.": "設定ファイルが見つかりません。",
   "Ayar dosyası yedeklenemedi: {0}": "設定ファイルをバックアップできませんでした：{0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "設定ファイル {0} が正しくないため修正中",

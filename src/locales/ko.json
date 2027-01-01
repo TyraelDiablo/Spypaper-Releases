@@ -193,6 +193,7 @@
   "Ayar ara…": "설정 검색…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "설정 변경이 데이터 권한에서 꺼져 있습니다.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "설정 파일이 만들어지도록 서버를 한 번 시작한 뒤 이 페이지로 돌아오세요.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "설정 파일(config.json)을 읽을 수 없어 서버 목록이 비어 보입니다. 파일은 삭제되지 않았으며 사본은 여기에 있습니다:\n{path}\n\n파일의 오류를 고친 뒤 ☰ → \"설정 가져오기\"로 복원할 수 있습니다. 서버 폴더는 변경되지 않았습니다.",
   "Ayar dosyası bulunamadı.": "설정 파일을 찾을 수 없습니다.",
   "Ayar dosyası yedeklenemedi: {0}": "설정 파일을 백업하지 못했습니다: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "설정 파일 {0}이(가) 올바르지 않아 수정 중",

@@ -193,6 +193,7 @@
   "Ayar ara…": "搜索设置…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "数据权限中已关闭更改设置。",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "请先启动一次服务器以生成配置文件，然后回到此页面。",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "无法读取设置文件（config.json），因此服务器列表看起来是空的。文件没有被删除，副本在这里：\n{path}\n\n修正文件中的错误后，可通过 ☰ →“导入设置”恢复。服务器文件夹未被改动。",
   "Ayar dosyası bulunamadı.": "未找到配置文件。",
   "Ayar dosyası yedeklenemedi: {0}": "无法备份配置文件：{0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "配置文件 {0} 有误，正在修正",

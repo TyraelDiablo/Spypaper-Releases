@@ -193,6 +193,7 @@
   "Ayar ara…": "Поиск параметра…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "Изменение настроек отключено в Доступе к данным.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Запустите сервер один раз, чтобы создались файлы настроек, затем вернитесь на эту страницу.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "Не удалось прочитать файл настроек (config.json), поэтому список серверов выглядит пустым. Файл не удалён, копия находится здесь:\n{path}\n\nИсправь ошибку в файле и восстанови его через ☰ → «Импорт настроек». Папки серверов не изменены.",
   "Ayar dosyası bulunamadı.": "Файлы настроек не найдены.",
   "Ayar dosyası yedeklenemedi: {0}": "Не удалось сохранить копию файла настроек: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Файл настроек {0} некорректен, исправление",

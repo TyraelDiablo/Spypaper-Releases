@@ -193,6 +193,7 @@
   "Ayar ara…": "Search settings…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "Changing settings is turned off in Data Permissions.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Start the server once so the config files are created. Then come back to this page.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "The settings file (config.json) could not be read, so your server list looks empty. Your file was not deleted; a copy is here:\n{path}\n\nFix the error in the file, then restore it with ☰ → \"Import settings\". Your server folders were not touched.",
   "Ayar dosyası bulunamadı.": "No config files found.",
   "Ayar dosyası yedeklenemedi: {0}": "Couldn't back up config file: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Configuration file {0} is not correct. Correcting",

@@ -193,6 +193,7 @@
   "Ayar ara…": "Ayar axtar…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "Ayar dəyişmə Məlumat icazələrində söndürülüb.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Ayar fayllarının yaranması üçün serveri bir dəfə başlat. Sonra bu səhifəyə qayıt.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "Ayar faylı (config.json) oxuna bilmədi, buna görə server siyahın boş görünür. Faylın silinməyib, surəti buradadır:\n{path}\n\nFayldakı səhvi düzəldib ☰ → \"Ayarları idxal et\" ilə bərpa edə bilərsən. Server qovluqlarına toxunulmayıb.",
   "Ayar dosyası bulunamadı.": "Ayar faylı tapılmadı.",
   "Ayar dosyası yedeklenemedi: {0}": "Ayar faylı ehtiyatlana bilmədi: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Ayar faylı {0} səhvdir, düzəldilir",

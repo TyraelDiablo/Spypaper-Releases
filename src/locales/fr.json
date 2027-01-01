@@ -193,6 +193,7 @@
   "Ayar ara…": "Rechercher un paramètre…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "La modification des réglages est désactivée dans Autorisations des données.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Démarre le serveur une fois pour créer les fichiers de configuration, puis reviens sur cette page.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "Le fichier de paramètres (config.json) n'a pas pu être lu, ta liste de serveurs semble donc vide. Le fichier n'a pas été supprimé ; une copie se trouve ici :\n{path}\n\nCorrige l'erreur dans le fichier, puis restaure-le avec ☰ → « Importer les paramètres ». Tes dossiers de serveur n'ont pas été modifiés.",
   "Ayar dosyası bulunamadı.": "Aucun fichier de configuration trouvé.",
   "Ayar dosyası yedeklenemedi: {0}": "Impossible de sauvegarder le fichier de config : {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Le fichier de configuration {0} est incorrect, correction",

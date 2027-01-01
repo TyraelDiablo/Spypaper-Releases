@@ -5,6 +5,7 @@ okuma thread'inden çağrılır; arayüz katmanı bunları kendi ana
 thread'ine taşımalıdır (Qt'de sinyal ile).
 """
 import os
+import re
 import subprocess
 import threading
 from collections import deque
@@ -294,9 +295,10 @@ class ServerProcess:
                     blog.flush()
                 except (OSError, ValueError):
                     pass
-            if "Done (" in clean or "For help, type" in clean or "Server started." in clean:
+            phase = line_phase(clean)
+            if phase == RUNNING:
                 self._set_state(RUNNING)
-            elif "Stopping server" in clean or "Stopping the server" in clean or "Server stop requested" in clean:
+            elif phase == STOPPING:
                 self.stop_requested = True          # konsoldan /stop da isteyerek durdurmadır
                 self._set_state(STOPPING)
             if self._filtered(clean):
@@ -322,6 +324,24 @@ class ServerProcess:
         self.crashed = not self.stop_requested
         self.ended_run = run
         self._set_state(STOPPED)
+
+
+# "[12:00:00 INFO]: ", "[12:00:00] [Server thread/INFO] [minecraft/…]: " | Bedrock "[2026-12-04 14:00:00:123 INFO] "
+_PREFIX_RE = re.compile(r"^(?:NO LOG FILE! - )?[\d\-: ]*(?:(?:\[[^\]]*\]\s*)+:\s+|\[[^\]]*\]\s+)")
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
+def line_phase(line):
+    """Satır sunucunun açıldığını (RUNNING) ya da durduğunu (STOPPING) mu bildiriyor; değilse None.
+    Yalnızca iletinin başına bakılır: sohbete "Stopping server" yazan oyuncu durumu değiştiremez."""
+    line = _ANSI_RE.sub("", line)
+    m = _PREFIX_RE.match(line)
+    msg = line[m.end():] if m else line
+    if msg.startswith(("Done (", "For help, type", "Server started.")):
+        return RUNNING
+    if msg.startswith(("Stopping server", "Stopping the server", "Server stop requested")):
+        return STOPPING
+    return None
 
 
 _LEVEL_RE = __import__("re").compile(r"[\[/ ](INFO|WARN|ERROR|FATAL|SEVERE)\]")

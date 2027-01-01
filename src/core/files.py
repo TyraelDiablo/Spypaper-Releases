@@ -150,6 +150,24 @@ class BackupManager:
         self.server_path = path
         self.folder = os.path.join(path, "backups")
 
+    def world_dirs(self):
+        """Yedeklenecek dünya klasörleri: server.properties'teki level-name (ve _nether/_the_end); Bedrock'ta worlds.
+        level-name yoksa ya da klasörü henüz oluşmadıysa varsayılan adlar."""
+        from .bedrock import is_bedrock
+        from .danger import DangerError, level_name
+        names = []
+        if not is_bedrock(self.server_path):
+            try:
+                lv = level_name(ServerProperties(self.server_path))
+                names = [lv, lv + "_nether", lv + "_the_end"]
+            except (DangerError, OSError, ValueError):
+                pass
+        for group in (names, self.WORLD_DIRS):
+            found = [w for w in group if os.path.isdir(os.path.join(self.server_path, w))]
+            if found:
+                return found
+        return []
+
     def prune(self, keep=None, protect=None):
         """En yeni `keep` yedek kalır, eskiler silinir. Silinen dosya adlarını döndürür."""
         keep = self.keep() if keep is None else keep
@@ -172,7 +190,7 @@ class BackupManager:
 
     def create(self, progress=None, prefix="world_backup"):
         """Tüm dünya klasörlerini tek zip'e yedekler. progress(i, toplam) çağrılabilir."""
-        worlds = [w for w in self.WORLD_DIRS if os.path.isdir(os.path.join(self.server_path, w))]
+        worlds = self.world_dirs()
         if not worlds:
             raise FileNotFoundError(N_("'world' klasörü bulunamadı!"))
         files = []

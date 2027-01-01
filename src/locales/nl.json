@@ -193,6 +193,7 @@
   "Ayar ara…": "Instelling zoeken…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "Instellingen wijzigen staat uit in Gegevensrechten.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Start de server één keer zodat de configuratiebestanden worden aangemaakt. Kom daarna terug naar deze pagina.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "Het instellingenbestand (config.json) kon niet worden gelezen, daarom lijkt je serverlijst leeg. Het bestand is niet verwijderd; een kopie staat hier:\n{path}\n\nHerstel de fout in het bestand en zet het terug via ☰ → \"Instellingen importeren\". Je servermappen zijn niet aangeraakt.",
   "Ayar dosyası bulunamadı.": "Geen configuratiebestanden gevonden.",
   "Ayar dosyası yedeklenemedi: {0}": "Kon configbestand niet back-uppen: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Configuratiebestand {0} is onjuist, wordt hersteld",

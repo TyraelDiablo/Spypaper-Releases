@@ -133,7 +133,9 @@ def restore_backup(app, zip_name, safety_backup=True, progress=None):
         tops = sorted({m.filename.replace("\\", "/").split("/")[0] for m in members})
         if not tops:
             raise DangerError(N_("Yedek boş: {name}"), name=zip_name)
-        bad = [t for t in tops if t in ("backups", "plugins", "mods", "config", "libraries") or "." in t]
+        lv = level_name(app.properties).replace("\\", "/").split("/")[0]
+        bad = [t for t in tops if t in ("backups", "plugins", "mods", "config", "libraries")
+               or ("." in t and t not in (lv, lv + "_nether", lv + "_the_end"))]
         if bad:
             raise DangerError(N_("Bu bir dünya yedeği değil: {name}"), name=zip_name)
         bk = None

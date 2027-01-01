@@ -645,6 +645,8 @@ class MainWindow(QMainWindow):
 
         from PySide6.QtWidgets import QApplication
         from . import news
+        if settings.broken_copy and QApplication.platformName() != "offscreen":
+            QTimer.singleShot(300, self._broken_config)
         show_news, show_tour = news.should_show(settings), not settings.get("tour_done")
         if (show_news or show_tour) and QApplication.platformName() != "offscreen":
             def _first_run():
@@ -969,6 +971,16 @@ class MainWindow(QMainWindow):
         return bool(a and a.server.is_running)
 
     # ------------------------------------------------------------ ayarlar
+    def _broken_config(self):
+        """config.json okunamadı: dil ayarı da kaybolduğundan ileti panel dilinde ve İngilizce gösterilir."""
+        from .i18n import table_for
+        msg = N_("Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, "
+                 "kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri "
+                 "yükleyebilirsin. Sunucu klasörlerine dokunulmadı.")
+        here, en = t(msg, path=self.settings.broken_copy), table_for("en").get(msg, msg).format(
+            path=self.settings.broken_copy)
+        QMessageBox.warning(self, "config.json", here if here == en else here + "\n\n————\n\n" + en)
+
     def set_setting(self, key, value):
         if self.settings.get(key) == value:
             return

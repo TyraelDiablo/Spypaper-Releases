@@ -193,6 +193,7 @@
   "Ayar ara…": "Einstellungen suchen…",
   "Ayar değiştirme Veri İzinleri'nde kapalı.": "Einstellungen ändern ist in den Datenberechtigungen deaktiviert.",
   "Ayar dosyalarının oluşması için sunucuyu bir kez başlat. Ardından bu sayfaya dön.": "Starte den Server einmal, damit die Konfigurationsdateien erstellt werden. Komm dann auf diese Seite zurück.",
+  "Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → \"Ayarları içe aktar\" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.": "Die Einstellungsdatei (config.json) konnte nicht gelesen werden, deshalb sieht deine Serverliste leer aus. Die Datei wurde nicht gelöscht; eine Kopie liegt hier:\n{path}\n\nBehebe den Fehler in der Datei und stelle sie über ☰ → „Einstellungen importieren“ wieder her. Deine Serverordner wurden nicht verändert.",
   "Ayar dosyası bulunamadı.": "Keine Konfigurationsdateien gefunden.",
   "Ayar dosyası yedeklenemedi: {0}": "Konfigurationsdatei konnte nicht gesichert werden: {0}",
   "Ayar dosyası {0} hatalı, düzeltiliyor": "Konfigurationsdatei {0} ist fehlerhaft, wird korrigiert",
