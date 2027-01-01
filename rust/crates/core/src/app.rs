@@ -1,6 +1,7 @@
 //! Tek bir sunucunun bütün servisleri ve saniyelik işleri. Arayüz (pencere, tarayıcı, komut satırı) yalnızca bununla
 //! konuşur; arayüz hiç açık olmasa da görevler, bakım ve çökme bekçisi çalışır.
 use crate::danger::Danger;
+use crate::discord::Discord;
 use crate::error::Text;
 use crate::gamelang::{self, GameLang};
 use crate::logtrans::LogTranslator;
@@ -35,6 +36,7 @@ pub struct App {
     pub logs: Arc<Mutex<LogWatcher>>,
     pub plugins: PluginStore,
     pub pregen: Pregen,
+    pub discord: Discord,
     pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
@@ -90,17 +92,25 @@ impl App {
             w.poll();
             w.online()
         };
+        let translator = LogTranslator::new(lang);
+        let discord = Discord::new(&server, lang, &translator);
+        let (scheduler, maintenance) = (Scheduler::new(&server, lang), Maintenance::new(&server, lang, online));
+        let d = discord.clone();
+        scheduler.set_notify(move |name, status| d.task(name, status));
+        let d = discord.clone();
+        maintenance.set_notify(move |c| d.maintenance(c));
         Arc::new(Self {
             sanctions: Sanctions::new(profile.clone()),
-            scheduler: Scheduler::new(&server, lang),
-            maintenance: Maintenance::new(&server, lang, online),
+            scheduler,
+            maintenance,
             perf: Perf::new(&server),
             perf_history: PerfHistory::new(&profile.path()),
-            translator: LogTranslator::new(lang),
+            translator,
             metrics: Mutex::default(),
             game_lang: RwLock::default(),
             plugins: PluginStore::new(profile),
             pregen,
+            discord,
             server,
             logs,
             player_locales,

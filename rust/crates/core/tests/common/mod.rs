@@ -1,6 +1,6 @@
 //! Testler için küçük bir HTTP sunucusu. `Net::with_mirror` ile `https://site/yol` istekleri buraya gelir.
 use std::collections::HashMap;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpListener;
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -20,7 +20,7 @@ impl From<Vec<u8>> for Page {
 
 pub struct Web {
     pub base: String,
-    /// Gelen isteklerin başlıkları.
+    /// Gelen isteklerin başlıkları ve gövdeleri.
     #[allow(dead_code)] // her test dosyası kullanmıyor
     pub seen: Arc<Mutex<Vec<String>>>,
 }
@@ -38,8 +38,11 @@ pub fn serve(pages: HashMap<String, Page>) -> Web {
                 let mut r = BufReader::new(sock.try_clone().unwrap());
                 let mut head = String::new();
                 while r.read_line(&mut head).unwrap_or(0) > 2 {}
+                let size = head.lines().find_map(|l| l.to_lowercase().strip_prefix("content-length: ")?.parse().ok());
+                let mut body = vec![0; size.unwrap_or(0)];
+                let _ = r.read_exact(&mut body);
                 let path = head.split(' ').nth(1).unwrap_or("").trim_start_matches('/').to_owned();
-                log.lock().unwrap().push(head);
+                log.lock().unwrap().push(head + &String::from_utf8_lossy(&body));
                 let (mut w, close) = (sock, "Connection: close\r\n\r\n");
                 let _ = match pages.get(&format!("https://{path}")) {
                     Some(p) => w

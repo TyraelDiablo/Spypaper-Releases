@@ -1,5 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
-use crate::{create, danger, dashboard, javas, languages, logs, mods, people, props, tasks, upkeep};
+use crate::{
+    create, danger, dashboard, discord, files, javas, languages, logs, mods, people, props, tasks, teams, upkeep,
+};
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Map, Value};
@@ -71,7 +73,8 @@ impl Args<'_> {
 }
 
 /// Arayüzden okunup değiştirilebilen ayarlar. Şifre özetleri, API anahtarları ve sunucu listesi burada değildir.
-const SETTINGS: [&str; 25] = [
+const SETTINGS: [&str; 26] = [
+    "file_editor",
     "language",
     "theme",
     "font_scale",
@@ -168,6 +171,7 @@ impl Panel {
             "set" => self.set(a.text("key"), &a.0["value"]),
             "detect" => Ok(detected(Path::new(&clean_path(a.text("path"))))),
             "add" => self.add(a),
+            "editors" => Ok(files::editors()),
             "browse" => Ok(browse(a.text("path"))),
             "new_server" => Ok(create::form(self)),
             "versions" => create::versions(self, a),
@@ -421,6 +425,19 @@ impl Panel {
             "task_toggle" => tasks::toggle(&slot, a),
             "task_remove" => tasks::remove(&slot, a),
             "task_run" => tasks::run(&slot, a),
+            "configs" => Ok(files::configs(p)),
+            "config" => files::open(slot.app.lang(), p, a),
+            "config_check" => files::check(slot.app.lang(), a),
+            "config_save" => files::save(p, a),
+            "config_backups" => Ok(files::backups(p, a)),
+            "config_backup" => files::backup(p, a),
+            "files" => files::list(p, a),
+            "file_delete" => files::delete(&slot, a),
+            "teams" => Ok(teams::list(&slot)),
+            "team_act" => teams::act(&slot, a),
+            "discord" => Ok(discord::load(&slot)),
+            "discord_save" => discord::save(&slot, a),
+            "discord_test" => Ok(discord::test(self, &slot, a)),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),
@@ -546,13 +563,15 @@ fn fields(a: &Args, old: Option<&ServerProfile>) -> Res<Vec<(&'static str, Value
 }
 
 /// Kullanıcının komutları: güvenli mod izin vermiyorsa hiçbiri gönderilmez, onay istiyorsa bir kez sorulur.
-/// `{"sent": true}` | `{"block": neden, "cmd": …}` | `{"confirm": neden, "cmd": …}`
+/// `{"sent": true}` | `{"block": neden, "cmd": …}` | `{"confirm": neden, "cmd": hepsi}`
 pub(crate) fn run_commands(slot: &Slot, commands: &[String], confirmed: bool) -> Res {
     let level = safe_level(slot.app.profile());
     for cmd in commands {
         match safemode::check(level, cmd) {
             Verdict::Block(why) => return Ok(json!({"block": why, "cmd": cmd})),
-            Verdict::Confirm(why) if !confirmed => return Ok(json!({"confirm": why, "cmd": cmd})),
+            Verdict::Confirm(why) if !confirmed => {
+                return Ok(json!({"confirm": why, "cmd": commands.join("\n")}));
+            }
             _ => {}
         }
     }

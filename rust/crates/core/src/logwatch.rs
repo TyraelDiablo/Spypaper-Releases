@@ -210,6 +210,18 @@ fn classify<'a>(level: &str, msg: &'a str, known: &mut HashSet<String>) -> (Kind
     (kind, "", msg)
 }
 
+/// Tek bir konsol satırının olayı (tür, oyuncu, metin). `known`: girdiği görülen oyuncular.
+pub(crate) fn event(line: &str, known: &mut HashSet<String>) -> Option<(Kind, String, String)> {
+    let p = parse_line(line)?;
+    let (kind, player, text) = classify(&p.level, p.msg, known);
+    Some((kind, player.to_owned(), text.to_owned()))
+}
+
+/// Açılış iletisindeki süre: "Done (12.345s)!" -> "12.345"
+pub(crate) fn boot_time(msg: &str) -> Option<String> {
+    Some(DONE.captures(msg)?.get(1)?.as_str().replace(',', "."))
+}
+
 /// Logda yalnızca saat yazar; saat geriye gidince gece yarısı geçilmiş demektir.
 struct Parser {
     day: NaiveDate,

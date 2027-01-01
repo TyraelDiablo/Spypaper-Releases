@@ -130,6 +130,15 @@ impl Net {
         req.send(body.to_string()).map_err(|e| reason(&e)).and_then(read_small)
     }
 
+    /// Yanıtın durum kodunu ve gövdesini verir; 4xx/5xx hata sayılmaz. `agent`: sitenin istediği tarayıcı kimliği.
+    pub(crate) fn post_any(&self, url: &str, agent: &str, body: &Value) -> std::result::Result<(u16, Vec<u8>), String> {
+        let (real, _) = self.address(url);
+        let req = self.agent.post(&real).header("User-Agent", agent).header("Content-Type", "application/json");
+        let req = req.config().http_status_as_error(false).timeout_global(Some(Duration::from_secs(15))).build();
+        let r = req.send(body.to_string()).map_err(|e| reason(&e))?;
+        Ok((r.status().as_u16(), read_small(r)?))
+    }
+
     pub fn text(&self, url: &str) -> Result<String> {
         let bytes = self.bytes(url, Duration::from_secs(60));
         bytes

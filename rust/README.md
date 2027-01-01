@@ -37,7 +37,7 @@ Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk aç�
 
 ## Python sürümüyle aynı davranış
 
-`tools/parity.py` (ve çağırdığı `parity2.py`, `parity3.py`) aynı girdileri Python koduna verip sonuçlarını `crates/core/tests/parity.json`'a yazar; `cargo test` Rust'ta
+`tools/parity.py` (ve çağırdığı `parity2.py`, `parity3.py`…) aynı girdileri Python koduna verip sonuçlarını `crates/core/tests/parity.json`'a yazar; `cargo test` Rust'ta
 aynı sonucu arar. `src/core` değişince yeniden çalıştır: `python3 rust/tools/parity.py`. Varsayılan ayarlar
 `crates/core/src/defaults.json`'dadır; Python'dakinden ayrılırsa test hata verir. Log çevirisi tablosu `logtrans_table.py`'den üretilir:
 `python3 rust/tools/gen_logtable.py`. Gerçek indirme siteleri CI'da ayrıca denenir (`cargo test --test net -- --ignored`).
@@ -56,6 +56,9 @@ Bilerek farklı olanlar:
 - Tehlikeli Bölge'nin kilidi ve ad onayı arayüzde değil programda denetlenir (tarayıcıdan gelen istek de geçemez). İşlem ya da yedek sürerken
   sunucu başlatılamaz, ikinci işlem başlamaz; görevlerin yedeği işlemin bitmesini bekler.
 - Dünya temizliği doğma noktasını okuyamazsa çalışmaz; silinecekler önizlemeden sonra yeniden hesaplanır, bozuk bölge dosyasına dokunulmaz.
+- Yapılandırma editörü sayfadan çıkınca kaydedilmemiş yazıyı saklar; başka kodlamadaki (latin-1) dosyanın kodlaması korunur. YAML birleştirme (`<<`) hata sayılmaz.
+- Dosyalar sayfasında silinenler Windows'ta Geri Dönüşüm Kutusu'na, diğerlerinde sunucunun `spypaper_deleted_files` klasörüne gider.
+- Adında "Discord" geçen sunucunun bildirimleri "Spypaper" adıyla gönderilir (Discord o adı reddediyor).
 - Dünya alt klasördeyse (`worlds/ana`, Bedrock) geri yükleme yalnızca o dünyayı değiştirir, yanındakilere dokunmaz.
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
 - Yeni sunucu kurulumu yarıda kalırsa (baştan boş olan) klasör yeniden boşaltılır; aynı yere yeniden denenebilir. Sürüme uyan Java bulunursa sunucuya kendiliğinden seçilir, kullanılmayan bir port önerilir.

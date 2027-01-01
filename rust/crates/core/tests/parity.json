@@ -472,7 +472,7 @@
   ],
   [
    "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
-   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T23:38:35\",\n            \"id\": \"0771495746\"\n        }\n    ],\n    \"last_server\": \"0771495746\"\n}"
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-02T00:17:48\",\n            \"id\": \"2d130b2661\"\n        }\n    ],\n    \"last_server\": \"2d130b2661\"\n}"
   ],
   [
    "{\"server_path\": \"\", \"language\": \"de\"}",
@@ -1067,63 +1067,63 @@
    ""
   ],
   "en": [
-   3952,
+   3958,
    "The server is already running!"
   ],
   "de": [
-   3952,
+   3958,
    "Der Server läuft bereits!"
   ],
   "fr": [
-   3952,
+   3958,
    "Le serveur tourne déjà !"
   ],
   "es": [
-   3952,
+   3958,
    "¡El servidor ya está en marcha!"
   ],
   "pt_BR": [
-   3952,
+   3958,
    "O servidor já está em execução!"
   ],
   "it": [
-   3952,
+   3958,
    "Il server è già in esecuzione!"
   ],
   "nl": [
-   3952,
+   3958,
    "De server draait al!"
   ],
   "pl": [
-   3952,
+   3958,
    "Serwer już działa!"
   ],
   "ru": [
-   3952,
+   3958,
    "Сервер уже запущен!"
   ],
   "uk": [
-   3952,
+   3958,
    "Сервер уже працює!"
   ],
   "az": [
-   3952,
+   3958,
    "Server artıq işləyir!"
   ],
   "ja": [
-   3952,
+   3958,
    "サーバーは既に実行中です！"
   ],
   "ko": [
-   3952,
+   3958,
    "서버가 이미 실행 중입니다!"
   ],
   "zh_CN": [
-   3952,
+   3958,
    "服务器已在运行！"
   ],
   "ar": [
-   3952,
+   3958,
    "الخادم يعمل بالفعل!"
   ]
  },
@@ -1917,11 +1917,11 @@
  "pin": [
   [
    "1234",
-   "d4f0b740bfd50d00db6b5a5ceb3062bc$d9c37fcd26d1c0703e600abcd04da7bf55ccf28f778694681e118552dad76c40"
+   "95275c64404a881cd88f0ba5fbe08e76$56ed4ecdb630f7b26928ba0421b732a97cc209880d35d50ed5349ee51ef97853"
   ],
   [
    "ğüşİ",
-   "15fcf07ddeaee9bc434172ce572355c0$85c817031eeeae9c03cd77de735a405f574d8feed416379b5354440a70793087"
+   "1c3e53bc59cc3831522cf28d6af7529d$cf79c4ec01dc52db96d7f8aa0557c0ade55eb7a184679de87dc2a2ff75330b01"
   ]
  ],
  "tasks": [
@@ -7300,7 +7300,7 @@
    ],
    [
     {
-     "password": "555355da63cea2982583534595086611$dc1cfaed92c965c9566838d800c6c571c7be56ef1b62e98ab27bdd3aafc398d1",
+     "password": "ffa264c2dd66dab79a5a6ad459a096b7$2dbdb9ed38a9407e642ad3b0c0343935aac030b97720fed83845c59228e3c3c0",
      "question": {},
      "totp": {},
      "on_start": false,
@@ -7444,7 +7444,7 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "5d4590dbafeedce25ec39be1da07e483$afa4ef07090675a27f47b5a0c35c6a7c534d247b66da7d046fb263208cbfc23a"
+      "a": "a1f6cb9fbc562356596841c788c08abe$10d09c34d2e894ce257b59c02d15b2f43319274809f0a21af29d24bca731c52c"
      },
      "totp": {},
      "on_start": false,
@@ -7590,8 +7590,8 @@
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "4bba2175ab008bf9b5a999290c0965e3$02a290002487da5b6cb6189aa9fd691fad8e2fa2d5acb18d3942697a67d0e56b",
-       "8ab4eca8beb36dc56962535cc058ec5d$bedf1399bc44d045d2af91a87510880c1a3303bacbec81ad4decb8ed95430cb2"
+       "99c0efbd6eee69065d4a4bec6538b198$9c0ce88b4becf20d98b674b6bfd9a484446b22a9bd8017707769d2f338c761ec",
+       "5ce4b6f798a013f62d7496e07b62f575$ee00ea04923811bd69fe94742aec46cf3ec4b8ce853a5b577d514bd662adbbb1"
       ]
      },
      "on_start": false,
@@ -7732,10 +7732,10 @@
    ],
    [
     {
-     "password": "223ddf433ce519cdc7efc34fa3d7212c$4474b8bbdde93a2267729d4e55c075ada288b9d801fd59f44440c891716465e8",
+     "password": "8d6d5e55f8212f350216a929d60fd5c8$d8c3fff36a5ea7f9096158d7106f2ddce5307927670a86c39ead8b783d70a59c",
      "question": {
       "q": "x",
-      "a": "365a62c00d23bae1d8a5aff7a5ddc19b$f64f0ab55eb6286a7a159db1541283da8c9c318bdc0c2f7f4a0385c18fab88af"
+      "a": "362ef191d8c990a01cb94537d893acce$304474822977a4a9a77a55cba08dca3117d1ff7db3e037bd49d3ddc6e01737c7"
      },
      "totp": {},
      "on_start": false,
@@ -7876,13 +7876,13 @@
    ],
    [
     {
-     "password": "e56a2187662ce0300b7bee3b2fe93ea6$039ae00367c7e82d075eb0a0f729c9e59dc348ca84d5e4b5153928fc08fd1465",
+     "password": "fe3326ed38f02f30914aa442a284a014$565ea3f9cb00e8077a716cddde812988b339b396b2904a4b9e06acf26ce80ba1",
      "question": {},
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "4981363bd263ef816ee463dc7c284069$67d6c3a820230f47847911e29fa38bad2215ed4985bf3a3a6b95bdd69f460fa2",
-       "5e86b7904c0644365bed1b30d9eb17d9$6c573c69ef580d468ed0a2ed55559356be69a49ca5d7bc506a520cd05f58e613"
+       "6306cef202e33478b73a0ec7e0b24aa7$7f3f93b74222138e980b1a7a0f973f7397ad538a856d5b0e119dcb0a4e580e80",
+       "7688470526e38b445e31dcafcde97137$5c3139792ecce13476632a5b0dda90729b6192f651b02ae48ea7cbaeac6a48a4"
       ]
      },
      "on_start": false,
@@ -8026,13 +8026,13 @@
      "password": "",
      "question": {
       "q": "x",
-      "a": "020f601e0d9d3996890600a7319be31c$f66a6e3e17e5a0547bdc2e84b1f67a3807cf285e25b4d58bf4847420e9a54ddf"
+      "a": "edf4c9f652064ba923927c8b840959c3$e742db177b971d8fe738afe955e86324af1e83d391c10ee36b7331022138c286"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "60bdaba92d49cdc0405bbcc7143871c1$b71f2e097083941db3e67136d7efda7b7b15da2dd0e7f5ff88dfae040d3b9b6c",
-       "b49fa73ab9bba93de64c625ce374af21$f651ee223c168800ccb5a582d45214b669b9afd0a9961e9e0506cb0443136949"
+       "ab442c65544ec29cb5a80b303529ca43$f3fb3993f7c527ba5f9293f0a74e2cd1125b79c9b8a4eb95c1758cbba7e83502",
+       "1457d75a2d443dca49340bbed6d4a455$38d923918c2d340cc7dfef52804af171882f1d068818248f6147116ee537a0d6"
       ]
      },
      "on_start": false,
@@ -8173,16 +8173,16 @@
    ],
    [
     {
-     "password": "1b278fe1b6ccf6c0d830174f119a377c$f31452d4a1621cdba9d88137c34d8f711f55dd2d3bbecb22149755a23c683ec7",
+     "password": "8410d77ceb494a0de314e2c2dd9d70d6$fb3d332f128085305b549b70e8d85e083a999eea60f09337d1bea659fcb4ab27",
      "question": {
       "q": "x",
-      "a": "33d19f1e14559fdbb2c738c2691b6e20$56b9819cc37aaf3e12b0cdc41dfb901bed4ef9da2c55cba8213ad3b570a1ad8b"
+      "a": "fe55eef8a870724f3631b2d294246a7a$30d34f6db9b5617a4eeac5f829fdfc88bf8f576fb74b0548d72b050c73f21b5a"
      },
      "totp": {
       "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
       "recovery": [
-       "5c48d1c87acf8a1e28f44908af15af7e$3b1bd0995a9176a10fe7a81c3e221f86ad5d0add05b9c1d224d6b4a1ef3f21a4",
-       "5d93c9e7e34d75bfb15eeddc8f8d9452$42bcb45e0a6bf0bc322924cbc5c6136ada29608e2c057428c436521a9c1540bc"
+       "05d18fb61a99ce05126e92b56ff1386e$60e99af1f796270305c29d5a6e93078610e746b5c1fdd036696cda6c31d1111b",
+       "ebd2a5a46dd65a2d36440c88f313110e$7579aebd9aff2d5d53d6a6c1fc308d658bdcb74bd357df8c4fe9fdf948739b9e"
       ]
      },
      "on_start": false,
@@ -8325,35 +8325,35 @@
   "answers": [
    [
     "Straße",
-    "d9f0cb253e3be15524c6b934b3c0e38e$7ad12bc4ca48d5ddc64eab8c52f6dbdcf4e6626f9bee22a9d66ee8288f6d37f2"
+    "45f9e9207ef97e1ef2538a793e5e182d$54ad073cf6892811a8edc5db86e02082234965d61e3dacdf4e01ae5aac6bcd48"
    ],
    [
     "ΟΔΟΣ",
-    "d6d0f31f4fcee1ee6ffac57abf6cd086$a765b79a26f30e54c1241221e578453737c56014fc4d571bbd70e502ca966d5d"
+    "6f8c5561cc85b859247f3aa7e0b1bb95$f34ae3894f66c3090938bf5ad7c36e05d6b7bb3cd7534e24ba1ff26135ba5160"
    ],
    [
     "ﬁ x",
-    "b045aba648eed29ab44257ba828c09ed$d10d94df86c53c5a01d8fcdae4fae1920a537542eb5f79b573646030fe30c381"
+    "e099881e0827475a8028492072beb5e0$b8d26b9f89bd066d66624eaaa737e34a4f5198538b723515c180be1b69b50714"
    ],
    [
     "İIıi",
-    "be9dd64ac124027b9782ec44a086465a$514657719347b6c874802346e89322c7826d6ba68125e66e8b8974521eeb6458"
+    "61a327b6f118c98b85cf269b1ed20dc6$ff855c0fd61b6def53a56c1c8c9c145905ce5e14c5ef6e5a820ca10a7eb3587b"
    ],
    [
     "ÇĞ  Ş",
-    "efbfdb06973ed4accc4b0ad13c6cdb4c$f9ad55e19b3224afd9becdbe3beaf724cf3f66d4843ad4cce5ef1cb7d59bb5e3"
+    "df727e403d2d02c94173302d826fce47$16c86bb6d28787d139d7efbef8dc3734dc53e8dd4714bbad0c7ff59bf406b65d"
    ],
    [
     "ẞ",
-    "ce6c62017bbc87c73bfdd8ea61c9df87$25922f7b24d5387573a251deaab6986762dd5dad34b0797a128c905862139975"
+    "203cd426e750bd8a9dde277b3a1cffae$edf0f0ca23e185a48dde5afb5df0f580e3988887ddc6979a40da1c39d956a546"
    ],
    [
     "Ａ１",
-    "23c989ca28e7a3857f05e20dbb0ef31f$5c5c4e069d600e54e96ba057fd75502a21dd9e2e3abfaf80a6a7c856768016c1"
+    "65bb0973ce1d128b2caae6e111fca04a$0f86b53ce2fad1bb21ad358a6bae18d840029cbb87e32c8ecf9b3c35c4b506a1"
    ],
    [
     "Ёлка",
-    "ab4cf6b87a6bed82d0fb4e3156f36f3d$25cee3a2f5f097bdfbd444bea589305a8229c9e98a2045c658d52efd85fad0ff"
+    "2519d22677d3d4576d3496684fbfacfb$fd9f14255a93067c42e36191ec3dee089aaff496738eb1b2b7ebf65baf573166"
    ]
   ],
   "totp": [
@@ -11055,6 +11055,1259 @@
      true
     ]
    ]
+  ]
+ },
+ "teams": {
+  "files": [
+   "H4sIAAAAAAAC/z2OQY7CMAxFPzSFUlgNF+AsbNkiNghFZuqOLJIWuRFQLsMZeodyL9JKgxeW/O33/XMghyko0AJpYPJNDiDJYCryjES5yLEqpLk6au2gxVXgR8By13fq++7Zd5vIRkkpi+wEsz1d+s4jQ/pbu1pHlww/nv2ZdTSxV+VSHjDH3WkzwZqcq++2VOGqcK0tRTni6/E00J+9SSNncRJapBXfWBeYD4lYm+HnFObATpBQbP/ZzbZ+v77TUB/q1j867QAAAA==",
+   "H4sIAAAAAAAC/1WQQU+DQBCFHwpxgWjsQX/AXrz0F/SmbUg8VBvbeDEeljCFTZbdZhdaiOG/yxoldk6Tb2Ze3rwESBAWohExoh2J2iUALhjCF1ETgpwhXUl3UKL/AQ9fvKGu4Qv+xOd87Kzgi48JdnyY855/DgyxV1saZSzC0qiC4XZNdU7W62ws7WWHdDrkw9l82+79POLOaB5g9qiUOWVWki5Un0lLQYC7LdEfetZH6WSuyIFh5hV2onz3SCrZ9LipZEGZsa8n7W0x3K9INNWanBMl/VuMNB3JMlyPztWIjX5rFSE9tK76PY5xtRnjIOvYGFWAy6XQmAITZ5/7+gazKU1VYwEAAA=="
+  ],
+  "read": [
+   [
+    {
+     "name": "Boş",
+     "display": "Boş",
+     "color": "reset",
+     "prefix": "",
+     "suffix": "",
+     "friendly_fire": true,
+     "see_invisible": true,
+     "nametag": "always",
+     "death": "always",
+     "collision": "always",
+     "players": []
+    },
+    {
+     "name": "red",
+     "display": "Kırmızı Takım",
+     "color": "red",
+     "prefix": "[K] ",
+     "suffix": "",
+     "friendly_fire": false,
+     "see_invisible": true,
+     "nametag": "never",
+     "death": "always",
+     "collision": "always",
+     "players": [
+      "ali",
+      "Veli"
+     ]
+    }
+   ],
+   [
+    {
+     "name": "a",
+     "display": "a",
+     "color": "reset",
+     "prefix": "",
+     "suffix": "",
+     "friendly_fire": true,
+     "see_invisible": true,
+     "nametag": "always",
+     "death": "always",
+     "collision": "always",
+     "players": []
+    },
+    {
+     "name": "b",
+     "display": "Bxy",
+     "color": "gold",
+     "prefix": "",
+     "suffix": "son",
+     "friendly_fire": true,
+     "see_invisible": false,
+     "nametag": "hideForOwnTeam",
+     "death": "never",
+     "collision": "pushOwnTeam",
+     "players": [
+      "Can"
+     ]
+    }
+   ]
+  ],
+  "modify": [
+   [
+    "red",
+    {
+     "name": "red",
+     "display": "Kırmızı Takım",
+     "color": "red",
+     "prefix": "[K] ",
+     "suffix": "",
+     "friendly_fire": false,
+     "see_invisible": true,
+     "nametag": "never",
+     "death": "always",
+     "collision": "always",
+     "players": [
+      "ali",
+      "Veli"
+     ]
+    },
+    {
+     "name": "b",
+     "display": "Bxy",
+     "color": "gold",
+     "prefix": "",
+     "suffix": "son",
+     "friendly_fire": true,
+     "see_invisible": false,
+     "nametag": "hideForOwnTeam",
+     "death": "never",
+     "collision": "pushOwnTeam",
+     "players": [
+      "Can"
+     ]
+    },
+    [
+     "team modify red displayName \"Bxy\"",
+     "team modify red color gold",
+     "team modify red prefix \"\"",
+     "team modify red suffix \"son\"",
+     "team modify red friendlyFire true",
+     "team modify red seeFriendlyInvisibles false",
+     "team modify red nametagVisibility hideForOwnTeam",
+     "team modify red deathMessageVisibility never",
+     "team modify red collisionRule pushOwnTeam"
+    ]
+   ],
+   [
+    "b",
+    {
+     "name": "b",
+     "display": "Bxy",
+     "color": "gold",
+     "prefix": "",
+     "suffix": "son",
+     "friendly_fire": true,
+     "see_invisible": false,
+     "nametag": "hideForOwnTeam",
+     "death": "never",
+     "collision": "pushOwnTeam",
+     "players": [
+      "Can"
+     ]
+    },
+    {
+     "name": "red",
+     "display": "Kırmızı Takım",
+     "color": "red",
+     "prefix": "[K] ",
+     "suffix": "",
+     "friendly_fire": false,
+     "see_invisible": true,
+     "nametag": "never",
+     "death": "always",
+     "collision": "always",
+     "players": [
+      "ali",
+      "Veli"
+     ]
+    },
+    [
+     "team modify b displayName \"Kırmızı Takım\"",
+     "team modify b color red",
+     "team modify b prefix \"[K] \"",
+     "team modify b suffix \"\"",
+     "team modify b friendlyFire false",
+     "team modify b seeFriendlyInvisibles true",
+     "team modify b nametagVisibility never",
+     "team modify b deathMessageVisibility always",
+     "team modify b collisionRule always"
+    ]
+   ],
+   [
+    "red",
+    {
+     "name": "red",
+     "display": "Kırmızı Takım",
+     "color": "red",
+     "prefix": "[K] ",
+     "suffix": "",
+     "friendly_fire": false,
+     "see_invisible": true,
+     "nametag": "never",
+     "death": "always",
+     "collision": "always",
+     "players": [
+      "ali",
+      "Veli"
+     ]
+    },
+    {
+     "name": "red",
+     "display": "Kırmızı Takım",
+     "color": "red",
+     "prefix": "[K] ",
+     "suffix": "",
+     "friendly_fire": false,
+     "see_invisible": true,
+     "nametag": "never",
+     "death": "always",
+     "collision": "always",
+     "players": [
+      "ali",
+      "Veli"
+     ]
+    },
+    []
+   ]
+  ],
+  "colors": [
+   [
+    "white",
+    "Beyaz",
+    "#FFFFFF"
+   ],
+   [
+    "gray",
+    "Gri",
+    "#AAAAAA"
+   ],
+   [
+    "dark_gray",
+    "Koyu gri",
+    "#555555"
+   ],
+   [
+    "black",
+    "Siyah",
+    "#000000"
+   ],
+   [
+    "red",
+    "Kırmızı",
+    "#FF5555"
+   ],
+   [
+    "dark_red",
+    "Koyu kırmızı",
+    "#AA0000"
+   ],
+   [
+    "gold",
+    "Altın",
+    "#FFAA00"
+   ],
+   [
+    "yellow",
+    "Sarı",
+    "#FFFF55"
+   ],
+   [
+    "green",
+    "Yeşil",
+    "#55FF55"
+   ],
+   [
+    "dark_green",
+    "Koyu yeşil",
+    "#00AA00"
+   ],
+   [
+    "aqua",
+    "Turkuaz",
+    "#55FFFF"
+   ],
+   [
+    "dark_aqua",
+    "Koyu turkuaz",
+    "#00AAAA"
+   ],
+   [
+    "blue",
+    "Mavi",
+    "#5555FF"
+   ],
+   [
+    "dark_blue",
+    "Koyu mavi",
+    "#0000AA"
+   ],
+   [
+    "light_purple",
+    "Pembe",
+    "#FF55FF"
+   ],
+   [
+    "dark_purple",
+    "Mor",
+    "#AA00AA"
+   ],
+   [
+    "reset",
+    "Renksiz",
+    ""
+   ]
+  ],
+  "visibility": [
+   [
+    "always",
+    "Herkese"
+   ],
+   [
+    "never",
+    "Hiç kimseye"
+   ],
+   [
+    "hideForOtherTeams",
+    "Yalnızca takım arkadaşlarına"
+   ],
+   [
+    "hideForOwnTeam",
+    "Yalnızca diğer takımlara"
+   ]
+  ],
+  "collision": [
+   [
+    "always",
+    "Herkesle"
+   ],
+   [
+    "never",
+    "Hiç kimseyle"
+   ],
+   [
+    "pushOtherTeams",
+    "Yalnızca diğer takımlarla"
+   ],
+   [
+    "pushOwnTeam",
+    "Yalnızca kendi takımıyla"
+   ]
+  ]
+ },
+ "configs": {
+  "yaml": [
+   [
+    "a: 1\n\tb: 2\n",
+    [
+     2,
+     1,
+     "YAML'da sekme (Tab) kullanılamaz; girintide boşluk kullan."
+    ]
+   ],
+   [
+    "a:\n  b: 1\n c: 2\n",
+    [
+     3,
+     2,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "a: b: c\n",
+    [
+     1,
+     5,
+     "Bu satırda fazladan ':' var ya da girinti hatalı. Değer ':' içeriyorsa tırnak içine al."
+    ]
+   ],
+   [
+    "a: 1\nb\nc: 2\n",
+    [
+     3,
+     1,
+     "Bir anahtarın ':' işareti eksik ya da girinti hatalı."
+    ]
+   ],
+   [
+    "a: 'x\nb: 1\n",
+    [
+     3,
+     1,
+     "Açılan tırnak kapanmamış."
+    ]
+   ],
+   [
+    "a: \"x\n",
+    [
+     2,
+     1,
+     "Açılan tırnak kapanmamış."
+    ]
+   ],
+   [
+    "l: [1, 2\nb: 3\n",
+    [
+     2,
+     2,
+     "Köşeli parantez [ ] kapanmamış ya da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "m: {a: 1\n",
+    [
+     2,
+     1,
+     "Süslü parantez { } kapanmamış ya da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "m: {a: 1 b: 2}\n",
+    [
+     1,
+     11,
+     "Süslü parantez { } kapanmamış ya da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "a: *x\n",
+    [
+     1,
+     4,
+     "Tanımsız bir takma ad (*) kullanılmış."
+    ]
+   ],
+   [
+    "a:\t1\n",
+    [
+     1,
+     3,
+     "YAML'da sekme (Tab) kullanılamaz; girintide boşluk kullan."
+    ]
+   ],
+   [
+    "a: 1\n  b: 2\n",
+    [
+     2,
+     4,
+     "Bu satırda fazladan ':' var ya da girinti hatalı. Değer ':' içeriyorsa tırnak içine al."
+    ]
+   ],
+   [
+    "- a\nb: 1\n",
+    [
+     2,
+     1,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "a: &b 1\nc: *b\n",
+    null
+   ],
+   [
+    "? a\n: b\n",
+    null
+   ],
+   [
+    "a: |\n  x\n y\nb: 1\n",
+    [
+     3,
+     2,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "# c\t\n",
+    null
+   ],
+   [
+    "a: 1\n---\nb: 2\n",
+    [
+     2,
+     1,
+     null
+    ]
+   ],
+   [
+    "a: !foo 1\n",
+    [
+     1,
+     4,
+     null
+    ]
+   ],
+   [
+    "key:value\n",
+    null
+   ],
+   [
+    "'a': 1\n'b: 2\n",
+    [
+     3,
+     1,
+     "Açılan tırnak kapanmamış."
+    ]
+   ],
+   [
+    "a: {b: [1, 2}\n",
+    [
+     1,
+     13,
+     "Köşeli parantez [ ] kapanmamış ya da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "a:\n- b\n - c\n",
+    null
+   ],
+   [
+    "a: [x]y\n",
+    [
+     1,
+     7,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "a:\n  - b: 1\n   c: 2\n",
+    [
+     3,
+     4,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "a: 1\n\n  \t\nb: 2\n",
+    [
+     3,
+     3,
+     "YAML'da sekme (Tab) kullanılamaz; girintide boşluk kullan."
+    ]
+   ],
+   [
+    "a: - b\n",
+    [
+     1,
+     4,
+     null
+    ]
+   ],
+   [
+    "*a: 1\n",
+    [
+     1,
+     1,
+     "Tanımsız bir takma ad (*) kullanılmış."
+    ]
+   ],
+   [
+    "a: 'it's'\n",
+    [
+     1,
+     8,
+     "Girinti hatalı: bu satır üstündekilerle aynı hizada değil."
+    ]
+   ],
+   [
+    "\ta: 1\n",
+    [
+     1,
+     1,
+     "YAML'da sekme (Tab) kullanılamaz; girintide boşluk kullan."
+    ]
+   ],
+   [
+    "a: b\n c\n  d: e\n",
+    [
+     3,
+     4,
+     "Bu satırda fazladan ':' var ya da girinti hatalı. Değer ':' içeriyorsa tırnak içine al."
+    ]
+   ],
+   [
+    "a: 1\nb: {c: 1, c: 2}\n",
+    [
+     2,
+     11,
+     "Aynı anahtar iki kez yazılmış: c (ilki 2. satırda)."
+    ]
+   ],
+   [
+    "ğ: 1\nb:\n  c: 1\n  d: 1\n  c: 2\n",
+    [
+     5,
+     3,
+     "Aynı anahtar iki kez yazılmış: c (ilki 3. satırda)."
+    ]
+   ],
+   [
+    "1: a\n'1': b\n",
+    null
+   ],
+   [
+    "true: a\n'true': b\n",
+    null
+   ],
+   [
+    "a: 1\na: 2\n",
+    [
+     2,
+     1,
+     "Aynı anahtar iki kez yazılmış: a (ilki 1. satırda)."
+    ]
+   ],
+   [
+    "x: {a: 1}\ny: {a: 1}\n",
+    null
+   ],
+   [
+    "l:\n  - a: 1\n  - a: 2\n",
+    null
+   ],
+   [
+    "a: \"x\ty\"\nb: 'c\td'\n",
+    null
+   ],
+   [
+    "a: |\n  x\ty\n  \tz\nb: 1\n",
+    null
+   ],
+   [
+    "a: 1 #\tx\n",
+    null
+   ],
+   [
+    "a: 1\t# x\n",
+    [
+     1,
+     5,
+     "YAML'da sekme (Tab) kullanılamaz; girintide boşluk kullan."
+    ]
+   ],
+   [
+    "a: &x {b: 1}\nc:\n  <<: *x\n  b: 2\n",
+    [
+     3,
+     3,
+     null
+    ]
+   ],
+   [
+    "a: #x\n  - 1\n",
+    null
+   ],
+   [
+    "a: x\n  y z\nb: 1\n",
+    null
+   ],
+   [
+    "a: [1,\n  2, {b: c}]\na: 1\n",
+    [
+     3,
+     1,
+     "Aynı anahtar iki kez yazılmış: a (ilki 1. satırda)."
+    ]
+   ]
+  ],
+  "toml": [
+   [
+    "a = 1\n",
+    null
+   ],
+   [
+    "a = \n",
+    [
+     1,
+     5,
+     "Değer geçersiz ya da eksik (metinler tırnak içinde yazılır)."
+    ]
+   ],
+   [
+    "a = 1\na = 2\n",
+    [
+     2,
+     6,
+     "Aynı anahtar ya da tablo iki kez tanımlanmış."
+    ]
+   ],
+   [
+    "[x]\nb = 'c'\n[x]\n",
+    [
+     3,
+     3,
+     "Aynı anahtar ya da tablo iki kez tanımlanmış."
+    ]
+   ],
+   [
+    "a = \"x\nb = 1\n",
+    [
+     1,
+     7,
+     null
+    ]
+   ],
+   [
+    "a = [1, 2\n",
+    [
+     0,
+     0,
+     null
+    ]
+   ],
+   [
+    "ş = 1\n",
+    [
+     1,
+     1,
+     null
+    ]
+   ],
+   [
+    "x\n",
+    [
+     1,
+     2,
+     null
+    ]
+   ],
+   [
+    "[a.b]\nc = 2024-01-01\n",
+    null
+   ]
+  ],
+  "json": [
+   [
+    "{}",
+    null
+   ],
+   [
+    " \n",
+    null
+   ],
+   [
+    "{\"a\": 1,}",
+    [
+     1,
+     8,
+     null
+    ]
+   ],
+   [
+    "{\"a\": 1 \"b\": 2}",
+    [
+     1,
+     9,
+     "JSON'da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "{a: 1}",
+    [
+     1,
+     2,
+     "JSON'da son öğeden sonra virgül olamaz ve anahtarlar çift tırnakla yazılır."
+    ]
+   ],
+   [
+    "[1, 2",
+    [
+     1,
+     6,
+     "JSON'da öğeler arasında virgül eksik."
+    ]
+   ],
+   [
+    "{\"a\": }",
+    [
+     1,
+     7,
+     null
+    ]
+   ],
+   [
+    "{\n  \"a\": tru\n}",
+    [
+     2,
+     8,
+     null
+    ]
+   ],
+   [
+    "[1] x",
+    [
+     1,
+     5,
+     null
+    ]
+   ],
+   [
+    "{\"a\": \"x\ny\"}",
+    [
+     1,
+     9,
+     null
+    ]
+   ]
+  ],
+  "tree": [
+   "server.properties",
+   "ops.json",
+   "a.jar",
+   "b.YML",
+   "bukkit.yml",
+   "config/paper-global.yml",
+   "config/mod/x.toml",
+   "plugins/Ess/config.yml",
+   "plugins/a/b/c/d/derin.yml",
+   "plugins/a/b/c/son.yml",
+   "mods/m.toml",
+   "logs/x.txt",
+   "world/level.dat",
+   "world/paper-world.yml",
+   "world/x.json",
+   "world/data/y.yml",
+   ".gizli/z.yml",
+   "defaultconfigs/d.toml",
+   "zeta/q.conf",
+   "backups/configs/x.yml",
+   "libraries/net/x.txt"
+  ],
+  "list": [
+   "b.YML",
+   "bukkit.yml",
+   "ops.json",
+   "server.properties",
+   "config/mod/x.toml",
+   "config/paper-global.yml",
+   "world/paper-world.yml",
+   "zeta/q.conf",
+   "plugins/a/b/c/son.yml",
+   "plugins/Ess/config.yml",
+   "mods/m.toml",
+   "defaultconfigs/d.toml"
+  ]
+ },
+ "discord": {
+  "events": [
+   [
+    "start",
+    "Sunucu açıldı",
+    true,
+    5763719
+   ],
+   [
+    "stop",
+    "Sunucu kapandı",
+    true,
+    9807270
+   ],
+   [
+    "crash",
+    "Sunucu çöktü",
+    true,
+    15548997
+   ],
+   [
+    "join",
+    "Oyuncu girdi",
+    true,
+    3908957
+   ],
+   [
+    "leave",
+    "Oyuncu çıktı",
+    true,
+    7634829
+   ],
+   [
+    "death",
+    "Oyuncu öldü",
+    false,
+    10038562
+   ],
+   [
+    "adv",
+    "Başarımlar",
+    false,
+    16705372
+   ],
+   [
+    "chat",
+    "Sohbet mesajları",
+    false,
+    5793266
+   ],
+   [
+    "maintenance",
+    "Bakım başladı / bitti",
+    true,
+    15105570
+   ],
+   [
+    "task",
+    "Zamanlanmış görevler",
+    false,
+    3447003
+   ],
+   [
+    "report",
+    "Esplora raporları",
+    true,
+    1752220
+   ]
+  ],
+  "urls": [
+   [
+    "https://discord.com/api/webhooks/123456789012345678/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    true
+   ],
+   [
+    "https://ptb.discord.com/api/webhooks/12345/A-_9A-_9A-_9A-_9A-_9A-_9A-_9A-_9A-_9A-_9/",
+    true
+   ],
+   [
+    "https://discordapp.com/api/webhooks/12345/aaaaaaaaaaaaaaaaaaaa",
+    true
+   ],
+   [
+    "http://discord.com/api/webhooks/12345/aaaaaaaaaaaaaaaaaaaa",
+    false
+   ],
+   [
+    "https://discord.com.evil.com/api/webhooks/12345/aaaaaaaaaaaaaaaaaaaa",
+    false
+   ],
+   [
+    "https://discord.com/api/webhooks/1/aaaaaaaaaaaaaaaaaaaa",
+    false
+   ],
+   [
+    "",
+    false
+   ],
+   [
+    "https://discord.com/api/webhooks/12345/aaaaaaaaaaaaaaaaaaaa?x=1",
+    false
+   ]
+  ],
+  "lines": [
+   "[10:00:00 INFO]: Done (12,345s)! For help, type \"help\"",
+   "[10:00:00 INFO]: Done (1.0s)! For help",
+   "[10:00:01 INFO]: Ali joined the game",
+   "[10:00:02 INFO]: <Ali> merhaba @everyone",
+   "[10:00:03 INFO]: Ali was slain by Zombie",
+   "[10:00:03 INFO]: Veli was slain by Zombie",
+   "[10:00:04 INFO]: Ali has made the advancement [Stone Age]",
+   "[10:00:05 INFO]: Ali left the game",
+   "[10:00:06 INFO]: Ali was slain by Zombie",
+   "[10:00:07 INFO]: baska",
+   "x"
+  ],
+  "stopped": [
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 5763719,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🟢 Sunucu açıldı",
+      "description": "Açılış 12.345 saniye sürdü."
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 3908957,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "➡️ Ali oyuna girdi"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 5793266,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "description": "merhaba @everyone",
+      "author": {
+       "name": "Ali"
+      }
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 10038562,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "☠️ Ali öldü",
+      "description": "Ali was slain by Zombie"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 16705372,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🏆 Ali bir başarım kazandı",
+      "description": "**Stone Age**"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 7634829,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "⬅️ Ali oyundan çıktı"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 15105570,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🛠️ Bakım başladı"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 15105570,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🛠️ Bakım bitti"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 3447003,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "⏰ Zamanlanmış görev: Gece",
+      "description": "Durduruldu."
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 9807270,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "⚫ Sunucu kapandı"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   }
+  ],
+  "crashed": [
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 5763719,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🟢 Sunucu açıldı",
+      "description": "Açılış 12.345 saniye sürdü."
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 3908957,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "➡️ Ali oyuna girdi"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 5793266,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "description": "merhaba @everyone",
+      "author": {
+       "name": "Ali"
+      }
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 10038562,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "☠️ Ali öldü",
+      "description": "Ali was slain by Zombie"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 16705372,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🏆 Ali bir başarım kazandı",
+      "description": "**Stone Age**"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 7634829,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "⬅️ Ali oyundan çıktı"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 15105570,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🛠️ Bakım başladı"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 15105570,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🛠️ Bakım bitti"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 3447003,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "⏰ Zamanlanmış görev: Gece",
+      "description": "Durduruldu."
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   },
+   {
+    "username": "Sunucum",
+    "embeds": [
+     {
+      "color": 15548997,
+      "footer": {
+       "text": "Sunucum"
+      },
+      "title": "🔴 Sunucu beklenmedik şekilde kapandı",
+      "description": "Sunucuyu yeniden başlatmak için Spypaper'ı kullan.\nÇıkış kodu: -1"
+     }
+    ],
+    "allowed_mentions": {
+     "parse": []
+    }
+   }
   ]
  }
 }

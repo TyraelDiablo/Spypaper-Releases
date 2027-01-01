@@ -97,6 +97,16 @@ struct Inner {
     subs: Mutex<Vec<Sender<Event>>>,
 }
 
+/// Sunucunun kendi kancalarında kullanılan, onu ayakta tutmayan başvuru.
+#[derive(Clone)]
+pub(crate) struct WeakServer(std::sync::Weak<Inner>);
+
+impl WeakServer {
+    pub fn upgrade(&self) -> Option<ServerProcess> {
+        self.0.upgrade().map(ServerProcess)
+    }
+}
+
 pub(crate) struct Hold(ServerProcess);
 
 impl Drop for Hold {
@@ -136,6 +146,10 @@ impl ServerProcess {
             run_id: 0,
         };
         Self(Arc::new(Inner { profile, st: Mutex::new(st), hooks: Hooks::default(), subs: Mutex::default() }))
+    }
+
+    pub(crate) fn downgrade(&self) -> WeakServer {
+        WeakServer(Arc::downgrade(&self.0))
     }
 
     fn st(&self) -> MutexGuard<'_, St> {

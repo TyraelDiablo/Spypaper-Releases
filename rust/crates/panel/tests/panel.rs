@@ -608,6 +608,56 @@ fn backups_plans_and_tasks_are_checked() {
     assert!(why("server.task_run", t).contains("bulunamadı"));
 }
 
+#[test]
+fn files_teams_and_discord_are_guarded() {
+    let e = env();
+    let path = e.folder("a");
+    let sp = Path::new(&path);
+    fs::write(sp.join("a.yml"), "a: 1\n").unwrap();
+    fs::write(e.dir.path().join("gizli.yml"), "x: 1\n").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let p = |mut v: Value| {
+        v["server"] = id.clone();
+        v
+    };
+    assert_eq!(e.ok("server.configs", p(json!({}))), json!(["a.yml"]));
+    let f = e.ok("server.config", p(json!({"file": "a.yml"})));
+    assert_eq!((&f["kind"], &f["problem"]), (&json!("yaml"), &Value::Null));
+    let bad = e.ok("server.config_check", p(json!({"file": "a.yml", "text": "a: 1\na: 2\n"})));
+    assert!(bad[0] == 2 && bad[2].as_str().unwrap().contains("iki kez"));
+    let save = |file: &str| json!({"file": file, "text": " a: 2\n", "stamp": f["stamp"]});
+    e.ok("server.safe_mode", p(json!({"level": 3})));
+    for (m, v) in [
+        ("config_save", save("a.yml")),
+        ("file_delete", json!({"file": "a.yml"})),
+        ("team_act", json!({"do": "add", "team": "x"})),
+        ("discord_save", json!({"enabled": false, "events": {}})),
+    ] {
+        assert_eq!(e.code(&format!("server.{m}"), p(v)), "error", "{m}");
+    }
+    e.ok("server.safe_mode", p(json!({"level": 0})));
+    for out in ["../gizli.yml", "..", e.dir.path().join("gizli.yml").to_str().unwrap()] {
+        assert_eq!(e.code("server.config", p(json!({"file": out}))), "error");
+        assert_eq!(e.code("server.config_save", p(save(out))), "error");
+        assert_eq!(e.code("server.file_delete", p(json!({"file": out}))), "error");
+        assert_eq!(e.code("server.files", p(json!({"dir": out}))), "error");
+    }
+    assert!(e.ok("server.config_save", p(save("a.yml"))).is_string());
+    assert_eq!(fs::read_to_string(sp.join("a.yml")).unwrap(), " a: 2\n");
+    assert_eq!(e.ok("server.config_backups", p(json!({"file": "a.yml"}))).as_array().unwrap().len(), 1);
+    #[cfg(not(windows))] // Windows'ta Geri Dönüşüm Kutusu'na gider
+    {
+        e.ok("server.file_delete", p(json!({"file": "a.yml"})));
+        assert!(!sp.join("a.yml").exists() && sp.join("spypaper_deleted_files").is_dir());
+    }
+
+    let url = format!("https://discord.com/api/webhooks/12345/{}", "a".repeat(30));
+    assert_eq!(e.code("server.discord_save", p(json!({"enabled": true, "events": {}}))), "error");
+    let d = e.ok("server.discord_save", p(json!({"enabled": true, "events": {"chat": true}, "url": url})));
+    assert!(d["has_url"] == true && !d.to_string().contains("webhooks"));
+    assert!(!fs::read_to_string(e.dir.path().join("config.json")).unwrap().contains("webhooks"));
+}
+
 /// Arayüzdeki her metnin çevirisi olmalı (yeniler: src/tools/translations/99_ui.tsv).
 #[test]
 fn every_ui_text_is_translated() {

@@ -28,19 +28,19 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `clone` | 146 | Sunucu klonlama: bir sunucunun klasörünü kopyalar ve yeni bir profil olarak ekler. | ⬜ |
 | `commands` | 457 | Konsol komut önerileri: Minecraft (Java) sunucu komutlarının sözdizimi ve tamamlama motoru. | ⬜ |
 | `config` | 446 | Uygulama ayarları ve kayıtlı sunucu profilleri (config.json). | ✅ `settings`, `detect` |
-| `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ⬜ |
+| `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ✅ `configs` |
 | `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
 | `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ⬜ |
 | `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ⬜ |
 | `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
-| `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ⬜ |
+| `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ✅ `discord` |
 | `esplora` | 331 | Esplora — Spypaper'ın yapay zeka asistanı. | ⬜ |
 | `esplora_access` | 348 | Esplora veri izinleri: Esplora hangi verilere ulaşabilir, hangisi için sana sorar. | ⬜ |
 | `esplora_chats` | 135 | Esplora sohbet geçmişi: sunucu başına, bu bilgisayarda JSON dosyaları. | ⬜ |
 | `esplora_guide` | 34 | Esplora'nın Spypaper'ı tanıması için kısa kullanım kılavuzu. | ⬜ |
 | `esplora_kb` | 147 | Esplora'nın uzman bilgi bankası: Minecraft (Java) sunucu yönetimi hakkında elle derlenmiş bilgiler. | ⬜ |
 | `esplora_skills` | 281 | Esplora yetenekleri (skills) ve eğik çizgi komutları, samimiyet ayarları. | ⬜ |
-| `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ⬜ |
+| `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ✅ `explorer` |
 | `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
 | `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ⬜ |
 | `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
@@ -94,7 +94,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ⬜ |
 | `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ⬜ |
 | `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ⬜ |
-| `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ⬜ |
+| `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ✅ `teams` |
 | `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |
 | `trial` | 128 | Güncellemeden önce deneme: sunucunun bir kopyasına yeni yazılımı kurup açar; sorunsuz açılırsa asıl sunucu güncellenir. | ⬜ |
 | `trim` | 154 | Dünya temizliği: oyuncuların neredeyse hiç kalmadığı chunk'ları siler; dünya küçülür, o bölgeler yeniden üretilir. | ✅ `trim` |

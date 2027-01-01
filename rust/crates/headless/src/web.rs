@@ -18,7 +18,9 @@ use tiny_http::{Header, Method, Request, Response, Server};
 
 const COOKIE: &str = "spypaper";
 const DAYS: u64 = 30;
-const BODY: u64 = 1024 * 1024;
+/// Girişten sonra: Yapılandırma editörü 2 MB'lık dosyaları da gönderebilir.
+const BODY: u64 = 8 * 1024 * 1024;
+const LOGIN_BODY: u64 = 1024;
 const BUSY: usize = 64;
 const POLICY: &str =
     "default-src 'self'; img-src 'self' data: https://cdn.modrinth.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
@@ -150,17 +152,23 @@ impl Web {
             let Some(session) = self.session(req) else { return json_answer(401, &json!({})) };
             return json_answer(200, &self.panel.upload(&session, server, &decode(name), req.as_reader()));
         }
+        let login = path == "login";
+        let session = self.session(req);
+        if !login && session.is_none() {
+            return json_answer(401, &json!({}));
+        }
+        let limit = if login { LOGIN_BODY } else { BODY };
         let mut body = String::new();
-        let big = req.body_length().is_some_and(|n| n as u64 > BODY);
-        if big || req.as_reader().take(BODY).read_to_string(&mut body).is_err() {
+        let big = req.body_length().is_some_and(|n| n as u64 > limit);
+        if big || req.as_reader().take(limit).read_to_string(&mut body).is_err() {
             return answer(413, "text/plain", "413");
         }
         let params: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
-        if path == "login" {
+        if login {
             return self.login(params["code"].as_str().unwrap_or(""));
         }
         let Some(method) = path.strip_prefix("api/") else { return answer(404, "text/plain", "404") };
-        let Some(session) = self.session(req) else { return json_answer(401, &json!({})) };
+        let Some(session) = session else { return json_answer(401, &json!({})) };
         json_answer(200, &self.panel.call(&session, method, &params))
     }
 

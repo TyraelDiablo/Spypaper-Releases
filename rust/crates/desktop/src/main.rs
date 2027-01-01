@@ -3,7 +3,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use serde_json::Value;
-use spypaper_core::Settings;
+use spypaper_core::explorer::{self, Editor};
+use spypaper_core::{configs, Settings};
 use spypaper_panel::{Panel, Session};
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -83,6 +84,32 @@ fn open_folder(app: AppHandle, d: State<'_, Desktop>, path: String) -> Result<()
     app.opener().open_path(path, None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Dosyayı ayarda seçili düzenleyicide (`editor` verilirse onda) açar. Metin olmayan dosya açılmaz, klasöründe gösterilir:
+/// sunucunun jar'ı varsayılan programla çalışabilirdi. Yanıt: "editor" | "image" | "revealed"; hata panel dilindedir.
+#[tauri::command]
+fn open_file(
+    app: AppHandle,
+    d: State<'_, Desktop>,
+    server: String,
+    file: String,
+    editor: Option<String>,
+    reveal: bool,
+) -> Result<&'static str, String> {
+    let settings = d.panel.settings();
+    let Some(p) = settings.server(&server) else { return Err(server) };
+    let (root, text) = (p.path(), |e: &spypaper_core::Error| d.panel.lang().text(e));
+    let path = configs::inside(&root, &file).map_err(|e| text(&e))?;
+    let image = explorer::is_image(&path);
+    if reveal || !(image || explorer::is_text(&path)) {
+        return app.opener().reveal_item_in_dir(&path).map(|()| "revealed").map_err(|e| e.to_string());
+    }
+    let chosen = editor.or_else(|| settings.get("file_editor").as_str().map(str::to_owned));
+    if image || !Editor::choose(&chosen.unwrap_or_default()).open(&root, &path).map_err(|e| text(&e))? {
+        app.opener().open_path(path.to_string_lossy(), None::<&str>).map_err(|e| e.to_string())?;
+    }
+    Ok(if image { "image" } else { "editor" })
+}
+
 #[tauri::command]
 fn set_title(window: tauri::WebviewWindow, text: String) -> Result<(), String> {
     window.set_title(&text).map_err(|e| e.to_string())
@@ -155,6 +182,7 @@ fn main() {
             pick_folder,
             open_link,
             open_folder,
+            open_file,
             set_title,
             ask_quit,
             quit

@@ -9,6 +9,8 @@ mod call;
 mod create;
 mod danger;
 mod dashboard;
+mod discord;
+mod files;
 mod javas;
 mod jobs;
 mod logs;
@@ -17,6 +19,7 @@ mod people;
 mod props;
 mod slot;
 mod tasks;
+mod teams;
 mod upkeep;
 
 use bus::Bus;
@@ -190,6 +193,11 @@ impl Panel {
                 return false;
             }
             thread::sleep(Duration::from_millis(100));
+        }
+        // "Sunucu kapandı" bildirimi yola çıkmadan program kapanmasın
+        let end = Instant::now() + Duration::from_secs(5);
+        for s in self.slots() {
+            s.app.discord.flush(end.saturating_duration_since(Instant::now()));
         }
         true
     }

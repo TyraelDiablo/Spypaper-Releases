@@ -88,6 +88,12 @@ impl Danger {
         Ok(hold)
     }
 
+    /// Sunucu kapalıyken, başka bir işlem araya girmeden çalışır.
+    pub(crate) fn with_files<T>(&self, work: impl FnOnce() -> Result<T>) -> Result<T> {
+        let _hold = self.stopped()?;
+        work()
+    }
+
     /// Dünya klasörü (sunucu klasörüne göre, `/` ile).
     fn level(&self) -> Result<String> {
         let n = if bedrock::is_bedrock(&self.sp) {
@@ -528,7 +534,7 @@ fn looks_like_server(path: &Path) -> bool {
 }
 
 #[cfg(windows)]
-fn recycle(path: &Path) -> Result<()> {
+pub(crate) fn recycle(path: &Path) -> Result<()> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::UI::Shell::{
         SHFileOperationW, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_NOERRORUI, FOF_SILENT, FOF_WANTNUKEWARNING, FO_DELETE,
