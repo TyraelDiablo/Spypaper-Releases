@@ -50,7 +50,7 @@ textarea { resize: none; width: 100%; line-height: 1.5; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
 .field { display: flex; flex-direction: column; gap: 4px; color: var(--text-muted); }
 .field > * { color: var(--text); width: 100%; }
-.toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .toggle input { position: absolute; opacity: 0; }
 .track { flex: none; width: 34px; height: 18px; border-radius: 9px; background: var(--surface-3); border: 1px solid var(--border); position: relative; transition: background .15s; }
 .track::after { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 2px; width: 12px; border-radius: 50%; background: var(--text-muted); transition: inset-inline-start .15s; }
@@ -297,3 +297,7 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; } fieldset.plai
 .address p { overflow-wrap: anywhere; user-select: text; } .claim { border: 1px solid var(--accent); border-radius: var(--rs); padding: 12px; gap: 8px; } .claim a { overflow-wrap: anywhere; }
 .btn.playit { background: #13575c; color: #fff; border-color: transparent; } .btn.playit:hover { background: #1b737a; } .backends td { vertical-align: middle; } .backends td input:not([type=checkbox]) { width: 100%; min-width: 8rem; }
 .offscreen { position: fixed; inset: 0 auto auto 0; opacity: 0; pointer-events: none; }
+.plain-pick { border: 0; background: none; color: inherit; padding: 0; text-align: start; } .table tbody tr.on, .table tbody tr.on:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); } .stack.tight { gap: 6px; }
+.form.wide { grid-template-columns: minmax(9rem, 16rem) 1fr; align-items: start; } .form.wide > label { padding-top: 6px; } .form label.accent { color: var(--c); }
+.form .toggle input { width: auto; }
+@media (max-width: 700px) { .form.wide { grid-template-columns: 1fr; gap: 4px; } .form.wide > div { margin-bottom: 10px; } .form.wide > label { padding-top: 0; } }

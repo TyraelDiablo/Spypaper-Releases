@@ -197,6 +197,48 @@ pub fn parse(data: &[u8], little: bool) -> io::Result<Tag> {
     r.tag(kind, 0)
 }
 
+/// Küçük uçlu kök bileşikteki sayısal alanları yerinde değiştirir; gerisi bayt bayt aynı kalır. Olmayan alan atlanır.
+/// Yollar en çok iki parçalıdır: `["abilities", "build"]`.
+pub fn patch_le(data: &[u8], changes: &[(&[&str], i64)]) -> io::Result<Vec<u8>> {
+    let mut out = data.to_vec();
+    let mut r = Reader { data, little: true };
+    if r.i8()? != 10 {
+        return Err(bad("kök etiket yok"));
+    }
+    r.text()?;
+    patch(&mut r, &mut out, &mut Vec::new(), changes)?;
+    Ok(out)
+}
+
+fn patch(r: &mut Reader, out: &mut [u8], path: &mut Vec<String>, changes: &[(&[&str], i64)]) -> io::Result<()> {
+    loop {
+        let kind = r.i8()?;
+        if kind == 0 {
+            return Ok(());
+        }
+        path.push(r.text()?);
+        let at = out.len() - r.data.len();
+        if kind == 10 && path.len() < 3 {
+            patch(r, out, path, changes)?;
+        } else {
+            r.tag(kind, 0)?;
+            if let Some((_, v)) = changes.iter().find(|(p, _)| p.iter().eq(path.iter())) {
+                let mut put = |b: &[u8]| out[at..at + b.len()].copy_from_slice(b);
+                match kind {
+                    1 => put(&(*v as i8).to_le_bytes()),
+                    2 => put(&(*v as i16).to_le_bytes()),
+                    3 => put(&(*v as i32).to_le_bytes()),
+                    4 => put(&v.to_le_bytes()),
+                    5 => put(&(*v as f32).to_le_bytes()),
+                    6 => put(&(*v as f64).to_le_bytes()),
+                    _ => return Err(bad("sayı olmayan alan")),
+                }
+            }
+        }
+        path.pop();
+    }
+}
+
 /// Java NBT dosyası; gzip'li ya da düz.
 pub fn read_file(path: &Path) -> io::Result<Tag> {
     let raw = fs::read(path)?;

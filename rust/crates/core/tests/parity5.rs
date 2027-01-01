@@ -205,3 +205,59 @@ fn geyser_and_floodgate_are_downloaded_and_checked() {
     assert_eq!(files, ["Geyser-Spigot-2.9.0-b7.jar"]);
     assert!(geyser::install(&net, d.path(), Kind::Vanilla, "", &mut |_, _| true).is_err());
 }
+
+#[test]
+fn bedrock_settings_get_the_same_types() {
+    let g = golden("bds");
+    let mine: Vec<Value> = spypaper_core::bedrock_props::parse(g[0].as_str().unwrap())
+        .iter()
+        .map(|e| {
+            let v = serde_json::to_value(e).unwrap();
+            let range = v.get("min").map(|a| json!([a, v["max"]]));
+            let choices = v.get("choices").cloned().unwrap_or_else(|| json!([]));
+            json!([e.key, e.value, e.comment, e.allowed, v["type"], choices, range])
+        })
+        .collect();
+    assert_eq!(json!(mine), g[1]);
+}
+
+#[test]
+fn curseforge_finds_and_downloads_addons() {
+    use spypaper_core::curseforge::{download, search};
+    let api = "https://api.curseforge.com/v1";
+    let page = |v: Value| common::Page::from(v.to_string().into_bytes());
+    let file = |id: u32, name: &str, date: &str| json!({"id": id, "fileName": name, "fileDate": date, "gameVersions": ["1.26"]});
+    let files = [file(1, "a.mcaddon", "2026-01"), file(2, "b.mcpack", "2026-05"), file(3, "c.txt", "2026-09")];
+    let found = json!({"id": 5, "name": "Silah", "summary": "s", "downloadCount": 1200.0, "authors": [{"name": "x"}, {"name": "y"}],
+        "links": {"websiteUrl": "https://c/f"}, "latestFiles": files});
+    let sum = "8cb2237d0679ca88db6464eac60da96345513964"; // sha1("12345")
+    let web = common::serve(HashMap::from([
+        (
+            format!("{api}/games?index=0&pageSize=50"),
+            page(json!({"data": [{"id": 1, "slug": "x"}], "pagination": {"totalCount": 2}})),
+        ),
+        (
+            format!("{api}/games?index=1&pageSize=50"),
+            page(json!({"data": [{"id": 77, "slug": "minecraft-bedrock"}], "pagination": {"totalCount": 2}})),
+        ),
+        (
+            format!("{api}/mods/search?gameId=77&searchFilter=a%20%C4%B1&sortField=2&sortOrder=desc&pageSize=30"),
+            page(json!({"data": [found]})),
+        ),
+        (
+            format!("{api}/mods/5/files/2"),
+            page(json!({"data": {"downloadUrl": "https://cdn/b.mcpack", "hashes": [{"algo": 1, "value": sum}]}})),
+        ),
+        (format!("{api}/mods/5/files/1"), page(json!({"data": {"downloadUrl": null}}))),
+        ("https://cdn/b.mcpack".to_owned(), common::Page::from(b"12345".to_vec())),
+    ]));
+    let (net, d) = (spypaper_core::net::Net::new("").with_mirror(&web.base), tempfile::tempdir().unwrap());
+    let (game, items) = search(&net, "anahtar", None, "a ı").unwrap();
+    let f = items[0].file.as_ref().unwrap();
+    assert_eq!((game, items.len(), items[0].downloads, items[0].authors.as_str(), f.id), (77, 1, 1200, "x, y", 2));
+    assert!(web.seen.lock().unwrap()[0].contains("x-api-key: anahtar"));
+    let got = download(&net, "anahtar", 5, 2, d.path(), &mut |_, _| true).unwrap().unwrap();
+    assert_eq!(fs::read(got).unwrap(), b"12345");
+    assert!(download(&net, "anahtar", 5, 1, d.path(), &mut |_, _| true).unwrap().is_none());
+    assert!(search(&net, "", Some(77), "").is_err());
+}

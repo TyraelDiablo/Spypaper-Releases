@@ -6,7 +6,7 @@ import types
 
 from nbtlib import Byte, Compound, List, String
 
-from core import configedit, discord, teams
+from core import bedrock_props, configedit, discord, teams
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parity3 import nbt_bytes  # noqa: E402
@@ -85,9 +85,46 @@ def sent(code):
     return out
 
 
+BDS = """server-name=A
+# Allowed values: Any string without semicolon symbol.
+gamemode=survival
+# Sets the game mode
+# for new players.
+# Allowed values: "survival", "creative", or "adventure"
+force=false
+b=true
+# Allowed values: "true" or "false"
+max-players=10
+# Allowed values: Any positive integer
+port=19132
+# Allowed values: Integers in the range [1, 65535]
+view=32
+# Allowed values: Positive integer equal to 5 or greater.
+threads=8
+# Allowed values: Any non-negative integer, or 0 for unlimited
+threshold=1
+# Allowed values: 0-65535
+tolerance=1.5
+# some text
+ratio=Disabled
+# Allowed values: "Disabled" or any value in range [0.0, 1.0]
+idle=30
+# Allowed values: Any non-negative integer.
+level=
+"""
+
+
+def bds():
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "server.properties")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(BDS)
+        return [[e["key"], e["value"], e["comment"], e["allowed"], e["type"], e["choices"], list(e["range"]) if e["range"] else None] for e in bedrock_props.parse(p)]
+
+
 def collect():
     a, b = read(NEW)[1], read(OLD)[1]
-    return {"teams": {"files": [nbt_bytes(NEW), nbt_bytes(OLD)], "read": [read(NEW), read(OLD)], "modify": [[x["name"], x, y, teams.cmd_modify(x["name"], x, y)] for x, y in ((a, b), (b, a), (a, a))],
+    return {"bds": [BDS, bds()], "teams": {"files": [nbt_bytes(NEW), nbt_bytes(OLD)], "read": [read(NEW), read(OLD)], "modify": [[x["name"], x, y, teams.cmd_modify(x["name"], x, y)] for x, y in ((a, b), (b, a), (a, a))],
                       "colors": [[c, teams.COLOR_NAMES[c], teams.COLOR_HEX[c]] for c in teams.COLORS + ["reset"]],
                       "visibility": [[v, teams.VISIBILITY_NAMES[v]] for v in teams.VISIBILITY], "collision": [[v, teams.COLLISION_NAMES[v]] for v in teams.COLLISION]},
             "configs": {"yaml": [[t, problem("yaml", t)] for t in YAML], "toml": [[t, problem("toml", t)] for t in TOML], "json": [[t, problem("json", t)] for t in JSON], "tree": TREE, "list": tree()},

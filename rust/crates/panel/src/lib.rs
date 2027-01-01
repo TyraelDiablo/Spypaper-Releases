@@ -4,6 +4,7 @@
 //! `subscribe()` ile olayları dinler. Masaüstü (Tauri) ve penceresiz sürüm (HTTP) bu ikisini taşımaktan başka iş yapmaz;
 //! kilit, PIN ve güvenli mod denetimi burada olduğu için ikisinde de aynıdır.
 pub mod assets;
+mod bds;
 mod bus;
 mod call;
 mod create;

@@ -19,8 +19,8 @@ use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
 use crate::{
-    backup::Backups, detect, modcompat, playermsg, properties::Properties, software, velocity, Lang, ServerProcess,
-    ServerProfile, State,
+    backup::Backups, bedrock_players, detect, modcompat, playermsg, properties::Properties, software, velocity, Lang,
+    ServerProcess, ServerProfile, State,
 };
 use chrono::NaiveDateTime;
 use std::collections::HashMap;
@@ -80,6 +80,17 @@ impl App {
         server.before_start(move |path| match velocity::apply_pending(path) {
             Ok(_) => Vec::new(),
             Err(e) => vec![l.text(&e)],
+        });
+        let l = lang.clone();
+        server.before_start(move |path| match bedrock_players::apply_pending(path) {
+            Ok(()) => Vec::new(),
+            Err(e) => vec![l.text(&e)],
+        });
+        let me = server.downgrade();
+        server.on_line(move |line| {
+            if let Some(s) = me.upgrade().filter(ServerProcess::is_bedrock) {
+                bedrock_players::on_line(&s.profile().path(), line);
+            }
         });
         let pregen = Pregen::default();
         let p = pregen.clone();

@@ -13,7 +13,7 @@ import { distance } from '../units.js';
 const VIEWS = [['inventory', 'Envanter'], ['armor', 'Zırh'], ['ender', 'Ender Sandığı'], ['offhand', '2. El'], ['stats', 'İstatistikler'], ['homes', 'Evler']];
 const MODES = ['Hayatta Kalma', 'Yaratıcı', 'Macera', 'İzleyici'];
 const NOTHING = { inventory: '(Envanter boş)', ender: '(Ender sandığı boş)', offhand: '(2. el boş)' };
-const DIMENSIONS = { 'minecraft:overworld': 'Overworld', 'minecraft:the_nether': 'Nether', 'minecraft:the_end': 'End' };
+export const DIMENSIONS = { 'minecraft:overworld': 'Overworld', 'minecraft:the_nether': 'Nether', 'minecraft:the_end': 'End' };
 const ACTIONS = [
   ['heal', 'Can Ver', 'primary'], ['feed', 'Tokluk Ver', 'warn'], ['starve', 'Acıktır'], ['give', 'Eşya Ver', 'purple'], ['kill', 'Öldür', 'danger'],
   ['spawn', "Spawn'a Işınla", 'info'], ['death', 'Son Ölüm Noktası', 'info'], ['random', 'Rastgele Işınla', 'info'], ['to', 'Oyuncuya Işınla', 'purple'],
@@ -35,7 +35,7 @@ function useIcons(s, ids) {
   }, [key]);
 }
 
-function GiveDialog({ s, done }) {
+export function GiveDialog({ s, done }) {
   const [q, setQ] = useState('');
   const [list, setList] = useState([]);
   const [pick, setPick] = useState('');
@@ -62,7 +62,7 @@ function GiveDialog({ s, done }) {
   </${Frame}>`;
 }
 
-function TargetDialog({ name, names, done }) {
+export function TargetDialog({ name, names, done }) {
   const [to, setTo] = useState(names[0] ?? '');
   return html`<${Frame} title=${t('Oyuncuya Işınla')} onClose=${() => done(null)} footer=${html`<${Button} onClick=${() => done(null)}>${t('İptal')}</${Button}>
       <${Button} kind="primary" type="submit" form="tp-form" disabled=${!to.trim()}>${t('Tamam')}</${Button}>`}>
@@ -82,7 +82,7 @@ function itemProps(i) {
   return out.flatMap((x, n) => (n ? [' · ', x] : [x]));
 }
 
-function Items({ s, rows, empty }) {
+export function Items({ s, rows, empty }) {
   useIcons(s, rows.filter(([, i]) => i).map(([, i]) => i.id));
   if (!rows.length) return html`<p class="muted none">${t(empty ?? '–')}</p>`;
   return html`<div class="table-box"><table class="table items"><thead><tr><th>${t('Slot')}</th><th>${t('Eşya')}</th><th>${t('Miktar')}</th><th>${t('Özellikler')}</th></tr></thead><tbody>

@@ -38,7 +38,7 @@ export function Face({ s, uuid, name, size = 24, online }) {
   useEffect(() => {
     const f = () => redraw((n) => n + 1);
     watchers.add(f);
-    load(s.id, uuid, name);
+    if (uuid) load(s.id, uuid, name);
     return () => watchers.delete(f);
   }, [uuid]);
   const skin = known.get(uuid);

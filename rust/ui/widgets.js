@@ -20,8 +20,8 @@ export const Card = ({ title, sub, tip, actions, class: cls = '', children }) =>
   ${children}
 </section>`;
 
-export const Toggle = ({ label, title, checked, onChange, disabled }) => html`<label class="toggle" title=${title}>
-  <input type="checkbox" role="switch" checked=${!!checked} disabled=${disabled} onChange=${(e) => onChange(e.target.checked)} />
+export const Toggle = ({ label, title, checked, onChange, disabled, ...rest }) => html`<label class="toggle" title=${title}>
+  <input type="checkbox" role="switch" ...${rest} checked=${!!checked} disabled=${disabled} onChange=${(e) => onChange(e.target.checked)} />
   <span class="track"></span><span>${label}</span></label>`;
 
 /** options: [[değer, yazı], …] */

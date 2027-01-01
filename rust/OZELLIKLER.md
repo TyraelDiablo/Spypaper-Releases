@@ -17,9 +17,9 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ⬜ |
 | `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ⬜ |
 | `bedrock_map` | 255 | Bedrock için harita: dünyanın kopyası Chunker (The Hive, MIT) ile Java biçimine çevrilir, çevrilen dünyayı BlueMap CLI (MIT) çizer ve kendi web sunucusuyla gösterir. | ⬜ |
-| `bedrock_packs` | 321 | Bedrock add-on'ları: davranış (behavior) ve kaynak (resource) paketleri. | ⬜ |
-| `bedrock_players` | 309 | Bedrock oyuncu verileri: dünya veritabanından (LevelDB) salt okunur oyuncu bilgisi, izin listesi ve yetkiler. | ⬜ |
-| `bedrock_props` | 128 | Bedrock server.properties: BDS dosyasındaki açıklamalardan (yorum satırları, "Allowed values") ayar formu üretir. | ⬜ |
+| `bedrock_packs` | 321 | Bedrock add-on'ları: davranış (behavior) ve kaynak (resource) paketleri. | ✅ |
+| `bedrock_players` | 309 | Bedrock oyuncu verileri: dünya veritabanından (LevelDB) salt okunur oyuncu bilgisi, izin listesi ve yetkiler. | ✅ |
+| `bedrock_props` | 128 | Bedrock server.properties: BDS dosyasındaki açıklamalardan (yorum satırları, "Allowed values") ayar formu üretir. | ✅ |
 | `bedrock_structures` | 120 | Bedrock: yapı yerleri dünya dosyasına yazılmaz. | ⬜ |
 | `blame` | 126 | Çökme ya da açılış hatasında suçlu eklenti/mod tahmini. | ⬜ |
 | `bluemap` | 190 | BlueMap: algılama, Modrinth'ten otomatik kurulum ve yapılandırma. | ⬜ |
@@ -31,7 +31,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `configedit` | 263 | Yapılandırma editörü: sunucu klasöründeki ayar dosyalarını (paper-global.yml, spigot.yml, config/*.toml, eklenti config.yml'leri…) bulur, biçimini denetler ve güvenle kay | ✅ `configs` |
 | `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
 | `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ✅ |
-| `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ⬜ |
+| `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ✅ |
 | `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
 | `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ✅ `discord` |
 | `esplora` | 331 | Esplora — Spypaper'ın yapay zeka asistanı. | ⬜ |
@@ -54,8 +54,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
 | `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ✅ `java` |
 | `langwizard` | 168 | Spypaper Language Wizard: kullanıcıların Spypaper arayüzünü kendi dillerine çevirmesi. | ⬜ |
-| `leveldb_ro` | 180 | Salt okunur LevelDB okuyucu (Bedrock dünya veritabanı: worlds/<dünya>/db). | ⬜ |
-| `leveldb_write` | 146 | Bedrock dünya veritabanına (LevelDB) tek bir anahtar yazmak: güncel .log dosyasına yeni bir yazma grubu eklenir. | ⬜ |
+| `leveldb_ro` | 180 | Salt okunur LevelDB okuyucu (Bedrock dünya veritabanı: worlds/<dünya>/db). | ✅ |
+| `leveldb_write` | 146 | Bedrock dünya veritabanına (LevelDB) tek bir anahtar yazmak: güncel .log dosyasına yeni bir yazma grubu eklenir. | ✅ |
 | `logtrans` | 201 | Sunucu log mesajlarını oyunun kendi dil dosyalarıyla çevirir (çevrimdışı, API gerekmez). | ✅ `logtrans`, `gamelang` |
 | `logtrans_table` | 965 | Sunucunun (Paper/Spigot/vanilla) kendi log satırları için önceden hazırlanmış çeviriler. | ✅ `logtable.json` (tools/gen_logtable.py üretir) |
 | `logwatch` | 408 | logs/latest.log takibi: olay ayrıştırma, çevrimiçi zaman çizgisi, geçmiş. | ✅ `logwatch`, `metrics` |
@@ -110,7 +110,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması.
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar.
 - Kısmen: Oyuncular (Skin Değiştir ve Şifresini Sıfırla yok), Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), Sunucu Ayarları (Yapı Yüksekliği, Oyunculara Giden Mesajlar, Lisanssız oyuncular kartları yok), `motion` (sayfa geçişi var, kayan gösterge yok), `splash` (güncelleme denetimi yok), `home` (kartlar ve ekleme var; sürükleyerek sıralama, kopyalama yok), `drawer` (hazır olmayan pencerelerin düğmeleri yok), `sleep` (kapanış ekranı var, uyku modu yok), `auth_dialog` (açma var, kurulum yok).
 - Gerisi 3. ve 4. aşamada.
 

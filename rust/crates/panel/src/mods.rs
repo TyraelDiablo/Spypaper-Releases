@@ -1,4 +1,5 @@
 //! Eklentiler / Modlar sayfası: yüklü dosyalar ve Modrinth.
+use crate::bds;
 use crate::call::{fail, writable, Args, Fail, Res};
 use crate::slot::Slot;
 use crate::{Panel, Session};
@@ -6,9 +7,10 @@ use serde_json::{json, Value};
 use spypaper_core::error::Error;
 use spypaper_core::modcompat::auto_disabled;
 use spypaper_core::modrinth::{self, Query, MOD_LOADERS, PLUGIN_LOADERS, SORTS};
-use spypaper_core::{detect, software};
+use spypaper_core::{bedrock, detect, software};
 use std::fs;
 use std::io::{Read, Write};
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 /// Arayüzden yüklenebilen en büyük dosya.
@@ -181,37 +183,45 @@ impl Panel {
 /// `{"exists": true}`: aynı adlı dosya var, üzerine yazılacak.
 pub fn upload_check(slot: &Slot, a: &Args) -> Res {
     writable(slot.app.profile())?;
-    let name = a.text("name");
-    if name.contains(['/', '\\', ':']) || name.starts_with('.') || !name.to_lowercase().ends_with(".jar") {
+    let (name, lower) = (a.text("name"), a.text("name").to_lowercase());
+    let bedrock = bedrock::is_bedrock(&slot.app.profile().path());
+    let types: &[&str] = if bedrock { &[".mcpack", ".mcaddon", ".zip"] } else { &[".jar"] };
+    if name.contains(['/', '\\', ':']) || name.starts_with('.') || !types.iter().any(|t| lower.ends_with(t)) {
         return Err(Error::new("Geçersiz dosya adı: {name}").with("name", name).into());
     }
-    let exists = slot.app.plugins.folder().join(name).exists();
+    let exists = !bedrock && slot.app.plugins.folder().join(name).exists();
     if exists {
         stopped(slot)?;
     }
     Ok(json!({"exists": exists}))
 }
 
+/// Gelen dosyayı yazar; zip değilse `wrong` hatası.
+pub(crate) fn save_zip(to: &Path, body: &mut dyn Read, wrong: &'static str) -> Res<()> {
+    let io = |e: std::io::Error| Fail::from(Error::new("İşlem başarısız: {e}").with("e", e));
+    let mut f = fs::File::create(to).map_err(io)?;
+    let mut head = [0; 2];
+    if body.read_exact(&mut head).is_err() || &head != b"PK" {
+        return fail(wrong);
+    }
+    f.write_all(&head).map_err(io)?;
+    let n = std::io::copy(&mut body.take(MAX_UPLOAD), &mut f).map_err(io)?;
+    if n >= MAX_UPLOAD {
+        return fail("Dosya çok büyük.");
+    }
+    f.sync_all().map_err(io)
+}
+
 fn save_upload(slot: &Slot, name: &str, body: &mut dyn Read) -> Res {
+    if bedrock::is_bedrock(&slot.app.profile().path()) {
+        return bds::upload(slot, body);
+    }
     let folder = slot.app.plugins.folder();
     let io = |e: std::io::Error| Fail::from(Error::new("İşlem başarısız: {e}").with("e", e));
     fs::create_dir_all(&folder).map_err(io)?;
     let part = folder.join(format!("{name}.part"));
-    let mut write = || -> Res<()> {
-        let mut f = fs::File::create(&part).map_err(io)?;
-        let mut head = [0; 2];
-        if body.read_exact(&mut head).is_err() || &head != b"PK" {
-            return fail("Bu dosya bir eklenti ya da mod (.jar) değil.");
-        }
-        f.write_all(&head).map_err(io)?;
-        let n = std::io::copy(&mut body.take(MAX_UPLOAD), &mut f).map_err(io)?;
-        if n >= MAX_UPLOAD {
-            return fail("Dosya çok büyük.");
-        }
-        f.sync_all().map_err(io)?;
-        fs::rename(&part, folder.join(name)).map_err(io)
-    };
-    let done = write();
+    let done = save_zip(&part, body, "Bu dosya bir eklenti ya da mod (.jar) değil.")
+        .and_then(|()| fs::rename(&part, folder.join(name)).map_err(io));
     if done.is_err() {
         let _ = fs::remove_file(&part);
     }

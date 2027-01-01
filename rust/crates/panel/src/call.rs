@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    create, danger, dashboard, discord, files, javas, languages, logs, mods, network, people, props, protect, proxy,
-    tasks, teams, upkeep,
+    bds, create, danger, dashboard, discord, files, javas, languages, logs, mods, network, people, props, protect,
+    proxy, tasks, teams, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -471,6 +471,18 @@ impl Panel {
             "guard_captcha" => protect::captcha(self, &slot, a),
             "guard_options" => protect::options(&slot, a),
             "guard_verify" => protect::verify(&slot, a),
+            "bedrock_settings" => Ok(bds::settings(&slot)),
+            "bedrock_settings_save" => bds::settings_save(&slot, a),
+            "bedrock_players" => bds::player_list(&slot, a),
+            "bedrock_player" => bds::player(&slot, a),
+            "bedrock_act" => bds::act(&slot, a),
+            "bedrock_permission" => bds::permission(&slot, a),
+            "bedrock_allow" => bds::allow(&slot, a),
+            "addons" => bds::addons(self, &slot),
+            "addon_act" => bds::addon_act(self, &slot, a),
+            "cf_key" => bds::cf_key(self, a),
+            "cf_search" => bds::cf_search(self, a),
+            "cf_install" => bds::cf_install(self, &slot, a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),
@@ -605,20 +617,28 @@ fn fields(a: &Args, old: Option<&ServerProfile>) -> Res<Vec<(&'static str, Value
 /// Kullanıcının komutları: güvenli mod izin vermiyorsa hiçbiri gönderilmez, onay istiyorsa bir kez sorulur.
 /// `{"sent": true}` | `{"block": neden, "cmd": …}` | `{"confirm": neden, "cmd": hepsi}`
 pub(crate) fn run_commands(slot: &Slot, commands: &[String], confirmed: bool) -> Res {
-    let level = safe_level(slot.app.profile());
-    for cmd in commands {
-        match safemode::check(level, cmd) {
-            Verdict::Block(why) => return Ok(json!({"block": why, "cmd": cmd})),
-            Verdict::Confirm(why) if !confirmed => {
-                return Ok(json!({"confirm": why, "cmd": commands.join("\n")}));
-            }
-            _ => {}
-        }
+    if let Some(stop) = blocked(slot, commands, confirmed) {
+        return Ok(stop);
     }
     for cmd in commands {
         slot.app.server.send(cmd)?;
     }
     Ok(json!({"sent": true}))
+}
+
+/// Güvenli modun yanıtı; komutlar gönderilebiliyorsa yok.
+pub(crate) fn blocked(slot: &Slot, commands: &[String], confirmed: bool) -> Option<Value> {
+    let level = safe_level(slot.app.profile());
+    for cmd in commands {
+        match safemode::check(level, cmd) {
+            Verdict::Block(why) => return Some(json!({"block": why, "cmd": cmd})),
+            Verdict::Confirm(why) if !confirmed => {
+                return Some(json!({"confirm": why, "cmd": commands.join("\n")}));
+            }
+            _ => {}
+        }
+    }
+    None
 }
 
 /// Sunucu simgesi, sayfaya gömülebilir hâlde.

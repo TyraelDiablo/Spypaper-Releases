@@ -79,3 +79,6 @@ Bilerek farklı olanlar:
 - Bozuk ya da kötü niyetli NBT dosyası belleği doldurmaz: uzunluklar ve iç içe geçme sınırlıdır.
 - Tünel kaydına playit anahtarı yazılmaz (3.0 bağlanma yanıtını olduğu gibi yazar). Geyser indirmeleri sitenin verdiği SHA-256 özetiyle denetlenir; ayarlardaki özel karakterler tırnaklanır.
 - `velocity.toml` ve Paper ayarları değişirken yorumlar ve bilinmeyen anahtarlar korunur; bağlanan sunucunun dosyası yazılmadan önce yedeklenir.
+- Bedrock dünyasının veritabanı kopyalanmadan okunur ve yalnızca oyuncuların bulunduğu bloklar açılır (Mojang'ın LevelDB'siyle karşılıklı denendi). Büyülerin adları ve zırhın doğru yuvası gösterilir.
+- Bedrock paketi kurulurken önce içindeki her şey denetlenir: biri kurulamıyorsa hiçbiri kurulmaz. Yeniden kurulan paketin sırası değişmez.
+- Bekleyen Özel yetki, oyuncuya başka yetki verilince silinir (3.0 sonradan yine uygular).

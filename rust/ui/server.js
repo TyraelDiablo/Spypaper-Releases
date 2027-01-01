@@ -27,11 +27,15 @@ import { GeyserPage } from './pages/geyser.js';
 import { GuardPage } from './pages/guard.js';
 import { TunnelPage } from './pages/tunnel.js';
 import { VelocityPage } from './pages/velocity.js';
+import { BedrockAddonsPage } from './pages/bedrockaddons.js';
+import { BedrockPlayersPage } from './pages/bedrockplayers.js';
+import { BedrockSettingsPage } from './pages/bedrocksettings.js';
 
 // Taşınmış sayfalar; diğerleri 3. aşamada eklenecek
 const READY = {
-  AdminPage, ConfigsPage, ConsolePage, DangerPage, DashboardPage, DiscordPage, FilesPage, GeyserPage, GuardPage, LogsPage, MaintenancePage,
-  NotesPage, PlayersPage, PluginsPage, SettingsPage, TasksPage, TeamsPage, TunnelPage, VelocityPage,
+  AdminPage, BedrockAddonsPage, BedrockPlayersPage, BedrockSettingsPage, ConfigsPage, ConsolePage, DangerPage, DashboardPage, DiscordPage,
+  FilesPage, GeyserPage, GuardPage, LogsPage, MaintenancePage, NotesPage, PlayersPage, PluginsPage, SettingsPage, TasksPage, TeamsPage, TunnelPage,
+  VelocityPage,
 };
 const Missing = () => html`<${Empty} icon="clock" title=${t('Bu sayfa henüz hazır değil')}>${t("3.1 geliştiriliyor; bu sayfa sonraki derlemelerden birinde gelecek. Şimdilik Spypaper 3.0'ı kullan.")}</${Empty}>`;
 

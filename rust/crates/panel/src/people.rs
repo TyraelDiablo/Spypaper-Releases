@@ -82,26 +82,40 @@ fn item(i: &Item, lang: &GameLang) -> Value {
     })
 }
 
+pub(crate) fn lang_state(lang: &GameLang) -> Value {
+    let status = match lang.status {
+        Status::Ok => "ok",
+        Status::English => "english",
+        Status::Missing => "missing",
+    };
+    json!({"status": status, "code": lang.code})
+}
+
+/// Can, açlık, envanter ve konum; arayüz Java ve Bedrock oyuncusunu aynı bileşenlerle gösterir.
+pub(crate) fn data(d: &players::Details, lang: &GameLang) -> Value {
+    let slots = |v: &[(players::Slot, Item)]| -> Vec<Value> {
+        v.iter()
+            .map(|(s, i)| {
+                json!([if let players::Slot::Number(n) = s { json!(n) } else { json!(s.label()) }, item(i, lang)])
+            })
+            .collect()
+    };
+    let worn = [players::Slot::Helmet, players::Slot::Chestplate, players::Slot::Leggings, players::Slot::Boots];
+    let armor = worn.iter().zip(&d.armor).map(|(s, i)| json!([s.label(), i.as_ref().map(|i| item(i, lang))]));
+    json!({
+        "health": d.health, "absorption": d.absorption, "food": d.food, "armor_points": d.armor_points,
+        "level": d.xp_level, "progress": d.xp_progress, "gamemode": d.gamemode, "inventory": slots(&d.inventory),
+        "armor": armor.collect::<Vec<_>>(), "ender": slots(&d.ender),
+        "offhand": d.offhand.iter().map(|i| json!([players::Slot::Offhand.label(), item(i, lang)])).collect::<Vec<_>>(),
+        "pos": d.pos.as_ref().map(place), "death": d.last_death.as_ref().map(place),
+    })
+}
+
 pub fn details(slot: &Slot, a: &Args) -> Res {
     let (app, p) = (&slot.app, find(slot, a)?);
     let lang = app.game_lang();
     let store = app.players();
-    let data = store.details(&p, &lang).ok().map(|d| {
-        let slots = |v: &[(players::Slot, Item)]| -> Vec<Value> {
-            v.iter()
-                .map(|(s, i)| json!([if let players::Slot::Number(n) = s { json!(n) } else { json!(s.label()) }, item(i, &lang)]))
-                .collect()
-        };
-        let worn = [players::Slot::Helmet, players::Slot::Chestplate, players::Slot::Leggings, players::Slot::Boots];
-        let armor = worn.iter().zip(&d.armor).map(|(s, i)| json!([s.label(), i.as_ref().map(|i| item(i, &lang))]));
-        json!({
-            "health": d.health, "absorption": d.absorption, "food": d.food, "armor_points": d.armor_points,
-            "level": d.xp_level, "progress": d.xp_progress, "gamemode": d.gamemode, "inventory": slots(&d.inventory),
-            "armor": armor.collect::<Vec<_>>(), "ender": slots(&d.ender),
-            "offhand": d.offhand.iter().map(|i| json!([players::Slot::Offhand.label(), item(i, &lang)])).collect::<Vec<_>>(),
-            "pos": d.pos.as_ref().map(place), "death": d.last_death.as_ref().map(place),
-        })
-    });
+    let data = store.details(&p, &lang).ok().map(|d| data(&d, &lang));
     let stats = store.stats(&p).map(|s| {
         let seen = s.last_seen.and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map(|d| d.as_secs());
         json!({"time": s.play_time_sec, "deaths": s.deaths, "mobs": s.mob_kills, "players": s.player_kills, "jumps": s.jumps,
@@ -110,8 +124,7 @@ pub fn details(slot: &Slot, a: &Args) -> Res {
     Ok(json!({
         "uuid": p.uuid, "name": p.name, "online": p.online, "data": data, "stats": stats,
         "homes": home_list(app.profile(), &p.uuid), "max_homes": homes::MAX,
-        "lang": {"status": match lang.status { Status::Ok => "ok", Status::English => "english", Status::Missing => "missing" },
-            "code": lang.code},
+        "lang": lang_state(&lang),
     }))
 }
 

@@ -153,6 +153,15 @@ impl Net {
         Ok((r.status().as_u16(), read_small(r)?))
     }
 
+    /// Ek başlıkla (ör. API anahtarı) okur; durum kodunu da verir, 4xx/5xx hata sayılmaz.
+    pub(crate) fn get_with(&self, url: &str, header: (&str, &str)) -> std::result::Result<(u16, Vec<u8>), String> {
+        let (real, agent) = self.address(url);
+        let req = self.agent.get(&real).header("User-Agent", agent).header(header.0, header.1);
+        let req = req.config().http_status_as_error(false).timeout_global(Some(Duration::from_secs(30))).build();
+        let r = req.call().map_err(|e| reason(&e))?;
+        Ok((r.status().as_u16(), read_small(r)?))
+    }
+
     pub fn text(&self, url: &str) -> Result<String> {
         let bytes = self.bytes(url, Duration::from_secs(60));
         bytes
