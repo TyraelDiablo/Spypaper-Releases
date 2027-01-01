@@ -33,6 +33,18 @@ jobs:
       - run: cargo test --locked
       - run: cargo build --locked --release
 
+  # Gerçek indirme siteleri hâlâ beklenen biçimde mi yanıt veriyor? Bir sitenin o an kapalı olması derlemeyi kırmaz.
+  sites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo test --locked --test net -- --ignored --nocapture
+
   termux:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -41,4 +53,8 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup update stable --no-self-update && rustup default stable && rustup target add aarch64-linux-android
-      - run: cargo check --locked --target aarch64-linux-android
+      # ring kütüphanesinin C kısmı için NDK derleyicisi (Termux'ta telefonun kendi clang'i kullanılır)
+      - run: |
+          bin="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CC_aarch64_linux_android="$bin/aarch64-linux-android24-clang" AR_aarch64_linux_android="$bin/llvm-ar"
+          cargo check --locked --target aarch64-linux-android

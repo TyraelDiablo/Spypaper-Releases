@@ -1,4 +1,7 @@
 //! Spypaper'ın penceresiz sürümü. Şimdilik çekirdeği denemek için küçük bir komut satırı; web paneli sonraki aşamada.
+use spypaper_core::java::{self, JavaManager};
+use spypaper_core::net::Net;
+use spypaper_core::software::{self, Kind, Latest};
 use spypaper_core::{backup::SavePause, detect, i18n::Translator, App, Event, Lang, ServerProfile, Settings, State};
 use std::io::BufRead;
 use std::path::{Path, PathBuf};
@@ -16,6 +19,12 @@ Kullanım: spypaper-headless [--config DOSYA] KOMUT
                        (sunucu zaten açıksa ona bağlanır). Zamanlanmış görevler, bakım ve
                        çökme bekçisi bu sırada çalışır
   backup SUNUCU        dünya yedeği alır (sunucu açıksa önce kaydettirir)
+  players SUNUCU [AD]  oyuncular; ad verilirse envanteri ve istatistikleri
+  versions YAZILIM     kurulabilir sürümler (paper, purpur, folia, vanilla, fabric, forge, neoforge,
+                       bedrock, bedrock_preview, velocity)
+  install SUNUCU YAZILIM [SÜRÜM]
+                       sunucu yazılımını indirir ve kurar (sürüm verilmezse en yenisi)
+  java SUNUCU          sunucuya uygun Java'yı seçer, yoksa indirir
 
 SUNUCU: listedeki ad ya da kimlik. --config verilmezse programın yanındaki config.json kullanılır.";
 
@@ -43,6 +52,12 @@ fn main() -> ExitCode {
         ["add", dir, name] => open(config).and_then(|s| add(&s, dir, name)),
         ["run", who] => open(config).and_then(|s| run(&s, who)),
         ["backup", who] => open(config).and_then(|s| backup(&s, who)),
+        ["players", who] => open(config).and_then(|s| players(&s, who, None)),
+        ["players", who, name] => open(config).and_then(|s| players(&s, who, Some(name))),
+        ["versions", kind] => open(config).and_then(|s| versions(&s, kind)),
+        ["install", who, kind] => open(config).and_then(|s| install(&s, who, kind, None)),
+        ["install", who, kind, version] => open(config).and_then(|s| install(&s, who, kind, Some(version))),
+        ["java", who] => open(config).and_then(|s| choose_java(&s, who)),
         ["--version"] => {
             println!("{}", spypaper_core::VERSION);
             Ok(())
@@ -133,6 +148,123 @@ fn backup(s: &Settings, who: &str) -> Res<()> {
     Ok(())
 }
 
+/// Ayar dosyasının klasörü: indirilen Java ve oyun dil dosyaları orada durur.
+fn home(s: &Settings) -> PathBuf {
+    s.path().parent().map(Path::to_owned).unwrap_or_default()
+}
+
+fn players(s: &Settings, who: &str, name: Option<&str>) -> Res<()> {
+    let (profile, lang) = (find(s, who)?, language(s));
+    let app = App::new(profile, &lang);
+    app.load_game_lang(&home(s));
+    let store = app.players();
+    let all = store.list(None);
+    let Some(name) = name else {
+        all.iter().for_each(|p| println!("{} {}  {}", if p.online { "●" } else { " " }, p.uuid, p.name));
+        return Ok(());
+    };
+    let p =
+        all.iter().find(|p| p.name.eq_ignore_ascii_case(name)).ok_or_else(|| format!("Oyuncu bulunamadı: {name}"))?;
+    let d = store.details(p, &app.game_lang()).map_err(|e| e.to_string())?;
+    println!("{}  {}", p.name, p.uuid);
+    println!("can {:.1}  açlık {}  düzey {}  zırh {}", d.health, d.food, d.xp_level, d.armor_points);
+    if let Some(at) = &d.pos {
+        println!("konum {} {} {} ({})", at.x, at.y, at.z, at.dimension);
+    }
+    if let Some(st) = store.stats(p) {
+        println!("oynama {} dk  ölüm {}  canavar {}", st.play_time_sec / 60, st.deaths, st.mob_kills);
+    }
+    let worn = d.armor.iter().flatten().chain(&d.offhand);
+    worn.chain(d.inventory.iter().map(|(_, i)| i)).for_each(|i| println!("  {} x{}", i.name, i.count));
+    Ok(())
+}
+
+fn net(s: &Settings) -> Net {
+    Net::new(s.get("update_contact").as_str().unwrap_or(""))
+}
+
+fn kind_of(key: &str) -> Res<Kind> {
+    Kind::from_key(key).ok_or_else(|| format!("Bilinmeyen yazılım: {key}"))
+}
+
+fn versions(s: &Settings, kind: &str) -> Res<()> {
+    let lang = language(s);
+    let all = software::versions(&net(s), kind_of(kind)?).map_err(|e| lang.text(&e))?;
+    all.iter().for_each(|v| println!("{v}"));
+    Ok(())
+}
+
+/// İndirme yüzdesini aynı satırda gösterir.
+fn show_progress() -> impl FnMut(u64, u64) -> bool {
+    let mut last = u64::MAX;
+    move |got, total| {
+        let pct = (got * 100).checked_div(total).unwrap_or(0);
+        if pct != last {
+            last = pct;
+            eprint!("\r%{pct}  {} MB ", got >> 20);
+        }
+        if got == total {
+            eprintln!();
+        }
+        true
+    }
+}
+
+fn install(s: &Settings, who: &str, kind: &str, version: Option<&str>) -> Res<()> {
+    let (profile, lang, kind, net) = (find(s, who)?, language(s), kind_of(kind)?, net(s));
+    let text = |e: spypaper_core::Error| lang.text(&e);
+    let app = App::new(profile.clone(), &lang);
+    if app.server.attach() {
+        return Err("Önce sunucuyu durdur.".into());
+    }
+    let version = match version {
+        Some(v) => v.to_owned(),
+        None => software::versions(&net, kind).map_err(text)?.into_iter().next().ok_or("Sürüm bulunamadı.")?,
+    };
+    let build = match software::latest(&net, kind, &version, false).map_err(text)? {
+        Latest::Build(b) => b,
+        Latest::OnlyExperimental(e) => return Err(lang.text(&e)),
+    };
+    println!("{} {} ({})", kind.name(), build.version, build.label);
+    let java = if kind.has_installer() {
+        let best = JavaManager::new(&home(s)).best(java::required(&version));
+        best.map_or(profile.text("java_path"), |j| j.path.to_string_lossy().into_owned())
+    } else {
+        String::new()
+    };
+    let old = profile.text("jar_name");
+    let jar =
+        software::install(&net, &build, &profile.path(), &old, &java, &mut show_progress(), &mut |l| println!("{l}"));
+    let jar = jar.map_err(text)?;
+    profile.set("jar_name", jar.as_str()).map_err(text)?;
+    println!("Kuruldu: {jar}");
+    Ok(())
+}
+
+fn choose_java(s: &Settings, who: &str) -> Res<()> {
+    let (profile, lang) = (find(s, who)?, language(s));
+    let text = |e: spypaper_core::Error| lang.text(&e);
+    let Some(need) = java::check(&profile) else {
+        println!("Bedrock sunucusu Java kullanmaz.");
+        return Ok(());
+    };
+    let manager = JavaManager::new(&home(s));
+    let path = match manager.best(need.required) {
+        Some(j) => {
+            println!("Java {} ({} {})", j.major, j.vendor, j.version);
+            j.path
+        }
+        None => {
+            let major = java::recommended(need.required);
+            println!("Java {major} indiriliyor…");
+            manager.download(&net(s), major, &mut show_progress()).map_err(text)?
+        }
+    };
+    profile.set("java_path", path.to_string_lossy().as_ref()).map_err(text)?;
+    println!("{}", path.display());
+    Ok(())
+}
+
 /// Zamanlanmış yeniden başlatma ya da çökme bekçisi sunucuyu birazdan geri açacaksa program kapanmaz.
 fn stays_closed(app: &App) -> bool {
     let step = || std::thread::sleep(std::time::Duration::from_millis(250));
@@ -155,6 +287,8 @@ fn run(s: &Settings, who: &str) -> Res<()> {
     } else {
         server.start().map_err(|e| lang.text(&e))?;
     }
+    app.load_game_lang(&home(s));
+    let translate = s.get("translate_logs").as_bool().unwrap_or(true);
     app.run_in_background();
     let external = server.is_external();
     let presses = Arc::new(AtomicU32::new(0));
@@ -181,6 +315,7 @@ fn run(s: &Settings, who: &str) -> Res<()> {
     });
     for e in events {
         match e {
+            Event::Line(l) if translate => println!("{}", app.translator.line(&l)),
             Event::Line(l) => println!("{l}"),
             Event::State(State::Stopped) if stays_closed(&app) => break,
             Event::State(st) => println!("[Spypaper] durum: {}", st.as_str()),

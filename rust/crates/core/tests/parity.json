@@ -472,7 +472,7 @@
   ],
   [
    "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
-   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T19:11:45\",\n            \"id\": \"e0b5fa8694\"\n        }\n    ],\n    \"last_server\": \"e0b5fa8694\"\n}"
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T19:53:19\",\n            \"id\": \"198dc89db9\"\n        }\n    ],\n    \"last_server\": \"198dc89db9\"\n}"
   ],
   [
    "{\"server_path\": \"\", \"language\": \"de\"}",
@@ -1917,11 +1917,11 @@
  "pin": [
   [
    "1234",
-   "833f85203d67fa82af9bd35bb70034fc$3f6c382d0e3820bfd0e1be4ad4bbb6d80ae5e31b853b6d69fcb5235acb0beef9"
+   "3ddffa366fdf9fe41d3570743dfd1c28$505b93c8c8d06e6fb5e0c5e102c77562b1a666935b2764a7d9d4f7be985588ad"
   ],
   [
    "ğüşİ",
-   "ed865c71bd62fcbfea781c16c12790ab$c3852c99e79daf32b6105c8da92de63680d3fcf2dfd01d3b16cb41d5dec689bf"
+   "71ed51b670cb215ca33da6da93c4b5b0$9c6e1ab98e595ecc483a894a291a357ebed7b0406aadc5fcc0ae4b72827ced79"
   ]
  ],
  "tasks": [
@@ -5383,5 +5383,5036 @@
     }
    }
   ]
- ]
+ ],
+ "gamelang": {
+  "en": {
+   "death.attack.zap": "%1$s was zapped by %2$s",
+   "death.attack.zap.item": "%1$s was zapped by %2$s using %3$s",
+   "death.fell": "%s fell badly",
+   "multiplayer.player.joined": "%s joined the game",
+   "multiplayer.player.left": "%s left the game",
+   "chat.type.advancement.task": "%s has made the advancement %s",
+   "chat.type.admin": "[%s: %s]",
+   "commands.thing.set": "Set thing of %s to %s",
+   "commands.pair": "%s%s",
+   "commands.fixed": "Nothing changed at all",
+   "multiplayer.disconnect.zzz": "You were too sleepy",
+   "entity.minecraft.zapper": "Zapper",
+   "item.minecraft.stick_of_zap": "Stick of Zap",
+   "block.minecraft.odd_block": "Odd Block",
+   "item.minecraft.stick_of_zap.desc": "x",
+   "advancements.a.b.title": "First Zap",
+   "advancements.a.b.description": "Zap!",
+   "enchantment.minecraft.zap": "Zap",
+   "enchantment.minecraft.mending": "Mending",
+   "enchantment.level.2": "II",
+   "trim_pattern.minecraft.wavy": "Wavy Trim",
+   "trim_material.minecraft.goo": "Goo Material",
+   "argument.broken": "Broken %s argument here"
+  },
+  "tr": {
+   "death.attack.zap": "%2$s, %1$s adlı oyuncuyu çarptı",
+   "death.attack.zap.item": "%2$s, %3$s ile %1$s adlı oyuncuyu çarptı",
+   "death.fell": "%s kötü düştü",
+   "multiplayer.player.joined": "%s oyuna katıldı",
+   "chat.type.advancement.task": "%s, %s gelişimini yaptı",
+   "chat.type.admin": "[%s: %s]",
+   "commands.thing.set": "%s eşyasının değeri %s oldu",
+   "commands.fixed": "Hiçbir şey değişmedi",
+   "multiplayer.disconnect.zzz": "Çok uykuluydun",
+   "entity.minecraft.zapper": "Çarpıcı",
+   "item.minecraft.stick_of_zap": "Çarpma Çubuğu",
+   "advancements.a.b.title": "İlk Çarpma",
+   "enchantment.minecraft.zap": "Çarpma",
+   "trim_pattern.minecraft.wavy": "Dalgalı Süsleme"
+  },
+  "cases": [
+   {
+    "code": "tr_tr",
+    "ui": "tr",
+    "status": "ok",
+    "messages": [
+     [
+      "Ali was zapped by Zapper",
+      "Çarpıcı, Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali was zapped by Zapper using [Stick of Zap]",
+      "Çarpıcı, [Çarpma Çubuğu] ile Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali was zapped by Zapper using Zapper using x",
+      "Çarpıcı, Zapper using x ile Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali fell badly",
+      "Ali kötü düştü"
+     ],
+     [
+      " fell badly",
+      " fell badly"
+     ],
+     [
+      "Ayşe ğ fell badly",
+      "Ayşe ğ kötü düştü"
+     ],
+     [
+      "Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "System chat: Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "Ali left the game",
+      "Ali left the game"
+     ],
+     [
+      "Ali has made the advancement [First Zap]",
+      "Ali, [İlk Çarpma] gelişimini yaptı"
+     ],
+     [
+      "Ali has made the advancement [Bilinmez]",
+      "Ali, [Bilinmez] gelişimini yaptı"
+     ],
+     [
+      "[Ali: Set thing of Odd Block to 3]",
+      "[Ali: Odd Block eşyasının değeri 3 oldu]"
+     ],
+     [
+      "[Ali: bir eklenti iletisi]",
+      "[Ali: bir eklenti iletisi]"
+     ],
+     [
+      "[Eklenti] Ali joined the game",
+      "[Eklenti] Ali oyuna katıldı"
+     ],
+     [
+      "[minecraft] Ali joined the game",
+      "[minecraft] Ali oyuna katıldı"
+     ],
+     [
+      "[net.minecraft.x] Saved the game",
+      "[net.minecraft.x] Oyun kaydedildi"
+     ],
+     [
+      "[Not Secure] <Ali> Ali joined the game",
+      "[Doğrulanmamış] <Ali> Ali joined the game"
+     ],
+     [
+      "Nothing changed at all",
+      "Hiçbir şey değişmedi"
+     ],
+     [
+      "You were too sleepy",
+      "Çok uykuluydun"
+     ],
+     [
+      "Broken x argument here",
+      "Broken x argument here"
+     ],
+     [
+      "Saved the game",
+      "Oyun kaydedildi"
+     ],
+     [
+      "Done (4.812s)! For help, type \"help\"",
+      "Hazır (4.812 sn)! Yardım için \"help\" yazın"
+     ],
+     [
+      "Stopping server",
+      "Sunucu durduruluyor"
+     ],
+     [
+      "There are 2 of a max of 20 players online: Ali, Can",
+      "Çevrimiçi: 2/20 oyuncu Ali, Can"
+     ],
+     [
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind",
+      "Yetişemiyor! Sunucu aşırı yüklü olabilir: 5023 ms / 100 tick geride"
+     ],
+     [
+      "Ali issued server command: /tp 0 0",
+      "Ali komut kullandı: /tp 0 0"
+     ],
+     [
+      "Initialized 1 plugin",
+      "1 eklenti hazırlandı"
+     ],
+     [
+      "Ali lost connection: You were too sleepy",
+      "Ali bağlantısı koptu: Çok uykuluydun"
+     ],
+     [
+      "Ali lost connection: Disconnected",
+      "Ali bağlantısı koptu: Bağlantı kesildi"
+     ],
+     [
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)",
+      "Java 21 çalışıyor (OpenJDK 64-Bit; x), sistem: Linux 5 (amd64)"
+     ],
+     [
+      "Bilinmeyen bir satır",
+      "Bilinmeyen bir satır"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "Loaded 7 recipes",
+      "7 tarif yüklendi"
+     ],
+     [
+      "[a] [b] c",
+      "[a] [b] c"
+     ],
+     [
+      "Downloading mojang_1.21.jar",
+      "İndiriliyor: mojang_1.21.jar"
+     ],
+     [
+      "[]",
+      "[]"
+     ],
+     [
+      "%s",
+      "%s"
+     ],
+     [
+      "{0}",
+      "{0}"
+     ]
+    ],
+    "lines": [
+     [
+      "[12:00:00] [Server thread/INFO]: Ali joined the game",
+      "[12:00:00] [Server thread/INFO]: Ali oyuna katıldı"
+     ],
+     [
+      "[12:00:00 INFO]: Saved the game",
+      "[12:00:00 INFO]: Oyun kaydedildi"
+     ],
+     [
+      "[2026-11-26 22:48:52:003 INFO] Server started.",
+      "[2026-11-26 22:48:52:003 INFO] Sunucu başlatıldı."
+     ],
+     [
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game",
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game"
+     ],
+     [
+      "Applying patches",
+      "Yamalar uygulanıyor"
+     ],
+     [
+      "[12:00:00 INFO]: <Ali> Saved the game",
+      "[12:00:00 INFO]: <Ali> Saved the game"
+     ],
+     [
+      "\u001b[31m[12:00:00 INFO]: Saved the game",
+      "\u001b[31m[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[12:00:00 INFO]:",
+      "[12:00:00 INFO]:"
+     ]
+    ],
+    "titles": [
+     [
+      "First Zap",
+      "İlk Çarpma"
+     ],
+     [
+      "[Zapper]",
+      "[Çarpıcı]"
+     ],
+     [
+      "yok",
+      "yok"
+     ]
+    ],
+    "items": [
+     [
+      "minecraft:stick_of_zap",
+      "Çarpma Çubuğu"
+     ],
+     [
+      "odd_block",
+      "Odd Block"
+     ],
+     [
+      "music_disc_11",
+      "Music Disc 11"
+     ],
+     [
+      "tnt",
+      "Tnt"
+     ],
+     [
+      "a_bC_2d",
+      "A Bc 2D"
+     ]
+    ],
+    "enchants": [
+     [
+      "zap",
+      0,
+      "Çarpma"
+     ],
+     [
+      "zap",
+      1,
+      "Çarpma 1"
+     ],
+     [
+      "zap",
+      2,
+      "Çarpma II"
+     ],
+     [
+      "zap",
+      7,
+      "Çarpma 7"
+     ],
+     [
+      "mending",
+      0,
+      "Mending"
+     ],
+     [
+      "mending",
+      1,
+      "Mending"
+     ],
+     [
+      "mending",
+      2,
+      "Mending II"
+     ],
+     [
+      "mending",
+      7,
+      "Mending 7"
+     ],
+     [
+      "yeni_buyu",
+      0,
+      "Yeni Buyu"
+     ],
+     [
+      "yeni_buyu",
+      1,
+      "Yeni Buyu 1"
+     ],
+     [
+      "yeni_buyu",
+      2,
+      "Yeni Buyu II"
+     ],
+     [
+      "yeni_buyu",
+      7,
+      "Yeni Buyu 7"
+     ]
+    ],
+    "trim": "Dalgalı Süsleme · Goo MaterialYok · X",
+    "search": [
+     [
+      "",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ],
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "ZAP",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ],
+     [
+      "odd",
+      9,
+      [
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "",
+      1,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ],
+     [
+      "çubuğu",
+      5,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "code": "tr_tr",
+    "ui": "de",
+    "status": "ok",
+    "messages": [
+     [
+      "Ali was zapped by Zapper",
+      "Çarpıcı, Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali was zapped by Zapper using [Stick of Zap]",
+      "Çarpıcı, [Çarpma Çubuğu] ile Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali was zapped by Zapper using Zapper using x",
+      "Çarpıcı, Zapper using x ile Ali adlı oyuncuyu çarptı"
+     ],
+     [
+      "Ali fell badly",
+      "Ali kötü düştü"
+     ],
+     [
+      " fell badly",
+      " fell badly"
+     ],
+     [
+      "Ayşe ğ fell badly",
+      "Ayşe ğ kötü düştü"
+     ],
+     [
+      "Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "System chat: Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "Ali left the game",
+      "Ali left the game"
+     ],
+     [
+      "Ali has made the advancement [First Zap]",
+      "Ali, [İlk Çarpma] gelişimini yaptı"
+     ],
+     [
+      "Ali has made the advancement [Bilinmez]",
+      "Ali, [Bilinmez] gelişimini yaptı"
+     ],
+     [
+      "[Ali: Set thing of Odd Block to 3]",
+      "[Ali: Odd Block eşyasının değeri 3 oldu]"
+     ],
+     [
+      "[Ali: bir eklenti iletisi]",
+      "[Ali: bir eklenti iletisi]"
+     ],
+     [
+      "[Eklenti] Ali joined the game",
+      "[Eklenti] Ali oyuna katıldı"
+     ],
+     [
+      "[minecraft] Ali joined the game",
+      "[minecraft] Ali oyuna katıldı"
+     ],
+     [
+      "[net.minecraft.x] Saved the game",
+      "[net.minecraft.x] Spiel gespeichert"
+     ],
+     [
+      "[Not Secure] <Ali> Ali joined the game",
+      "[Nicht sicher] <Ali> Ali joined the game"
+     ],
+     [
+      "Nothing changed at all",
+      "Hiçbir şey değişmedi"
+     ],
+     [
+      "You were too sleepy",
+      "Çok uykuluydun"
+     ],
+     [
+      "Broken x argument here",
+      "Broken x argument here"
+     ],
+     [
+      "Saved the game",
+      "Spiel gespeichert"
+     ],
+     [
+      "Done (4.812s)! For help, type \"help\"",
+      "Fertig (4.812 s)! Für Hilfe \"help\" eingeben"
+     ],
+     [
+      "Stopping server",
+      "Server wird gestoppt"
+     ],
+     [
+      "There are 2 of a max of 20 players online: Ali, Can",
+      "Online: 2/20 Spieler Ali, Can"
+     ],
+     [
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind",
+      "Kommt nicht hinterher! Server evtl. überlastet: 5023 ms / 100 Ticks zurück"
+     ],
+     [
+      "Ali issued server command: /tp 0 0",
+      "Ali nutzte einen Befehl: /tp 0 0"
+     ],
+     [
+      "Initialized 1 plugin",
+      "1 Plugin(s) initialisiert"
+     ],
+     [
+      "Ali lost connection: You were too sleepy",
+      "Ali hat die Verbindung verloren: Çok uykuluydun"
+     ],
+     [
+      "Ali lost connection: Disconnected",
+      "Ali hat die Verbindung verloren: Getrennt"
+     ],
+     [
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)",
+      "Java 21 läuft (OpenJDK 64-Bit; x) auf Linux 5 (amd64)"
+     ],
+     [
+      "Bilinmeyen bir satır",
+      "Bilinmeyen bir satır"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "Loaded 7 recipes",
+      "7 Rezepte geladen"
+     ],
+     [
+      "[a] [b] c",
+      "[a] [b] c"
+     ],
+     [
+      "Downloading mojang_1.21.jar",
+      "Wird heruntergeladen: mojang_1.21.jar"
+     ],
+     [
+      "[]",
+      "[]"
+     ],
+     [
+      "%s",
+      "%s"
+     ],
+     [
+      "{0}",
+      "{0}"
+     ]
+    ],
+    "lines": [
+     [
+      "[12:00:00] [Server thread/INFO]: Ali joined the game",
+      "[12:00:00] [Server thread/INFO]: Ali oyuna katıldı"
+     ],
+     [
+      "[12:00:00 INFO]: Saved the game",
+      "[12:00:00 INFO]: Spiel gespeichert"
+     ],
+     [
+      "[2026-11-26 22:48:52:003 INFO] Server started.",
+      "[2026-11-26 22:48:52:003 INFO] Server gestartet."
+     ],
+     [
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game",
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game"
+     ],
+     [
+      "Applying patches",
+      "Patches werden angewendet"
+     ],
+     [
+      "[12:00:00 INFO]: <Ali> Saved the game",
+      "[12:00:00 INFO]: <Ali> Saved the game"
+     ],
+     [
+      "\u001b[31m[12:00:00 INFO]: Saved the game",
+      "\u001b[31m[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[12:00:00 INFO]:",
+      "[12:00:00 INFO]:"
+     ]
+    ],
+    "titles": [
+     [
+      "First Zap",
+      "İlk Çarpma"
+     ],
+     [
+      "[Zapper]",
+      "[Çarpıcı]"
+     ],
+     [
+      "yok",
+      "yok"
+     ]
+    ],
+    "items": [
+     [
+      "minecraft:stick_of_zap",
+      "Çarpma Çubuğu"
+     ],
+     [
+      "odd_block",
+      "Odd Block"
+     ],
+     [
+      "music_disc_11",
+      "Music Disc 11"
+     ],
+     [
+      "tnt",
+      "Tnt"
+     ],
+     [
+      "a_bC_2d",
+      "A Bc 2D"
+     ]
+    ],
+    "enchants": [
+     [
+      "zap",
+      0,
+      "Çarpma"
+     ],
+     [
+      "zap",
+      1,
+      "Çarpma 1"
+     ],
+     [
+      "zap",
+      2,
+      "Çarpma II"
+     ],
+     [
+      "zap",
+      7,
+      "Çarpma 7"
+     ],
+     [
+      "mending",
+      0,
+      "Mending"
+     ],
+     [
+      "mending",
+      1,
+      "Mending"
+     ],
+     [
+      "mending",
+      2,
+      "Mending II"
+     ],
+     [
+      "mending",
+      7,
+      "Mending 7"
+     ],
+     [
+      "yeni_buyu",
+      0,
+      "Yeni Buyu"
+     ],
+     [
+      "yeni_buyu",
+      1,
+      "Yeni Buyu 1"
+     ],
+     [
+      "yeni_buyu",
+      2,
+      "Yeni Buyu II"
+     ],
+     [
+      "yeni_buyu",
+      7,
+      "Yeni Buyu 7"
+     ]
+    ],
+    "trim": "Dalgalı Süsleme · Goo MaterialYok · X",
+    "search": [
+     [
+      "",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ],
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "ZAP",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ],
+     [
+      "odd",
+      9,
+      [
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "",
+      1,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ],
+     [
+      "çubuğu",
+      5,
+      [
+       [
+        "stick_of_zap",
+        "Çarpma Çubuğu"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "code": "en_us",
+    "ui": "en",
+    "status": "ok",
+    "messages": [
+     [
+      "Ali was zapped by Zapper",
+      "Ali was zapped by Zapper"
+     ],
+     [
+      "Ali was zapped by Zapper using [Stick of Zap]",
+      "Ali was zapped by Zapper using [Stick of Zap]"
+     ],
+     [
+      "Ali was zapped by Zapper using Zapper using x",
+      "Ali was zapped by Zapper using Zapper using x"
+     ],
+     [
+      "Ali fell badly",
+      "Ali fell badly"
+     ],
+     [
+      " fell badly",
+      " fell badly"
+     ],
+     [
+      "Ayşe ğ fell badly",
+      "Ayşe ğ fell badly"
+     ],
+     [
+      "Ali joined the game",
+      "Ali joined the game"
+     ],
+     [
+      "System chat: Ali joined the game",
+      "Ali joined the game"
+     ],
+     [
+      "Ali left the game",
+      "Ali left the game"
+     ],
+     [
+      "Ali has made the advancement [First Zap]",
+      "Ali has made the advancement [First Zap]"
+     ],
+     [
+      "Ali has made the advancement [Bilinmez]",
+      "Ali has made the advancement [Bilinmez]"
+     ],
+     [
+      "[Ali: Set thing of Odd Block to 3]",
+      "[Ali: Set thing of Odd Block to 3]"
+     ],
+     [
+      "[Ali: bir eklenti iletisi]",
+      "[Ali: bir eklenti iletisi]"
+     ],
+     [
+      "[Eklenti] Ali joined the game",
+      "[Eklenti] Ali joined the game"
+     ],
+     [
+      "[minecraft] Ali joined the game",
+      "[minecraft] Ali joined the game"
+     ],
+     [
+      "[net.minecraft.x] Saved the game",
+      "[net.minecraft.x] Saved the game"
+     ],
+     [
+      "[Not Secure] <Ali> Ali joined the game",
+      "[Not Secure] <Ali> Ali joined the game"
+     ],
+     [
+      "Nothing changed at all",
+      "Nothing changed at all"
+     ],
+     [
+      "You were too sleepy",
+      "You were too sleepy"
+     ],
+     [
+      "Broken x argument here",
+      "Broken x argument here"
+     ],
+     [
+      "Saved the game",
+      "Saved the game"
+     ],
+     [
+      "Done (4.812s)! For help, type \"help\"",
+      "Done (4.812s)! For help, type \"help\""
+     ],
+     [
+      "Stopping server",
+      "Stopping server"
+     ],
+     [
+      "There are 2 of a max of 20 players online: Ali, Can",
+      "There are 2 of a max of 20 players online: Ali, Can"
+     ],
+     [
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind",
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind"
+     ],
+     [
+      "Ali issued server command: /tp 0 0",
+      "Ali issued server command: /tp 0 0"
+     ],
+     [
+      "Initialized 1 plugin",
+      "Initialized 1 plugin"
+     ],
+     [
+      "Ali lost connection: You were too sleepy",
+      "Ali lost connection: You were too sleepy"
+     ],
+     [
+      "Ali lost connection: Disconnected",
+      "Ali lost connection: Disconnected"
+     ],
+     [
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)",
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)"
+     ],
+     [
+      "Bilinmeyen bir satır",
+      "Bilinmeyen bir satır"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "Loaded 7 recipes",
+      "Loaded 7 recipes"
+     ],
+     [
+      "[a] [b] c",
+      "[a] [b] c"
+     ],
+     [
+      "Downloading mojang_1.21.jar",
+      "Downloading mojang_1.21.jar"
+     ],
+     [
+      "[]",
+      "[]"
+     ],
+     [
+      "%s",
+      "%s"
+     ],
+     [
+      "{0}",
+      "{0}"
+     ]
+    ],
+    "lines": [
+     [
+      "[12:00:00] [Server thread/INFO]: Ali joined the game",
+      "[12:00:00] [Server thread/INFO]: Ali joined the game"
+     ],
+     [
+      "[12:00:00 INFO]: Saved the game",
+      "[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[2026-11-26 22:48:52:003 INFO] Server started.",
+      "[2026-11-26 22:48:52:003 INFO] Server started."
+     ],
+     [
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game",
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game"
+     ],
+     [
+      "Applying patches",
+      "Applying patches"
+     ],
+     [
+      "[12:00:00 INFO]: <Ali> Saved the game",
+      "[12:00:00 INFO]: <Ali> Saved the game"
+     ],
+     [
+      "\u001b[31m[12:00:00 INFO]: Saved the game",
+      "\u001b[31m[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[12:00:00 INFO]:",
+      "[12:00:00 INFO]:"
+     ]
+    ],
+    "titles": [
+     [
+      "First Zap",
+      "First Zap"
+     ],
+     [
+      "[Zapper]",
+      "[Zapper]"
+     ],
+     [
+      "yok",
+      "yok"
+     ]
+    ],
+    "items": [
+     [
+      "minecraft:stick_of_zap",
+      "Stick of Zap"
+     ],
+     [
+      "odd_block",
+      "Odd Block"
+     ],
+     [
+      "music_disc_11",
+      "Music Disc 11"
+     ],
+     [
+      "tnt",
+      "Tnt"
+     ],
+     [
+      "a_bC_2d",
+      "A Bc 2D"
+     ]
+    ],
+    "enchants": [
+     [
+      "zap",
+      0,
+      "Zap"
+     ],
+     [
+      "zap",
+      1,
+      "Zap 1"
+     ],
+     [
+      "zap",
+      2,
+      "Zap II"
+     ],
+     [
+      "zap",
+      7,
+      "Zap 7"
+     ],
+     [
+      "mending",
+      0,
+      "Mending"
+     ],
+     [
+      "mending",
+      1,
+      "Mending"
+     ],
+     [
+      "mending",
+      2,
+      "Mending II"
+     ],
+     [
+      "mending",
+      7,
+      "Mending 7"
+     ],
+     [
+      "yeni_buyu",
+      0,
+      "Yeni Buyu"
+     ],
+     [
+      "yeni_buyu",
+      1,
+      "Yeni Buyu 1"
+     ],
+     [
+      "yeni_buyu",
+      2,
+      "Yeni Buyu II"
+     ],
+     [
+      "yeni_buyu",
+      7,
+      "Yeni Buyu 7"
+     ]
+    ],
+    "trim": "Wavy Trim · Goo MaterialYok · X",
+    "search": [
+     [
+      "",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ],
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "ZAP",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "odd",
+      9,
+      [
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "",
+      1,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "çubuğu",
+      5,
+      []
+     ]
+    ]
+   },
+   {
+    "code": "de_de",
+    "ui": "de",
+    "status": "fallback",
+    "messages": [
+     [
+      "Ali was zapped by Zapper",
+      "Ali was zapped by Zapper"
+     ],
+     [
+      "Ali was zapped by Zapper using [Stick of Zap]",
+      "Ali was zapped by Zapper using [Stick of Zap]"
+     ],
+     [
+      "Ali was zapped by Zapper using Zapper using x",
+      "Ali was zapped by Zapper using Zapper using x"
+     ],
+     [
+      "Ali fell badly",
+      "Ali fell badly"
+     ],
+     [
+      " fell badly",
+      " fell badly"
+     ],
+     [
+      "Ayşe ğ fell badly",
+      "Ayşe ğ fell badly"
+     ],
+     [
+      "Ali joined the game",
+      "Ali joined the game"
+     ],
+     [
+      "System chat: Ali joined the game",
+      "Ali joined the game"
+     ],
+     [
+      "Ali left the game",
+      "Ali left the game"
+     ],
+     [
+      "Ali has made the advancement [First Zap]",
+      "Ali has made the advancement [First Zap]"
+     ],
+     [
+      "Ali has made the advancement [Bilinmez]",
+      "Ali has made the advancement [Bilinmez]"
+     ],
+     [
+      "[Ali: Set thing of Odd Block to 3]",
+      "[Ali: Set thing of Odd Block to 3]"
+     ],
+     [
+      "[Ali: bir eklenti iletisi]",
+      "[Ali: bir eklenti iletisi]"
+     ],
+     [
+      "[Eklenti] Ali joined the game",
+      "[Eklenti] Ali joined the game"
+     ],
+     [
+      "[minecraft] Ali joined the game",
+      "[minecraft] Ali joined the game"
+     ],
+     [
+      "[net.minecraft.x] Saved the game",
+      "[net.minecraft.x] Spiel gespeichert"
+     ],
+     [
+      "[Not Secure] <Ali> Ali joined the game",
+      "[Nicht sicher] <Ali> Ali joined the game"
+     ],
+     [
+      "Nothing changed at all",
+      "Nothing changed at all"
+     ],
+     [
+      "You were too sleepy",
+      "You were too sleepy"
+     ],
+     [
+      "Broken x argument here",
+      "Broken x argument here"
+     ],
+     [
+      "Saved the game",
+      "Spiel gespeichert"
+     ],
+     [
+      "Done (4.812s)! For help, type \"help\"",
+      "Fertig (4.812 s)! Für Hilfe \"help\" eingeben"
+     ],
+     [
+      "Stopping server",
+      "Server wird gestoppt"
+     ],
+     [
+      "There are 2 of a max of 20 players online: Ali, Can",
+      "Online: 2/20 Spieler Ali, Can"
+     ],
+     [
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind",
+      "Kommt nicht hinterher! Server evtl. überlastet: 5023 ms / 100 Ticks zurück"
+     ],
+     [
+      "Ali issued server command: /tp 0 0",
+      "Ali nutzte einen Befehl: /tp 0 0"
+     ],
+     [
+      "Initialized 1 plugin",
+      "1 Plugin(s) initialisiert"
+     ],
+     [
+      "Ali lost connection: You were too sleepy",
+      "Ali hat die Verbindung verloren: You were too sleepy"
+     ],
+     [
+      "Ali lost connection: Disconnected",
+      "Ali hat die Verbindung verloren: Getrennt"
+     ],
+     [
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)",
+      "Java 21 läuft (OpenJDK 64-Bit; x) auf Linux 5 (amd64)"
+     ],
+     [
+      "Bilinmeyen bir satır",
+      "Bilinmeyen bir satır"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "Loaded 7 recipes",
+      "7 Rezepte geladen"
+     ],
+     [
+      "[a] [b] c",
+      "[a] [b] c"
+     ],
+     [
+      "Downloading mojang_1.21.jar",
+      "Wird heruntergeladen: mojang_1.21.jar"
+     ],
+     [
+      "[]",
+      "[]"
+     ],
+     [
+      "%s",
+      "%s"
+     ],
+     [
+      "{0}",
+      "{0}"
+     ]
+    ],
+    "lines": [
+     [
+      "[12:00:00] [Server thread/INFO]: Ali joined the game",
+      "[12:00:00] [Server thread/INFO]: Ali joined the game"
+     ],
+     [
+      "[12:00:00 INFO]: Saved the game",
+      "[12:00:00 INFO]: Spiel gespeichert"
+     ],
+     [
+      "[2026-11-26 22:48:52:003 INFO] Server started.",
+      "[2026-11-26 22:48:52:003 INFO] Server gestartet."
+     ],
+     [
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game",
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game"
+     ],
+     [
+      "Applying patches",
+      "Patches werden angewendet"
+     ],
+     [
+      "[12:00:00 INFO]: <Ali> Saved the game",
+      "[12:00:00 INFO]: <Ali> Saved the game"
+     ],
+     [
+      "\u001b[31m[12:00:00 INFO]: Saved the game",
+      "\u001b[31m[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[12:00:00 INFO]:",
+      "[12:00:00 INFO]:"
+     ]
+    ],
+    "titles": [
+     [
+      "First Zap",
+      "First Zap"
+     ],
+     [
+      "[Zapper]",
+      "[Zapper]"
+     ],
+     [
+      "yok",
+      "yok"
+     ]
+    ],
+    "items": [
+     [
+      "minecraft:stick_of_zap",
+      "Stick of Zap"
+     ],
+     [
+      "odd_block",
+      "Odd Block"
+     ],
+     [
+      "music_disc_11",
+      "Music Disc 11"
+     ],
+     [
+      "tnt",
+      "Tnt"
+     ],
+     [
+      "a_bC_2d",
+      "A Bc 2D"
+     ]
+    ],
+    "enchants": [
+     [
+      "zap",
+      0,
+      "Zap"
+     ],
+     [
+      "zap",
+      1,
+      "Zap 1"
+     ],
+     [
+      "zap",
+      2,
+      "Zap II"
+     ],
+     [
+      "zap",
+      7,
+      "Zap 7"
+     ],
+     [
+      "mending",
+      0,
+      "Mending"
+     ],
+     [
+      "mending",
+      1,
+      "Mending"
+     ],
+     [
+      "mending",
+      2,
+      "Mending II"
+     ],
+     [
+      "mending",
+      7,
+      "Mending 7"
+     ],
+     [
+      "yeni_buyu",
+      0,
+      "Yeni Buyu"
+     ],
+     [
+      "yeni_buyu",
+      1,
+      "Yeni Buyu 1"
+     ],
+     [
+      "yeni_buyu",
+      2,
+      "Yeni Buyu II"
+     ],
+     [
+      "yeni_buyu",
+      7,
+      "Yeni Buyu 7"
+     ]
+    ],
+    "trim": "Wavy Trim · Goo MaterialYok · X",
+    "search": [
+     [
+      "",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ],
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "ZAP",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "odd",
+      9,
+      [
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "",
+      1,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "çubuğu",
+      5,
+      []
+     ]
+    ]
+   },
+   {
+    "code": "en_us",
+    "ui": "tr",
+    "status": "ok",
+    "messages": [
+     [
+      "Ali was zapped by Zapper",
+      "Ali was zapped by Zapper"
+     ],
+     [
+      "Ali was zapped by Zapper using [Stick of Zap]",
+      "Ali was zapped by Zapper using [Stick of Zap]"
+     ],
+     [
+      "Ali was zapped by Zapper using Zapper using x",
+      "Ali was zapped by Zapper using Zapper using x"
+     ],
+     [
+      "Ali fell badly",
+      "Ali fell badly"
+     ],
+     [
+      " fell badly",
+      " fell badly"
+     ],
+     [
+      "Ayşe ğ fell badly",
+      "Ayşe ğ fell badly"
+     ],
+     [
+      "Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "System chat: Ali joined the game",
+      "Ali oyuna katıldı"
+     ],
+     [
+      "Ali left the game",
+      "Ali oyundan ayrıldı"
+     ],
+     [
+      "Ali has made the advancement [First Zap]",
+      "Ali [First Zap] başarımını kazandı"
+     ],
+     [
+      "Ali has made the advancement [Bilinmez]",
+      "Ali [Bilinmez] başarımını kazandı"
+     ],
+     [
+      "[Ali: Set thing of Odd Block to 3]",
+      "[Ali: Set thing of Odd Block to 3]"
+     ],
+     [
+      "[Ali: bir eklenti iletisi]",
+      "[Ali: bir eklenti iletisi]"
+     ],
+     [
+      "[Eklenti] Ali joined the game",
+      "[Eklenti] Ali joined the game"
+     ],
+     [
+      "[minecraft] Ali joined the game",
+      "[minecraft] Ali oyuna katıldı"
+     ],
+     [
+      "[net.minecraft.x] Saved the game",
+      "[net.minecraft.x] Oyun kaydedildi"
+     ],
+     [
+      "[Not Secure] <Ali> Ali joined the game",
+      "[Doğrulanmamış] <Ali> Ali joined the game"
+     ],
+     [
+      "Nothing changed at all",
+      "Nothing changed at all"
+     ],
+     [
+      "You were too sleepy",
+      "You were too sleepy"
+     ],
+     [
+      "Broken x argument here",
+      "Broken x argument here"
+     ],
+     [
+      "Saved the game",
+      "Oyun kaydedildi"
+     ],
+     [
+      "Done (4.812s)! For help, type \"help\"",
+      "Hazır (4.812 sn)! Yardım için \"help\" yazın"
+     ],
+     [
+      "Stopping server",
+      "Sunucu durduruluyor"
+     ],
+     [
+      "There are 2 of a max of 20 players online: Ali, Can",
+      "Çevrimiçi: 2/20 oyuncu Ali, Can"
+     ],
+     [
+      "Can't keep up! Is the server overloaded? Running 5023ms or 100 ticks behind",
+      "Yetişemiyor! Sunucu aşırı yüklü olabilir: 5023 ms / 100 tick geride"
+     ],
+     [
+      "Ali issued server command: /tp 0 0",
+      "Ali komut kullandı: /tp 0 0"
+     ],
+     [
+      "Initialized 1 plugin",
+      "1 eklenti hazırlandı"
+     ],
+     [
+      "Ali lost connection: You were too sleepy",
+      "Ali bağlantısı koptu: You were too sleepy"
+     ],
+     [
+      "Ali lost connection: Disconnected",
+      "Ali bağlantısı koptu: Bağlantı kesildi"
+     ],
+     [
+      "Running Java 21 (OpenJDK 64-Bit; x) on Linux 5 (amd64)",
+      "Java 21 çalışıyor (OpenJDK 64-Bit; x), sistem: Linux 5 (amd64)"
+     ],
+     [
+      "Bilinmeyen bir satır",
+      "Bilinmeyen bir satır"
+     ],
+     [
+      "",
+      ""
+     ],
+     [
+      "Loaded 7 recipes",
+      "7 tarif yüklendi"
+     ],
+     [
+      "[a] [b] c",
+      "[a] [b] c"
+     ],
+     [
+      "Downloading mojang_1.21.jar",
+      "İndiriliyor: mojang_1.21.jar"
+     ],
+     [
+      "[]",
+      "[]"
+     ],
+     [
+      "%s",
+      "%s"
+     ],
+     [
+      "{0}",
+      "{0}"
+     ]
+    ],
+    "lines": [
+     [
+      "[12:00:00] [Server thread/INFO]: Ali joined the game",
+      "[12:00:00] [Server thread/INFO]: Ali oyuna katıldı"
+     ],
+     [
+      "[12:00:00 INFO]: Saved the game",
+      "[12:00:00 INFO]: Oyun kaydedildi"
+     ],
+     [
+      "[2026-11-26 22:48:52:003 INFO] Server started.",
+      "[2026-11-26 22:48:52:003 INFO] Sunucu başlatıldı."
+     ],
+     [
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali left the game",
+      "[17Nov2026 00:20:00.123] [Server thread/INFO] [minecraft/DedicatedServer]: Ali oyundan ayrıldı"
+     ],
+     [
+      "Applying patches",
+      "Yamalar uygulanıyor"
+     ],
+     [
+      "[12:00:00 INFO]: <Ali> Saved the game",
+      "[12:00:00 INFO]: <Ali> Saved the game"
+     ],
+     [
+      "\u001b[31m[12:00:00 INFO]: Saved the game",
+      "\u001b[31m[12:00:00 INFO]: Saved the game"
+     ],
+     [
+      "[12:00:00 INFO]:",
+      "[12:00:00 INFO]:"
+     ]
+    ],
+    "titles": [
+     [
+      "First Zap",
+      "First Zap"
+     ],
+     [
+      "[Zapper]",
+      "[Zapper]"
+     ],
+     [
+      "yok",
+      "yok"
+     ]
+    ],
+    "items": [
+     [
+      "minecraft:stick_of_zap",
+      "Stick of Zap"
+     ],
+     [
+      "odd_block",
+      "Odd Block"
+     ],
+     [
+      "music_disc_11",
+      "Music Disc 11"
+     ],
+     [
+      "tnt",
+      "Tnt"
+     ],
+     [
+      "a_bC_2d",
+      "A Bc 2D"
+     ]
+    ],
+    "enchants": [
+     [
+      "zap",
+      0,
+      "Zap"
+     ],
+     [
+      "zap",
+      1,
+      "Zap 1"
+     ],
+     [
+      "zap",
+      2,
+      "Zap II"
+     ],
+     [
+      "zap",
+      7,
+      "Zap 7"
+     ],
+     [
+      "mending",
+      0,
+      "Mending"
+     ],
+     [
+      "mending",
+      1,
+      "Mending"
+     ],
+     [
+      "mending",
+      2,
+      "Mending II"
+     ],
+     [
+      "mending",
+      7,
+      "Mending 7"
+     ],
+     [
+      "yeni_buyu",
+      0,
+      "Yeni Buyu"
+     ],
+     [
+      "yeni_buyu",
+      1,
+      "Yeni Buyu 1"
+     ],
+     [
+      "yeni_buyu",
+      2,
+      "Yeni Buyu II"
+     ],
+     [
+      "yeni_buyu",
+      7,
+      "Yeni Buyu 7"
+     ]
+    ],
+    "trim": "Wavy Trim · Goo MaterialYok · X",
+    "search": [
+     [
+      "",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ],
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "ZAP",
+      9,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "odd",
+      9,
+      [
+       [
+        "odd_block",
+        "Odd Block"
+       ]
+      ]
+     ],
+     [
+      "",
+      1,
+      [
+       [
+        "stick_of_zap",
+        "Stick of Zap"
+       ]
+      ]
+     ],
+     [
+      "çubuğu",
+      5,
+      []
+     ]
+    ]
+   }
+  ]
+ },
+ "auth": {
+  "now": 1800000010,
+  "sets": [
+   [
+    {
+     "password": "",
+     "question": {},
+     "totp": {},
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      true,
+      null,
+      0
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "bbb412707306fff2c1203069759326dd$78d544b495ad6ea5f24ac6c2f570a0642e4a9d46dd8f7ea5d3e584e4612e04fa",
+     "question": {},
+     "totp": {},
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      true,
+      null,
+      0
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "",
+     "question": {
+      "q": "x",
+      "a": "c530666f539097722c5fa2937ca398f5$e22337cc91550cb33d5b30f197bad412b3e1df3af054067b3c83a3f6f374a4a9"
+     },
+     "totp": {},
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      false,
+      "Güvenlik sorusunun cevabı yanlış.",
+      0
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "",
+     "question": {},
+     "totp": {
+      "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
+      "recovery": [
+       "715c63b919681e964263f42cd8c7d428$21c32de08e71ff351b3ef22150b6f20ee04498b9d5fa3f103a8884b8e0d3a675",
+       "bb0c07dcadeaf68638b268309569fe4c$d917299868a26d476f7b1399f4164b40b809ae84f61d5873ce3e808caf6aee8d"
+      ]
+     },
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      1
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "4f4b2fc38045083c73eb992dd3f6b25a$bc8df68453872a6a88d3eb6fadc76fd55c46c4e30329f9789d95b97a20142c88",
+     "question": {
+      "q": "x",
+      "a": "4dcd7b9d06000a7676d642692d0e2244$d076403ed44f3688f2716b3751c72b1ef7252e23edf0ea1bef6866bcaf87f799"
+     },
+     "totp": {},
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      0
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      true,
+      null,
+      0
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "b0582dbe41769ab245d2d6c18de85e82$b5e923f1d2218b466a0026402e3474322145ec249a41d1eb08cd133d989b81f9",
+     "question": {},
+     "totp": {
+      "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
+      "recovery": [
+       "0f0b41a5399e044124d0db006bf243f0$59d6da94ab0e72704253fcf63164fb20c3cba42e865b1bafb303f984645e96c8",
+       "36daa1ffcdb3177ff928eb5a817f6ade$2357148fe832b997561d6eb882dcc94037ab8d012beb5cd2d9a4ba99df66ebc1"
+      ]
+     },
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      1
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "",
+     "question": {
+      "q": "x",
+      "a": "d4bf1e11035385401ae109a1075ed8d6$f47cdfd1bedcde6e28ddee3c96119e8581ca3cb620880c2af1b7c2d15d334b2e"
+     },
+     "totp": {
+      "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
+      "recovery": [
+       "0fb03a9f94a3650228eb9a0cfc6e97cd$42fff9ad8a542a49288bc9e7ca6a8154cee8fa110b45235377344e3398e1798d",
+       "ef1f0677b51dafe5cc9fcb1e765c1928$09eedc61c9ee3be603d51ee45139c64e3588df0b0da90049b9daa9272036dcc3"
+      ]
+     },
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      1
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ]
+    ]
+   ],
+   [
+    {
+     "password": "52bdeb02711b7e3dbabf5c01b7252060$63b2732ed638f43504bb26b92b9b231e1cdfa27becbe5ff500b63e29b746aa54",
+     "question": {
+      "q": "x",
+      "a": "9e52a0bb5e840df18cafa0578e13c4a5$6d1dde985765cbff79fd467cf7b01c347d3e0f324d67f9efa3011f702f07097b"
+     },
+     "totp": {
+      "secret": "b64:SkJTV1kzRFBFSFBLM1BYUA==",
+      "recovery": [
+       "0ce9144990ec38dcd8722d02ca9410d6$f7d165e22853471755caabcdd2a007a062ac1f3c7afc01de085caa3e9a208782",
+       "03ffa357dbad4dcc2040105778990fdc$26240d70bb3c6749d463fae0849c2bc4a113f341860ede2c8827202cedeed4e9"
+      ]
+     },
+     "on_start": false,
+     "on_sleep": true
+    },
+    [
+     [
+      [
+       "",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "yanlis",
+       "",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "  İSTANBUL  ııı ",
+       ""
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "ankara",
+       ""
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "309848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "",
+       "istanbul iii",
+       "309 848"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "292210"
+      ],
+      true,
+      null,
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "769842"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "istanbul iii",
+       "abcd efgh"
+      ],
+      true,
+      null,
+      1
+     ],
+     [
+      [
+       "",
+       "",
+       "309848"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "",
+       "",
+       "ABCDEFGX"
+      ],
+      false,
+      "Şifre ya da güvenlik sorusunun cevabı yanlış.",
+      2
+     ],
+     [
+      [
+       "sifre123",
+       "",
+       "000000"
+      ],
+      false,
+      "Doğrulama kodu yanlış.",
+      2
+     ]
+    ]
+   ]
+  ],
+  "answers": [
+   [
+    "Straße",
+    "11081a08244daa63f510ef35bf80059f$2523e82f1542fc9e88f9330e8fd68d7ce5c8c6afb3ca8f1bc268c15153919712"
+   ],
+   [
+    "ΟΔΟΣ",
+    "6fc73a77fea15a2fbd039942ba700c73$b0f890596729ce606685d91fc2ac525f2063ca6d8793b0fd636f06fdd11f2e39"
+   ],
+   [
+    "ﬁ x",
+    "97111cd5e0cf135869103b3cb6f5e527$74e47fafb0beb2d9b979f93f7a984bcc2915dab7a51c006dcb6f8c876505d9e0"
+   ],
+   [
+    "İIıi",
+    "5a8a36ec304a810b4a8c63cc286fc6fc$46532d3951e4242bed026a8da40a18cfa570e80f5d14e75e1fed4bf8f3f57f13"
+   ],
+   [
+    "ÇĞ  Ş",
+    "cd92a0500f82f617280dce898fd6be64$3cfd73d239807a4c1fe019100d158e7ac5c704f1133f71e0a76ab7943fd8de16"
+   ],
+   [
+    "ẞ",
+    "8040db4e8505259d1496dd7e71f1ccb9$a35a6f1a9d04c935ffe3737da1b37380f4fb8b689ff7b5748594f0062a276e72"
+   ],
+   [
+    "Ａ１",
+    "c545ed5efd5fda7cd4ed5ae7f2489d43$fbf5321e603f1a20a6304cfb99b42c6ae79b64a4f5939ad21d42a952aa84b6a5"
+   ],
+   [
+    "Ёлка",
+    "1213f6f9baabba986fcc0036b43e50ef$3c664c4d1973762f71b1339d364b1ac22953a67c4db5b7032a78906f256a4095"
+   ]
+  ],
+  "totp": [
+   [
+    "JBSWY3DPEHPK3PXP",
+    59,
+    "996554"
+   ],
+   [
+    "JBSWY3DPEHPK3PXP",
+    1111111109,
+    "071271"
+   ],
+   [
+    "JBSWY3DPEHPK3PXP",
+    20000000000,
+    "752434"
+   ],
+   [
+    "gezd gnbv gy3t qojq gezd gnbv gy3t qojq",
+    59,
+    "287082"
+   ],
+   [
+    "gezd gnbv gy3t qojq gezd gnbv gy3t qojq",
+    1111111109,
+    "081804"
+   ],
+   [
+    "gezd gnbv gy3t qojq gezd gnbv gy3t qojq",
+    20000000000,
+    "353130"
+   ]
+  ],
+  "uri": [
+   [
+    "2027-01-01 10.30",
+    "otpauth://totp/Spypaper%3A2027-01-01%2010.30?secret=JBSWY3DPEHPK3PXP&issuer=Spypaper&digits=6&period=30"
+   ],
+   [
+    "ğ/ü:~x",
+    "otpauth://totp/Spypaper%3A%C4%9F/%C3%BC%3A~x?secret=JBSWY3DPEHPK3PXP&issuer=Spypaper&digits=6&period=30"
+   ]
+  ]
+ },
+ "perf": {
+  "replies": [
+   [
+    [
+     "[12:00:00 INFO]: TPS from last 1m, 5m, 15m: 19.98, 20.0, *20.0",
+     "[12:00:00 INFO]: Server tick times (avg/min/max) from last 5s, 10s, 1m:",
+     "[12:00:00 INFO]: ◴ 4.1/2.0/9.9, 4.0/2.0/10.0, 4.2/1.9/20.5"
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     19.98,
+     4.1
+    ]
+   ],
+   [
+    [
+     "[12:00:00 INFO]: §6TPS from last 5s, 1m, 5m, 15m: §a*20.0, §a20.0"
+    ],
+    [
+     true
+    ],
+    [
+     20.0,
+     null
+    ]
+   ],
+   [
+    [
+     "[12:00:00 INFO]: TPS from last 1m, 5m, 15m: 20,0, 19,5, 18,1"
+    ],
+    [
+     true
+    ],
+    [
+     20.0,
+     null
+    ]
+   ],
+   [
+    [
+     "[12:00:00] [Server thread/INFO]: The game is running normally",
+     "[12:00:00] [Server thread/INFO]: Target tick rate: 20.0 per second.",
+     "[12:00:00] [Server thread/INFO]: Average time per tick: 62.5ms (Target: 50.0ms)",
+     "[12:00:00] [Server thread/INFO]: Percentiles: P50: 1.0ms P95: 2.0ms P99: 3.0ms. Sample: 100"
+    ],
+    [
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     16.0,
+     62.5
+    ]
+   ],
+   [
+    [
+     "[12:00:00 INFO]: Average time per tick: 0.0ms (Target: 50.0ms)"
+    ],
+    [
+     true
+    ],
+    [
+     null,
+     0.0
+    ]
+   ],
+   [
+    [
+     "[12:00:00] [Server thread/INFO] [minecraft/DedicatedServer]: Dim minecraft:overworld (minecraft:overworld): Mean tick time: 1.1 ms. Mean TPS: 20.000",
+     "[12:00:00] [Server thread/INFO] [minecraft/DedicatedServer]: Overall: Mean tick time: 2.345 ms. Mean TPS: 20.500"
+    ],
+    [
+     true,
+     true
+    ],
+    [
+     20.0,
+     2.345
+    ]
+   ],
+   [
+    [
+     "[12:00:00] [Server thread/INFO]: Overworld: 20.000 TPS (1.5 ms/tick)",
+     "[12:00:00] [Server thread/INFO]: Overall: 18.250 TPS (54.8 ms/tick)"
+    ],
+    [
+     true,
+     true
+    ],
+    [
+     18.25,
+     54.8
+    ]
+   ],
+   [
+    [
+     "[12:00:00 INFO]: Unknown or incomplete command, see below for error",
+     "[12:00:00 INFO]: tick query<--[HERE]"
+    ],
+    [
+     true,
+     true
+    ],
+    null
+   ],
+   [
+    [
+     "[12:00:00 INFO]: <Ali> TPS from last 1m: 5",
+     "[12:00:00 INFO]: Ali joined the game"
+    ],
+    [
+     false,
+     false
+    ],
+    null
+   ]
+  ],
+  "probes": [
+   [
+    "Paper",
+    "",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "1.16.5",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "1.20.2",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "1.20.3",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "1.21",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "26.1",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Paper",
+    "26.4.1",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "1.16.5",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "1.20.2",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "1.20.3",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "1.21",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "26.1",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Folia",
+    "26.4.1",
+    [
+     "tps",
+     "mspt"
+    ]
+   ],
+   [
+    "Spigot",
+    "",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "1.16.5",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "1.20.2",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "1.20.3",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "1.21",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "26.1",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Spigot",
+    "26.4.1",
+    [
+     "tps"
+    ]
+   ],
+   [
+    "Forge",
+    "",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "1.16.5",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "1.20.2",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "1.20.3",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "1.21",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "26.1",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "Forge",
+    "26.4.1",
+    [
+     "forge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "1.16.5",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "1.20.2",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "1.20.3",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "1.21",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "26.1",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "NeoForge",
+    "26.4.1",
+    [
+     "neoforge tps"
+    ]
+   ],
+   [
+    "Bedrock",
+    "",
+    []
+   ],
+   [
+    "Bedrock",
+    "1.16.5",
+    []
+   ],
+   [
+    "Bedrock",
+    "1.20.2",
+    []
+   ],
+   [
+    "Bedrock",
+    "1.20.3",
+    []
+   ],
+   [
+    "Bedrock",
+    "1.21",
+    []
+   ],
+   [
+    "Bedrock",
+    "26.1",
+    []
+   ],
+   [
+    "Bedrock",
+    "26.4.1",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "1.16.5",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "1.20.2",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "1.20.3",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "1.21",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "26.1",
+    []
+   ],
+   [
+    "Bedrock Preview",
+    "26.4.1",
+    []
+   ],
+   [
+    "Vanilla",
+    "",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Vanilla",
+    "1.16.5",
+    []
+   ],
+   [
+    "Vanilla",
+    "1.20.2",
+    []
+   ],
+   [
+    "Vanilla",
+    "1.20.3",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Vanilla",
+    "1.21",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Vanilla",
+    "26.1",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Vanilla",
+    "26.4.1",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Fabric",
+    "",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Fabric",
+    "1.16.5",
+    []
+   ],
+   [
+    "Fabric",
+    "1.20.2",
+    []
+   ],
+   [
+    "Fabric",
+    "1.20.3",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Fabric",
+    "1.21",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Fabric",
+    "26.1",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "Fabric",
+    "26.4.1",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "",
+    "",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "",
+    "1.16.5",
+    []
+   ],
+   [
+    "",
+    "1.20.2",
+    []
+   ],
+   [
+    "",
+    "1.20.3",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "",
+    "1.21",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "",
+    "26.1",
+    [
+     "tick query"
+    ]
+   ],
+   [
+    "",
+    "26.4.1",
+    [
+     "tick query"
+    ]
+   ]
+  ]
+ },
+ "perfhist": {
+  "rows": [
+   [
+    "2026-12-31T23:58:30",
+    19.987,
+    4.126,
+    2048.6,
+    12.34,
+    3
+   ],
+   [
+    "2027-01-01T00:01:00",
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "2027-01-01T00:02:00",
+    12.5,
+    80.0,
+    4000.0,
+    99.9,
+    0
+   ],
+   [
+    "2027-01-01T05:00:00",
+    20.0,
+    1.0,
+    1.0,
+    1.0,
+    1
+   ]
+  ],
+  "files": {
+   "20261231.csv": "23:58:30;19.99;4.13;2049;12.3;3\n",
+   "20270101.csv": "00:01:00;;;;;\n00:02:00;12.50;80.00;4000;99.9;0\n05:00:00;20.00;1.00;1;1.0;1\n"
+  },
+  "load": [
+   [
+    "2026-12-31T23:58:30",
+    [
+     19.99,
+     4.13,
+     2049.0,
+     12.3,
+     3.0
+    ]
+   ],
+   [
+    "2027-01-01T00:01:00",
+    [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    "2027-01-01T00:02:00",
+    [
+     12.5,
+     80.0,
+     4000.0,
+     99.9,
+     0.0
+    ]
+   ]
+  ],
+  "summary": [
+   12.5,
+   16.244999999999997,
+   19.99
+  ],
+  "worst": [
+   "2027-01-01T00:02:00"
+  ]
+ },
+ "players": {
+  "files": {
+   "server.properties": "level-name=hayat\n",
+   "logs/latest.log": "[10:00:00 INFO]: UUID of player Loglu is aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee\n[10:00:01 INFO]: Can joined the game\n",
+   "hayat/stats/069a79f4-44e9-4726-a5be-fca90e38aaf5.json": "{\"stats\": {\"minecraft:custom\": {\"minecraft:play_time\": 7201, \"minecraft:deaths\": 2, \"minecraft:jump\": 9, \"minecraft:mob_kills\": 4, \"minecraft:walk_one_cm\": 1234}}}",
+   "usercache.json": "[{\"name\": \"Notch\", \"uuid\": \"069A79F444E94726A5BEFCA90E38AAF5\"}, {\"name\": \"\"}, {\"uuid\": \"0e0e0e0e-0e0e-4e0e-8e0e-0e0e0e0e0e0e\"}]"
+  },
+  "dats": {
+   "069a79f4-44e9-4726-a5be-fca90e38aaf5": "H4sIAAAAAAAC/31TTW/TQBCdxEljGwGtWkAcKJXLkV+QCykqgooKlY9DJYSstXcSr2rvmN1N21BV4tIb/4NzJQ4cQfTf8B8Iu0lotlDqg7WeffPevJlxDBBAZ7fexn0sAWC1DcFuvfPIHtuw8AxZaYqNTw4U9Yn4H9hyGxY3Mk2qNoLkRkVDaXofHexGXbIRqqeswjejGi22EUK0KSqU2kJhpRISc8X6pmsKTCXat4og2CG9YMFB78HJ6teXP096OzB5vkWTz/sRhK/IMCfXtuHm4y8rR9/XAGJY2mbabCIzxTblE4AV5OeCSxcFUfJrENSknZirbjwe/5qcY4jw/VDUNtHE0CqQ8RCagsMdj2GoTIlpgWWFJoB27ow7FpvdzgvUZppyd54iFMl0cmU7Y9BPiiHOqapJWkUdww1PR4kqhE7NjEEl/ZsDtj8KIawslRKshOvzqwGRtbE4D3BWsYEbQcf1qUP9fsHkzJQH04XAkl9wAxFEW3Lf1kVqFNtQqwGt1yWZYJp928s2It9LqZ9+YLXH0YNZBvzTRC5YRZKn+oAUv6IfngjK3JZu3Gh04Hu2om5VA3/MFsWFHEyMhHBrfpEPtaEqlXY3IXx+dlqenf74HPuIocwUsj2WlWhb4LW9JIXhhLFxGPgZCmsmVJqTNtONmtlen9r2KDKivSvc3vNbatV46puOYaF0/95l7ptW86Yu6CAVMjVEpRG1G/jlzkNoGTy0Y3mBWuIa47Zo76fkI6uck/VrmcfndqKpnbgaVcS7A2TKs9L8y8qldAEEapA5yv8PZf0ocbUl3YQlDxN7Uizpvj0PZsnxu2O3m/ETyVFtGay0W87GrMj2tMjlOTlxnmYl5X7jA4DfsxSVxvYEAAA=",
+   "11111111-2222-3333-8444-555555555555": "H4sIAAAAAAAC/2WQ3UrDQBCFT7pNm8Q/FEGvfQxvFFRUFCmo4F2ZdsdmyWY3JGu1PoiXeulrCOr7+AaaNK2Bdm+GnZ/znZkIEOjeZZc8Zo3y40PcZb2DD6CFzhmTdjG2BcJ7a+W8yRdYzzRNOD+llG8mGaMaRXisUjaFsua3fCFEzxadqnLwg+k7xCwGdYzQGTwkiXIB1jQV7sLYR3NVaiI8KRL1+U5fb21EValX8eRs3keI8NyM2TibT6Iq46F9ra0bBWgpid1UGR7mdO/2NZOLOe/HrFN2Hvwj+2CcF0E4GkXoSlVUuwRoT8HB3vcrZQntCfhDq20+xQl0jimlUbWo8LByawY5U0IDzR4wY8uavdOwpaLUGtkfWOuKBXSI1RMzjMm48mauqJZo1QJrjcAzZS0IPdZooy56T/gHvtSpjaa/PMcwnoNW533B0lG4JvPUWrLkbOu6FGK56M+rdTYbnbIklRnNPHqNtWDJWuGs4TnJB/4AX8iO33oCAAA=",
+   "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee": "CgAACQAKQXJtb3JJdGVtcwoAAAAECAACaWQAFG1pbmVjcmFmdDppcm9uX2Jvb3RzAQAFQ291bnQBAAAACAACaWQAFW1pbmVjcmFmdDppcm9uX2hlbG1ldAEABUNvdW50AQAJAAlIYW5kSXRlbXMKAAAAAgAIAAJpZAANbWluZWNyYWZ0OmJvdwEABUNvdW50AQAA",
+   "d2d8bf9b-081d-399f-9060-f281df5d6d6e": "H4sIAAAAAAAC/+NiYGAAAHg/+U4EAAAA"
+  },
+  "players": [
+   {
+    "name": "Can",
+    "uuid": "d2d8bf9b-081d-399f-9060-f281df5d6d6e",
+    "online": true,
+    "xp": [
+     0,
+     0.0
+    ],
+    "health": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mode": -1,
+    "armor_points": 0,
+    "inventory": [],
+    "armor": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "offhand": null,
+    "ender": [],
+    "pos": null,
+    "death": null,
+    "rot": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "Eskiçağ",
+    "uuid": "11111111-2222-3333-8444-555555555555",
+    "online": false,
+    "xp": [
+     3,
+     1.0
+    ],
+    "health": [
+     20.0,
+     0.0,
+     5
+    ],
+    "mode": 0,
+    "armor_points": 4,
+    "inventory": [
+     [
+      8,
+      {
+       "id": "stone",
+       "name": "Stone",
+       "count": 5,
+       "enchants": [],
+       "stored": [],
+       "trim": null,
+       "custom_name": "",
+       "damage": 0,
+       "color": null,
+       "unbreakable": false,
+       "extra": []
+      }
+     ]
+    ],
+    "armor": [
+     {
+      "id": "leather_helmet",
+      "name": "Leather Helmet",
+      "count": 1,
+      "enchants": [],
+      "stored": [],
+      "trim": null,
+      "custom_name": "Şapka",
+      "damage": 3,
+      "color": 5,
+      "unbreakable": true,
+      "extra": []
+     },
+     null,
+     null,
+     {
+      "id": "diamond_boots",
+      "name": "Diamond Boots",
+      "count": 1,
+      "enchants": [
+       [
+        "zap",
+        4
+       ],
+       [
+        "x",
+        1
+       ]
+      ],
+      "stored": [],
+      "trim": null,
+      "custom_name": "",
+      "damage": 0,
+      "color": null,
+      "unbreakable": false,
+      "extra": []
+     }
+    ],
+    "offhand": {
+     "id": "torch",
+     "name": "Torch",
+     "count": 12,
+     "enchants": [],
+     "stored": [],
+     "trim": null,
+     "custom_name": "",
+     "damage": 0,
+     "color": null,
+     "unbreakable": false,
+     "extra": []
+    },
+    "ender": [],
+    "pos": [
+     "minecraft:the_nether",
+     1.0,
+     2.0,
+     3.0
+    ],
+    "death": null,
+    "rot": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "Loglu",
+    "uuid": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+    "online": false,
+    "xp": [
+     0,
+     0.0
+    ],
+    "health": [
+     0.0,
+     0.0,
+     0
+    ],
+    "mode": -1,
+    "armor_points": 4,
+    "inventory": [],
+    "armor": [
+     {
+      "id": "iron_helmet",
+      "name": "Iron Helmet",
+      "count": 1,
+      "enchants": [],
+      "stored": [],
+      "trim": null,
+      "custom_name": "",
+      "damage": 0,
+      "color": null,
+      "unbreakable": false,
+      "extra": []
+     },
+     null,
+     null,
+     {
+      "id": "iron_boots",
+      "name": "Iron Boots",
+      "count": 1,
+      "enchants": [],
+      "stored": [],
+      "trim": null,
+      "custom_name": "",
+      "damage": 0,
+      "color": null,
+      "unbreakable": false,
+      "extra": []
+     }
+    ],
+    "offhand": {
+     "id": "bow",
+     "name": "Bow",
+     "count": 1,
+     "enchants": [],
+     "stored": [],
+     "trim": null,
+     "custom_name": "",
+     "damage": 0,
+     "color": null,
+     "unbreakable": false,
+     "extra": []
+    },
+    "ender": [],
+    "pos": null,
+    "death": null,
+    "rot": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "Notch",
+    "uuid": "069a79f4-44e9-4726-a5be-fca90e38aaf5",
+    "online": false,
+    "xp": [
+     30,
+     0.5
+    ],
+    "health": [
+     17.5,
+     4.0,
+     19
+    ],
+    "mode": 1,
+    "armor_points": 8,
+    "inventory": [
+     [
+      0,
+      {
+       "id": "diamond_sword",
+       "name": "Diamond Sword",
+       "count": 1,
+       "enchants": [
+        [
+         "zap",
+         5
+        ],
+        [
+         "mending",
+         1
+        ]
+       ],
+       "stored": [],
+       "trim": null,
+       "custom_name": "Kılıç",
+       "damage": 0,
+       "color": null,
+       "unbreakable": true,
+       "extra": [
+        "lore"
+       ]
+      }
+     ],
+     [
+      3,
+      {
+       "id": "stick_of_zap",
+       "name": "Çarpma Çubuğu",
+       "count": 64,
+       "enchants": [],
+       "stored": [],
+       "trim": null,
+       "custom_name": "",
+       "damage": 0,
+       "color": null,
+       "unbreakable": false,
+       "extra": []
+      }
+     ],
+     [
+      9,
+      {
+       "id": "mymod:gear",
+       "name": "Mymod:Gear",
+       "count": 2,
+       "enchants": [],
+       "stored": [],
+       "trim": null,
+       "custom_name": "ab",
+       "damage": 0,
+       "color": 16711680,
+       "unbreakable": false,
+       "extra": []
+      }
+     ],
+     [
+      35,
+      {
+       "id": "book",
+       "name": "Book",
+       "count": 1,
+       "enchants": [],
+       "stored": [
+        [
+         "zap",
+         2
+        ]
+       ],
+       "trim": null,
+       "custom_name": "Nesne ad",
+       "damage": 0,
+       "color": 255,
+       "unbreakable": false,
+       "extra": []
+      }
+     ]
+    ],
+    "armor": [
+     {
+      "id": "turtle_helmet",
+      "name": "Turtle Helmet",
+      "count": 1,
+      "enchants": [],
+      "stored": [],
+      "trim": null,
+      "custom_name": "",
+      "damage": 0,
+      "color": null,
+      "unbreakable": false,
+      "extra": []
+     },
+     {
+      "id": "iron_chestplate",
+      "name": "Iron Chestplate",
+      "count": 1,
+      "enchants": [],
+      "stored": [],
+      "trim": [
+       "wavy",
+       "goo"
+      ],
+      "custom_name": "",
+      "damage": 7,
+      "color": null,
+      "unbreakable": false,
+      "extra": []
+     },
+     null,
+     null
+    ],
+    "offhand": {
+     "id": "shield",
+     "name": "Shield",
+     "count": 1,
+     "enchants": [],
+     "stored": [],
+     "trim": null,
+     "custom_name": "",
+     "damage": 0,
+     "color": null,
+     "unbreakable": false,
+     "extra": []
+    },
+    "ender": [
+     [
+      5,
+      {
+       "id": "odd_block",
+       "name": "Odd Block",
+       "count": 3,
+       "enchants": [],
+       "stored": [],
+       "trim": null,
+       "custom_name": "",
+       "damage": 0,
+       "color": null,
+       "unbreakable": false,
+       "extra": []
+      }
+     ]
+    ],
+    "pos": [
+     "minecraft:the_nether",
+     10.3,
+     64.0,
+     -3.1
+    ],
+    "death": [
+     "minecraft:the_end",
+     1,
+     -2,
+     3
+    ],
+    "rot": [
+     90.0,
+     -10.0
+    ]
+   }
+  ],
+  "stats": {
+   "play_time_sec": 360,
+   "deaths": 2,
+   "jumps": 9,
+   "mob_kills": 4,
+   "player_kills": 0,
+   "walk_cm": 1234
+  },
+  "durability": [
+   [
+    "diamond_sword",
+    1561
+   ],
+   [
+    "netherite_chestplate",
+    592
+   ],
+   [
+    "turtle_helmet",
+    275
+   ],
+   [
+    "elytra",
+    432
+   ],
+   [
+    "stick",
+    0
+   ],
+   [
+    "golden_hoe",
+    32
+   ],
+   [
+    "leather_boots",
+    65
+   ],
+   [
+    "stone_helmet",
+    0
+   ],
+   [
+    "x_sword",
+    0
+   ]
+  ],
+  "armor": [
+   [
+    [],
+    0
+   ],
+   [
+    [
+     "netherite_helmet",
+     "netherite_chestplate",
+     "netherite_leggings",
+     "netherite_boots",
+     "turtle_helmet"
+    ],
+    20
+   ]
+  ],
+  "offline": [
+   [
+    "Notch",
+    "b50ad385-829d-3141-a216-7e7d7539ba7f"
+   ],
+   [
+    "Ayşe",
+    "51f4d6ec-a514-3e99-b30d-65a7141a51a3"
+   ],
+   [
+    "",
+    "fc5bc365-aedf-30a8-8b89-04e462e29bde"
+   ]
+  ],
+  "account": [
+   [
+    "069a79f4-44e9-4726-a5be-fca90e38aaf5",
+    "premium"
+   ],
+   [
+    "11111111-2222-3333-8444-555555555555",
+    "offline"
+   ],
+   [
+    "b838e741-2ef2-3b7b-9558-e90200080d08",
+    "offline"
+   ],
+   [
+    "x",
+    ""
+   ]
+  ],
+  "commands": [
+   [
+    "Ali",
+    [
+     "effect give Ali minecraft:instant_health 1 10",
+     "effect give Ali minecraft:saturation 1 20",
+     "effect give Ali minecraft:hunger 30 255",
+     "kill Ali",
+     "execute in minecraft:overworld run tp Ali 0 ~ 0"
+    ],
+    "give Ali minecraft:stone 5",
+    "execute in minecraft:overworld run tp Ali 1 -2 3",
+    "tp Ali Can"
+   ],
+   [
+    "Ali_1",
+    [
+     "effect give Ali_1 minecraft:instant_health 1 10",
+     "effect give Ali_1 minecraft:saturation 1 20",
+     "effect give Ali_1 minecraft:hunger 30 255",
+     "kill Ali_1",
+     "execute in minecraft:overworld run tp Ali_1 0 ~ 0"
+    ],
+    "give Ali_1 minecraft:stone 5",
+    "execute in minecraft:overworld run tp Ali_1 1 -2 3",
+    "tp Ali_1 Can"
+   ],
+   [
+    ".Bedrock Ali",
+    [
+     "effect give \".Bedrock Ali\" minecraft:instant_health 1 10",
+     "effect give \".Bedrock Ali\" minecraft:saturation 1 20",
+     "effect give \".Bedrock Ali\" minecraft:hunger 30 255",
+     "kill \".Bedrock Ali\"",
+     "execute in minecraft:overworld run tp \".Bedrock Ali\" 0 ~ 0"
+    ],
+    "give \".Bedrock Ali\" minecraft:stone 5",
+    "execute in minecraft:overworld run tp \".Bedrock Ali\" 1 -2 3",
+    "tp \".Bedrock Ali\" Can"
+   ],
+   [
+    "a b",
+    [
+     "effect give \"a b\" minecraft:instant_health 1 10",
+     "effect give \"a b\" minecraft:saturation 1 20",
+     "effect give \"a b\" minecraft:hunger 30 255",
+     "kill \"a b\"",
+     "execute in minecraft:overworld run tp \"a b\" 0 ~ 0"
+    ],
+    "give \"a b\" minecraft:stone 5",
+    "execute in minecraft:overworld run tp \"a b\" 1 -2 3",
+    "tp \"a b\" Can"
+   ],
+   [
+    "*Bot",
+    [
+     "effect give \"*Bot\" minecraft:instant_health 1 10",
+     "effect give \"*Bot\" minecraft:saturation 1 20",
+     "effect give \"*Bot\" minecraft:hunger 30 255",
+     "kill \"*Bot\"",
+     "execute in minecraft:overworld run tp \"*Bot\" 0 ~ 0"
+    ],
+    "give \"*Bot\" minecraft:stone 5",
+    "execute in minecraft:overworld run tp \"*Bot\" 1 -2 3",
+    "tp \"*Bot\" Can"
+   ]
+  ],
+  "list": [
+   [
+    "There are 2 of a max of 20 players online: Can, Ali",
+    [
+     "Ali",
+     "Can"
+    ]
+   ],
+   [
+    "x",
+    null
+   ]
+  ]
+ },
+ "random_tp": [
+  [
+   [
+    10,
+    -20
+   ],
+   [
+    300,
+    400
+   ],
+   [
+    -5,
+    0
+   ]
+  ],
+  [
+   "spreadplayers 10 -20 0 48 false \"a b\"",
+   "execute unless entity @a[name=\"a b\",x=-40,y=-2048,z=-70,dx=100,dy=4096,dz=100] run spreadplayers 300 400 0 48 false \"a b\"",
+   "execute unless entity @a[name=\"a b\",x=-40,y=-2048,z=-70,dx=100,dy=4096,dz=100] unless entity @a[name=\"a b\",x=250,y=-2048,z=350,dx=100,dy=4096,dz=100] run spreadplayers -5 0 0 48 false \"a b\""
+  ]
+ ],
+ "software": {
+  "pages": {
+   "https://fill.papermc.io/v3/projects/paper": {
+    "versions": {
+     "1.21": [
+      "1.21.4",
+      "1.21",
+      "1.21.10",
+      "1.21.11-rc1"
+     ],
+     "26.4": [
+      "26.4.1",
+      "26.4"
+     ],
+     "1.8": [
+      "1.8.8"
+     ]
+    }
+   },
+   "https://fill.papermc.io/v3/projects/folia": {
+    "versions": {
+     "1.21": [
+      "1.21.4"
+     ]
+    }
+   },
+   "https://fill.papermc.io/v3/projects/velocity": {
+    "versions": {
+     "3": [
+      "3.3.0-SNAPSHOT",
+      "3.4.0-SNAPSHOT",
+      "3.1.0"
+     ]
+    }
+   },
+   "https://fill.papermc.io/v3/projects/paper/versions/1.21.4/builds": [
+    {
+     "id": 231,
+     "channel": "STABLE",
+     "downloads": {
+      "server:default": {
+       "url": "https://x/231.jar",
+       "name": "paper-1.21.4-231.jar",
+       "checksums": {
+        "sha256": "abababababababababababababababababababababababababababababababab"
+       },
+       "size": 5
+      }
+     }
+    },
+    {
+     "id": 232,
+     "channel": "STABLE",
+     "downloads": {
+      "server:default": {
+       "url": "https://x/232.jar",
+       "name": "paper-1.21.4-232.jar",
+       "checksums": {
+        "sha256": "abababababababababababababababababababababababababababababababab"
+       },
+       "size": 6
+      }
+     }
+    },
+    {
+     "id": 240,
+     "channel": "ALPHA",
+     "downloads": {}
+    }
+   ],
+   "https://fill.papermc.io/v3/projects/paper/versions/26.4.1/builds": [
+    {
+     "id": 3,
+     "channel": "ALPHA",
+     "downloads": {
+      "server:default": {
+       "url": "https://x/3.jar",
+       "checksums": {
+        "sha256": "abababababababababababababababababababababababababababababababab"
+       },
+       "size": 7
+      }
+     }
+    }
+   ],
+   "https://fill.papermc.io/v3/projects/paper/versions/9.9/builds": [],
+   "https://fill.papermc.io/v3/projects/paper/versions/8.8/builds": {
+    "ok": false,
+    "message": "yok"
+   },
+   "https://fill.papermc.io/v3/projects/folia/versions/1.21.4/builds": {
+    "builds": [
+     {
+      "id": 9,
+      "channel": "BETA",
+      "downloads": {
+       "server:default": {
+        "url": "https://x/f.jar",
+        "name": "folia.jar"
+       }
+      }
+     }
+    ]
+   },
+   "https://api.purpurmc.org/v2/purpur": {
+    "versions": [
+     "1.20.6",
+     "1.21",
+     "1.21.1",
+     "x"
+    ]
+   },
+   "https://api.purpurmc.org/v2/purpur/1.21": {
+    "builds": {
+     "latest": "2300",
+     "all": []
+    }
+   },
+   "https://api.purpurmc.org/v2/purpur/1.20.6": {
+    "builds": {}
+   },
+   "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json": {
+    "versions": [
+     {
+      "id": "26w01a",
+      "type": "snapshot",
+      "url": "https://p/s.json"
+     },
+     {
+      "id": "26.4.1",
+      "type": "release",
+      "url": "https://p/a.json"
+     },
+     {
+      "id": "1.0",
+      "type": "release",
+      "url": "https://p/b.json"
+     }
+    ]
+   },
+   "https://p/a.json": {
+    "downloads": {
+     "server": {
+      "url": "https://p/server.jar",
+      "sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "size": 9
+     }
+    }
+   },
+   "https://p/b.json": {
+    "downloads": {
+     "client": {}
+    }
+   },
+   "https://meta.fabricmc.net/v2/versions/game": [
+    {
+     "version": "26w01a",
+     "stable": false
+    },
+    {
+     "version": "26.4.1",
+     "stable": true
+    },
+    {
+     "version": "1.14",
+     "stable": true
+    }
+   ],
+   "https://meta.fabricmc.net/v2/versions/loader": [
+    {
+     "version": "0.18.0-beta",
+     "stable": false
+    },
+    {
+     "version": "0.17.3",
+     "stable": true
+    }
+   ],
+   "https://meta.fabricmc.net/v2/versions/installer": [
+    {
+     "version": "1.1.0",
+     "stable": false
+    }
+   ],
+   "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json": {
+    "promos": {
+     "1.20.1-latest": "47.4.0",
+     "1.20.1-recommended": "47.3.0",
+     "1.21-latest": "51.0.1",
+     "1.7.10_pre4-latest": "10.12.2.1149"
+    }
+   },
+   "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar.sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+   "https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml": "<metadata><versioning><versions><version>21.1.77</version><version>21.1.100</version><version>21.1.101-beta</version><version>21.0.5-beta</version><version>26.1.0.5</version><version>0.25w14craftmine.3-beta</version><version>20.4.80-beta</version></versions></versioning></metadata>",
+   "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.100/neoforge-21.1.100-installer.jar.sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd  neoforge.jar"
+  },
+  "versions": [
+   [
+    "paper",
+    [
+     "26.4.1",
+     "26.4",
+     "1.21.10",
+     "1.21.4",
+     "1.21",
+     "1.8.8"
+    ]
+   ],
+   [
+    "folia",
+    [
+     "1.21.4"
+    ]
+   ],
+   [
+    "velocity",
+    [
+     "3.4.0-SNAPSHOT",
+     "3.3.0-SNAPSHOT",
+     "3.1.0"
+    ]
+   ],
+   [
+    "purpur",
+    [
+     "1.21.1",
+     "1.21",
+     "1.20.6"
+    ]
+   ],
+   [
+    "vanilla",
+    [
+     "26.4.1",
+     "1.0"
+    ]
+   ],
+   [
+    "fabric",
+    [
+     "26.4.1",
+     "1.14"
+    ]
+   ],
+   [
+    "forge",
+    [
+     "1.21",
+     "1.20.1"
+    ]
+   ],
+   [
+    "neoforge",
+    [
+     "26.1",
+     "1.21.1",
+     "1.21",
+     "1.20.4"
+    ]
+   ]
+  ],
+  "builds": [
+   [
+    "paper",
+    "1.21.4",
+    false,
+    {
+     "label": "232",
+     "url": "https://x/232.jar",
+     "name": "paper-1.21.4-232.jar",
+     "sha256": "abababababababababababababababababababababababababababababababab",
+     "sha1": "",
+     "beta": false,
+     "size": 6
+    }
+   ],
+   [
+    "paper",
+    "26.4.1",
+    false,
+    {
+     "experimental": "26.4.1 için kararlı (STABLE) Paper sürümü yok."
+    }
+   ],
+   [
+    "paper",
+    "26.4.1",
+    true,
+    {
+     "label": "3",
+     "url": "https://x/3.jar",
+     "name": "paper-26.4.1-3.jar",
+     "sha256": "abababababababababababababababababababababababababababababababab",
+     "sha1": "",
+     "beta": true,
+     "size": 7
+    }
+   ],
+   [
+    "paper",
+    "9.9",
+    true,
+    {
+     "error": "9.9 için kararlı (STABLE) Paper sürümü yok."
+    }
+   ],
+   [
+    "paper",
+    "8.8",
+    false,
+    {
+     "error": "PaperMC hatası: yok"
+    }
+   ],
+   [
+    "paper",
+    "7.7",
+    false,
+    {
+     "error": "fill.papermc.io adresine bağlanılamadı: HTTP 404 Not Found"
+    }
+   ],
+   [
+    "folia",
+    "1.21.4",
+    false,
+    {
+     "label": "9",
+     "url": "https://x/f.jar",
+     "name": "folia.jar",
+     "sha256": "",
+     "sha1": "",
+     "beta": true,
+     "size": 0
+    }
+   ],
+   [
+    "purpur",
+    "1.21",
+    false,
+    {
+     "label": "2300",
+     "url": "https://api.purpurmc.org/v2/purpur/1.21/latest/download",
+     "name": "purpur-1.21-2300.jar",
+     "sha256": "",
+     "sha1": "",
+     "beta": false,
+     "size": 0
+    }
+   ],
+   [
+    "purpur",
+    "1.20.6",
+    false,
+    {
+     "error": "1.20.6 için Purpur sürümü bulunamadı."
+    }
+   ],
+   [
+    "vanilla",
+    "26.4.1",
+    false,
+    {
+     "label": "26.4.1",
+     "url": "https://p/server.jar",
+     "name": "minecraft_server.26.4.1.jar",
+     "sha256": "",
+     "sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "beta": false,
+     "size": 9
+    }
+   ],
+   [
+    "vanilla",
+    "1.0",
+    false,
+    {
+     "error": "1.0 için resmi sunucu dosyası yok."
+    }
+   ],
+   [
+    "vanilla",
+    "5.5",
+    false,
+    {
+     "error": "5.5 sürümü bulunamadı."
+    }
+   ],
+   [
+    "fabric",
+    "26.4.1",
+    false,
+    {
+     "label": "0.17.3",
+     "url": "https://meta.fabricmc.net/v2/versions/loader/26.4.1/0.17.3/1.1.0/server/jar",
+     "name": "fabric-server-mc.26.4.1-loader.0.17.3-launcher.1.1.0.jar",
+     "sha256": "",
+     "sha1": "",
+     "beta": false,
+     "size": 0
+    }
+   ],
+   [
+    "forge",
+    "1.20.1",
+    false,
+    {
+     "label": "47.3.0",
+     "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-installer.jar",
+     "name": "forge-1.20.1-47.3.0-installer.jar",
+     "sha256": "",
+     "sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "beta": false,
+     "size": 0
+    }
+   ],
+   [
+    "forge",
+    "1.21",
+    false,
+    {
+     "label": "51.0.1",
+     "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21-51.0.1/forge-1.21-51.0.1-installer.jar",
+     "name": "forge-1.21-51.0.1-installer.jar",
+     "sha256": "",
+     "sha1": "",
+     "beta": false,
+     "size": 0
+    }
+   ],
+   [
+    "forge",
+    "1.5",
+    false,
+    {
+     "error": "1.5 için Forge sürümü bulunamadı."
+    }
+   ],
+   [
+    "neoforge",
+    "1.21.1",
+    false,
+    {
+     "label": "21.1.100",
+     "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.100/neoforge-21.1.100-installer.jar",
+     "name": "neoforge-21.1.100-installer.jar",
+     "sha256": "",
+     "sha1": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+     "beta": false,
+     "size": 0
+    }
+   ],
+   [
+    "neoforge",
+    "1.21",
+    false,
+    {
+     "label": "21.0.5-beta",
+     "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.0.5-beta/neoforge-21.0.5-beta-installer.jar",
+     "name": "neoforge-21.0.5-beta-installer.jar",
+     "sha256": "",
+     "sha1": "",
+     "beta": true,
+     "size": 0
+    }
+   ],
+   [
+    "neoforge",
+    "1.99",
+    false,
+    {
+     "error": "1.99 için NeoForge sürümü bulunamadı."
+    }
+   ]
+  ],
+  "installed": [
+   [
+    "paper-1.21.4-232.jar",
+    [
+     "paper",
+     "1.21.4",
+     "232"
+    ]
+   ],
+   [
+    "server-1.20.1.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "mc.26.1.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "fabric-server-mc.1.21.11-loader.0.16.9-launcher.1.0.1.jar",
+    [
+     "fabric",
+     "1.21.11",
+     "0.16.9"
+    ]
+   ],
+   [
+    "spigot.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "a1.20.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "craft_1.8.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "x-26.4.1-y.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "libraries/net/neoforged/neoforge/21.1.77/win_args.txt",
+    [
+     "neoforge",
+     "1.21.1",
+     "21.1.77"
+    ]
+   ],
+   [
+    "1.16.5.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "mod-10.2.jar",
+    [
+     "paper",
+     "",
+     ""
+    ]
+   ],
+   [
+    "purpur-1.21-5.jar",
+    [
+     "purpur",
+     "1.21",
+     "5"
+    ]
+   ],
+   [
+    "folia-1.20.6-3.jar",
+    [
+     "folia",
+     "1.20.6",
+     "3"
+    ]
+   ],
+   [
+    "minecraft_server.1.21.4.jar",
+    [
+     "vanilla",
+     "1.21.4",
+     "1.21.4"
+    ]
+   ],
+   [
+    "velocity-3.4.0-SNAPSHOT-500.jar",
+    [
+     "velocity",
+     "3.4.0-SNAPSHOT",
+     "500"
+    ]
+   ],
+   [
+    "libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt",
+    [
+     "forge",
+     "1.20.1",
+     "47.3.0"
+    ]
+   ],
+   [
+    "forge-1.16.5-36.2.34.jar",
+    [
+     "forge",
+     "1.16.5",
+     "36.2.34"
+    ]
+   ],
+   [
+    "forge-1.12.2-14.23.5.2859-universal.jar",
+    [
+     "forge",
+     "1.12.2",
+     "14.23.5.2859"
+    ]
+   ],
+   [
+    "PAPER-1.21.4-9.JAR",
+    [
+     "paper",
+     "1.21.4",
+     "9"
+    ]
+   ],
+   [
+    "libraries\\net\\neoforged\\neoforge\\26.1.2.3\\win_args.txt",
+    [
+     "neoforge",
+     "26.1.2",
+     "26.1.2.3"
+    ]
+   ]
+  ],
+  "jar_versions": [
+   [
+    "paper-1.21.4-232.jar",
+    "1.21.4"
+   ],
+   [
+    "server-1.20.1.jar",
+    "1.20.1"
+   ],
+   [
+    "mc.26.1.jar",
+    "26.1"
+   ],
+   [
+    "fabric-server-mc.1.21.11-loader.0.16.9-launcher.1.0.1.jar",
+    "1.21.11"
+   ],
+   [
+    "spigot.jar",
+    ""
+   ],
+   [
+    "a1.20.jar",
+    ""
+   ],
+   [
+    "craft_1.8.jar",
+    "1.8"
+   ],
+   [
+    "x-26.4.1-y.jar",
+    "26.4.1"
+   ],
+   [
+    "libraries/net/neoforged/neoforge/21.1.77/win_args.txt",
+    ""
+   ],
+   [
+    "1.16.5.jar",
+    "1.16.5"
+   ],
+   [
+    "mod-10.2.jar",
+    ""
+   ]
+  ],
+  "required": [
+   [
+    "1.8.9",
+    8,
+    8
+   ],
+   [
+    "1.16.5",
+    8,
+    8
+   ],
+   [
+    "1.17",
+    16,
+    17
+   ],
+   [
+    "1.17.1",
+    16,
+    17
+   ],
+   [
+    "1.18",
+    17,
+    17
+   ],
+   [
+    "1.20.4",
+    17,
+    17
+   ],
+   [
+    "1.20.5",
+    21,
+    21
+   ],
+   [
+    "1.21",
+    21,
+    21
+   ],
+   [
+    "1.21.11",
+    21,
+    21
+   ],
+   [
+    "26.1",
+    25,
+    25
+   ],
+   [
+    "26.4.1",
+    25,
+    25
+   ],
+   [
+    "27.1",
+    25,
+    25
+   ],
+   [
+    "",
+    null,
+    21
+   ],
+   [
+    "x",
+    null,
+    21
+   ],
+   [
+    "3.4.0-SNAPSHOT",
+    8,
+    8
+   ]
+  ]
+ }
 }

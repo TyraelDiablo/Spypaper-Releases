@@ -2,14 +2,22 @@
 //! konuşur; arayüz hiç açık olmasa da görevler, bakım ve çökme bekçisi çalışır.
 use crate::danger::Danger;
 use crate::error::Text;
+use crate::gamelang::{self, GameLang};
+use crate::logtrans::LogTranslator;
 use crate::logwatch::LogWatcher;
 use crate::maintenance::Maintenance;
+use crate::metrics::Metrics;
+use crate::perf::Perf;
+use crate::perfhist::{PerfHistory, Values};
+use crate::players::Players;
 use crate::plugins::PluginStore;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
 use crate::{backup::Backups, playermsg, properties::Properties, Lang, ServerProcess, ServerProfile, State};
+use chrono::NaiveDateTime;
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, Weak};
+use std::path::Path;
+use std::sync::{Arc, Mutex, RwLock, Weak};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -23,6 +31,12 @@ pub struct App {
     pub plugins: PluginStore,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
+    pub perf: Perf,
+    pub perf_history: PerfHistory,
+    /// Log iletilerini panel diline çevirir.
+    pub translator: LogTranslator,
+    pub metrics: Mutex<Metrics>,
+    game_lang: RwLock<Arc<GameLang>>,
     /// Oyuncu adı (küçük harf) -> oyun dili; SpypaperMessages eklentisi bildirir.
     pub player_locales: Arc<Mutex<HashMap<String, String>>>,
     lang: Lang,
@@ -62,6 +76,11 @@ impl App {
         Arc::new(Self {
             scheduler: Scheduler::new(&server, lang),
             maintenance: Maintenance::new(&server, lang, online),
+            perf: Perf::new(&server),
+            perf_history: PerfHistory::new(&profile.path()),
+            translator: LogTranslator::new(lang),
+            metrics: Mutex::default(),
+            game_lang: RwLock::default(),
             plugins: PluginStore::new(profile),
             server,
             logs,
@@ -85,6 +104,26 @@ impl App {
 
     pub fn danger(&self) -> Danger {
         Danger::new(&self.server)
+    }
+
+    pub fn players(&self) -> Players {
+        Players::new(&self.profile().path())
+    }
+
+    /// Minecraft'ın dil dosyalarını panelin o anki dilinde yükler; panel dili değişince yeniden çağrılır.
+    /// `base`: Spypaper'ın klasörü (`Translation/` orada aranır).
+    pub fn load_game_lang(&self, base: &Path) -> gamelang::Status {
+        let dirs = gamelang::dirs(base, &self.profile().path());
+        let g = GameLang::load(&dirs, &gamelang::mc_code(self.lang.get().lang()));
+        let status = g.status;
+        self.translator.set_game(g.clone());
+        *self.game_lang.write().unwrap() = Arc::new(g);
+        status
+    }
+
+    /// Eşya, büyü ve başarım adları.
+    pub fn game_lang(&self) -> Arc<GameLang> {
+        self.game_lang.read().unwrap().clone()
     }
 
     /// Log'a göre şu an içeridekiler.
@@ -115,7 +154,25 @@ impl App {
         if let Err(e) = self.maintenance.tick(now) {
             eprintln!("[bakım] {}: {}", self.profile().name(), self.lang.text(&e));
         }
+        self.perf.tick(Instant::now(), now);
+        if self.server.is_running() {
+            if let Err(e) = self.perf_history.tick(now, || self.measure(now)) {
+                eprintln!("[performans] {}: {e}", self.profile().name());
+            }
+        }
         self.watch_crashes(Instant::now());
+    }
+
+    fn measure(&self, now: NaiveDateTime) -> Values {
+        let fresh = self.perf.latest().filter(|s| (now - s.time).num_minutes() < 5);
+        let used = self.server.pid().and_then(|pid| self.metrics.lock().unwrap().sample(pid));
+        Values {
+            tps: fresh.and_then(|s| s.tps),
+            mspt: fresh.and_then(|s| s.mspt),
+            ram_mb: used.map(|u| u.ram_bytes as f64 / 1048576.0),
+            cpu: used.map(|u| f64::from(u.cpu)),
+            players: Some(self.online_players().len() as f64),
+        }
     }
 
     /// Çökme bekçisi: "Çökünce otomatik yeniden başlat" açık sunucu beklenmedik kapanırsa 10 saniye sonra başlatılır;

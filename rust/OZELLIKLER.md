@@ -11,9 +11,9 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `ai` | 209 | Yapay zeka sağlayıcıları (Esplora). | ⬜ |
 | `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ⬜ |
 | `attach` | 257 | Spypaper dışında (ya da Spypaper kapanıp yeniden açılınca) hâlâ çalışan sunucuya yeniden bağlanma. | ✅ `attach`, `rcon` |
-| `auth` | 209 | Panel doğrulaması: Spypaper'a erişim için şifre, güvenlik sorusu ve kimlik doğrulama uygulaması (TOTP). | ⬜ |
+| `auth` | 209 | Panel doğrulaması: Spypaper'a erişim için şifre, güvenlik sorusu ve kimlik doğrulama uygulaması (TOTP). | ✅ `auth` |
 | `autostart` | 40 | Windows açılınca Spypaper'ı başlatma (HKCU\...\Run). | ⬜ |
-| `bedrock` | 181 | Bedrock Dedicated Server (BDS): Mojang'ın resmi Bedrock sunucusu. | 🟡 tanıma ve konsol (indirme/güncelleme kaldı) |
+| `bedrock` | 181 | Bedrock Dedicated Server (BDS): Mojang'ın resmi Bedrock sunucusu. | ✅ `bedrock` (indirme/güncelleme dahil) |
 | `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ⬜ |
 | `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ⬜ |
 | `bedrock_map` | 255 | Bedrock için harita: dünyanın kopyası Chunker (The Hive, MIT) ile Java biçimine çevrilir, çevrilen dünyayı BlueMap CLI (MIT) çizer ve kendi web sunucusuyla gösterir. | ⬜ |
@@ -52,12 +52,12 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
 | `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ⬜ |
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
-| `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ⬜ |
+| `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ✅ `java` |
 | `langwizard` | 168 | Spypaper Language Wizard: kullanıcıların Spypaper arayüzünü kendi dillerine çevirmesi. | ⬜ |
 | `leveldb_ro` | 180 | Salt okunur LevelDB okuyucu (Bedrock dünya veritabanı: worlds/<dünya>/db). | ⬜ |
 | `leveldb_write` | 146 | Bedrock dünya veritabanına (LevelDB) tek bir anahtar yazmak: güncel .log dosyasına yeni bir yazma grubu eklenir. | ⬜ |
-| `logtrans` | 201 | Sunucu log mesajlarını oyunun kendi dil dosyalarıyla çevirir (çevrimdışı, API gerekmez). | ⬜ |
-| `logtrans_table` | 965 | Sunucunun (Paper/Spigot/vanilla) kendi log satırları için önceden hazırlanmış çeviriler. | ⬜ |
+| `logtrans` | 201 | Sunucu log mesajlarını oyunun kendi dil dosyalarıyla çevirir (çevrimdışı, API gerekmez). | ✅ `logtrans`, `gamelang` |
+| `logtrans_table` | 965 | Sunucunun (Paper/Spigot/vanilla) kendi log satırları için önceden hazırlanmış çeviriler. | ✅ `logtable.json` (tools/gen_logtable.py üretir) |
 | `logwatch` | 408 | logs/latest.log takibi: olay ayrıştırma, çevrimiçi zaman çizgisi, geçmiş. | ✅ `logwatch`, `metrics` |
 | `maintenance` | 311 | Bakım modu: MOTD, whitelist, oyuncuları atma, otomatik yedek ve haftalık plan. | ✅ `maintenance` |
 | `maps` | 386 | Hazır harita taslakları (Skyblock, PvP arenaları...). | ⬜ |
@@ -66,14 +66,14 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ⬜ |
 | `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ⬜ |
 | `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ⬜ |
-| `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | ⬜ |
+| `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
 | `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ⬜ |
 | `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ⬜ |
 | `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ⬜ |
-| `perf` | 226 | TPS / MSPT ölçümü. | ⬜ |
-| `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ⬜ |
+| `perf` | 226 | TPS / MSPT ölçümü. | ✅ `perf` |
+| `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
 | `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
-| `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | ⬜ |
+| `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
 | `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ⬜ |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ⬜ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ⬜ |
@@ -86,7 +86,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `server` | 382 | Minecraft sunucu sürecini başlatma, durdurma ve komut gönderme. | ✅ `server`, `logline` |
 | `skins` | 132 | Oyuncu kafaları: Mojang'dan skin indirip yüz (8x8 + şapka katmanı) çıkarır, diske önbellekler. | ⬜ |
 | `skinsr` | 89 | Oyuncu skin'i: SkinsRestorer eklentisi/modu üzerinden (yalnızca o sunucuda geçerli). | ⬜ |
-| `software` | 357 | Sunucu yazılımı sağlayıcıları: Paper, Purpur, Vanilla, Fabric, Forge, NeoForge. | ⬜ |
+| `software` | 357 | Sunucu yazılımı sağlayıcıları: Paper, Purpur, Vanilla, Fabric, Forge, NeoForge. | ✅ `software` |
 | `spark` | 73 | Kasma analizi: spark profilcisi. | ⬜ |
 | `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ⬜ |
 | `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ⬜ |
@@ -101,7 +101,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `tunnel` | 358 | Port açmadan bağlanma: playit.gg tüneli. | ⬜ |
 | `uninstall` | 162 | Spypaper'ı kaldırma (Ayarlar → Spypaper'ı kaldır). | ⬜ |
 | `units` | 31 | Ölçü birimleri: metrik (m, km) ya da imparatorluk (ft, mi). | ⬜ |
-| `updater` | 162 | Paper sunucu jar'ını PaperMC Fill API (v3) üzerinden günceller. | ⬜ |
+| `updater` | 162 | Paper sunucu jar'ını PaperMC Fill API (v3) üzerinden günceller. | ✅ `software`, `net` |
 | `velocity` | 210 | Velocity proxy: velocity.toml okuma/düzenleme ve arka uç (Paper) sunucularını proxy'ye bağlama. | ⬜ |
 | `voxel` | 104 | 16×16×16 voksel (küçük küp) modeller: kaydetme ve Minecraft eşya modeline (elements) dönüştürme. | ⬜ |
 | `worldborder` | 86 | Dünya sınırı: koordinatlardan /worldborder komutları. | ⬜ |

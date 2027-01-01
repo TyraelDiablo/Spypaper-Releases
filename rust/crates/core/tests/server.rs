@@ -1,6 +1,10 @@
 //! Süreç yönetimi testleri. Bu program "nogui" parametresiyle çağrılınca sahte bir Minecraft sunucusu gibi davranır;
 //! böylece testler üç işletim sisteminde de Java olmadan çalışır.
+mod common;
+
+use spypaper_core::perf::Status;
 use spypaper_core::scheduler::{Action, Task};
+use spypaper_core::software::{self, Build, Kind};
 use spypaper_core::{attach, backup::SavePause, App, Event, Lang, ServerProcess, Settings, State};
 use std::fs::{self, OpenOptions};
 use std::io::{BufRead, Read, Write};
@@ -16,10 +20,13 @@ fn main() {
     if args.iter().any(|a| a == "nogui") {
         return fake_server(&args);
     }
+    if args.iter().any(|a| a == "--installServer") {
+        return fake_installer(&args);
+    }
     if args.iter().any(|a| a == "uyu") {
         return std::thread::sleep(Duration::from_secs(20));
     }
-    let tests: [(&str, fn()); 13] = [
+    let tests: [(&str, fn()); 15] = [
         ("lifecycle", lifecycle),
         ("chat_cannot_change_state", chat_cannot_change_state),
         ("crash_is_reported", crash_is_reported),
@@ -33,6 +40,8 @@ fn main() {
         ("scheduled_tasks_run", scheduled_tasks_run),
         ("maintenance_kicks_and_restores", maintenance_kicks_and_restores),
         ("watchdog_restarts_after_a_crash", watchdog_restarts_after_a_crash),
+        ("tps_is_measured_quietly", tps_is_measured_quietly),
+        ("loader_is_installed", loader_is_installed),
     ];
     for (name, f) in tests {
         let t = Instant::now();
@@ -96,11 +105,35 @@ fn fake_server(args: &[String]) {
                 std::thread::sleep(Duration::from_millis(400));
                 say("Saved the game");
             }
+            "tick query" => {
+                say("The game is running normally");
+                say("Target tick rate: 20.0 per second.");
+                say("Average time per tick: 62.5ms (Target: 50.0ms)");
+            }
             l => say(&format!("KOMUT {l}")),
         }
     }
     loop {
         std::thread::sleep(Duration::from_secs(1)); // stdin kapandı ama sunucu yaşar (Spypaper kapanmış gibi)
+    }
+}
+
+/// NeoForge/Forge kurulum programı gibi: çalışma klasörüne dosyaları koyar.
+fn fake_installer(args: &[String]) {
+    let jar = args.iter().find(|a| a.ends_with(".jar")).unwrap();
+    println!("kuruluyor: {jar}");
+    eprintln!("hata akışı da görünür");
+    if jar.contains("bozuk") {
+        std::process::exit(4);
+    }
+    fs::write(format!("{jar}.log"), "x").unwrap();
+    if jar.contains("neoforge") {
+        let dir = Path::new("libraries/net/neoforged/neoforge/21.1.77");
+        fs::create_dir_all(dir).unwrap();
+        ["win_args.txt", "unix_args.txt"].iter().for_each(|f| fs::write(dir.join(f), "x").unwrap());
+    } else {
+        fs::write("minecraft_server.1.16.5.jar", "x").unwrap();
+        fs::write("forge-1.16.5-36.2.34.jar", "x").unwrap();
     }
 }
 
@@ -565,4 +598,72 @@ fn watchdog_restarts_after_a_crash() {
     app.watch_crashes(at(2000));
     app.watch_crashes(at(2100));
     assert!(!srv.is_running());
+}
+
+fn tps_is_measured_quietly() {
+    let e = setup("");
+    let app = app_of(&e);
+    let (srv, perf) = (&app.server, &app.perf);
+    let time = chrono::NaiveDate::from_ymd_opt(2027, 1, 1).unwrap().and_hms_opt(0, 0, 0).unwrap();
+    perf.tick(Instant::now(), time);
+    assert_eq!(perf.status(), Status::Stopped);
+    srv.start().unwrap();
+    until("açılma", || srv.state() == State::Running);
+    let t0 = Instant::now();
+    let tick = |s: u64| perf.tick(t0 + Duration::from_secs(s), time);
+    tick(1);
+    assert_eq!(perf.status(), Status::Waiting);
+    tick(7); // sorar
+    srv.send("isaret").unwrap(); // kullanıcı komutu gizlemeyi bitirir
+    until("komut", || commands(srv).contains(&"isaret".to_string()));
+    tick(12);
+    tick(22); // yeniden sorar, bu kez araya giren yok
+    let replies = || fs::read_to_string(srv.profile().path().join("logs/latest.log")).unwrap();
+    until("yanıt", || replies().matches("Average time per tick").count() == 2);
+    std::thread::sleep(Duration::from_millis(300));
+    tick(27);
+    assert_eq!(perf.status(), Status::Ok);
+    let s = perf.latest().unwrap();
+    assert_eq!((s.tps, s.mspt), (Some(16.0), Some(62.5)));
+    let shown = srv.history().iter().filter(|l| l.contains("Average time")).count();
+    assert!(shown <= 1, "{:?}", srv.history());
+    srv.profile().set("perf_monitor", false).unwrap();
+    tick(60);
+    assert_eq!(perf.status(), Status::Off);
+    srv.stop().unwrap();
+    until("kapanma", || !srv.is_running());
+}
+
+fn loader_is_installed() {
+    let body = || common::Page::from(b"kurulum".to_vec());
+    let web = common::serve(["neo", "forge", "bozuk"].map(|n| (format!("https://s/{n}"), body())).into());
+    let net = spypaper_core::net::Net::new("").with_mirror(&web.base);
+    let java = std::env::current_exe().unwrap().to_string_lossy().into_owned();
+    let run = |kind, url: &str, version: &str, label: &str, file: &str| {
+        let d = tempfile::tempdir().unwrap();
+        fs::write(d.path().join("paper-1.jar"), "eski").unwrap();
+        let b = Build {
+            kind,
+            version: version.into(),
+            label: label.into(),
+            url: format!("https://s/{url}"),
+            file: file.into(),
+            check: spypaper_core::net::Check::None,
+            size: 0,
+            beta: false,
+        };
+        let mut lines = Vec::new();
+        let log = &mut |l: &str| lines.push(l.to_owned());
+        let got = software::install(&net, &b, d.path(), "paper-1.jar", &java, &mut |_, _| true, log);
+        assert!(lines.iter().any(|l| l.starts_with("kuruluyor")) && lines.iter().any(|l| l.contains("hata akışı")));
+        assert!(!d.path().join(file).exists() && !d.path().join(format!("{file}.log")).exists());
+        (got, d.path().join("paper-1.jar").exists())
+    };
+    let args = if cfg!(windows) { "win_args.txt" } else { "unix_args.txt" };
+    let neo = run(Kind::NeoForge, "neo", "1.21.1", "21.1.77", "neoforge-21.1.77-installer.jar");
+    assert_eq!(neo, (Ok(format!("libraries/net/neoforged/neoforge/21.1.77/{args}")), false));
+    let old = run(Kind::Forge, "forge", "1.16.5", "36.2.34", "forge-1.16.5-36.2.34-installer.jar");
+    assert_eq!(old, (Ok("forge-1.16.5-36.2.34.jar".into()), false));
+    let (e, kept) = run(Kind::Forge, "bozuk", "1.16.5", "1", "bozuk-installer.jar");
+    assert!(e.unwrap_err().to_string().contains("çıkış kodu 4") && kept); // eski jar yerinde kalır
 }

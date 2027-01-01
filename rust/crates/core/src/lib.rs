@@ -8,18 +8,27 @@
 
 pub mod app;
 pub mod attach;
+pub mod auth;
 pub mod backup;
 pub mod bedrock;
 pub mod danger;
 pub mod detect;
 pub mod error;
+pub mod gamelang;
 pub mod i18n;
+pub mod java;
 pub mod javaargs;
 pub mod logline;
+pub mod logtrans;
 pub mod logwatch;
 pub mod maintenance;
 pub mod metrics;
+pub mod nbt;
+pub mod net;
+pub mod perf;
+pub mod perfhist;
 pub mod playermsg;
+pub mod players;
 pub mod plugins;
 pub mod properties;
 pub mod rcon;
@@ -28,6 +37,7 @@ pub mod scheduler;
 pub mod secrets;
 pub mod server;
 pub mod settings;
+pub mod software;
 mod util;
 
 pub use app::App;

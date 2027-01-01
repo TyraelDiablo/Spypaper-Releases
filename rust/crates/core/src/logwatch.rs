@@ -165,6 +165,12 @@ fn parse_line(line: &str) -> Option<Parsed<'_>> {
     })
 }
 
+/// Saat ve düzey önekinden (26.x'te "System chat: " da) sonraki ileti; önek tanınmazsa satırın kendisi.
+pub(crate) fn message(line: &str) -> &str {
+    let msg = parse_line(line).map_or(line, |p| p.msg);
+    SYS.find(msg).map_or(msg, |m| &msg[m.end()..])
+}
+
 /// (tür, oyuncu, metin). Ölüm iletisi yalnızca daha önce girdiği görülen oyuncular için tanınır.
 fn classify<'a>(level: &str, msg: &'a str, known: &mut HashSet<String>) -> (Kind, &'a str, &'a str) {
     let msg = SYS.find(msg).map_or(msg, |m| &msg[m.end()..]);

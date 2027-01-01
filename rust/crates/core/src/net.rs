@@ -1,0 +1,199 @@
+//! İnternet istekleri: JSON/metin okuma ve doğrulanmış dosya indirme.
+//! Sertifikalar işletim sisteminin deposundan okunur (HTTPS tarayan antivirüsler ve şirket ağları kendi sertifikasını
+//! oraya ekler); depo boşsa ya da yoksa gömülü liste kullanılır. HTTPS_PROXY ortam değişkenine uyulur.
+use crate::error::{Error, Result};
+use serde_json::Value;
+use sha1::Sha1;
+use sha2::{Digest, Sha256};
+use std::fs;
+use std::io::{Read, Write};
+use std::path::Path;
+use std::sync::{Arc, LazyLock};
+use std::time::Duration;
+use ureq::tls::{Certificate, RootCerts, TlsConfig};
+use ureq::{http, Agent, Body};
+
+/// Yanıt metni için üst sınır; indirmeler bununla sınırlı değildir.
+const TEXT_LIMIT: u64 = 64 * 1024 * 1024;
+
+/// İndirilen dosyanın beklenen özeti (onaltılık).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Check {
+    /// Sağlayıcı özet vermiyor; yalnızca boyuta bakılır.
+    #[default]
+    None,
+    Sha1(String),
+    Sha256(String),
+}
+
+impl Check {
+    pub fn sha1(hex: &str) -> Self {
+        if hex.is_empty() {
+            Check::None
+        } else {
+            Check::Sha1(hex.to_lowercase())
+        }
+    }
+
+    pub fn sha256(hex: &str) -> Self {
+        if hex.is_empty() {
+            Check::None
+        } else {
+            Check::Sha256(hex.to_lowercase())
+        }
+    }
+}
+
+enum Hasher {
+    None,
+    Sha1(Sha1),
+    Sha256(Sha256),
+}
+
+#[derive(Clone)]
+pub struct Net {
+    agent: Agent,
+    user_agent: String,
+    mirror: Option<String>,
+}
+
+fn roots() -> RootCerts {
+    static ROOTS: LazyLock<Option<Arc<Vec<Certificate<'static>>>>> = LazyLock::new(|| {
+        let found = rustls_native_certs::load_native_certs().certs;
+        let list: Vec<_> = found.iter().map(|c| Certificate::from_der(c).to_owned()).collect();
+        (!list.is_empty()).then(|| Arc::new(list))
+    });
+    ROOTS.clone().map_or(RootCerts::WebPki, RootCerts::Specific)
+}
+
+impl Net {
+    /// `contact`: kullanıcının isteğe bağlı iletişim bilgisi; PaperMC isteklerde bunu bekler.
+    pub fn new(contact: &str) -> Self {
+        let agent = Agent::config_builder()
+            .tls_config(TlsConfig::builder().root_certs(roots()).build())
+            .timeout_connect(Some(Duration::from_secs(20)))
+            .timeout_recv_response(Some(Duration::from_secs(60)))
+            .build()
+            .new_agent();
+        // satır sonu gibi karakterler isteği bozmasın
+        let contact: String = contact.chars().filter(|c| c.is_ascii_graphic() || *c == ' ').collect();
+        let contact = if contact.trim().is_empty() { "not set" } else { contact.trim() };
+        let user_agent = format!("Spypaper/{} (Minecraft server panel; contact: {contact})", crate::VERSION);
+        Self { agent, user_agent, mirror: None }
+    }
+
+    /// Testler için: `https://site/yol` yerine `{base}/site/yol` okunur.
+    #[doc(hidden)]
+    pub fn with_mirror(mut self, base: &str) -> Self {
+        self.mirror = Some(base.to_owned());
+        self
+    }
+
+    fn open(&self, url: &str, limit: Duration) -> std::result::Result<http::Response<Body>, String> {
+        let real = match &self.mirror {
+            Some(base) => format!("{base}/{}", url.trim_start_matches("https://")),
+            None => url.to_owned(),
+        };
+        let req = self.agent.get(&real).header("User-Agent", &self.user_agent).header("Accept-Language", "en-US");
+        req.config().timeout_global(Some(limit)).build().call().map_err(|e| reason(&e))
+    }
+
+    pub fn text(&self, url: &str) -> Result<String> {
+        let read = |mut r: http::Response<Body>| {
+            r.body_mut().with_config().limit(TEXT_LIMIT).read_to_vec().map_err(|e| reason(&e))
+        };
+        let bytes = self.open(url, Duration::from_secs(60)).and_then(read);
+        bytes
+            .map(|b| String::from_utf8_lossy(&b).into_owned())
+            .map_err(|e| Error::new("{host} adresine bağlanılamadı: {e}").with("host", host(url)).with("e", e))
+    }
+
+    pub fn json(&self, url: &str) -> Result<Value> {
+        serde_json::from_str(&self.text(url)?)
+            .map_err(|e| Error::new("{host} beklenmeyen bir yanıt verdi: {e}").with("host", host(url)).with("e", e))
+    }
+
+    /// `dest`e indirir. Dosya tamamlanıp doğrulanana kadar `dest` değişmez (yanında `.part` olarak durur).
+    /// `progress(alınan, toplam)` `false` dönerse iptal edilir; toplam bilinmiyorsa 0'dır.
+    pub fn download(
+        &self,
+        url: &str,
+        dest: &Path,
+        check: &Check,
+        progress: &mut dyn FnMut(u64, u64) -> bool,
+    ) -> Result<()> {
+        let mut part = dest.as_os_str().to_owned();
+        part.push(".part");
+        let part = Path::new(&part);
+        let done = self
+            .fetch(url, part, check, progress)
+            .and_then(|()| fs::rename(part, dest).map_err(|e| Error::new("İndirme başarısız: {e}").with("e", e)));
+        if done.is_err() {
+            let _ = fs::remove_file(part);
+        }
+        done
+    }
+
+    fn fetch(&self, url: &str, to: &Path, check: &Check, progress: &mut dyn FnMut(u64, u64) -> bool) -> Result<()> {
+        let fail = |e: String| Error::new("İndirme başarısız: {e}").with("e", e);
+        let io = |e: std::io::Error| fail(e.to_string());
+        let res = self.open(url, Duration::from_secs(2 * 3600)).map_err(fail)?;
+        let total = res.body().content_length().unwrap_or(0);
+        let mut body = res.into_body().into_reader();
+        let mut out = fs::File::create(to).map_err(io)?;
+        let mut hash = match check {
+            Check::None => Hasher::None,
+            Check::Sha1(_) => Hasher::Sha1(Sha1::new()),
+            Check::Sha256(_) => Hasher::Sha256(Sha256::new()),
+        };
+        let (mut buf, mut got) = (vec![0; 256 * 1024], 0u64);
+        loop {
+            let n = body.read(&mut buf).map_err(io)?;
+            if n == 0 {
+                break;
+            }
+            out.write_all(&buf[..n]).map_err(io)?;
+            match &mut hash {
+                Hasher::None => {}
+                Hasher::Sha1(h) => h.update(&buf[..n]),
+                Hasher::Sha256(h) => h.update(&buf[..n]),
+            }
+            got += n as u64;
+            if !progress(got, total) {
+                return Err(Error::new("İndirme iptal edildi."));
+            }
+        }
+        // bağlantı yarıda koptuysa eksik dosya sağlam sayılmasın
+        if got < total {
+            return Err(fail(format!("incomplete download ({got}/{total})")));
+        }
+        out.sync_all().map_err(io)?;
+        let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+        let (name, ok) = match (hash, check) {
+            (Hasher::Sha1(h), Check::Sha1(want)) => ("SHA-1", hex(&h.finalize()) == *want),
+            (Hasher::Sha256(h), Check::Sha256(want)) => ("SHA-256", hex(&h.finalize()) == *want),
+            _ => ("", true),
+        };
+        if !ok {
+            return Err(
+                Error::new("Dosya doğrulanamadı ({algo} uyuşmuyor). Güncelleme iptal edildi.").with("algo", name)
+            );
+        }
+        Ok(())
+    }
+}
+
+fn host(url: &str) -> &str {
+    url.split("://").nth(1).unwrap_or(url).split('/').next().unwrap_or("")
+}
+
+fn reason(e: &ureq::Error) -> String {
+    match e {
+        ureq::Error::StatusCode(c) => {
+            let text = http::StatusCode::from_u16(*c).ok().and_then(|s| s.canonical_reason()).unwrap_or("");
+            format!("HTTP {c} {text}").trim_end().to_owned()
+        }
+        ureq::Error::Timeout(_) => "timeout".into(),
+        e => e.to_string(),
+    }
+}

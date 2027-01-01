@@ -101,7 +101,9 @@ def main():
                  for c, _ in i18n.LANGUAGES},
     }
     import parity2
+    import parity3
     out.update(parity2.collect())
+    out.update(parity3.collect())
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")

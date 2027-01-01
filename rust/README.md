@@ -4,12 +4,14 @@ Spypaper'ın Rust ile yeniden yazımı. **Henüz kullanıma hazır değil**; yay
 
 | Crate | Ne |
 |---|---|
-| `crates/core` | Çekirdek: ayarlar, sunucu algılama, başlat/durdur, konsol, RCON, yedek, çeviri. Pencere bilmez. |
+| `crates/core` | Çekirdek: ayarlar, sunucu algılama, başlat/durdur, konsol, yedek, görevler, oyuncu verileri, TPS, yazılım ve Java indirme… Pencere bilmez. |
 | `crates/headless` | Penceresiz sürüm. Şimdilik küçük bir komut satırı; web paneli sonraki aşamada (ekransız Linux, Termux). |
 
 Nelerin bittiği: [OZELLIKLER.md](OZELLIKLER.md) · Plan: [../TODO.md](../TODO.md)
 
 ## Derleme ve deneme
+
+Derlemek için bir C derleyicisi de gerekir (HTTPS kitaplığı için): Windows'ta Visual Studio Build Tools, Termux'ta `pkg install clang`.
 
 ```
 cd rust
@@ -22,9 +24,10 @@ Denerken 3.0'ın `config.json`'ını değil ayrı bir dosya ver: iki sürüm ayn
 
 ## Python sürümüyle aynı davranış
 
-`tools/parity.py` (ve çağırdığı `parity2.py`) aynı girdileri Python koduna verip sonuçlarını `crates/core/tests/parity.json`'a yazar; `cargo test` Rust'ta
+`tools/parity.py` (ve çağırdığı `parity2.py`, `parity3.py`) aynı girdileri Python koduna verip sonuçlarını `crates/core/tests/parity.json`'a yazar; `cargo test` Rust'ta
 aynı sonucu arar. `src/core` değişince yeniden çalıştır: `python3 rust/tools/parity.py`. Varsayılan ayarlar
-`crates/core/src/defaults.json`'dadır; Python'dakinden ayrılırsa test hata verir.
+`crates/core/src/defaults.json`'dadır; Python'dakinden ayrılırsa test hata verir. Log çevirisi tablosu `logtrans_table.py`'den üretilir:
+`python3 rust/tools/gen_logtable.py`. Gerçek indirme siteleri CI'da ayrıca denenir (`cargo test --test net -- --ignored`).
 
 Bilerek farklı olanlar:
 
@@ -41,3 +44,8 @@ Bilerek farklı olanlar:
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
 - Güvenli mod Bedrock'un `allowlist` ve `permission` komutlarını da tehlikeli sayar.
 - Çökme bekçisi çekirdektedir: pencere olmadan da çalışır.
+- İndirilen dosya tamamlanıp doğrulanana kadar `.part` adıyla durur; eski sunucu dosyası ancak kurulum bitince yedeğe taşınır.
+- Panel şifresinde her alfabenin harfi harf sayılır (Python yalnızca Latin harflerini sayıyordu).
+- Java, Linux, macOS ve Termux klasörlerinde de aranır. Forge/NeoForge'un gereken Java'sı sunucu hiç açılmadan da bilinir.
+- Boş sunucuda 0 ms tick süresi "ölçülemedi" değil 20 TPS sayılır. Bakır zırh ve aletlerin dayanıklılığı gösterilir.
+- Bozuk ya da kötü niyetli NBT dosyası belleği doldurmaz: uzunluklar ve iç içe geçme sınırlıdır.
