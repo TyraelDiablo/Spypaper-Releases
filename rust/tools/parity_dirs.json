@@ -1,0 +1,235 @@
+[
+ {
+  "name": "bos",
+  "files": {
+   "a.txt": ""
+  }
+ },
+ {
+  "name": "yalniz paper jar",
+  "files": {
+   "paper-1.21.4-120.jar": "",
+   "eula.txt": ""
+  }
+ },
+ {
+  "name": "iki paper, ayni surum",
+  "files": {
+   "paper-26.3-10.jar": [
+    "",
+    50
+   ],
+   "paper-26.3-12.jar": [
+    "",
+    5
+   ]
+  }
+ },
+ {
+  "name": "iki farkli surum, log yok",
+  "files": {
+   "paper-26.3-10.jar": [
+    "",
+    50
+   ],
+   "purpur-26.4-2.jar": [
+    "",
+    5
+   ]
+  }
+ },
+ {
+  "name": "jar logdan eski",
+  "files": {
+   "paper-26.3-10.jar": [
+    "",
+    500
+   ],
+   "server.jar": [
+    "",
+    600
+   ],
+   "logs/latest.log": [
+    "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n",
+    10
+   ]
+  }
+ },
+ {
+  "name": "jar logdan yeni",
+  "files": {
+   "paper-26.3-10.jar": [
+    "",
+    1
+   ],
+   "server.jar": [
+    "",
+    600
+   ],
+   "logs/latest.log": [
+    "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n",
+    10
+   ]
+  }
+ },
+ {
+  "name": "fabric log",
+  "files": {
+   "server.jar": "",
+   "logs/latest.log": "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n"
+  }
+ },
+ {
+  "name": "paper log",
+  "files": {
+   "server.jar": "",
+   "logs/latest.log": "[12:00:00 INFO]: Starting minecraft server version 1.21.4\n[12:00:00 INFO]: This server is running Paper version 1.21.4-1 (MC: 1.21.4)\n"
+  }
+ },
+ {
+  "name": "vanilla log",
+  "files": {
+   "server.jar": "",
+   "logs/latest.log": "[12:00:01] [Server thread/INFO]: Starting minecraft server version 1.21.4\n"
+  }
+ },
+ {
+  "name": "fabric jar",
+  "files": {
+   "fabric-server-mc.26.4.1-loader.0.18.4-launcher.1.1.0.jar": ""
+  }
+ },
+ {
+  "name": "surum oncesi",
+  "files": {
+   "paper-26.4-pre-2-3.jar": "",
+   "Folia-1.21.4-6.jar": [
+    "",
+    20
+   ]
+  }
+ },
+ {
+  "name": "vanilla jar",
+  "files": {
+   "minecraft_server.1.21.11.jar": ""
+  }
+ },
+ {
+  "name": "neoforge",
+  "files": {
+   "libraries/net/neoforged/neoforge/21.1.77/win_args.txt": [
+    "",
+    30
+   ],
+   "libraries/net/neoforged/neoforge/21.1.77/unix_args.txt": [
+    "",
+    30
+   ],
+   "libraries/net/neoforged/neoforge/21.1.100/win_args.txt": [
+    "",
+    5
+   ],
+   "libraries/net/neoforged/neoforge/21.1.100/unix_args.txt": [
+    "",
+    5
+   ],
+   "neoforge-21.1.100-installer.jar": ""
+  }
+ },
+ {
+  "name": "neoforge beta sirasi",
+  "files": {
+   "libraries/net/neoforged/neoforge/26.1.0.5-beta/win_args.txt": "",
+   "libraries/net/neoforged/neoforge/26.1.0.5-beta/unix_args.txt": "",
+   "libraries/net/neoforged/neoforge/26.1.0.5/win_args.txt": "",
+   "libraries/net/neoforged/neoforge/26.1.0.5/unix_args.txt": "",
+   "libraries/net/neoforged/neoforge/26.1.0.12/win_args.txt": "",
+   "libraries/net/neoforged/neoforge/26.1.0.12/unix_args.txt": ""
+  }
+ },
+ {
+  "name": "forge",
+  "files": {
+   "libraries/net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt": "",
+   "libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt": "",
+   "run.bat": ""
+  }
+ },
+ {
+  "name": "forge log",
+  "files": {
+   "baska.jar": "",
+   "logs/latest.log": "x launchTarget, forgeserver y\nStarting minecraft server version 1.20.1\n"
+  }
+ },
+ {
+  "name": "quilt log",
+  "files": {
+   "quilt-server-launch.jar": "",
+   "logs/latest.log": "Loading Minecraft 1.21 with Quilt Loader 0.27\n"
+  }
+ },
+ {
+  "name": "velocity",
+  "files": {
+   "velocity-3.4.0-SNAPSHOT-500.jar": "",
+   "velocity.toml": ""
+  }
+ },
+ {
+  "name": "velocity log",
+  "files": {
+   "proxy.jar": "",
+   "logs/latest.log": "[12:00:00 INFO]: Booting up Velocity 3.4.0...\n"
+  }
+ },
+ {
+  "name": "velocity isaret",
+  "files": {
+   ".spypaper-velocity.json": "{}",
+   "x.jar": ""
+  }
+ },
+ {
+  "name": "bedrock",
+  "files": {
+   ".spypaper-bedrock.json": "{\"version\": \"1.26.66.1\", \"preview\": false}",
+   "bedrock_server.exe": "",
+   "bedrock_server": ""
+  }
+ },
+ {
+  "name": "bedrock preview",
+  "files": {
+   ".spypaper-bedrock.json": "{\"version\": \"1.26.70.20\", \"preview\": true}"
+  }
+ },
+ {
+  "name": "bedrock bilgi dosyasi bozuk",
+  "files": {
+   ".spypaper-bedrock.json": "{",
+   "bedrock_server": ""
+  }
+ },
+ {
+  "name": "jar siralamasi",
+  "files": {
+   "z.jar": "",
+   "MyServer.jar": "",
+   "spigot-1.8.8.jar": "",
+   "server.jar": "",
+   "Paper-1.20.jar": "",
+   "forge-installer.jar": "",
+   "b.JAR": "",
+   "not.jar.disabled": ""
+  }
+ },
+ {
+  "name": "bos klasor adli jar",
+  "files": {
+   "plugins/x.jar": "",
+   "pufferfish-paperclip-1.21.jar": ""
+  }
+ }
+]

@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/headless"]
+
+[workspace.package]
+version = "3.1.0-dev.1"
+edition = "2021"
+rust-version = "1.87"
+license = "GPL-3.0-only"
+repository = "https://github.com/TyraelDiablo/Spypaper-Releases"
+
+[profile.release]
+lto = "thin"
+strip = true

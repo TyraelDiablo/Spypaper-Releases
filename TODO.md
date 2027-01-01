@@ -34,13 +34,22 @@
 - [ ] Paper config birleştirmesi (bukkit/spigot/paper tek dosya) 26.4'te bekleniyor → Hile Koruması (paper-world-defaults.yml anti-xray) ve Yapılandırma'yı Paper 26.4 stable gelince kontrol et.
 - [ ] SpypaperNoDeepLava modunu Fabric 26.4'te test et (26.3 jarlarıyla derlendi).
 
+## 3.0.1 (dal: feature/3.0.1)
+
+- [x] level-name `world` değilse yedek alınamıyordu; Tehlikeli Bölge yedeksiz siliyordu.
+- [x] Bozuk config.json sunucu listesini siliyordu; artık kopyası saklanıyor.
+- [x] Sohbetteki "Stopping server" sunucu durumunu değiştiriyordu.
+- [ ] Kullanıcılardan gelecek hatalar.
+
 ## 3.1 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
 
 Karar (8 Aralık; 1 Ocak'ta 4.0 yerine 3.1 oldu): 3.0 Python'da bitirilip yayınlanır; 3.1 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
 Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.0.x'i (Python) kullanır; hata düzeltmeleri 3.0.1, 3.0.2… olarak çıkar.
 
-- [ ] Hazırlık: 3.0'ın özellik listesi + davranışların dökümü (her sayfa ne yapıyor), testlerin Rust'a taşınacak senaryoları.
-- [ ] Aşama 1 — çekirdek: profil/config.json (geriye uyumlu okuma), sunucu başlat/durdur, konsol + RCON, yedekler, çeviri dosyaları (locales/*.json aynen).
+- [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
+- [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
+  - [x] config.json (geriye uyumlu), sunucu algılama, başlat/durdur, konsol, RCON, açık sunucuya yeniden bağlanma, yedek alma, çeviri dosyaları.
+  - [ ] log izleme ve oyuncu olayları (logwatch), log çevirisi, güvenli mod/PIN, eklenti ve mod klasörü, yedek geri yükleme (danger), bakım ve zamanlanmış görevler, TPS ölçümü.
 - [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.

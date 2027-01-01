@@ -1,0 +1,1130 @@
+{
+ "defaults": {
+  "app": {
+   "language": "tr",
+   "theme": "gece",
+   "font_scale": 1.0,
+   "ui_scale": 0,
+   "high_contrast": false,
+   "reduce_motion": false,
+   "show_intro": true,
+   "confirm_on_close": true,
+   "open_last_on_start": false,
+   "console_max_lines": 5000,
+   "log_poll_seconds": 1,
+   "update_contact": "",
+   "translate_logs": true,
+   "check_updates": true,
+   "player_heads": true,
+   "skip_version": "",
+   "news_seen": "",
+   "page_order": [],
+   "hidden_pages": [],
+   "page_names": {},
+   "page_descs": {},
+   "nav_width": 215,
+   "dashboard_hidden": [],
+   "ai": {},
+   "esplora_save_chats": true,
+   "file_editor": "auto",
+   "servers": [],
+   "last_server": ""
+  },
+  "server": {
+   "name": "",
+   "server_path": "",
+   "jar_name": "server.jar",
+   "java_path": "java",
+   "ram_min": "2G",
+   "ram_max": "4G",
+   "java_args": "",
+   "bluemap_url": "http://localhost:8100",
+   "map_structures": false,
+   "tunnel_auto": false,
+   "cloud_backup": false,
+   "map_structure_groups": [
+    "village",
+    "outpost",
+    "mansion",
+    "stronghold",
+    "ancient_city",
+    "trial",
+    "monument",
+    "temple",
+    "nether",
+    "end_city",
+    "camp"
+   ],
+   "maintenance_schedule": {},
+   "maintenance_state": {},
+   "scheduled_tasks": [],
+   "discord": {},
+   "perf_monitor": true,
+   "notes": "",
+   "homes": {},
+   "esplora_knowledge": "",
+   "content": [],
+   "content_share": {},
+   "guard": {},
+   "world_border": {},
+   "esplora_access": {},
+   "auto_restart": false,
+   "backup_keep": 0,
+   "danger_pin_hash": "",
+   "last_opened": "",
+   "safe_mode": 0,
+   "pin_hash": "",
+   "mods_folder": "",
+   "created": ""
+  }
+ },
+ "java": [
+  [
+   "",
+   {
+    "ok": []
+   }
+  ],
+  [
+   "  ",
+   {
+    "ok": []
+   }
+  ],
+  [
+   "-Da=b -XX:+UseG1GC",
+   {
+    "ok": [
+     "-Da=b",
+     "-XX:+UseG1GC"
+    ]
+   }
+  ],
+  [
+   "-Dx=\"a b\" \"-Dy=c d\"",
+   {
+    "ok": [
+     "-Dx=a b",
+     "-Dy=c d"
+    ]
+   }
+  ],
+  [
+   "--add-opens java.base/java.lang=ALL-UNNAMED -Dz=1",
+   {
+    "ok": [
+     "--add-opens",
+     "java.base/java.lang=ALL-UNNAMED",
+     "-Dz=1"
+    ]
+   }
+  ],
+  [
+   "--add-opens",
+   {
+    "err": "--add-opens parametresinin değeri eksik."
+   }
+  ],
+  [
+   "-Xmx4G",
+   {
+    "err": "-Xmx4G: RAM'i bu kutudan değil, RAM (min / max) alanından ayarla."
+   }
+  ],
+  [
+   "-xms1g",
+   {
+    "err": "-xms1g: RAM'i bu kutudan değil, RAM (min / max) alanından ayarla."
+   }
+  ],
+  [
+   "-XX:MaxHeapSize=1g",
+   {
+    "err": "-XX:MaxHeapSize=1g: RAM'i bu kutudan değil, RAM (min / max) alanından ayarla."
+   }
+  ],
+  [
+   "-jar",
+   {
+    "err": "-jar burada kullanılamaz; sunucunun jar'ını Spypaper başlatır."
+   }
+  ],
+  [
+   "-JAR x",
+   {
+    "err": "-JAR burada kullanılamaz; sunucunun jar'ını Spypaper başlatır."
+   }
+  ],
+  [
+   "foo",
+   {
+    "err": "\"foo\" bir Java parametresi değil. Parametreler - ile başlar; boşluk içeren yolları tırnak içine al."
+   }
+  ],
+  [
+   "\"açık",
+   {
+    "err": "Ek Java parametrelerinde kapanmamış tırnak var."
+   }
+  ],
+  [
+   "@args.txt",
+   {
+    "ok": [
+     "@args.txt"
+    ]
+   }
+  ],
+  [
+   "\"\"",
+   {
+    "err": "\"\" bir Java parametresi değil. Parametreler - ile başlar; boşluk içeren yolları tırnak içine al."
+   }
+  ],
+  [
+   "-Dp=C:\\a\\b -Dq=\"C:\\Program Files\\x\"",
+   {
+    "ok": [
+     "-Dp=C:\\a\\b",
+     "-Dq=C:\\Program Files\\x"
+    ]
+   }
+  ],
+  [
+   "-p -jar",
+   {
+    "ok": [
+     "-p",
+     "-jar"
+    ]
+   }
+  ],
+  [
+   "-Dş=ğ\t-Dn=1\n-Dm=2",
+   {
+    "ok": [
+     "-Dş=ğ",
+     "-Dn=1",
+     "-Dm=2"
+    ]
+   }
+  ],
+  [
+   "-Xmn512M",
+   {
+    "ok": [
+     "-Xmn512M"
+    ]
+   }
+  ],
+  [
+   "-XX:InitialHeapSize=1",
+   {
+    "err": "-XX:InitialHeapSize=1: RAM'i bu kutudan değil, RAM (min / max) alanından ayarla."
+   }
+  ]
+ ],
+ "lines": [
+  [
+   "[12:00:00 INFO]: Done (1.0s)! For help, type \"help\"",
+   "info",
+   "running",
+   "[12:00:00 INFO]: Done (1.0s)! For help, type \"help\""
+  ],
+  [
+   "[12:00:00] [Server thread/INFO]: Done (5.1s)! For help",
+   "info",
+   "running",
+   "[12:00:00 INFO]: Done (5.1s)! For help"
+  ],
+  [
+   "[12:00:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.1s)! For help",
+   "info",
+   "running",
+   "[12:00:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.1s)! For help"
+  ],
+  [
+   "[2026-12-04 14:00:00:123 INFO] Server started.",
+   "info",
+   "running",
+   "[2026-12-04 14:00:00:123 INFO] Server started."
+  ],
+  [
+   "NO LOG FILE! - [2026-12-04 14:00:00 INFO] Server started.",
+   "info",
+   "running",
+   "NO LOG FILE! - [2026-12-04 14:00:00 INFO] Server started."
+  ],
+  [
+   "2013-07-01 12:00:00 [INFO] Done (3.1s)! For help, type \"help\"",
+   "info",
+   "running",
+   "2013-07-01 12:00:00 [INFO] Done (3.1s)! For help, type \"help\""
+  ],
+  [
+   "[12:00:00 INFO]: Stopping the server",
+   "info",
+   "stopping",
+   "[12:00:00 INFO]: Stopping the server"
+  ],
+  [
+   "[2026-12-04 14:00:00:123 INFO] Server stop requested.",
+   "info",
+   "stopping",
+   "[2026-12-04 14:00:00:123 INFO] Server stop requested."
+  ],
+  [
+   "[12:00:00] [Server thread/INFO]: Stopping server",
+   "info",
+   "stopping",
+   "[12:00:00 INFO]: Stopping server"
+  ],
+  [
+   "[12:00:00 INFO]: <Ali> Stopping server",
+   "info",
+   null,
+   "[12:00:00 INFO]: <Ali> Stopping server"
+  ],
+  [
+   "[12:00:00 INFO]: [Not Secure] <Ali> Done (1s)!",
+   "info",
+   null,
+   "[12:00:00 INFO]: [Not Secure] <Ali> Done (1s)!"
+  ],
+  [
+   "[12:00:00 INFO]: [Server] Stopping server",
+   "info",
+   null,
+   "[12:00:00 INFO]: [Server] Stopping server"
+  ],
+  [
+   "[12:00:00 INFO]: [Not Secure] [Server] Stopping server",
+   "info",
+   null,
+   "[12:00:00 INFO]: [Not Secure] [Server] Stopping server"
+  ],
+  [
+   "\u001b[32m[12:00:00 INFO]: Done (1s)!\u001b[0m",
+   "info",
+   "running",
+   "\u001b[32m[12:00:00 INFO]: Done (1s)!\u001b[0m"
+  ],
+  [
+   "[12:00:00 INFO]: Ali issued server command: /say Stopping server",
+   "cmd",
+   null,
+   "[12:00:00 INFO]: Ali issued server command: /say Stopping server"
+  ],
+  [
+   "[12:00:00 WARN]: x",
+   "warn",
+   null,
+   "[12:00:00 WARN]: x"
+  ],
+  [
+   "[12:00:00] [Server thread/WARN]: Can't keep up!",
+   "warn",
+   null,
+   "[12:00:00 WARN]: Can't keep up!"
+  ],
+  [
+   "[12:00:00] [Worker/ERROR]: boom",
+   "error",
+   null,
+   "[12:00:00 ERROR]: boom"
+  ],
+  [
+   "java.lang.NullPointerException: x",
+   "error",
+   null,
+   "java.lang.NullPointerException: x"
+  ],
+  [
+   "\tat a.b.C(D.java:1)",
+   "plain",
+   null,
+   "\tat a.b.C(D.java:1)"
+  ],
+  [
+   "",
+   "plain",
+   null,
+   ""
+  ],
+  [
+   "   ",
+   "plain",
+   null,
+   "   "
+  ],
+  [
+   "[",
+   "plain",
+   null,
+   "["
+  ],
+  [
+   "[12:00:00 INFO]:",
+   "info",
+   null,
+   "[12:00:00 INFO]:"
+  ],
+  [
+   "[12:00:00] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started",
+   "info",
+   null,
+   null
+  ],
+  [
+   "[12:00:00] [Server thread/INFO]: ğüşiöçİ 日本",
+   "info",
+   null,
+   "[12:00:00 INFO]: ğüşiöçİ 日本"
+  ],
+  [
+   "şşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşş ERROR]",
+   "plain",
+   null,
+   "şşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşşş ERROR]"
+  ],
+  [
+   "[12:00:00] [main/FATAL]: x",
+   "error",
+   null,
+   "[12:00:00 FATAL]: x"
+  ],
+  [
+   "[2026-12-04 14:00:00:123 ERROR] Failed to open port",
+   "error",
+   null,
+   "[2026-12-04 14:00:00:123 ERROR] Failed to open port"
+  ],
+  [
+   "For help, type \"help\" or \"?\"",
+   "plain",
+   "running",
+   "For help, type \"help\" or \"?\""
+  ]
+ ],
+ "secrets": [
+  {
+   "ai": {
+    "api_key": "x",
+    "model": "m",
+    "key": 1
+   },
+   "servers": [
+    {
+     "pin_hash": "a",
+     "name": "n",
+     "pin": 2,
+     "discord": {
+      "webhook": "w",
+      "on": true
+     },
+     "spinner": 1,
+     "hash": "h",
+     "hashes": 1,
+     "My_Key": 3
+    }
+   ],
+   "PASSWORD": 1,
+   "tokens": 1,
+   "panel_auth": {},
+   "opinion": 1,
+   "playit_key": "z",
+   "keys": [
+    1
+   ]
+  },
+  {
+   "ai": {
+    "model": "m"
+   },
+   "servers": [
+    {
+     "name": "n",
+     "discord": {
+      "on": true
+     },
+     "spinner": 1,
+     "hashes": 1
+    }
+   ],
+   "opinion": 1,
+   "keys": [
+    1
+   ]
+  }
+ ],
+ "settings": [
+  [
+   "{}",
+   "{\n    \"language\": \"tr\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [],\n    \"last_server\": \"\"\n}"
+  ],
+  [
+   "{\"theme\": \"okyanus\", \"font_scale\": 1.25, \"gelecek_alan\": {\"a\": [1, 2.5, null, \"ş \"]}, \"servers\": []}",
+   "{\n    \"language\": \"tr\",\n    \"theme\": \"okyanus\",\n    \"font_scale\": 1.25,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [],\n    \"last_server\": \"\",\n    \"gelecek_alan\": {\n        \"a\": [\n            1,\n            2.5,\n            null,\n            \"ş \"\n        ]\n    }\n}"
+  ],
+  [
+   "{\"servers\": [{\"id\": \"abc\", \"server_path\": \"/yok\", \"name\": \"A\", \"ram_max\": \"6G\", \"bilinmeyen\": 1}], \"last_server\": \"abc\"}",
+   "{\n    \"language\": \"tr\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"id\": \"abc\",\n            \"server_path\": \"/yok\",\n            \"name\": \"A\",\n            \"ram_max\": \"6G\",\n            \"bilinmeyen\": 1,\n            \"jar_name\": \"server.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"\"\n        }\n    ],\n    \"last_server\": \"abc\"\n}"
+  ],
+  [
+   "{\"server_path\": \"/yok/Eski Sunucu\", \"jar_name\": \"paper.jar\", \"ram_max\": \"3G\", \"language\": \"en\"}",
+   "{\n    \"language\": \"en\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [\n        {\n            \"name\": \"Eski Sunucu\",\n            \"server_path\": \"/yok/Eski Sunucu\",\n            \"jar_name\": \"paper.jar\",\n            \"java_path\": \"java\",\n            \"ram_min\": \"2G\",\n            \"ram_max\": \"3G\",\n            \"java_args\": \"\",\n            \"bluemap_url\": \"http://localhost:8100\",\n            \"map_structures\": false,\n            \"tunnel_auto\": false,\n            \"cloud_backup\": false,\n            \"map_structure_groups\": [\n                \"village\",\n                \"outpost\",\n                \"mansion\",\n                \"stronghold\",\n                \"ancient_city\",\n                \"trial\",\n                \"monument\",\n                \"temple\",\n                \"nether\",\n                \"end_city\",\n                \"camp\"\n            ],\n            \"maintenance_schedule\": {},\n            \"maintenance_state\": {},\n            \"scheduled_tasks\": [],\n            \"discord\": {},\n            \"perf_monitor\": true,\n            \"notes\": \"\",\n            \"homes\": {},\n            \"esplora_knowledge\": \"\",\n            \"content\": [],\n            \"content_share\": {},\n            \"guard\": {},\n            \"world_border\": {},\n            \"esplora_access\": {},\n            \"auto_restart\": false,\n            \"backup_keep\": 0,\n            \"danger_pin_hash\": \"\",\n            \"last_opened\": \"\",\n            \"safe_mode\": 0,\n            \"pin_hash\": \"\",\n            \"mods_folder\": \"\",\n            \"created\": \"2027-01-01T17:58:47\",\n            \"id\": \"a3fef1ff8b\"\n        }\n    ],\n    \"last_server\": \"a3fef1ff8b\"\n}"
+  ],
+  [
+   "{\"server_path\": \"\", \"language\": \"de\"}",
+   "{\n    \"language\": \"de\",\n    \"theme\": \"gece\",\n    \"font_scale\": 1.0,\n    \"ui_scale\": 0,\n    \"high_contrast\": false,\n    \"reduce_motion\": false,\n    \"show_intro\": true,\n    \"confirm_on_close\": true,\n    \"open_last_on_start\": false,\n    \"console_max_lines\": 5000,\n    \"log_poll_seconds\": 1,\n    \"update_contact\": \"\",\n    \"translate_logs\": true,\n    \"check_updates\": true,\n    \"player_heads\": true,\n    \"skip_version\": \"\",\n    \"news_seen\": \"\",\n    \"page_order\": [],\n    \"hidden_pages\": [],\n    \"page_names\": {},\n    \"page_descs\": {},\n    \"nav_width\": 215,\n    \"dashboard_hidden\": [],\n    \"ai\": {},\n    \"esplora_save_chats\": true,\n    \"file_editor\": \"auto\",\n    \"servers\": [],\n    \"last_server\": \"\"\n}"
+  ]
+ ],
+ "detect": [
+  [
+   {
+    "name": "bos",
+    "files": {
+     "a.txt": ""
+    }
+   },
+   {
+    "version": "",
+    "name": "",
+    "jars": [],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "yalniz paper jar",
+    "files": {
+     "paper-1.21.4-120.jar": "",
+     "eula.txt": ""
+    }
+   },
+   {
+    "version": "1.21.4",
+    "name": "Paper",
+    "jars": [
+     "paper-1.21.4-120.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "iki paper, ayni surum",
+    "files": {
+     "paper-26.3-10.jar": [
+      "",
+      50
+     ],
+     "paper-26.3-12.jar": [
+      "",
+      5
+     ]
+    }
+   },
+   {
+    "version": "26.3",
+    "name": "Paper",
+    "jars": [
+     "paper-26.3-10.jar",
+     "paper-26.3-12.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "iki farkli surum, log yok",
+    "files": {
+     "paper-26.3-10.jar": [
+      "",
+      50
+     ],
+     "purpur-26.4-2.jar": [
+      "",
+      5
+     ]
+    }
+   },
+   {
+    "version": "26.4",
+    "name": "Purpur",
+    "jars": [
+     "paper-26.3-10.jar",
+     "purpur-26.4-2.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "jar logdan eski",
+    "files": {
+     "paper-26.3-10.jar": [
+      "",
+      500
+     ],
+     "server.jar": [
+      "",
+      600
+     ],
+     "logs/latest.log": [
+      "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n",
+      10
+     ]
+    }
+   },
+   {
+    "version": "26.4.1",
+    "name": "Fabric",
+    "jars": [
+     "server.jar",
+     "paper-26.3-10.jar"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "jar logdan yeni",
+    "files": {
+     "paper-26.3-10.jar": [
+      "",
+      1
+     ],
+     "server.jar": [
+      "",
+      600
+     ],
+     "logs/latest.log": [
+      "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n",
+      10
+     ]
+    }
+   },
+   {
+    "version": "26.3",
+    "name": "Paper",
+    "jars": [
+     "server.jar",
+     "paper-26.3-10.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "fabric log",
+    "files": {
+     "server.jar": "",
+     "logs/latest.log": "[12:00:00] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.18.4\n[12:00:01] [Server thread/INFO]: Starting minecraft server version 26.4.1\n"
+    }
+   },
+   {
+    "version": "26.4.1",
+    "name": "Fabric",
+    "jars": [
+     "server.jar"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "paper log",
+    "files": {
+     "server.jar": "",
+     "logs/latest.log": "[12:00:00 INFO]: Starting minecraft server version 1.21.4\n[12:00:00 INFO]: This server is running Paper version 1.21.4-1 (MC: 1.21.4)\n"
+    }
+   },
+   {
+    "version": "1.21.4",
+    "name": "Paper",
+    "jars": [
+     "server.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "vanilla log",
+    "files": {
+     "server.jar": "",
+     "logs/latest.log": "[12:00:01] [Server thread/INFO]: Starting minecraft server version 1.21.4\n"
+    }
+   },
+   {
+    "version": "1.21.4",
+    "name": "Vanilla",
+    "jars": [
+     "server.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "fabric jar",
+    "files": {
+     "fabric-server-mc.26.4.1-loader.0.18.4-launcher.1.1.0.jar": ""
+    }
+   },
+   {
+    "version": "26.4.1",
+    "name": "Fabric",
+    "jars": [
+     "fabric-server-mc.26.4.1-loader.0.18.4-launcher.1.1.0.jar"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "surum oncesi",
+    "files": {
+     "paper-26.4-pre-2-3.jar": "",
+     "Folia-1.21.4-6.jar": [
+      "",
+      20
+     ]
+    }
+   },
+   {
+    "version": "26.4-pre-2",
+    "name": "Paper",
+    "jars": [
+     "Folia-1.21.4-6.jar",
+     "paper-26.4-pre-2-3.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "vanilla jar",
+    "files": {
+     "minecraft_server.1.21.11.jar": ""
+    }
+   },
+   {
+    "version": "1.21.11",
+    "name": "Vanilla",
+    "jars": [
+     "minecraft_server.1.21.11.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "neoforge",
+    "files": {
+     "libraries/net/neoforged/neoforge/21.1.77/win_args.txt": [
+      "",
+      30
+     ],
+     "libraries/net/neoforged/neoforge/21.1.77/unix_args.txt": [
+      "",
+      30
+     ],
+     "libraries/net/neoforged/neoforge/21.1.100/win_args.txt": [
+      "",
+      5
+     ],
+     "libraries/net/neoforged/neoforge/21.1.100/unix_args.txt": [
+      "",
+      5
+     ],
+     "neoforge-21.1.100-installer.jar": ""
+    }
+   },
+   {
+    "version": "1.21.1",
+    "name": "NeoForge",
+    "jars": [
+     "libraries/net/neoforged/neoforge/21.1.100/unix_args.txt",
+     "libraries/net/neoforged/neoforge/21.1.77/unix_args.txt"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "neoforge beta sirasi",
+    "files": {
+     "libraries/net/neoforged/neoforge/26.1.0.5-beta/win_args.txt": "",
+     "libraries/net/neoforged/neoforge/26.1.0.5-beta/unix_args.txt": "",
+     "libraries/net/neoforged/neoforge/26.1.0.5/win_args.txt": "",
+     "libraries/net/neoforged/neoforge/26.1.0.5/unix_args.txt": "",
+     "libraries/net/neoforged/neoforge/26.1.0.12/win_args.txt": "",
+     "libraries/net/neoforged/neoforge/26.1.0.12/unix_args.txt": ""
+    }
+   },
+   {
+    "version": "26.1",
+    "name": "NeoForge",
+    "jars": [
+     "libraries/net/neoforged/neoforge/26.1.0.12/unix_args.txt",
+     "libraries/net/neoforged/neoforge/26.1.0.5-beta/unix_args.txt",
+     "libraries/net/neoforged/neoforge/26.1.0.5/unix_args.txt"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "forge",
+    "files": {
+     "libraries/net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt": "",
+     "libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt": "",
+     "run.bat": ""
+    }
+   },
+   {
+    "version": "1.20.1",
+    "name": "Forge",
+    "jars": [
+     "libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "forge log",
+    "files": {
+     "baska.jar": "",
+     "logs/latest.log": "x launchTarget, forgeserver y\nStarting minecraft server version 1.20.1\n"
+    }
+   },
+   {
+    "version": "1.20.1",
+    "name": "Forge",
+    "jars": [
+     "baska.jar"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "quilt log",
+    "files": {
+     "quilt-server-launch.jar": "",
+     "logs/latest.log": "Loading Minecraft 1.21 with Quilt Loader 0.27\n"
+    }
+   },
+   {
+    "version": "",
+    "name": "Quilt",
+    "jars": [
+     "quilt-server-launch.jar"
+    ],
+    "proxy": false,
+    "modded": true
+   }
+  ],
+  [
+   {
+    "name": "velocity",
+    "files": {
+     "velocity-3.4.0-SNAPSHOT-500.jar": "",
+     "velocity.toml": ""
+    }
+   },
+   {
+    "version": "3.4.0-SNAPSHOT",
+    "name": "Velocity",
+    "jars": [
+     "velocity-3.4.0-SNAPSHOT-500.jar"
+    ],
+    "proxy": true,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "velocity log",
+    "files": {
+     "proxy.jar": "",
+     "logs/latest.log": "[12:00:00 INFO]: Booting up Velocity 3.4.0...\n"
+    }
+   },
+   {
+    "version": "",
+    "name": "Velocity",
+    "jars": [
+     "proxy.jar"
+    ],
+    "proxy": true,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "velocity isaret",
+    "files": {
+     ".spypaper-velocity.json": "{}",
+     "x.jar": ""
+    }
+   },
+   {
+    "version": "",
+    "name": "",
+    "jars": [
+     "x.jar"
+    ],
+    "proxy": true,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "bedrock",
+    "files": {
+     ".spypaper-bedrock.json": "{\"version\": \"1.26.66.1\", \"preview\": false}",
+     "bedrock_server.exe": "",
+     "bedrock_server": ""
+    }
+   },
+   {
+    "version": "1.26.66.1",
+    "name": "Bedrock",
+    "jars": [],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "bedrock preview",
+    "files": {
+     ".spypaper-bedrock.json": "{\"version\": \"1.26.70.20\", \"preview\": true}"
+    }
+   },
+   {
+    "version": "1.26.70.20",
+    "name": "Bedrock Preview",
+    "jars": [],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "bedrock bilgi dosyasi bozuk",
+    "files": {
+     ".spypaper-bedrock.json": "{",
+     "bedrock_server": ""
+    }
+   },
+   {
+    "version": "",
+    "name": "Bedrock",
+    "jars": [],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "jar siralamasi",
+    "files": {
+     "z.jar": "",
+     "MyServer.jar": "",
+     "spigot-1.8.8.jar": "",
+     "server.jar": "",
+     "Paper-1.20.jar": "",
+     "forge-installer.jar": "",
+     "b.JAR": "",
+     "not.jar.disabled": ""
+    }
+   },
+   {
+    "version": "1.8.8",
+    "name": "Spigot",
+    "jars": [
+     "server.jar",
+     "Paper-1.20.jar",
+     "spigot-1.8.8.jar",
+     "MyServer.jar",
+     "b.JAR",
+     "z.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ],
+  [
+   {
+    "name": "bos klasor adli jar",
+    "files": {
+     "plugins/x.jar": "",
+     "pufferfish-paperclip-1.21.jar": ""
+    }
+   },
+   {
+    "version": "",
+    "name": "Paper",
+    "jars": [
+     "pufferfish-paperclip-1.21.jar"
+    ],
+    "proxy": false,
+    "modded": false
+   }
+  ]
+ ],
+ "neoforge": [
+  [
+   "21.1.77",
+   "1.21.1"
+  ],
+  [
+   "21.0.5",
+   "1.21"
+  ],
+  [
+   "20.4.80-beta",
+   "1.20.4"
+  ],
+  [
+   "26.1.0.5",
+   "26.1"
+  ],
+  [
+   "26.1.2.3",
+   "26.1.2"
+  ],
+  [
+   "26.1",
+   "26.1"
+  ],
+  [
+   "x",
+   ""
+  ],
+  [
+   "21",
+   ""
+  ],
+  [
+   "26.2.0.1-beta",
+   "26.2"
+  ]
+ ],
+ "format": [
+  [
+   "{n} oyuncu",
+   {
+    "n": "3"
+   },
+   "3 oyuncu"
+  ],
+  [
+   "{x:.0f} {z:.1f}",
+   {
+    "x": "12.6",
+    "z": "0.25"
+   },
+   "13 0.2"
+  ],
+  [
+   "{{a}} {b}",
+   {
+    "b": "{a}"
+   },
+   "{a} {a}"
+  ],
+  [
+   "düz",
+   {},
+   "düz"
+  ]
+ ],
+ "i18n": {
+  "tr": [
+   0,
+   ""
+  ],
+  "en": [
+   3886,
+   "The server is already running!"
+  ],
+  "de": [
+   3886,
+   "Der Server läuft bereits!"
+  ],
+  "fr": [
+   3886,
+   "Le serveur tourne déjà !"
+  ],
+  "es": [
+   3886,
+   "¡El servidor ya está en marcha!"
+  ],
+  "pt_BR": [
+   3886,
+   "O servidor já está em execução!"
+  ],
+  "it": [
+   3886,
+   "Il server è già in esecuzione!"
+  ],
+  "nl": [
+   3886,
+   "De server draait al!"
+  ],
+  "pl": [
+   3886,
+   "Serwer już działa!"
+  ],
+  "ru": [
+   3886,
+   "Сервер уже запущен!"
+  ],
+  "uk": [
+   3886,
+   "Сервер уже працює!"
+  ],
+  "az": [
+   3886,
+   "Server artıq işləyir!"
+  ],
+  "ja": [
+   3886,
+   "サーバーは既に実行中です！"
+  ],
+  "ko": [
+   3886,
+   "서버가 이미 실행 중입니다!"
+  ],
+  "zh_CN": [
+   3886,
+   "服务器已在运行！"
+  ],
+  "ar": [
+   3886,
+   "الخادم يعمل بالفعل!"
+  ]
+ }
+}
