@@ -657,6 +657,7 @@
   "Canlı eklendi: aletler, yiyecekler, tarifler ve HUD sunucu kapanmadan geldi.": "Added live: tools, food, recipes and HUD arrived without stopping the server.",
   "Canlı takip: {state}": "Live follow: {state}",
   "Cevabı Minecraft sunucusu yönetmeye yeni başlayan biri için adım adım ve terimleri açıklayarak verir.": "Answers step by step for a beginner, explaining every term.",
+  "Cevap": "Answer",
   "Cevap uzunluğu": "Answer length",
   "Cevher Gizleme": "Ore Hiding",
   "Cevher gizleme (anti-xray), yetki koruması ve anti-hile eklentisi.": "Ore hiding (anti-xray), permission protection and an anti-cheat plugin.",

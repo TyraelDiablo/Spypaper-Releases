@@ -37,7 +37,8 @@ class VerifyDialog(QDialog):
         self.q_box = QFrame()
         qv = QVBoxLayout(self.q_box)
         qv.setContentsMargins(0, 0, 0, 0)
-        if c["question"]:
+        use_q = bool(c["question"]) and (bool(c["password"]) or auth.question_needed(c))
+        if use_q:
             qv.addWidget(label(t(c["question"].get("q", "")), wrap=True))
             self.ans = _pw_field("Cevap")
             qv.addWidget(self.ans)
@@ -49,7 +50,7 @@ class VerifyDialog(QDialog):
                 v.addWidget(self.forgot)
                 self.q_box.hide()
         v.addWidget(self.q_box)
-        if not c["question"]:
+        if not use_q:
             self.q_box.hide()
         if c["totp"]:
             self.code = QLineEdit()
@@ -99,7 +100,8 @@ class VerifyDialog(QDialog):
             return
         _LIMIT.failed()
         self.err.setText(t(why))
-        for f in (self.pw, self.ans, self.code):
+        code_wrong = why == "Doğrulama kodu yanlış."            # şifre doğruysa yeniden yazdırma
+        for f in ((self.code,) if code_wrong else (self.pw, self.ans, self.code)):
             if f:
                 f.clear()
         self._tick()
@@ -143,7 +145,8 @@ class AuthDialog(QDialog):
         for q in auth.QUESTIONS:
             self.q.addItem(t(q), q)
         self.q.setMinimumWidth(300)
-        self.a = _pw_field("Cevap")
+        self.a = QLineEdit()                     # açık yazılır: gizli alanda fark edilmeyen yazım hatası kilitler
+        self.a.setPlaceholderText(t("Cevap"))
         v.addLayout(row(self.q, self.a, button("Soruyu Kaydet", "primary", self._save_q),
                         button("Kaldır", "ghost", lambda: self._clear("question")), stretch_end=False))
         v.addWidget(label("Büyük-küçük harf ve fazladan boşluk fark etmez. Cevabı başkalarının bilemeyeceği bir soru seç.",

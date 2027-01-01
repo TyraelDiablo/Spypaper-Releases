@@ -8,7 +8,8 @@ Ayar: config.json -> "panel_auth"
   on_sleep : uyku modundan çıkarken sor (uyku PIN'i yerine)
 
 Doğrulama: şifre ve TOTP ayarlıysa ikisi de istenir. Güvenlik sorusu şifrenin yerine geçer
-("Şifremi unuttum"); TOTP yerine tek kullanımlık kurtarma kodu girilebilir. Yalnızca soru ayarlıysa soru sorulur.
+("Şifremi unuttum"); TOTP yerine tek kullanımlık kurtarma kodu girilebilir. Soru yalnızca kurtarma yoludur: şifre
+yokken uygulama varsa sorulmaz (kaldırırken kullanıcıyı kilitliyordu); tek yöntem soruysa soru sorulur.
 """
 import base64
 import hashlib
@@ -108,7 +109,9 @@ def verify_totp(secret, code, at=None, window=1):
     return any(hmac.compare_digest(totp(secret, at, s), code) for s in range(-window, window + 1))
 
 
-def otpauth_uri(secret, account="Spypaper"):
+def otpauth_uri(secret, account=None):
+    """Hesap adında bağlama zamanı olur: yeniden bağlanınca telefondaki eski kayıtla karışmasın."""
+    account = account or time.strftime("%Y-%m-%d %H.%M")
     label = urllib.parse.quote(f"{ISSUER}:{account}")
     return f"otpauth://totp/{label}?secret={secret}&issuer={ISSUER}&digits={DIGITS}&period={PERIOD}"
 
@@ -155,6 +158,11 @@ def setup_totp(settings, secret, codes):
 
 
 # ------------------------------------------------------------------ doğrulama
+def question_needed(c):
+    """Güvenlik sorusu tek başına sorulur mu? Yalnızca şifre de uygulama da yoksa."""
+    return bool(c["question"]) and not c["password"] and not c["totp"]
+
+
 def check(settings, password="", answer="", code=""):
     """(tamam, hata_şablonu). Kurtarma kodu TOTP alanına yazılabilir."""
     c = cfg(settings)
@@ -170,7 +178,7 @@ def check(settings, password="", answer="", code=""):
             first_ok = False
         if not first_ok:
             return False, N_("Şifre ya da güvenlik sorusunun cevabı yanlış.")
-    elif c["question"]:
+    elif question_needed(c):
         if not verify_answer(answer, c["question"].get("a")):
             return False, N_("Güvenlik sorusunun cevabı yanlış.")
     if c["totp"]:
