@@ -141,28 +141,28 @@ fn translation_matches() {
     }
 }
 
-/// Çekirdekteki her hata metninin çevirisi olmalı; henüz çevrilmeyenler burada açıkça listelenir.
+/// Çekirdekteki her iletinin çevirisi olmalı (yeniler: src/tools/translations/99_rust.tsv).
 #[test]
-fn new_error_texts_are_known() {
-    const NEW: [&str; 4] = [
-        "Ayarlar okunamadı: {e}",
-        "Ayarlar kaydedilemedi: {e}",
-        "Yedek alınamadı: {e}",
-        "Sunucu sonlandırılamadı: {e}",
-    ];
+fn every_message_is_translated() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let en = Translator::load("en", &[root.join("../../../src/locales")]);
-    let re = regex::Regex::new(r#"Error::new\(\s*"((?:[^"\\]|\\.)*)""#).unwrap();
+    let text = r#""((?:[^"\\]|\\.)*)""#;
+    let one = regex::Regex::new(&format!(r"(?:Error|Text)::new\(\s*{text}")).unwrap();
+    let two = regex::Regex::new(&format!(r"Text::new\(if \w+ \{{ {text} \}} else \{{ {text} \}}")).unwrap();
     let fold = regex::Regex::new(r"\\\r?\n\s*").unwrap();
-    let mut seen = 0;
+    let (mut seen, mut missing) = (0, Vec::new());
     for f in fs::read_dir(root.join("src")).unwrap().flatten() {
-        let text = fs::read_to_string(f.path()).unwrap();
-        for c in re.captures_iter(&text) {
-            let joined = fold.replace_all(&c[1], "").into_owned();
-            let msg = joined.replace("\\n", "\n").replace("\\\"", "\"");
-            seen += 1;
-            assert!(en.t(&msg) != msg || NEW.contains(&msg.as_str()), "{}: çevirisi yok: {msg}", f.path().display());
+        let code = fs::read_to_string(f.path()).unwrap();
+        for c in one.captures_iter(&code).chain(two.captures_iter(&code)) {
+            for m in c.iter().skip(1).flatten() {
+                let msg = fold.replace_all(m.as_str(), "").replace("\\n", "\n").replace("\\\"", "\"");
+                seen += 1;
+                if en.english(&msg).is_none() {
+                    missing.push(msg);
+                }
+            }
         }
     }
-    assert!(seen > 15, "{seen}");
+    assert!(seen > 60, "{seen}");
+    assert!(missing.is_empty(), "çevirisi yok: {missing:#?}");
 }

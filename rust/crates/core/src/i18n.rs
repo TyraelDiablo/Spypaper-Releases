@@ -2,6 +2,7 @@
 use crate::util::read_text;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, RwLock};
 
 pub const LANGUAGES: [(&str, &str); 16] = [
     ("tr", "Türkçe"),
@@ -68,21 +69,28 @@ fn apply_spec(value: &str, spec: &str) -> String {
 pub struct Translator {
     lang: String,
     table: HashMap<String, String>,
+    /// Oyuncu iletilerinde panel dilinin yanına eklenen İngilizce.
+    english: HashMap<String, String>,
 }
 
 impl Translator {
     /// `dirs`: sırayla okunan klasörler (gömülü `locales`, sonra exe'nin yanındaki `Languages`); sonraki öncekini ezer.
     pub fn load(lang: &str, dirs: &[PathBuf]) -> Self {
+        let read = |table: &mut HashMap<String, String>, code: &str| {
+            for d in dirs {
+                merge(table, &d.join(std::format!("{code}.json")));
+            }
+        };
+        let mut english = HashMap::new();
+        read(&mut english, "en");
         let mut table = HashMap::new();
         if lang != "tr" {
-            let codes: &[&str] = if lang == "en" { &["en"] } else { &["en", lang] };
-            for code in codes {
-                for d in dirs {
-                    merge(&mut table, &d.join(std::format!("{code}.json")));
-                }
+            table.clone_from(&english);
+            if lang != "en" {
+                read(&mut table, lang);
             }
         }
-        Self { lang: lang.to_owned(), table }
+        Self { lang: lang.to_owned(), table, english }
     }
 
     pub fn lang(&self) -> &str {
@@ -107,6 +115,36 @@ impl Translator {
 
     pub fn error(&self, e: &crate::Error) -> String {
         self.tf(e.template, &e.args)
+    }
+
+    pub fn english(&self, text: &str) -> Option<&str> {
+        self.english.get(text).map(String::as_str)
+    }
+}
+
+/// Panelin o anki dili; bütün servisler aynı nesneyi paylaşır, dil değişince hepsi birden değişir.
+#[derive(Debug, Default, Clone)]
+pub struct Lang(Arc<RwLock<Arc<Translator>>>);
+
+impl Lang {
+    pub fn new(t: Translator) -> Self {
+        Self(Arc::new(RwLock::new(Arc::new(t))))
+    }
+
+    pub fn set(&self, t: Translator) {
+        *self.0.write().unwrap() = Arc::new(t);
+    }
+
+    pub fn get(&self) -> Arc<Translator> {
+        self.0.read().unwrap().clone()
+    }
+
+    pub fn t(&self, text: &str) -> String {
+        self.get().t(text).to_owned()
+    }
+
+    pub fn text(&self, m: &crate::error::Text) -> String {
+        self.get().error(m)
     }
 }
 

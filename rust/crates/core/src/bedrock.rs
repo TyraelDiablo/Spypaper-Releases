@@ -32,6 +32,6 @@ pub fn installed_version(path: &Path) -> String {
 }
 
 /// `worlds/` altındaki dünya klasörünün adı.
-pub fn level_name(path: &Path) -> String {
-    Properties::new(path).get("level-name").filter(|s| !s.is_empty()).unwrap_or_else(|| "Bedrock level".into())
+pub fn level_name(path: &Path) -> crate::Result<String> {
+    Properties::new(path).folder_setting("level-name", "Bedrock level")
 }

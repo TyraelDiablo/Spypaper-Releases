@@ -9,6 +9,10 @@ rust-version = "1.87"
 license = "GPL-3.0-only"
 repository = "https://github.com/TyraelDiablo/Spypaper-Releases"
 
+# PIN denetimi 200 bin tur özet alır; deneme derlemesinde de makul sürsün
+[profile.dev.package."*"]
+opt-level = 2
+
 [profile.release]
 lto = "thin"
 strip = true

@@ -1,6 +1,7 @@
 //! Süreç yönetimi testleri. Bu program "nogui" parametresiyle çağrılınca sahte bir Minecraft sunucusu gibi davranır;
 //! böylece testler üç işletim sisteminde de Java olmadan çalışır.
-use spypaper_core::{attach, Event, ServerProcess, Settings, State};
+use spypaper_core::scheduler::{Action, Task};
+use spypaper_core::{attach, backup::SavePause, App, Event, Lang, ServerProcess, Settings, State};
 use std::fs::{self, OpenOptions};
 use std::io::{BufRead, Read, Write};
 use std::net::TcpListener;
@@ -18,7 +19,7 @@ fn main() {
     if args.iter().any(|a| a == "uyu") {
         return std::thread::sleep(Duration::from_secs(20));
     }
-    let tests: [(&str, fn()); 9] = [
+    let tests: [(&str, fn()); 13] = [
         ("lifecycle", lifecycle),
         ("chat_cannot_change_state", chat_cannot_change_state),
         ("crash_is_reported", crash_is_reported),
@@ -28,6 +29,10 @@ fn main() {
         ("leftover_child_does_not_block", leftover_child_does_not_block),
         ("hooks_and_filters", hooks_and_filters),
         ("attach_to_running_server", attach_to_running_server),
+        ("live_backup_pauses_saving", live_backup_pauses_saving),
+        ("scheduled_tasks_run", scheduled_tasks_run),
+        ("maintenance_kicks_and_restores", maintenance_kicks_and_restores),
+        ("watchdog_restarts_after_a_crash", watchdog_restarts_after_a_crash),
     ];
     for (name, f) in tests {
         let t = Instant::now();
@@ -84,6 +89,13 @@ fn fake_server(args: &[String]) {
                 std::process::exit(0);
             }
             "sohbet" => say("<Ali> Stopping server"),
+            "cok" => std::process::exit(7),
+            "gir" => ["Ali", "Opcu"].iter().for_each(|p| say(&format!("{p} joined the game"))),
+            "save-all flush" => {
+                say("KOMUT save-all flush");
+                std::thread::sleep(Duration::from_millis(400));
+                say("Saved the game");
+            }
             l => say(&format!("KOMUT {l}")),
         }
     }
@@ -360,4 +372,197 @@ fn attach_to_running_server() {
     line("");
     assert!(!other.crashed());
     e.wait_state(State::Stopped);
+}
+
+fn commands(s: &ServerProcess) -> Vec<String> {
+    s.history().iter().filter_map(|l| l.split_once("KOMUT ").map(|x| x.1.to_owned())).collect()
+}
+
+fn live_backup_pauses_saving() {
+    let e = setup("");
+    drop(SavePause::begin(&e.server)); // kapalı sunucuda hemen döner
+    e.server.start().unwrap();
+    e.wait_state(State::Running);
+    let pause = SavePause::begin(&e.server);
+    // "Saved the game" gelene kadar beklenmiş olmalı
+    assert!(e.server.history().iter().any(|l| l.contains("Saved the game")));
+    assert_eq!(commands(&e.server), ["save-off", "save-all flush"]);
+    drop(pause);
+    e.wait_line("KOMUT save-on");
+}
+
+fn app_of(e: &Env) -> Arc<App> {
+    App::new(e.server.profile().clone(), &Lang::default())
+}
+
+fn until(what: &str, f: impl Fn() -> bool) {
+    let end = Instant::now() + Duration::from_secs(15);
+    while !f() {
+        assert!(Instant::now() < end, "beklenen olmadı: {what}");
+        std::thread::sleep(Duration::from_millis(30));
+    }
+}
+
+fn scheduled_tasks_run() {
+    let e = setup("");
+    fs::create_dir(e.path().join("world")).unwrap();
+    fs::write(e.path().join("world/level.dat"), "x").unwrap();
+    let app = app_of(&e);
+    let (sch, srv) = (&app.scheduler, &app.server);
+    let notes: Arc<Mutex<Vec<String>>> = Arc::default();
+    let n2 = notes.clone();
+    sch.set_notify(move |name, status| n2.lock().unwrap().push(format!("{name}|{status}")));
+    let now = chrono::Local::now().naive_local();
+    let run = |t: &Task| sch.run(t, now).to_string();
+
+    let mut cmd = Task::new(Action::Command);
+    assert_eq!(run(&cmd), "Atlandı: sunucu kapalı.");
+    assert_eq!(run(&Task::new(Action::Start)), "Başlatıldı.");
+    until("açılma", || srv.state() == State::Running);
+    assert_eq!(run(&Task::new(Action::Start)), "Atlandı: sunucu zaten açık.");
+    assert_eq!(run(&cmd), "Atlandı: komut yok.");
+    cmd.command = "/say a\n\n  op Ali \n".into();
+    srv.profile().set("safe_mode", 2).unwrap();
+    assert_eq!(run(&cmd), "1 komut gönderildi, 1 komut güvenli mod yüzünden engellendi.");
+    srv.profile().set("safe_mode", 0).unwrap();
+    assert_eq!(run(&cmd), "2 komut gönderildi.");
+    until("komutlar", || commands(srv) == ["say a", "say a", "op Ali"]);
+
+    // zamanlayıcı: geri sayım uyarısı, sonra görevin kendisi, yalnızca bir kez
+    let day = now.date().and_hms_opt(12, 0, 0).unwrap();
+    let at = |s: i64| day + chrono::Duration::seconds(s);
+    let mut stop = Task::new(Action::Stop);
+    stop.time = (12, 1);
+    stop.name = "Öğlen".into();
+    sch.upsert(stop.clone()).unwrap();
+    assert!(!sch.tick(at(0))); // 60 sn kala uyarının anı ilk turda kaçtı, geçilir
+    assert!(!sch.tick(at(1)));
+    assert!(!sch.tick(at(50)));
+    until("uyarı", || commands(srv).iter().any(|c| c.contains("spypaper.stop.warn.10")));
+    assert!(!commands(srv).iter().any(|c| c.contains("warn.60")));
+    assert!(sch.tick(at(60)));
+    assert!(!sch.tick(at(61)));
+    until("kapanma", || !srv.is_running());
+    assert!(!srv.crashed());
+    assert_eq!(sch.tasks()[0].last_run, at(60).format("%Y-%m-%dT%H:%M:%S").to_string());
+    assert_eq!(sch.result(&stop.id).unwrap().1.to_string(), "Durduruldu.");
+    // uykudan uyanınca aradakiler çalışmaz
+    stop.time = (13, 0);
+    sch.upsert(stop.clone()).unwrap();
+    assert!(!sch.tick(at(7200)) && !sch.tick(at(7201)));
+    sch.remove(&stop.id).unwrap();
+
+    srv.start().unwrap();
+    until("açılma", || srv.state() == State::Running);
+    assert_eq!(run(&Task::new(Action::Backup)), "Yedek alınıyor…");
+    until("yedek", || app.backups().list().len() == 1 && commands(srv).last().is_some_and(|c| c == "save-on"));
+    until("yedek bildirimi", || {
+        notes.lock().unwrap().last().unwrap().starts_with("Yedek al|Yedek alındı: world_backup_")
+    });
+    let (restart, id) = (Task::new(Action::Restart), srv.run_id());
+    assert_eq!(run(&restart), "Yeniden başlatılıyor.");
+    assert_eq!(run(&restart), "Atlandı: önceki çalışma sürüyor.");
+    until("yeniden başlama", || srv.run_id() == id + 1 && srv.state() == State::Running);
+    srv.stop().unwrap();
+    until("kapanma", || !srv.is_running());
+}
+
+fn maintenance_kicks_and_restores() {
+    use spypaper_core::maintenance::Change;
+    let e = setup("");
+    let sp = e.path();
+    let wl = r#"[{"uuid":"u1","name":"Ali"}]"#;
+    fs::write(sp.join("server.properties"), "motd=Eski\nwhite-list=false\n").unwrap();
+    fs::write(sp.join("whitelist.json"), wl).unwrap();
+    fs::write(sp.join("ops.json"), r#"[{"name":"opcu"}]"#).unwrap();
+    let app = app_of(&e);
+    let (m, srv) = (&app.maintenance, &app.server);
+    srv.profile().set("rcon_attach", false).unwrap();
+    srv.start().unwrap();
+    until("açılma", || srv.state() == State::Running);
+    srv.send("gir").unwrap();
+    until("giriş", || {
+        app.logs.lock().unwrap().poll();
+        app.online_players() == ["Ali", "Opcu"]
+    });
+    m.enable_now().unwrap();
+    m.enable_now().unwrap(); // ikinci kez bir şey yapmaz
+    until("atma", || commands(srv).len() == 3);
+    assert_eq!(commands(srv)[..2], ["whitelist reload", "whitelist on"]);
+    assert!(commands(srv)[2].starts_with("kick Ali "), "{:?}", commands(srv)); // OP atılmaz
+    assert_eq!(fs::read_to_string(sp.join("whitelist.json")).unwrap().trim(), "[]");
+    m.disable().unwrap();
+    until("bitiş", || commands(srv).len() == 5);
+    assert_eq!(commands(srv)[3..], ["whitelist reload", "whitelist off"]);
+    assert!(fs::read_to_string(sp.join("whitelist.json")).unwrap().contains("Ali"));
+    assert_eq!(app.properties().get("motd").unwrap(), "Eski");
+
+    // okunamayan whitelist boş sanılmaz: bakım başlamaz, dosyaya dokunulmaz
+    fs::write(sp.join("whitelist.json"), "[{bozuk").unwrap();
+    assert!(m.enable_now().unwrap_err().to_string().contains("whitelist.json"));
+    assert!(!m.active());
+    assert_eq!(fs::read_to_string(sp.join("whitelist.json")).unwrap(), "[{bozuk");
+    fs::write(sp.join("whitelist.json"), wl).unwrap();
+
+    // planlı bakım: uyarı, başlama, kendiliğinden bitme; aynı pencere yeniden başlamaz
+    let mut plan = m.plan();
+    (plan.enabled, plan.days, plan.time, plan.duration, plan.backup) = (true, (0..7).collect(), (4, 0), 30, false);
+    m.set_plan(&plan).unwrap();
+    let day = chrono::NaiveDate::from_ymd_opt(2027, 1, 1).unwrap();
+    let t = |h, mi, s| day.and_hms_opt(h, mi, s).unwrap();
+    assert_eq!(m.next_start(t(3, 0, 0)), Some(t(4, 0, 0)));
+    assert_eq!(m.tick(t(3, 59, 1)).unwrap(), None);
+    until("uyarı", || commands(srv).iter().any(|c| c.contains("maint.warn.60")));
+    assert_eq!(m.tick(t(4, 0, 0)).unwrap(), Some(Change::Started));
+    assert_eq!(m.until(), Some(t(4, 30, 0)));
+    assert_eq!(m.tick(t(4, 29, 59)).unwrap(), None);
+    assert_eq!(m.tick(t(4, 30, 0)).unwrap(), Some(Change::Ended));
+    assert_eq!(m.tick(t(4, 29, 0)).unwrap(), None);
+    assert_eq!(m.next_start(t(4, 10, 0)), Some(t(4, 0, 0) + chrono::Duration::days(1)));
+    srv.stop().unwrap();
+    until("kapanma", || !srv.is_running());
+}
+
+fn watchdog_restarts_after_a_crash() {
+    let e = setup("");
+    let app = app_of(&e);
+    let srv = &app.server;
+    let t0 = Instant::now();
+    let at = |s: u64| t0 + Duration::from_secs(s);
+    let crash = || {
+        until("açılma", || srv.state() == State::Running);
+        srv.send("cok").unwrap();
+        until("çökme", || !srv.is_running());
+        assert!(srv.crashed());
+    };
+    srv.start().unwrap();
+    crash();
+    app.watch_crashes(at(20)); // ayar kapalı: yeniden başlatılmaz
+    app.watch_crashes(at(60));
+    assert!(!srv.is_running());
+
+    srv.profile().set("auto_restart", true).unwrap();
+    srv.start().unwrap();
+    crash();
+    app.watch_crashes(at(100));
+    app.watch_crashes(at(105));
+    assert!(!srv.is_running());
+    app.watch_crashes(at(111));
+    assert!(srv.is_running());
+    crash();
+    app.watch_crashes(at(200));
+    app.watch_crashes(at(211));
+    crash();
+    app.watch_crashes(at(300)); // 10 dakikada üçüncü: vazgeçilir
+    app.watch_crashes(at(400));
+    assert!(!srv.is_running());
+    assert!(srv.history().last().unwrap().contains("otomatik yeniden başlatma durduruldu"));
+    // isteyerek durdurma çökme sayılmaz
+    srv.start().unwrap();
+    until("açılma", || srv.state() == State::Running);
+    srv.stop().unwrap();
+    until("kapanma", || !srv.is_running());
+    app.watch_crashes(at(2000));
+    app.watch_crashes(at(2100));
+    assert!(!srv.is_running());
 }

@@ -1,11 +1,11 @@
 //! Dünya yedekleri: backups/world_backup_YYYYMMDD_HHMMSS.zip (core/files.py: BackupManager).
 use crate::bedrock::is_bedrock;
 use crate::properties::Properties;
-use crate::{Error, Result};
+use crate::{Error, Event, Result, ServerProcess, State};
 use std::fs::{self, File};
 use std::io::{self, BufWriter};
 use std::path::{Path, PathBuf};
-use std::time::SystemTime;
+use std::time::{Duration, Instant, SystemTime};
 use walkdir::WalkDir;
 use zip::{write::SimpleFileOptions, CompressionMethod, ZipWriter};
 
@@ -65,7 +65,7 @@ impl Backups {
         if worlds.is_empty() {
             return Err(Error::new("'world' klasörü bulunamadı!"));
         }
-        let fail = |e: io::Error| Error::new("Yedek alınamadı: {e}").with("e", e);
+        let fail = |e: io::Error| Error::new("Yedek alınamadı: {err}").with("err", e);
         let (mut files, mut skipped) = (Vec::new(), Vec::new());
         for w in &worlds {
             for entry in WalkDir::new(self.server.join(w)).sort_by_file_name() {
@@ -85,6 +85,21 @@ impl Backups {
         }
         let pruned = self.prune(keep, Some(&path));
         Ok(Created { path, files: files.len(), skipped, pruned })
+    }
+
+    /// Geri alınamaz bir işlemden önceki güvenlik yedeği. Yedeklenecek dünya yoksa None; dosyalardan biri bile
+    /// okunamadıysa hata döner ki işlem yapılmasın.
+    pub fn safety(&self, prefix: &str) -> Result<Option<PathBuf>> {
+        if self.world_dirs().is_empty() {
+            return Ok(None);
+        }
+        let c = self.create(prefix, 0, |_, _| {})?;
+        if c.skipped.is_empty() {
+            return Ok(Some(c.path));
+        }
+        let _ = fs::remove_file(&c.path);
+        Err(Error::new("Güvenlik yedeği alınamadı, hiçbir şey değiştirilmedi. Okunamayan dosya: {file}")
+            .with("file", &c.skipped[0]))
     }
 
     fn free_name(&self, prefix: &str) -> (PathBuf, PathBuf) {
@@ -162,8 +177,57 @@ impl Backups {
     }
 }
 
+/// Sunucu çalışıyorsa dünya önce diske yazdırılır ve yedek bitene kadar otomatik kayıt durdurulur; yoksa yedekteki
+/// bölge dosyaları yarım yazılmış olabilir. Kayıt, yedek başarısız olsa da yeniden açılır.
+pub struct SavePause {
+    server: ServerProcess,
+    resume: bool,
+}
+
+impl SavePause {
+    pub fn begin(server: &ServerProcess) -> Self {
+        Self::with_limit(server, Duration::from_secs(60))
+    }
+
+    pub fn with_limit(server: &ServerProcess, limit: Duration) -> Self {
+        let mut me = Self { server: server.clone(), resume: false };
+        if server.state() != State::Running || !server.can_send() {
+            return me;
+        }
+        if server.is_bedrock() {
+            let _ = server.send("save-all"); // "save hold" olur, bir dakika sonra kendiliğinden sürer
+            std::thread::sleep(limit.min(Duration::from_secs(3)));
+            return me;
+        }
+        let events = server.subscribe();
+        me.resume = server.send("save-off").is_ok();
+        if server.send("save-all flush").is_err() {
+            return me;
+        }
+        let end = Instant::now() + limit;
+        while let Ok(e) = events.recv_timeout(end.saturating_duration_since(Instant::now())) {
+            match e {
+                // kayıt kullanıcı tarafından önceden kapatılmış: yedekten sonra da kapalı kalsın
+                Event::Line(l) if l.contains("Saving is already turned off") => me.resume = false,
+                Event::Line(l) if l.contains("Saved the game") => break,
+                Event::State(State::Stopped) => break,
+                _ => {}
+            }
+        }
+        me
+    }
+}
+
+impl Drop for SavePause {
+    fn drop(&mut self) {
+        if self.resume {
+            let _ = self.server.send("save-on");
+        }
+    }
+}
+
 /// Dış hata: zip yazılamadı (disk dolu…), yedek başarısız. İç hata: kaynak okunamadı, yalnızca o dosya atlanır.
-fn copy(src: &mut File, dst: &mut impl io::Write) -> io::Result<io::Result<()>> {
+pub(crate) fn copy(src: &mut impl io::Read, dst: &mut impl io::Write) -> io::Result<io::Result<()>> {
     let mut buf = vec![0u8; 256 * 1024];
     loop {
         match io::Read::read(src, &mut buf) {

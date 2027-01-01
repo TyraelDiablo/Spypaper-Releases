@@ -49,7 +49,8 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
   - [x] config.json (geriye uyumlu), sunucu algılama, başlat/durdur, konsol, RCON, açık sunucuya yeniden bağlanma, yedek alma, çeviri dosyaları.
-  - [ ] log izleme ve oyuncu olayları (logwatch), log çevirisi, güvenli mod/PIN, eklenti ve mod klasörü, yedek geri yükleme (danger), bakım ve zamanlanmış görevler, TPS ölçümü.
+  - [x] log izleme ve oyuncu olayları, güvenli mod/PIN, eklenti-mod klasörü, yedek geri yükleme ve Tehlikeli Bölge, zamanlanmış görevler, bakım, çökme bekçisi.
+  - [ ] log çevirisi, TPS ölçümü, oyuncu verileri (NBT), panel doğrulaması, yazılım indirme/güncelleme, Java bulma/kurma.
 - [ ] Aşama 2 — arayüz iskeleti: kenar çubuğu, gruplar, sekme açıklamaları, temalar, Panel Düzeni, açılış ekranı.
 - [ ] Aşama 3 — sayfalar teker teker: Dashboard, Oyuncular, Eklentiler/Modlar (Modrinth), Ayarlar, Yapılandırma, Bakım, Görevler, Discord, Hile Koruması, Tehlikeli Bölge…
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.

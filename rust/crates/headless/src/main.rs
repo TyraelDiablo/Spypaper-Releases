@@ -1,5 +1,5 @@
 //! Spypaper'ın penceresiz sürümü. Şimdilik çekirdeği denemek için küçük bir komut satırı; web paneli sonraki aşamada.
-use spypaper_core::{backup::Backups, detect, i18n::Translator, Event, ServerProcess, ServerProfile, Settings, State};
+use spypaper_core::{backup::SavePause, detect, i18n::Translator, App, Event, Lang, ServerProfile, Settings, State};
 use std::io::BufRead;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -13,8 +13,9 @@ Kullanım: spypaper-headless [--config DOSYA] KOMUT
   add KLASÖR [AD]      sunucu klasörünü listeye ekler
   detect KLASÖR        klasördeki yazılım, sürüm ve başlatılabilir dosyalar
   run SUNUCU           sunucuyu başlatır; yazılanlar konsola gider, Ctrl+C düzgünce durdurur
-                       (sunucu zaten açıksa ona bağlanır)
-  backup SUNUCU        dünya yedeği alır
+                       (sunucu zaten açıksa ona bağlanır). Zamanlanmış görevler, bakım ve
+                       çökme bekçisi bu sırada çalışır
+  backup SUNUCU        dünya yedeği alır (sunucu açıksa önce kaydettirir)
 
 SUNUCU: listedeki ad ya da kimlik. --config verilmezse programın yanındaki config.json kullanılır.";
 
@@ -73,9 +74,10 @@ fn open(config: Option<PathBuf>) -> Res<Settings> {
 }
 
 /// Exe'nin yanındaki locales/ ve Languages/ klasörleri.
-fn translator(s: &Settings) -> Translator {
+fn language(s: &Settings) -> Lang {
     let lang = s.get("language");
-    Translator::load(lang.as_str().unwrap_or("tr"), &[base_dir().join("locales"), base_dir().join("Languages")])
+    let dirs = [base_dir().join("locales"), base_dir().join("Languages")];
+    Lang::new(Translator::load(lang.as_str().unwrap_or("tr"), &dirs))
 }
 
 fn find(s: &Settings, who: &str) -> Res<ServerProfile> {
@@ -117,26 +119,43 @@ fn add(s: &Settings, dir: &str, name: &str) -> Res<()> {
 }
 
 fn backup(s: &Settings, who: &str) -> Res<()> {
-    let (p, tr) = (find(s, who)?, translator(s));
+    let (p, lang) = (find(s, who)?, language(s));
     let keep = p.get("backup_keep").as_u64().unwrap_or(0) as usize;
-    let b = Backups::new(&p.path()).create("world_backup", keep, |_, _| {}).map_err(|e| tr.error(&e))?;
+    let app = App::new(p, &lang);
+    app.server.attach();
+    let pause = SavePause::begin(&app.server);
+    let made = app.backups().create("world_backup", keep, |_, _| {});
+    drop(pause);
+    let b = made.map_err(|e| lang.text(&e))?;
     println!("{}  ({} dosya)", b.path.display(), b.files);
     b.skipped.iter().for_each(|f| eprintln!("okunamadı, yedekte yok: {f}"));
     b.pruned.iter().for_each(|f| println!("eski yedek silindi: {f}"));
     Ok(())
 }
 
+/// Zamanlanmış yeniden başlatma ya da çökme bekçisi sunucuyu birazdan geri açacaksa program kapanmaz.
+fn stays_closed(app: &App) -> bool {
+    let step = || std::thread::sleep(std::time::Duration::from_millis(250));
+    (0..6).for_each(|_| step()); // çökme bekçisi saniyede bir bakar
+    while !app.server.is_running() && app.expects_restart() {
+        step();
+    }
+    !app.server.is_running()
+}
+
 fn run(s: &Settings, who: &str) -> Res<()> {
-    let (profile, tr) = (find(s, who)?, translator(s));
-    let server = ServerProcess::new(profile);
+    let (profile, lang) = (find(s, who)?, language(s));
+    let app = App::new(profile, &lang);
+    let server = app.server.clone();
     let events = server.subscribe();
     if server.attach() {
         server.history().iter().for_each(|l| println!("{l}"));
         let how = if server.can_send() { "komut gönderilebilir" } else { "yalnızca okunur, RCON kapalı" };
         println!("[Spypaper] Açık sunucuya bağlanıldı ({how}). Ctrl+C sunucuyu durdurmaz, yalnızca ayrılır.");
     } else {
-        server.start().map_err(|e| tr.error(&e))?;
+        server.start().map_err(|e| lang.text(&e))?;
     }
+    app.run_in_background();
     let external = server.is_external();
     let presses = Arc::new(AtomicU32::new(0));
     let s2 = server.clone();
@@ -156,14 +175,14 @@ fn run(s: &Settings, who: &str) -> Res<()> {
     std::thread::spawn(move || {
         for line in std::io::stdin().lock().lines().map_while(Result::ok) {
             if let Err(e) = s3.send(&line) {
-                eprintln!("{}", tr.error(&e));
+                eprintln!("{}", lang.text(&e));
             }
         }
     });
     for e in events {
         match e {
             Event::Line(l) => println!("{l}"),
-            Event::State(State::Stopped) => break,
+            Event::State(State::Stopped) if stays_closed(&app) => break,
             Event::State(st) => println!("[Spypaper] durum: {}", st.as_str()),
         }
     }

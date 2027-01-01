@@ -89,15 +89,21 @@ impl Properties {
         write_atomic(&self.file, &bytes).map_err(fail)
     }
 
-    /// Java sunucusunun dünya klasörü. Sunucu klasörünün dışını gösteren ad kabul edilmez.
+    /// Java sunucusunun dünya klasörü.
     pub fn level_name(&self) -> Result<String> {
-        let name = self.get("level-name").filter(|s| !s.is_empty()).unwrap_or_else(|| "world".into());
+        self.folder_setting("level-name", "world")
+    }
+
+    /// Klasör adı olarak kullanılan ayar, `/` ile ve sadeleşmiş ("./a/" -> "a"). Sunucu klasörünün dışını ya da
+    /// kendisini (".") gösteren ad kabul edilmez: o "dünyayı" silmek bütün sunucuyu silerdi.
+    pub(crate) fn folder_setting(&self, key: &str, default: &str) -> Result<String> {
+        let name = self.get(key).filter(|s| !s.is_empty()).unwrap_or_else(|| default.into());
         let norm = name.replace('\\', "/");
-        let drive = norm.as_bytes().get(1) == Some(&b':');
-        if norm.starts_with('/') || drive || norm.split('/').any(|p| p == "..") {
+        let parts: Vec<&str> = norm.split('/').filter(|p| !p.is_empty() && *p != ".").collect();
+        if norm.starts_with('/') || norm.contains(':') || parts.is_empty() || parts.contains(&"..") {
             return Err(Error::new("level-name geçersiz: {name}").with("name", name));
         }
-        Ok(name)
+        Ok(parts.join("/"))
     }
 }
 
@@ -130,9 +136,13 @@ mod tests {
 
     #[test]
     fn level_name_cannot_leave_the_server() {
-        for bad in ["../x", "/etc", "a/../../b", "C:\\x", "..\\x"] {
+        for bad in ["../x", "/etc", "a/../../b", "C:\\x", "..\\x", ".", "./", "x:y"] {
             assert!(file(format!("level-name={bad}\n").as_bytes()).1.level_name().is_err(), "{bad}");
         }
-        assert_eq!(file(b"level-name=\n").1.level_name().unwrap(), "world");
+        for (name, want) in
+            [("", "world"), ("./worlds/ana/", "worlds/ana"), ("a\\b", "a/b"), ("dünya 1.5", "dünya 1.5")]
+        {
+            assert_eq!(file(format!("level-name={name}\n").as_bytes()).1.level_name().unwrap(), want);
+        }
     }
 }

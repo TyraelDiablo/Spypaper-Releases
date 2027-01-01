@@ -1,0 +1,165 @@
+//! Tek bir sunucunun bütün servisleri ve saniyelik işleri. Arayüz (pencere, tarayıcı, komut satırı) yalnızca bununla
+//! konuşur; arayüz hiç açık olmasa da görevler, bakım ve çökme bekçisi çalışır.
+use crate::danger::Danger;
+use crate::error::Text;
+use crate::logwatch::LogWatcher;
+use crate::maintenance::Maintenance;
+use crate::plugins::PluginStore;
+use crate::scheduler::{local_now, Scheduler};
+use crate::settings::truthy;
+use crate::{backup::Backups, playermsg, properties::Properties, Lang, ServerProcess, ServerProfile, State};
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, Weak};
+use std::thread;
+use std::time::{Duration, Instant};
+
+const CRASH_LIMIT: usize = 3;
+const CRASH_WINDOW: Duration = Duration::from_secs(600);
+const RESTART_DELAY: Duration = Duration::from_secs(10);
+
+pub struct App {
+    pub server: ServerProcess,
+    pub logs: Arc<Mutex<LogWatcher>>,
+    pub plugins: PluginStore,
+    pub scheduler: Scheduler,
+    pub maintenance: Maintenance,
+    /// Oyuncu adı (küçük harf) -> oyun dili; SpypaperMessages eklentisi bildirir.
+    pub player_locales: Arc<Mutex<HashMap<String, String>>>,
+    lang: Lang,
+    watchdog: Mutex<Watchdog>,
+}
+
+#[derive(Default)]
+struct Watchdog {
+    /// Kapanışı işlenmiş son çalıştırma.
+    handled: u64,
+    crashes: Vec<Instant>,
+    restart_at: Option<Instant>,
+}
+
+impl App {
+    pub fn new(profile: ServerProfile, lang: &Lang) -> Arc<Self> {
+        let server = ServerProcess::new(profile.clone());
+        let logs = Arc::new(Mutex::new(LogWatcher::new(&profile.path())));
+        let player_locales: Arc<Mutex<HashMap<String, String>>> = Arc::default();
+        let locales = player_locales.clone();
+        server.add_filter(move |line| match playermsg::parse_locale(line) {
+            Some((name, loc)) => {
+                locales.lock().unwrap().insert(name.to_lowercase(), loc);
+                true // konsolda gösterilmez
+            }
+            None => false,
+        });
+        let (s2, l2) = (server.clone(), logs.clone());
+        let online = move || {
+            if !s2.is_running() {
+                return Vec::new();
+            }
+            let mut w = l2.lock().unwrap();
+            w.poll();
+            w.online()
+        };
+        Arc::new(Self {
+            scheduler: Scheduler::new(&server, lang),
+            maintenance: Maintenance::new(&server, lang, online),
+            plugins: PluginStore::new(profile),
+            server,
+            logs,
+            player_locales,
+            lang: lang.clone(),
+            watchdog: Mutex::default(),
+        })
+    }
+
+    pub fn profile(&self) -> &ServerProfile {
+        self.server.profile()
+    }
+
+    pub fn properties(&self) -> Properties {
+        Properties::new(&self.profile().path())
+    }
+
+    pub fn backups(&self) -> Backups {
+        Backups::new(&self.profile().path())
+    }
+
+    pub fn danger(&self) -> Danger {
+        Danger::new(&self.server)
+    }
+
+    /// Log'a göre şu an içeridekiler.
+    pub fn online_players(&self) -> Vec<String> {
+        if self.server.is_running() {
+            self.logs.lock().unwrap().online()
+        } else {
+            Vec::new()
+        }
+    }
+
+    /// Saniyelik işleri arka planda yürütür; App bırakılınca kendiliğinden durur.
+    pub fn run_in_background(self: &Arc<Self>) {
+        let weak: Weak<Self> = Arc::downgrade(self);
+        thread::spawn(move || {
+            while let Some(app) = weak.upgrade() {
+                app.tick();
+                drop(app);
+                thread::sleep(Duration::from_secs(1));
+            }
+        });
+    }
+
+    pub fn tick(&self) {
+        self.logs.lock().unwrap().poll();
+        let now = local_now();
+        self.scheduler.tick(now);
+        if let Err(e) = self.maintenance.tick(now) {
+            eprintln!("[bakım] {}: {}", self.profile().name(), self.lang.text(&e));
+        }
+        self.watch_crashes(Instant::now());
+    }
+
+    /// Çökme bekçisi: "Çökünce otomatik yeniden başlat" açık sunucu beklenmedik kapanırsa 10 saniye sonra başlatılır;
+    /// 10 dakikada 3 kez çökerse vazgeçilir.
+    /// Sunucu kapalı ama birazdan kendiliğinden açılacak mı (zamanlanmış yeniden başlatma, çökme bekçisi)?
+    pub fn expects_restart(&self) -> bool {
+        self.scheduler.is_busy() || self.watchdog.lock().unwrap().restart_at.is_some()
+    }
+
+    /// `tick` çağırır; testler zamanı ileri alabilsin diye dışarı açıktır.
+    #[doc(hidden)]
+    pub fn watch_crashes(&self, now: Instant) {
+        let mut w = self.watchdog.lock().unwrap();
+        let run = self.server.run_id();
+        if self.server.state() != State::Stopped {
+            w.restart_at = None; // bu arada biri başlattı
+            return;
+        }
+        if w.handled != run {
+            w.handled = run;
+            if !self.server.crashed() || !truthy(&self.profile().get("auto_restart")) {
+                return;
+            }
+            w.crashes.retain(|t| now.duration_since(*t) < CRASH_WINDOW);
+            w.crashes.push(now);
+            let msg = if w.crashes.len() >= CRASH_LIMIT {
+                Text::new("Sunucu {n} dakikada {k} kez çöktü; otomatik yeniden başlatma durduruldu.")
+                    .with("n", CRASH_WINDOW.as_secs() / 60)
+                    .with("k", w.crashes.len())
+            } else {
+                w.restart_at = Some(now + RESTART_DELAY);
+                Text::new("Sunucu beklenmedik şekilde kapandı; {s} saniye içinde yeniden başlatılıyor.")
+                    .with("s", RESTART_DELAY.as_secs())
+            };
+            self.server.note(&self.lang.text(&msg));
+        } else if w.restart_at.is_some_and(|t| now >= t) {
+            w.restart_at = None;
+            // beklerken ayar kapatılmış ya da bakım başlamış olabilir
+            if self.maintenance.active() || !truthy(&self.profile().get("auto_restart")) {
+                return;
+            }
+            if let Err(e) = self.server.start() {
+                self.server.note(&self.lang.text(&e));
+            }
+        }
+    }
+}

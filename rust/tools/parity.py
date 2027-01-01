@@ -100,6 +100,8 @@ def main():
         "i18n": {c: [len(i18n.table_for(c)), i18n.table_for(c).get("Sunucu zaten çalışıyor!", "")]
                  for c, _ in i18n.LANGUAGES},
     }
+    import parity2
+    out.update(parity2.collect())
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")

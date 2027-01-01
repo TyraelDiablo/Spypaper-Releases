@@ -16,7 +16,7 @@ use std::process::{Child, ChildStdin, Command, Stdio};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::{Arc, Mutex, MutexGuard, RwLock};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const HISTORY: usize = 5000;
 
@@ -138,6 +138,11 @@ impl ServerProcess {
         self.st().proc.as_ref().is_some_and(|p| p.child.is_none())
     }
 
+    /// Çalışan sunucu Bedrock mu? (kapalıyken false)
+    pub fn is_bedrock(&self) -> bool {
+        self.st().proc.as_ref().is_some_and(|p| p.bedrock)
+    }
+
     pub fn can_send(&self) -> bool {
         self.st().proc.as_ref().is_some_and(|p| !matches!(p.input, Input::ReadOnly))
     }
@@ -205,6 +210,11 @@ impl ServerProcess {
 
     fn filtered(&self, line: &str) -> bool {
         snapshot(&self.0.hooks.filter).iter().any(|f| f(line))
+    }
+
+    /// Konsola panelin kendi satırını yazar: "[Spypaper] …".
+    pub fn note(&self, text: &str) {
+        self.show(format!("[Spypaper] {text}"));
     }
 
     fn show(&self, line: String) {
@@ -276,7 +286,7 @@ impl ServerProcess {
             bedrock: is_bedrock,
         });
         for n in notes {
-            self.show(format!("[Spypaper] {n}"));
+            self.note(&n);
         }
         self.set_state(State::Starting);
         let me = self.clone();
@@ -439,6 +449,20 @@ impl ServerProcess {
             st.crashed = !st.stop_requested;
         }
         self.set_state(State::Stopped);
+    }
+
+    /// Durdurur, süreç kapanınca yeniden başlatır. Çağıran iş parçacığını bekletir.
+    pub fn restart(&self, limit: Duration) -> Result<()> {
+        self.stop()?;
+        let end = Instant::now() + limit;
+        while self.is_running() {
+            if Instant::now() > end {
+                return Err(Error::new("Hata: sunucu {s} saniyede kapanmadı.").with("s", limit.as_secs()));
+            }
+            thread::sleep(Duration::from_millis(200));
+        }
+        thread::sleep(Duration::from_secs(1)); // dosya kilitleri bırakılsın
+        self.start()
     }
 
     // ---- komutlar

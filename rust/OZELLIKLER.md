@@ -7,7 +7,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 | Python | Satır | Ne yapıyor | Rust |
 |---|---:|---|---|
-| `__init__` | 188 | Spypaper çekirdek katmanı — arayüzden bağımsız iş mantığı. | 🟡 her parça eklendikçe |
+| `__init__` | 188 | Spypaper çekirdek katmanı — arayüzden bağımsız iş mantığı. | 🟡 `app`: servisler, saniyelik işler, çökme bekçisi |
 | `ai` | 209 | Yapay zeka sağlayıcıları (Esplora). | ⬜ |
 | `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ⬜ |
 | `attach` | 257 | Spypaper dışında (ya da Spypaper kapanıp yeniden açılınca) hâlâ çalışan sunucuya yeniden bağlanma. | ✅ `attach`, `rcon` |
@@ -32,7 +32,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `content` | 493 | İçerik editörü: mod gerektirmeden veri paketi + kaynak paketiyle oyuna içerik ekler (Minecraft 1.21+). | ⬜ |
 | `creator` | 108 | Sıfırdan sunucu oluşturma: klasör, sunucu yazılımı, server.properties ve (kullanıcı kabul ettiyse) eula.txt. | ⬜ |
 | `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ⬜ |
-| `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ⬜ |
+| `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
 | `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ⬜ |
 | `esplora` | 331 | Esplora — Spypaper'ın yapay zeka asistanı. | ⬜ |
 | `esplora_access` | 348 | Esplora veri izinleri: Esplora hangi verilere ulaşabilir, hangisi için sana sorar. | ⬜ |
@@ -41,7 +41,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `esplora_kb` | 147 | Esplora'nın uzman bilgi bankası: Minecraft (Java) sunucu yönetimi hakkında elle derlenmiş bilgiler. | ⬜ |
 | `esplora_skills` | 281 | Esplora yetenekleri (skills) ve eğik çizgi komutları, samimiyet ayarları. | ⬜ |
 | `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ⬜ |
-| `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | 🟡 `properties`, `backup` (eklenti/mod klasörü ve ad listeleri kaldı) |
+| `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
 | `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ⬜ |
 | `gdrive` | 380 | Bulut yedekleme: Google Drive. | ⬜ |
 | `geyser` | 270 | GeyserMC + Floodgate: Bedrock oyuncularının Java sunucusuna bağlanması. | ⬜ |
@@ -58,8 +58,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `leveldb_write` | 146 | Bedrock dünya veritabanına (LevelDB) tek bir anahtar yazmak: güncel .log dosyasına yeni bir yazma grubu eklenir. | ⬜ |
 | `logtrans` | 201 | Sunucu log mesajlarını oyunun kendi dil dosyalarıyla çevirir (çevrimdışı, API gerekmez). | ⬜ |
 | `logtrans_table` | 965 | Sunucunun (Paper/Spigot/vanilla) kendi log satırları için önceden hazırlanmış çeviriler. | ⬜ |
-| `logwatch` | 408 | logs/latest.log takibi: olay ayrıştırma, çevrimiçi zaman çizgisi, geçmiş. | ⬜ |
-| `maintenance` | 311 | Bakım modu: MOTD, whitelist, oyuncuları atma, otomatik yedek ve haftalık plan. | ⬜ |
+| `logwatch` | 408 | logs/latest.log takibi: olay ayrıştırma, çevrimiçi zaman çizgisi, geçmiş. | ✅ `logwatch`, `metrics` |
+| `maintenance` | 311 | Bakım modu: MOTD, whitelist, oyuncuları atma, otomatik yedek ve haftalık plan. | ✅ `maintenance` |
 | `maps` | 386 | Hazır harita taslakları (Skyblock, PvP arenaları...). | ⬜ |
 | `maptext` | 194 | Hazır haritaların içindeki yazıları (tabelalar, veri paketi mesajları) kurulum sırasında panel diline çevirir. | ⬜ |
 | `modcompat` | 279 | Mod uyumluluğu: sunucu yeni Minecraft sürümüne geçince, desteklemediğini açıkça bildiren modları devre dışı bırakır. | ⬜ |
@@ -72,16 +72,16 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ⬜ |
 | `perf` | 226 | TPS / MSPT ölçümü. | ⬜ |
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ⬜ |
-| `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | ⬜ |
+| `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
 | `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | ⬜ |
 | `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ⬜ |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ⬜ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ⬜ |
 | `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ⬜ |
 | `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ⬜ |
-| `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ⬜ |
+| `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ✅ `safemode` |
 | `sanctions` | 100 | Uyarı ve ceza kaydı (sicil): uyarı, atma, ban, süreli ban ve ban kaldırma nedenleriyle profilde saklanır. | ⬜ |
-| `scheduler` | 363 | Zamanlanmış görevler: belirli gün ve saatte ya da belli aralıklarla yeniden başlatma, durdurma, başlatma, yedek, komut ve duyuru. | ⬜ |
+| `scheduler` | 363 | Zamanlanmış görevler: belirli gün ve saatte ya da belli aralıklarla yeniden başlatma, durdurma, başlatma, yedek, komut ve duyuru. | ✅ `scheduler` (rapor içeriği `report` ile gelecek) |
 | `secrets` | 64 | API anahtarlarını config.json'da düz metin tutmamak için. | ✅ `secrets` |
 | `server` | 382 | Minecraft sunucu sürecini başlatma, durdurma ve komut gönderme. | ✅ `server`, `logline` |
 | `skins` | 132 | Oyuncu kafaları: Mojang'dan skin indirip yüz (8x8 + şapka katmanı) çıkarır, diske önbellekler. | ⬜ |

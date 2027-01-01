@@ -1,6 +1,9 @@
 //! Çevrilebilir hata: Türkçe kaynak metin + yer tutucular (Python'daki ServerError / N_ düzeni).
 use std::fmt;
 
+/// Kullanıcıya gösterilecek, çevrilebilir ileti. Hata da bir iletidir: aynı yapıyı kullanır.
+pub type Text = Error;
+
 pub type Result<T> = std::result::Result<T, Error>;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

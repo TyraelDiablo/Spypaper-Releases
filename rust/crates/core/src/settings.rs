@@ -94,7 +94,7 @@ impl Settings {
     /// Dosya var ama *okunamıyorsa* (izin, kilit) hata döner: boş ayarları üzerine yazmaktansa açılmamak yeğdir.
     pub fn open(path: impl Into<PathBuf>) -> Result<Self> {
         let path = path.into();
-        let fail = |e: io::Error| Error::new("Ayarlar okunamadı: {e}").with("e", e);
+        let fail = |e: io::Error| Error::new("{file} okunamadı: {e}").with("file", "config.json").with("e", e);
         let text = match read_text(&path) {
             Ok(t) => Some(t),
             Err(e) if e.kind() == io::ErrorKind::NotFound => None,
@@ -149,7 +149,7 @@ impl Settings {
         hide_file(path, false, false); // Windows gizli dosyanın üzerine yazdırmaz: önce aç, sonra gizle
         let r = write_atomic(path, &to_json(data));
         hide_file(path, true, true);
-        r.map_err(|e| Error::new("Ayarlar kaydedilemedi: {e}").with("e", e))
+        r.map_err(|e| Error::new("Kaydedilemedi: {e}").with("e", e))
     }
 
     pub fn get(&self, key: &str) -> Value {
@@ -213,14 +213,15 @@ impl Settings {
 
     /// Dışa aktarılmış ayarları yükler; önce geçerli ayarları `config.json.bak`'a yedekler. Sunucu sayısını döndürür.
     pub fn import(&self, path: &Path) -> Result<usize> {
-        let text = read_text(path).map_err(|e| Error::new("Ayarlar okunamadı: {e}").with("e", e))?;
+        let text = read_text(path)
+            .map_err(|e| Error::new("{file} okunamadı: {e}").with("file", "config.json").with("e", e))?;
         let mut new = parse(&text).map_err(|_| Error::new("Bu bir Spypaper ayar dosyası değil."))?;
         new.remove("_spypaper_export");
         let new = complete(new);
         let mut d = self.lock();
         let bak = beside(&self.0.path, ".bak");
         hide_file(&bak, false, false);
-        write_atomic(&bak, &to_json(&d)).map_err(|e| Error::new("Ayarlar kaydedilemedi: {e}").with("e", e))?;
+        write_atomic(&bak, &to_json(&d)).map_err(|e| Error::new("Kaydedilemedi: {e}").with("e", e))?;
         hide_file(&bak, true, true);
         self.write(&new)?;
         *d = new;
@@ -346,5 +347,27 @@ impl ServerProfile {
 
     pub fn path(&self) -> PathBuf {
         self.text("server_path").into()
+    }
+}
+
+/// Python'daki doğruluk: 0, "", [], {} ve null yanlıştır.
+pub(crate) fn truthy(v: &Value) -> bool {
+    match v {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64() != Some(0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+    }
+}
+
+/// Tam sayı: sayı (kesri atılır) ya da sayı yazan metin. Eski ayar dosyalarında ikisi de var.
+pub(crate) fn whole(v: &Value) -> Option<i64> {
+    match v {
+        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().map(|f| f as i64)),
+        Value::String(s) => s.trim().parse().ok(),
+        Value::Bool(b) => Some(i64::from(*b)),
+        _ => None,
     }
 }
