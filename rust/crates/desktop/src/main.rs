@@ -39,6 +39,16 @@ async fn call(d: State<'_, Desktop>, method: String, params: Value) -> Result<Va
     blocking(move || panel.call(&session, &method, &params)).await
 }
 
+/// Eklenti/mod dosyası: gövde dosyanın kendisi, başlıklar sunucu ve (yüzde kodlu) dosya adı.
+#[tauri::command]
+async fn upload(d: State<'_, Desktop>, request: tauri::ipc::Request<'_>) -> Result<Value, String> {
+    let tauri::ipc::InvokeBody::Raw(body) = request.body() else { return Err("body".into()) };
+    let head = |k: &str| request.headers().get(k).and_then(|v| v.to_str().ok()).unwrap_or("").to_owned();
+    let (body, server, name) = (body.clone(), head("x-server"), spypaper_panel::decode(&head("x-name")));
+    let (panel, session) = (d.panel.clone(), d.session.clone());
+    blocking(move || panel.upload(&session, &server, &name, &mut body.as_slice())).await
+}
+
 #[tauri::command]
 async fn pick_folder(app: AppHandle, start: String, title: String) -> Result<Option<String>, String> {
     blocking(move || {
@@ -59,11 +69,15 @@ fn open_link(app: AppHandle, url: String) -> Result<(), String> {
     app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
 }
 
-/// Yalnızca listedeki sunucuların klasörleri açılır.
+/// Yalnızca listedeki sunucuların klasörleri (ve içlerindeki klasörler) açılır.
 #[tauri::command]
 fn open_folder(app: AppHandle, d: State<'_, Desktop>, path: String) -> Result<(), String> {
-    let known = d.panel.settings().servers().iter().any(|s| s.path() == Path::new(&path));
-    if !known || !Path::new(&path).is_dir() {
+    let real = |p: &Path| std::fs::canonicalize(p).ok();
+    let target = real(Path::new(&path)).filter(|p| p.is_dir());
+    let inside = |t: &std::path::PathBuf| {
+        d.panel.settings().servers().iter().any(|s| real(&s.path()).is_some_and(|s| t.starts_with(s)))
+    };
+    if !target.as_ref().is_some_and(inside) {
         return Err(path);
     }
     app.opener().open_path(path, None::<&str>).map_err(|e| e.to_string())
@@ -135,7 +149,16 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(setup)
-        .invoke_handler(tauri::generate_handler![call, pick_folder, open_link, open_folder, set_title, ask_quit, quit])
+        .invoke_handler(tauri::generate_handler![
+            call,
+            upload,
+            pick_folder,
+            open_link,
+            open_folder,
+            set_title,
+            ask_quit,
+            quit
+        ])
         .on_window_event(|w, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 let d = w.state::<Desktop>();

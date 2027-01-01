@@ -2,7 +2,7 @@
 import { html, useEffect, useState } from '../vendor/preact.js';
 import { call } from '../api.js';
 import { duration, t } from '../i18n.js';
-import { useEvent, useS } from '../state.js';
+import { usePoll, useS } from '../state.js';
 import { Card, Tabs, Toggle } from '../widgets.js';
 import { BarChart, LineChart } from '../charts.js';
 import { error } from '../dialogs.js';
@@ -19,21 +19,6 @@ const clock = (ms, seconds) => new Date(ms).toTimeString().slice(0, seconds ? 8 
 
 const Stat = ({ title, value, sub, color }) => html`<div class="card stat"><span class="muted">${title}</span>
   <b class=${color}>${value ?? '–'}</b><span class="muted">${sub}</span></div>`;
-
-/** `every` ms'de bir ve olay geldikçe yenilenen veri. Sayfa görünmüyorsa istek yapılmaz. */
-function usePoll(method, params, every, events = []) {
-  const [data, set] = useState(null);
-  const key = JSON.stringify(params);
-  const load = () => !document.hidden && call(method, params).then(set, () => {});
-  useEffect(() => {
-    load();
-    const timer = setInterval(load, every);
-    return () => clearInterval(timer);
-  }, [method, key]);
-  const mine = (e) => (!e.s || e.s === params.server) && load();
-  for (const type of ['log', 'state', 'sync']) useEvent(type, (e) => events.includes(type) && mine(e), [key]);
-  return [data, load];
-}
 
 const VIEWS = {
   tps: { text: 'TPS', color: 'accent', min: 20, fmt: (v) => `${+v.toFixed(1)}` },

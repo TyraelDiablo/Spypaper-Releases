@@ -4,7 +4,7 @@
 use crate::error::{Error, Result};
 use serde_json::Value;
 use sha1::Sha1;
-use sha2::{Digest, Sha256};
+use sha2::{Digest, Sha256, Sha512};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::Path;
@@ -24,6 +24,7 @@ pub enum Check {
     None,
     Sha1(String),
     Sha256(String),
+    Sha512(String),
 }
 
 impl Check {
@@ -32,6 +33,14 @@ impl Check {
             Check::None
         } else {
             Check::Sha1(hex.to_lowercase())
+        }
+    }
+
+    pub fn sha512(hex: &str) -> Self {
+        if hex.is_empty() {
+            Check::None
+        } else {
+            Check::Sha512(hex.to_lowercase())
         }
     }
 
@@ -48,11 +57,14 @@ enum Hasher {
     None,
     Sha1(Sha1),
     Sha256(Sha256),
+    Sha512(Sha512),
 }
 
 #[derive(Clone)]
 pub struct Net {
     agent: Agent,
+    /// Tarayıcı kimliği: PaperMC'ye iletişim bilgisiyle, diğerlerine onsuz.
+    paper_agent: String,
     user_agent: String,
     mirror: Option<String>,
 }
@@ -67,7 +79,7 @@ fn roots() -> RootCerts {
 }
 
 impl Net {
-    /// `contact`: kullanıcının isteğe bağlı iletişim bilgisi; PaperMC isteklerde bunu bekler.
+    /// `contact`: kullanıcının isteğe bağlı iletişim bilgisi; PaperMC isteklerde bunu bekler. Başka siteye gönderilmez.
     pub fn new(contact: &str) -> Self {
         let agent = Agent::config_builder()
             .tls_config(TlsConfig::builder().root_certs(roots()).build())
@@ -78,8 +90,9 @@ impl Net {
         // satır sonu gibi karakterler isteği bozmasın
         let contact: String = contact.chars().filter(|c| c.is_ascii_graphic() || *c == ' ').collect();
         let contact = if contact.trim().is_empty() { "not set" } else { contact.trim() };
-        let user_agent = format!("Spypaper/{} (Minecraft server panel; contact: {contact})", crate::VERSION);
-        Self { agent, user_agent, mirror: None }
+        let paper_agent = format!("Spypaper/{} (Minecraft server panel; contact: {contact})", crate::VERSION);
+        let user_agent = format!("TyraelDiablo/Spypaper/{} (github.com/TyraelDiablo)", crate::VERSION);
+        Self { agent, paper_agent, user_agent, mirror: None }
     }
 
     /// Testler için: `https://site/yol` yerine `{base}/site/yol` okunur.
@@ -89,20 +102,36 @@ impl Net {
         self
     }
 
-    fn open(&self, url: &str, limit: Duration) -> std::result::Result<http::Response<Body>, String> {
+    fn address(&self, url: &str) -> (String, &str) {
         let real = match &self.mirror {
             Some(base) => format!("{base}/{}", url.trim_start_matches("https://")),
             None => url.to_owned(),
         };
-        let req = self.agent.get(&real).header("User-Agent", &self.user_agent).header("Accept-Language", "en-US");
+        let h = host(url);
+        let paper = h == "papermc.io" || h.ends_with(".papermc.io");
+        (real, if paper { &self.paper_agent } else { &self.user_agent })
+    }
+
+    fn open(&self, url: &str, limit: Duration) -> std::result::Result<http::Response<Body>, String> {
+        let (real, agent) = self.address(url);
+        let req = self.agent.get(&real).header("User-Agent", agent).header("Accept-Language", "en-US");
         req.config().timeout_global(Some(limit)).build().call().map_err(|e| reason(&e))
     }
 
+    /// Küçük yanıt (en çok `TEXT_LIMIT`); hata, sitenin verdiği nedendir ("HTTP 404 Not Found").
+    pub(crate) fn bytes(&self, url: &str, limit: Duration) -> std::result::Result<Vec<u8>, String> {
+        self.open(url, limit).and_then(read_small)
+    }
+
+    pub(crate) fn post(&self, url: &str, body: &Value) -> std::result::Result<Vec<u8>, String> {
+        let (real, agent) = self.address(url);
+        let req = self.agent.post(&real).header("User-Agent", agent).header("Content-Type", "application/json");
+        let req = req.config().timeout_global(Some(Duration::from_secs(60))).build();
+        req.send(body.to_string()).map_err(|e| reason(&e)).and_then(read_small)
+    }
+
     pub fn text(&self, url: &str) -> Result<String> {
-        let read = |mut r: http::Response<Body>| {
-            r.body_mut().with_config().limit(TEXT_LIMIT).read_to_vec().map_err(|e| reason(&e))
-        };
-        let bytes = self.open(url, Duration::from_secs(60)).and_then(read);
+        let bytes = self.bytes(url, Duration::from_secs(60));
         bytes
             .map(|b| String::from_utf8_lossy(&b).into_owned())
             .map_err(|e| Error::new("{host} adresine bağlanılamadı: {e}").with("host", host(url)).with("e", e))
@@ -145,6 +174,7 @@ impl Net {
             Check::None => Hasher::None,
             Check::Sha1(_) => Hasher::Sha1(Sha1::new()),
             Check::Sha256(_) => Hasher::Sha256(Sha256::new()),
+            Check::Sha512(_) => Hasher::Sha512(Sha512::new()),
         };
         let (mut buf, mut got) = (vec![0; 256 * 1024], 0u64);
         loop {
@@ -157,6 +187,7 @@ impl Net {
                 Hasher::None => {}
                 Hasher::Sha1(h) => h.update(&buf[..n]),
                 Hasher::Sha256(h) => h.update(&buf[..n]),
+                Hasher::Sha512(h) => h.update(&buf[..n]),
             }
             got += n as u64;
             if !progress(got, total) {
@@ -172,6 +203,7 @@ impl Net {
         let (name, ok) = match (hash, check) {
             (Hasher::Sha1(h), Check::Sha1(want)) => ("SHA-1", hex(&h.finalize()) == *want),
             (Hasher::Sha256(h), Check::Sha256(want)) => ("SHA-256", hex(&h.finalize()) == *want),
+            (Hasher::Sha512(h), Check::Sha512(want)) => ("SHA-512", hex(&h.finalize()) == *want),
             _ => ("", true),
         };
         if !ok {
@@ -181,6 +213,10 @@ impl Net {
         }
         Ok(())
     }
+}
+
+fn read_small(mut r: http::Response<Body>) -> std::result::Result<Vec<u8>, String> {
+    r.body_mut().with_config().limit(TEXT_LIMIT).read_to_vec().map_err(|e| reason(&e))
 }
 
 fn host(url: &str) -> &str {

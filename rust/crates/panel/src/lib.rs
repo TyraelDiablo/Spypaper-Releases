@@ -11,6 +11,8 @@ mod dashboard;
 mod javas;
 mod jobs;
 mod logs;
+mod mods;
+mod people;
 mod props;
 mod slot;
 
@@ -31,6 +33,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 pub use call::{Code, Fail};
+pub use mods::decode;
 
 /// Kaynak grafiğinin uzunluğu: 2 saniye × 300 = 10 dakika.
 const USAGE_KEEP: usize = 300;

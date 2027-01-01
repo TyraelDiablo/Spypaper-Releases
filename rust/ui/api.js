@@ -31,6 +31,22 @@ export async function call(method, params = {}) {
   throw new ApiError(r.err, r.code);
 }
 
+/** Eklenti/mod dosyasını sunucuya gönderir; yanıt yeni liste. */
+export async function upload(server, file) {
+  const name = encodeURIComponent(file.name);
+  let r;
+  if (desktop) {
+    r = await tauri.core.invoke('upload', await file.arrayBuffer(), { headers: { 'x-server': server, 'x-name': name } });
+  } else {
+    const a = await fetch(`/upload/${server}/${name}`, { method: 'POST', headers: { 'X-Spypaper': '1' }, body: file }).catch(() => null);
+    if (!a) throw new ApiError('', 'offline');
+    if (!a.ok) throw new ApiError(`HTTP ${a.status}`, a.status === 401 ? 'login' : 'error');
+    r = await a.json();
+  }
+  if ('ok' in r) return r.ok;
+  throw new ApiError(r.err, r.code);
+}
+
 /** Uzun işi izler (indirme, kurulum): bitince sonucunu döndürür, başarısızsa hata fırlatır. Bağlantı koparsa bekler. */
 export async function watch(id, step) {
   for (;;) {

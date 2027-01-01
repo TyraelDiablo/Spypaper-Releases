@@ -1,5 +1,5 @@
 // Arayüzün ortak durumu. Değiştirmek için update(); okuyan bileşen useS() ile yeniden çizilir.
-import { useLayoutEffect, useReducer } from './vendor/preact.js';
+import { useEffect, useLayoutEffect, useReducer, useState } from './vendor/preact.js';
 import { call, on } from './api.js';
 import { setStrings } from './i18n.js';
 import { applyTheme } from './theme.js';
@@ -33,6 +33,21 @@ export function useS() {
 /** Olay geldikçe `fn` çalışır. */
 export function useEvent(type, fn, deps = []) {
   useLayoutEffect(() => on(type, fn), deps);
+}
+
+/** `every` ms'de bir ve olay geldikçe yenilenen veri. Sayfa görünmüyorsa istek yapılmaz. */
+export function usePoll(method, params, every, events = []) {
+  const [data, set] = useState(null);
+  const key = JSON.stringify(params);
+  const load = () => !document.hidden && call(method, params).then(set, () => {});
+  useEffect(() => {
+    load();
+    const timer = setInterval(load, every);
+    return () => clearInterval(timer);
+  }, [method, key]);
+  const mine = (e) => (!e.s || e.s === params.server) && load();
+  for (const type of ['log', 'state', 'sync']) useEvent(type, (e) => events.includes(type) && mine(e), [key]);
+  return [data, load];
 }
 
 export const server = (id) => S.servers.find((s) => s.id === id);

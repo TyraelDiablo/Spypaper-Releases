@@ -2,19 +2,16 @@
 import { html, useEffect, useRef, useState } from '../vendor/preact.js';
 import { call } from '../api.js';
 import { t } from '../i18n.js';
-import { S, loadServers, running } from '../state.js';
+import { loadServers, running } from '../state.js';
 import { Button, Card, Empty, Select, Toggle } from '../widgets.js';
 import { error, info, warn } from '../dialogs.js';
 import { sendCommand } from '../actions.js';
 import { javaManager } from '../java.js';
+import { length, num } from '../units.js';
 import { AGES, Motd, splitAge, withAge } from '../motd.js';
 
 const FIELDS = ['java_path', 'jar_name', 'ram_min', 'ram_max', 'java_args', 'bluemap_url', 'backup_keep', 'auto_restart'];
 const isBool = (v) => /^(true|false)$/i.test(v);
-
-const num = (v, digits = 0) => v.toLocaleString(document.documentElement.lang, { maximumFractionDigits: digits });
-/** Blok sayısının gerçek uzunluğu (1 blok = 1 metre). */
-const length = (n) => (S.settings.units === 'imperial' ? `${num(n * 3.28084)} ft` : n < 1000 ? `${num(n)} m` : `${num(n / 1000, 2)} km`);
 
 /** Resmi 64×64 PNG yapar (oranı korunur); base64 döndürür. */
 async function iconOf(file) {
@@ -152,7 +149,7 @@ export function SettingsPage({ s }) {
           ${isBool(old) ? html`<${Toggle} checked=${props[k].toLowerCase() === 'true'} onChange=${(v) => prop(k, (v ? 'true' : 'false') === old.toLowerCase() ? old : String(v))} />`
             : html`<input class="mono" spellcheck=${false} autocomplete="off" value=${props[k]} onInput=${(e) => prop(k, e.target.value)} />`}</label>`)}</div>`
         : html`<p class="muted">${t('server.properties bulunamadı. Sunucuyu bir kez başlatın.')}</p>`}</${Card}>
-    <p class="muted">${t('Yapı Yüksekliği, Oyunculara Giden Mesajlar ve Lisanssız oyuncular kartları sonraki derlemelerde gelecek.')}</p>
+    <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: [t('Yapı Yüksekliği'), t('Oyunculara Giden Mesajlar'), t('Lisanssız oyuncular')].join(', ') })}</p>
     <div class="save-bar"><${Button} disabled=${!dirty || busy} onClick=${() => load().catch(error)}>${t('Geri Al')}</${Button}>
       <${Button} kind="primary" type="submit" disabled=${!dirty || busy}>${t('Kaydet')}</${Button}></div>
   </form>`;

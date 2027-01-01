@@ -49,25 +49,28 @@ export async function startServer(s, extra = {}) {
   return true;
 }
 
-/** Kullanıcının komutu: güvenli mod gerekirse sorar. Gönderildiyse true. */
-export async function sendCommand(s, cmd) {
+/** Sunucuya komut gönderen istek: güvenli mod gerekirse sorar. Yanıt; gönderilmediyse false. */
+export async function command(s, method, params) {
   const title = t('Güvenli mod');
   try {
-    let r = await call('server.send', { server: s.id, cmd });
+    let r = await call(method, { server: s.id, ...params });
     if ('block' in r) {
-      await warn(title, t(r.block) + '\n\n' + cmd);
+      await warn(title, t(r.block) + '\n\n' + r.cmd);
       return false;
     }
     if ('confirm' in r) {
-      if (!(await ask(title, (r.confirm ? t(r.confirm) + '\n\n' : '') + t('Bu komut gönderilsin mi?') + '\n' + cmd))) return false;
-      r = await call('server.send', { server: s.id, cmd, confirmed: true });
+      if (!(await ask(title, (r.confirm ? t(r.confirm) + '\n\n' : '') + t('Bu komut gönderilsin mi?') + '\n' + r.cmd))) return false;
+      r = await call(method, { server: s.id, ...params, confirmed: true });
     }
-    return true;
+    return r;
   } catch (e) {
     await error(e);
     return false;
   }
 }
+
+/** Kullanıcının yazdığı komut. Gönderildiyse true. */
+export const sendCommand = async (s, cmd) => !!(await command(s, 'server.send', { cmd }));
 
 /** Panelden çıkmadan önce (yalnızca masaüstü): çalışan sunucular sorulur. */
 export async function confirmQuit(names, mustAsk) {

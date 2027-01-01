@@ -227,6 +227,30 @@ b.text { color: var(--text); }
 /* yollar, komutlar ve ayar değerleri sağdan sola yazılan dillerde de soldan sağa okunur */
 [dir=rtl] :is(.mono, .motd, input[spellcheck=false], input[type=number]) { direction: ltr; text-align: right; }
 
+/* --- oyuncular --- */
+.btn:is(.warn, .info, .purple) { --ink: var(--c); --back: color-mix(in srgb, var(--c) 12%, transparent); --over: color-mix(in srgb, var(--c) 22%, transparent); --edge: color-mix(in srgb, var(--c) 38%, transparent); }
+.light .btn:is(.warn, .info, .purple), .light b.info { --ink: color-mix(in srgb, var(--c) 62%, #000); }
+b.info, b.purple { color: var(--c); } .nowrap, .nowrap * { white-space: nowrap; } .end { justify-content: flex-end; text-align: end; } .none { padding: 18px 4px; text-align: center; }
+.players { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+.player-list { position: sticky; top: 0; max-height: calc(100vh - 11rem); } .player-list ul, .names { list-style: none; overflow-y: auto; min-height: 0; flex: 1; } .names { height: 11rem; }
+.player-list li button, .names button { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; text-align: start; padding: 5px 7px; border-radius: var(--rs); overflow: hidden; } .player-list li button span.grow { overflow: hidden; text-overflow: ellipsis; }
+.player-list li button:hover, .names button:hover { background: var(--surface-2); } .player-list [aria-pressed=true] { background: var(--surface-3) !important; color: var(--accent); }
+.face { position: relative; flex: none; display: inline-grid; place-items: center; border-radius: 15%; image-rendering: pixelated; font-weight: 700; color: #eee; } .face i { position: absolute; inset-inline-end: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); border: 2px solid var(--surface); } .face i.on { background: var(--accent); }
+.facts { overflow-wrap: anywhere; } .facts b { font-weight: 600; }
+.hud-row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; } .hud { width: min(404px, 100%); direction: ltr; } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px clamp(8px, 4vw, 24px); } .faint { opacity: .35; }
+.pips { display: flex; gap: 1px; } .pips.flip { flex-direction: row-reverse; } .pips i { flex: 1 1 0; min-width: 0; max-width: 18px; aspect-ratio: 1; background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.xp { position: relative; height: 10px; margin-top: 10px; background: #1b1b1b; border: 1px solid #000; } .xp i { display: block; height: 100%; background: #80ff20; } .xp b { position: absolute; inset: -16px 0 auto; text-align: center; color: #80ff20; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
+.item { display: flex; align-items: center; gap: 8px; } .item-icon { flex: none; width: 28px; height: 28px; background: top / 100% auto no-repeat; image-rendering: pixelated; } .magic { color: var(--info); } .items td { vertical-align: middle; } .items td:last-child { width: 45%; }
+.table td:first-child:has(.icon), .table td:first-child:empty { width: 2.6rem; } .table b { white-space: nowrap; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 2px; margin-inline-end: 4px; border: 1px solid var(--border); } .folders .on { background: var(--surface-3); color: var(--accent); }
+.home-form .xyz { width: 5.5rem; } .mc { width: 8rem; } .table .wide { width: 60%; overflow-wrap: anywhere; } .table td .row { gap: 6px; }
+
+/* --- eklentiler --- */
+.tall { flex: 1; min-height: 0; } .tall > .segments { align-self: flex-start; } .pick td.name { white-space: normal; overflow-wrap: anywhere; } .pick td.name label { white-space: normal; }
+.store { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; flex: 1; min-height: 20rem; } .store > .card { min-height: 0; } .hits { flex: 1; min-height: 0; overflow-y: auto; }
+.hits button { display: flex; gap: 11px; align-items: center; width: 100%; text-align: start; border: 0; background: none; border-radius: var(--rs); padding: 7px 8px; } .hits button:hover { background: var(--surface-2); } .hits [aria-pressed=true] { background: var(--surface-3); }
+.hits img, .hits .server-icon { width: 40px; height: 40px; border-radius: 7px; object-fit: cover; flex: none; } .clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
 /* --- giriş, karşılama, kapanış --- */
 .gate { height: 100%; display: grid; place-items: center; padding: 16px; } .gate .card { width: min(360px, 100%); align-items: stretch; text-align: center; padding: 26px; gap: 14px; } .gate img { margin: 0 auto; } .gate .field { text-align: start; } .code { text-align: center; font-size: 1.5rem; letter-spacing: 3px; }
 .intro { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .4s; } .intro.out { opacity: 0; }
@@ -247,7 +271,7 @@ b.text { color: var(--text); }
   .grip, .wide-only { display: none; } .nav-toggle { display: inline-flex; } .nav-item { padding-block: 11px; }
   .topbar { padding: 8px !important; gap: 4px; } .topbar h1 { font-size: 1.15rem; } .page { padding: 12px; } .subtabs { padding-inline: 10px; } .home { padding: 16px 14px; }
   .log :is(th, td):nth-child(3) { display: none; } .table th, .table td { padding-inline: 7px; }
-  .layout, .columns { grid-template-columns: 1fr; } .save-bar { bottom: -12px; margin: 0 -12px -12px; padding: 10px 12px; } .form { grid-template-columns: 1fr; gap: 6px; } .form > span:empty { display: none; } .find .toggle span:last-child { display: none; }
+  .layout, .columns, .players, .store { grid-template-columns: minmax(0, 1fr); } .player-list { position: static; max-height: 21rem; } .page .row.wrap > input.grow { flex-basis: 100%; } .hits { max-height: 50vh; } .tall { flex: none; } .tall .table-box.grow { max-height: 60vh; } .save-bar { bottom: -12px; margin: 0 -12px -12px; padding: 10px 12px; } .form { grid-template-columns: 1fr; gap: 6px; } .form > span:empty { display: none; } .find .toggle span:last-child { display: none; }
   .console { font-size: .85rem; } .console-page form { flex-wrap: wrap; } .console-page form input { flex-basis: 100%; }
   .topbar .badge { padding: 7px; font-size: 0; gap: 0; } .back { padding-inline: 8px; }
   input:not([type=checkbox], [type=radio], [type=range]), select, textarea { font-size: max(16px, 1rem); }

@@ -322,6 +322,162 @@ fn log_page_reads_only_the_listed_files() {
     }
 }
 
+#[test]
+fn homes_and_sanctions_are_checked() {
+    let e = env();
+    let path = e.folder("a");
+    fs::write(Path::new(&path).join("ops.json"), r#"[{"name": "Ali"}]"#).unwrap();
+    fs::write(
+        Path::new(&path).join("usercache.json"),
+        r#"[{"name": "Veli", "uuid": "f6ad6b91-4fcb-3ce6-9a6d-4e0f2d0c0b11"}]"#,
+    )
+    .unwrap();
+    let data = Path::new(&path).join("world/playerdata");
+    fs::create_dir_all(&data).unwrap();
+    fs::write(data.join("f6ad6b91-4fcb-3ce6-9a6d-4e0f2d0c0b11.dat"), "bozuk").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A"}))["id"].clone();
+    let p = |v: Value| {
+        let mut o = json!({"server": id, "uuid": "f6ad6b91-4fcb-3ce6-9a6d-4e0f2d0c0b11"});
+        o.as_object_mut().unwrap().extend(v.as_object().unwrap().clone());
+        o
+    };
+    let all = e.ok("server.players", p(json!({})));
+    assert_eq!((all.as_array().unwrap().len(), &all[0]["name"], &all[0]["online"]), (1, &json!("Veli"), &json!(false)));
+    let d = e.ok("server.player", p(json!({})));
+    assert_eq!((&d["data"], &d["stats"], &d["homes"]), (&Value::Null, &Value::Null, &json!([])));
+    assert_eq!(e.code("server.player", p(json!({"uuid": "../../x"}))), "error");
+    let home = |v: Value| {
+        let mut h = json!({"name": "Ev", "dim": "minecraft:overworld", "x": 1.25, "y": 64, "z": -3});
+        h.as_object_mut().unwrap().extend(v.as_object().unwrap().clone());
+        p(h)
+    };
+    for bad in [
+        json!({"name": " "}),
+        json!({"dim": "minecraft:overworld run op Ali"}),
+        json!({"x": null}),
+        json!({"y": 9999}),
+        json!({"z": 4e7}),
+    ] {
+        assert_eq!(e.code("server.home_add", home(bad.clone())), "error", "{bad}");
+    }
+    e.ok("server.home_add", home(json!({})));
+    let h = e.ok("server.home_add", home(json!({"name": "EV", "x": 7})));
+    assert_eq!(h, json!([{"dim": "minecraft:overworld", "x": 7.0, "y": 64.0, "z": -3.0, "name": "EV"}]));
+    (1..10).for_each(|i| drop(e.ok("server.home_add", home(json!({"name": i.to_string()})))));
+    assert_eq!(e.code("server.home_add", home(json!({"name": "on birinci"}))), "error");
+    e.ok("server.home_remove", p(json!({"name": "EV"})));
+    // kapalı sunucuya komut gitmez, sicile de yazılmaz
+    for (m, v) in [
+        ("punish", json!({"kind": "kick", "name": "Veli"})),
+        ("punish", json!({"kind": "ban", "name": "@a"})),
+        ("punish", json!({"kind": "warn", "name": "Veli", "reason": ""})),
+        ("access", json!({"what": "op", "name": "a b"})),
+        ("access", json!({"what": "stop", "name": "Veli"})),
+        ("player_act", json!({"action": "heal"})),
+        ("player_act", json!({"action": "give", "item": "stone 64 run", "amount": 1})),
+        ("player_act", json!({"action": "to", "target": "@e"})),
+    ] {
+        assert_eq!(e.code(&format!("server.{m}"), p(v.clone())), "error", "{m} {v}");
+    }
+    let a = e.ok("server.admin", p(json!({})));
+    assert_eq!((&a["ops"], &a["log"], &a["whitelist"]), (&json!(["Ali"]), &json!([]), &json!([])));
+    // güvenli mod, sunucu kapalı olsa da önce denetlenir
+    e.ok("server.safe_mode", p(json!({"level": 1})));
+    assert!(e.ok("server.punish", p(json!({"kind": "ban", "name": "Veli"})))["confirm"].is_string());
+    e.ok("server.safe_mode", p(json!({"level": 2})));
+    assert!(e.ok("server.player_act", p(json!({"action": "kill"})))["block"].is_string());
+    e.ok("server.safe_mode", p(json!({"level": 3})));
+    assert_eq!(e.code("server.player_delete", p(json!({}))), "error");
+    e.ok("server.safe_mode", p(json!({"level": 0})));
+    assert_eq!(e.ok("server.player_delete", p(json!({}))), 1);
+    assert_eq!(e.ok("server.players", p(json!({}))), json!([]));
+}
+
+fn sha(b: &[u8]) -> String {
+    use sha1::{Digest, Sha1};
+    Sha1::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+}
+
+#[test]
+fn plugins_are_uploaded_installed_and_updated() {
+    let e = env();
+    let path = e.folder("a");
+    fs::write(Path::new(&path).join("paper-1.21.4-7.jar"), "").unwrap();
+    let id = e.ok("add", json!({"path": path, "name": "A", "jar_name": "paper-1.21.4-7.jar"}))["id"].clone();
+    let sid = id.as_str().unwrap();
+    let dir = Path::new(&path).join("plugins");
+    let names = || {
+        let mut v: Vec<String> =
+            fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+        v.sort();
+        v
+    };
+    let up = |name: &str, body: &[u8]| e.panel.upload(&e.me, sid, name, &mut &body[..]);
+    assert_eq!(up("Eski-1.jar", b"PKeski")["ok"]["items"][0]["name"], "Eski-1.jar");
+    for (name, body) in
+        [("x.jar", &b"MZ"[..]), ("x.jar", b""), ("../x.jar", b"PKx"), ("x.exe", b"PKx"), (".jar", b"PKx")]
+    {
+        assert!(up(name, body)["err"].is_string(), "{name}");
+    }
+    assert_eq!(names(), ["Eski-1.jar"]);
+    assert!(e.panel.upload(&Mutex::default(), "yok", "a.jar", &mut &b"PK"[..])["err"].is_string());
+
+    let api = "https://api.modrinth.com/v2";
+    let ver = |id: &str, project: &str, n: &str, file: &str, date: &str, deps: Value| {
+        json!({"id": id, "project_id": project, "version_number": n, "version_type": "release", "game_versions": ["1.21.4"],
+            "date_published": date, "dependencies": deps, "files": [{"url": format!("https://cdn.modrinth.com/{file}"),
+            "filename": file, "size": 5, "primary": true, "hashes": {"sha1": sha(format!("PK{file}").as_bytes())}}]})
+    };
+    let old = ver("v1", "esk", "1", "Eski-1.jar", "2026-01-01", json!([]));
+    let need = json!([{"project_id": "lib", "dependency_type": "required"}, {"project_id": "yok", "dependency_type": "required"},
+        {"project_id": "ops", "dependency_type": "optional"}]);
+    let new = ver("v2", "esk", "2", "Eski-2.jar", "2026-02-01", need);
+    let q = "loaders=%5B%22paper%22%5D&game_versions=%5B%221.21.4%22%5D";
+    let page = |v: Value| common::Page::from(v.to_string().into_bytes());
+    let file = |n: &str| common::Page::from(format!("PK{n}").into_bytes());
+    let lib = ver("l1", "lib", "5", "Lib.jar", "2026-01-01", json!([]));
+    let web = common::serve(HashMap::from([
+        (format!("{api}/project/esk/version?{q}"), page(json!([new, old]))),
+        (format!("{api}/project/lib/version?{q}"), page(json!([lib]))),
+        (format!("{api}/project/yok/version?{q}"), page(json!([]))),
+        (format!("{api}/project/yok"), page(json!({"title": "Eksik"}))),
+        (format!("{api}/version_files"), page(json!({(sha(b"PKeski")): old}))),
+        (format!("{api}/version_files/update"), page(json!({(sha(b"PKeski")): new}))),
+        ("https://cdn.modrinth.com/Eski-2.jar".into(), file("Eski-2.jar")),
+        ("https://cdn.modrinth.com/Lib.jar".into(), file("Lib.jar")),
+    ]));
+    e.panel.use_mirror(&web.base);
+    let d = e.ok("server.plugins", json!({"server": id}));
+    assert_eq!((&d["type"], &d["modded"]), (&json!("plugin"), &json!(false)));
+    let f = json!({"server": id, "id": "esk", "version": "v2", "loaders": ["paper", "kötü"], "mc": "1.21.4"});
+    let all = e.ok("server.modrinth_versions", f.clone());
+    assert_eq!(
+        (all[0]["file"].as_str(), all[0]["deps"].as_u64(), &all[1]["installed"]),
+        (Some("Eski-2.jar"), Some(2), &json!(true))
+    );
+    // eski sürümün yerine geçer, bağımlılığı da gelir, bulunamayan söylenir
+    let r = finish(&e, &e.ok("server.modrinth_install", f));
+    assert_eq!(r["ok"]["done"], json!({"files": ["Eski-2.jar", "Lib.jar"], "missing": ["Eksik"]}));
+    assert_eq!(names(), ["Eski-2.jar", "Lib.jar"]);
+    // güncelleme: yeni dosya doğrulanınca eskisi silinir
+    for n in names() {
+        e.ok("server.plugin_remove", json!({"server": id, "file": n}));
+    }
+    up("Eski-1.jar", b"PKeski");
+    let found = finish(&e, &e.ok("server.plugin_updates", json!({"server": id})));
+    assert_eq!(found["ok"]["done"], json!([["Eski-1.jar", "1", "2"]]));
+    let done = finish(&e, &e.ok("server.plugin_updates", json!({"server": id, "apply": true})));
+    assert_eq!(done["ok"]["done"], json!({"done": 1, "failed": []}));
+    assert_eq!(names(), ["Eski-2.jar"]);
+    let off = e.ok("server.plugin_toggle", json!({"server": id, "file": "Eski-2.jar"}));
+    assert_eq!((&off["items"][0]["file"], &off["items"][0]["on"]), (&json!("Eski-2.jar.disabled"), &json!(false)));
+    for bad in ["../server.jar", "yok.jar"] {
+        assert_eq!(e.code("server.plugin_remove", json!({"server": id, "file": bad})), "error");
+    }
+    e.ok("server.safe_mode", json!({"server": id, "level": 3}));
+    assert!(up("b.jar", b"PK")["err"].is_string());
+}
+
 /// Arayüzdeki her metnin çevirisi olmalı (yeniler: src/tools/translations/99_ui.tsv).
 #[test]
 fn every_ui_text_is_translated() {
@@ -352,7 +508,15 @@ fn every_ui_text_is_translated() {
     }
     // listelerde duran başlık ve açıklamalar
     let sentence = |t: &str| t.chars().next().is_some_and(char::is_uppercase) && !t.ends_with("Page") && t != "Java";
-    for f in ["nav.js", "theme.js", "serverform.js", "pages/dashboard.js", "pages/logs.js"] {
+    for f in [
+        "nav.js",
+        "theme.js",
+        "serverform.js",
+        "pages/dashboard.js",
+        "pages/logs.js",
+        "pages/players.js",
+        "pages/admin.js",
+    ] {
         take(&data, &fs::read_to_string(root.join("../../ui").join(f)).unwrap(), &sentence);
     }
     for f in fs::read_dir(root.join("src")).unwrap().flatten() {
@@ -360,8 +524,21 @@ fn every_ui_text_is_translated() {
     }
     // özel adlar, kısaltmalar ve MODDED listesi çevrilmez
     let fixed = [
-        "Java", "TPS", "MSPT", "RAM", "CPU", "Discord", "Esplora", "Fabric", "Quilt", "Forge", "NeoForge", "Vanilla",
-        "Enter", "Escape",
+        "Java",
+        "TPS",
+        "MSPT",
+        "RAM",
+        "CPU",
+        "Discord",
+        "Esplora",
+        "Fabric",
+        "Quilt",
+        "Forge",
+        "NeoForge",
+        "Vanilla",
+        "Enter",
+        "Escape",
+        "Whitelist",
     ];
     let missing: Vec<_> = all.iter().filter(|t| en.get(t).is_none() && !fixed.contains(&t.as_str())).collect();
     assert!(all.len() > 200, "{}", all.len());

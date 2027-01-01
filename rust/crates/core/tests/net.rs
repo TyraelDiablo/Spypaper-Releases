@@ -239,4 +239,29 @@ fn live_sites_answer() {
         println!("indirildi: {jar} {} bayt", fs::metadata(d.path().join(&jar)).unwrap().len());
     }
     assert!(bad.is_empty(), "yanıt vermeyenler: {bad:?}");
+
+    // Modrinth: ara, eski bir sürümü kur, güncellemesini bul ve uygula
+    use spypaper_core::modrinth::{self, Query};
+    let (mc, loaders) = ("1.21.1", ["fabric".to_owned()]);
+    let q = Query {
+        text: "lithium".into(),
+        kind: "mod".into(),
+        version: mc.into(),
+        loaders: loaders.to_vec(),
+        ..Query::default()
+    };
+    let (hits, total) = modrinth::search(&net, &q).unwrap();
+    let id = hits.iter().find(|h| h["slug"] == "lithium").expect("lithium")["id"].as_str().unwrap().to_owned();
+    let all = modrinth::versions(&net, &id, &loaders, mc).unwrap();
+    println!("modrinth: {total} sonuç, {} sürüm", all.len());
+    let mods = d.path().join("mods");
+    let old = modrinth::install(&net, &mods, all.last().unwrap(), &loaders, mc, &mut |_, _| true).unwrap();
+    let found = modrinth::updates(&net, &mods, &loaders, mc).unwrap();
+    println!(
+        "kuruldu: {old:?}, güncelleme: {:?}",
+        found.iter().map(|u| (&u.name, &u.current, u.latest())).collect::<Vec<_>>()
+    );
+    assert_eq!(found.len(), 1);
+    modrinth::update(&net, &mods, &found[0], &mut |_, _| true).unwrap();
+    assert!(modrinth::updates(&net, &mods, &loaders, mc).unwrap().is_empty() && names(&mods).len() == 1);
 }

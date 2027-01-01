@@ -11,9 +11,13 @@ use crate::perf::Perf;
 use crate::perfhist::{PerfHistory, Values};
 use crate::players::Players;
 use crate::plugins::PluginStore;
+use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
-use crate::{backup::Backups, playermsg, properties::Properties, velocity, Lang, ServerProcess, ServerProfile, State};
+use crate::{
+    backup::Backups, detect, modcompat, playermsg, properties::Properties, software, velocity, Lang, ServerProcess,
+    ServerProfile, State,
+};
 use chrono::NaiveDateTime;
 use std::collections::HashMap;
 use std::path::Path;
@@ -29,6 +33,7 @@ pub struct App {
     pub server: ServerProcess,
     pub logs: Arc<Mutex<LogWatcher>>,
     pub plugins: PluginStore,
+    pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
     pub perf: Perf,
@@ -69,6 +74,8 @@ impl App {
             Ok(()) => Vec::new(),
             Err(e) => vec![l.text(&e)],
         });
+        let (l, p) = (lang.clone(), profile.clone());
+        server.before_start(move |path| check_mods(&p, path, &l));
         let (s2, l2) = (server.clone(), logs.clone());
         let online = move || {
             if !s2.is_running() {
@@ -79,6 +86,7 @@ impl App {
             w.online()
         };
         Arc::new(Self {
+            sanctions: Sanctions::new(profile.clone()),
             scheduler: Scheduler::new(&server, lang),
             maintenance: Maintenance::new(&server, lang, online),
             perf: Perf::new(&server),
@@ -93,6 +101,10 @@ impl App {
             lang: lang.clone(),
             watchdog: Mutex::default(),
         })
+    }
+
+    pub fn lang(&self) -> &Lang {
+        &self.lang
     }
 
     pub fn profile(&self) -> &ServerProfile {
@@ -155,6 +167,7 @@ impl App {
     pub fn tick(&self) {
         self.logs.lock().unwrap().poll();
         let now = local_now();
+        self.sanctions.tick(&self.server, now);
         self.scheduler.tick(now);
         if let Err(e) = self.maintenance.tick(now) {
             eprintln!("[bakım] {}: {}", self.profile().name(), self.lang.text(&e));
@@ -224,4 +237,26 @@ impl App {
             }
         }
     }
+}
+
+/// Sunucunun sürümünü desteklemeyen modları kapatır; konsola yazılacak notlar.
+fn check_mods(profile: &ServerProfile, path: &Path, lang: &Lang) -> Vec<String> {
+    if !detect::is_modded(path) {
+        return Vec::new();
+    }
+    let mc = software::installed(path, &profile.text("jar_name")).version;
+    let (off, on) = modcompat::check(&PluginStore::new(profile.clone()).folder(), &mc);
+    let mut notes: Vec<Text> = Vec::new();
+    for (name, range) in &off {
+        let t = Text::new("{name} Minecraft {mc} ile uyumsuz ({rng}); devre dışı bırakıldı.");
+        notes.push(t.with("name", name).with("mc", &mc).with("rng", range));
+    }
+    if !off.is_empty() {
+        notes.push(Text::new("Uyumlu sürümleri bulmak için Modlar sayfasında \"Güncellemeleri denetle\"ye bas. Güncellenen mod kendiliğinden yeniden açılır."));
+    }
+    for (name, _) in &on {
+        let t = Text::new("{name} artık Minecraft {mc} ile uyumlu; yeniden etkinleştirildi.");
+        notes.push(t.with("name", name).with("mc", &mc));
+    }
+    notes.iter().map(|t| lang.text(t)).collect()
 }

@@ -43,5 +43,5 @@ export function greeting() {
   return h >= 5 && h < 12 ? t('Günaydın') : h >= 12 && h < 18 ? t('İyi günler') : t('İyi akşamlar');
 }
 
-/** Aramada büyük/küçük harf ve ı/i farkı gözetilmez ("ALI" ile "Ali" bulunur). */
-export const fold = (text) => text.toLowerCase().replace(/i̇|ı/g, 'i');
+/** Aramada büyük/küçük harf ve işaret farkı gözetilmez ("AYSE" ile "Ayşe" bulunur). */
+export const fold = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');

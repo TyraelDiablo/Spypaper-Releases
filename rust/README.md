@@ -56,6 +56,10 @@ Bilerek farklı olanlar:
 - Dünya alt klasördeyse (`worlds/ana`, Bedrock) geri yükleme yalnızca o dünyayı değiştirir, yanındakilere dokunmaz.
 - Açık sunucunun yedeğinde otomatik kayıt durdurulur, "Saved the game" beklenir, sonra yeniden açılır (Python 3 saniye bekliyordu).
 - Yeni sunucu kurulumu yarıda kalırsa (baştan boş olan) klasör yeniden boşaltılır; aynı yere yeniden denenebilir. Sürüme uyan Java bulunursa sunucuya kendiliğinden seçilir, kullanılmayan bir port önerilir.
+- İletişim bilgisi yalnızca PaperMC'ye gönderilir (3.0 bütün indirme sitelerine gönderir).
+- Modrinth'ten kurulan mod aynı projenin eski dosyasının yerine geçer, bağımlılıkların bağımlılıkları da kurulur, uygun sürümü olmayan bağımlılık söylenir.
+- Uyumsuz diye kapatılan bir modu kullanıcı geri açarsa yalnızca o Minecraft sürümünde dokunulmaz (3.0 bir daha hiç bakmaz).
+- Süreli bandan sonra verilen kalıcı ban, ilk sürenin dolmasıyla kalkmaz. Ceza komutları `@a` gibi seçicileri kabul etmez.
 - Sunucu Ayarları yalnızca değişen değerleri yazar. Logo her boyutta seçilebilir, 64×64'e getirilir.
 - Dünya sınırının merkezi tam verilen noktadadır (3.0 yarım blok kaydırır).
 - Sunucu PIN'i arayüzde değil çekirdekte denetlenir: PIN girilmeden o sunucuya hiçbir istek geçmez.

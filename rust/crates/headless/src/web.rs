@@ -6,7 +6,7 @@
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use spypaper_core::auth::Limiter;
-use spypaper_panel::{assets, Panel, Session};
+use spypaper_panel::{assets, decode, Panel, Session};
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::IpAddr;
@@ -21,7 +21,7 @@ const DAYS: u64 = 30;
 const BODY: u64 = 1024 * 1024;
 const BUSY: usize = 64;
 const POLICY: &str =
-    "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+    "default-src 'self'; img-src 'self' data: https://cdn.modrinth.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
 pub struct Web {
     panel: Panel,
@@ -145,6 +145,10 @@ impl Web {
         let own = header(req, "Origin").is_none_or(|o| o.split("://").nth(1) == Some(host));
         if header(req, "X-Spypaper").is_none() || !own {
             return answer(403, "text/plain", "origin");
+        }
+        if let Some((server, name)) = path.strip_prefix("upload/").and_then(|p| p.split_once('/')) {
+            let Some(session) = self.session(req) else { return json_answer(401, &json!({})) };
+            return json_answer(200, &self.panel.upload(&session, server, &decode(name), req.as_reader()));
         }
         let mut body = String::new();
         let big = req.body_length().is_some_and(|n| n as u64 > BODY);

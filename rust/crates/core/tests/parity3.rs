@@ -398,6 +398,7 @@ fn software_matches() {
                     Check::None => ("", ""),
                     Check::Sha1(h) => (h.as_str(), ""),
                     Check::Sha256(h) => ("", h.as_str()),
+                    Check::Sha512(_) => unreachable!(),
                 };
                 let url = if k == Kind::Purpur { b.url.replace("/2300/", "/latest/") } else { b.url.clone() };
                 json!({"label": b.label, "url": url, "name": b.file, "sha256": sha256, "sha1": sha1, "beta": b.beta, "size": b.size})
@@ -407,7 +408,10 @@ fn software_matches() {
     }
     assert!(software::latest(&net, Kind::Paper, "../x", false).is_err());
     let seen = web.seen.lock().unwrap();
-    assert!(seen.iter().all(|h| h.contains("contact: ben@ornekX: y)") && !h.contains("\nX:")), "{}", seen[0]);
+    // iletişim bilgisi yalnızca PaperMC'ye gider
+    let contact = |h: &String| h.contains("contact: ben@ornekX: y)");
+    assert!(seen.iter().any(contact) && seen.iter().all(|h| contact(h) == h.contains("papermc.io/")), "{}", seen[0]);
+    assert!(seen.iter().all(|h| !h.contains("ben@ornek") || contact(h)) && !seen.iter().any(|h| h.contains("\nX:")));
 
     let d = tempfile::tempdir().unwrap();
     for r in arr(&g["installed"]) {
@@ -422,5 +426,24 @@ fn software_matches() {
     for r in arr(&g["required"]) {
         let need = java::required(s(&r[0]));
         assert_eq!(json!([need, java::recommended(need)]), json!([r[1], r[2]]), "{}", r[0]);
+    }
+}
+
+#[test]
+fn mod_compatibility_matches() {
+    use spypaper_core::modcompat::Requirement;
+    let g = golden("modcompat");
+    for (kind, make) in [
+        (
+            "fabric",
+            (|v| Requirement::Fabric(arr(v).iter().map(|x| s(x).to_owned()).collect())) as fn(&Value) -> Requirement,
+        ),
+        ("maven", |v| Requirement::Maven(s(v).to_owned())),
+    ] {
+        for r in arr(&g[kind]) {
+            let spec = if r[0].is_string() && kind == "fabric" { json!([r[0]]) } else { r[0].clone() };
+            let got: Vec<Option<bool>> = arr(&g["mc"]).iter().map(|mc| make(&spec).supports(s(mc))).collect();
+            assert_eq!(json!(got), r[1], "{kind} {}", r[0]);
+        }
     }
 }

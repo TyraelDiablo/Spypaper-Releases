@@ -1,5 +1,5 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
-use crate::{create, dashboard, javas, languages, logs, props, Panel, Session, Slot};
+use crate::{create, dashboard, javas, languages, logs, mods, people, props, Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Map, Value};
 use spypaper_core::auth::{Method, PanelAuth};
@@ -10,7 +10,7 @@ use spypaper_core::safemode::{self, Verdict};
 use spypaper_core::{bedrock, detect, ServerProfile};
 use std::fs;
 use std::path::Path;
-use std::sync::{Arc, Mutex};
+use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -133,7 +133,11 @@ fn same_folder(a: &Path, b: &Path) -> bool {
 impl Panel {
     /// Arayüzün bir isteği. Yanıt `{"ok": …}` ya da `{"err": metin, "code": "error"|"locked"|"pin"}`; metin panel dilindedir.
     pub fn call(&self, session: &Mutex<Session>, method: &str, params: &Value) -> Value {
-        match self.dispatch(session, method, &Args(params)) {
+        self.answer(self.dispatch(session, method, &Args(params)))
+    }
+
+    pub(crate) fn answer(&self, r: Res) -> Value {
+        match r {
             Ok(v) => json!({"ok": v}),
             Err(f) => json!({"err": self.0.lang.text(&f.text), "code": f.code.as_str()}),
         }
@@ -341,7 +345,7 @@ impl Panel {
                 Ok(Value::Null)
             }
             "online" => Ok(json!(slot.app.online_players())),
-            "send" => send(p, &slot, a),
+            "send" => run_commands(&slot, &[a.text("cmd").to_owned()], a.flag("confirmed")),
             "safe_mode" => {
                 let (new, old) = (a.int("level").clamp(0, 3), safe_level(p));
                 if new < old && has_pin(p) {
@@ -384,6 +388,27 @@ impl Panel {
                 Ok(Value::Null)
             }
             "border" => props::border(p, a),
+            "players" => Ok(people::list(&slot, a)),
+            "player" => people::details(&slot, a),
+            "player_history" => people::history(&slot, a),
+            "player_act" => people::act(&slot, a),
+            "player_delete" => people::delete(&slot, a),
+            "home_add" => people::home_add(&slot, a),
+            "home_remove" => people::home_remove(&slot, a),
+            "items" => Ok(people::items(&slot, a)),
+            "skin" => Ok(people::skin(self, p, a)),
+            "icons" => Ok(people::icons(self, &slot, a)),
+            "admin" => Ok(people::admin(&slot)),
+            "punish" => people::punish(&slot, a),
+            "access" => people::access(&slot, a),
+            "plugins" => Ok(mods::list(&slot)),
+            "plugin_toggle" => mods::toggle(&slot, a),
+            "plugin_remove" => mods::remove(&slot, a),
+            "plugin_updates" => mods::updates(self, &slot, a),
+            "upload_check" => mods::upload_check(&slot, a),
+            "modrinth" => mods::search(self, a),
+            "modrinth_versions" => mods::versions(self, &slot, a),
+            "modrinth_install" => mods::install(self, &slot, a),
             "javas" => Ok(javas::list(self, p)),
             "use_java" => javas::choose(p, a),
             "get_java" => javas::download(self, p),
@@ -488,15 +513,20 @@ fn fields(a: &Args, old: Option<&ServerProfile>) -> Res<Vec<(&'static str, Value
     Ok(out)
 }
 
-/// Kullanıcının komutu: güvenli mod izin vermiyorsa gönderilmez.
-fn send(p: &ServerProfile, slot: &Arc<Slot>, a: &Args) -> Res {
-    let cmd = a.text("cmd");
-    match safemode::check(safe_level(p), cmd) {
-        Verdict::Block(why) => return Ok(json!({"block": why})),
-        Verdict::Confirm(why) if !a.flag("confirmed") => return Ok(json!({"confirm": why})),
-        _ => {}
+/// Kullanıcının komutları: güvenli mod izin vermiyorsa hiçbiri gönderilmez, onay istiyorsa bir kez sorulur.
+/// `{"sent": true}` | `{"block": neden, "cmd": …}` | `{"confirm": neden, "cmd": …}`
+pub(crate) fn run_commands(slot: &Slot, commands: &[String], confirmed: bool) -> Res {
+    let level = safe_level(slot.app.profile());
+    for cmd in commands {
+        match safemode::check(level, cmd) {
+            Verdict::Block(why) => return Ok(json!({"block": why, "cmd": cmd})),
+            Verdict::Confirm(why) if !confirmed => return Ok(json!({"confirm": why, "cmd": cmd})),
+            _ => {}
+        }
     }
-    slot.app.server.send(cmd)?;
+    for cmd in commands {
+        slot.app.server.send(cmd)?;
+    }
     Ok(json!({"sent": true}))
 }
 
