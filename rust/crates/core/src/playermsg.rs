@@ -2,7 +2,8 @@
 //!
 //! SpypaperMessages eklentisi kuruluysa metni eklenti oyuncunun diline göre seçer. Değilse uyarılar Minecraft'ın
 //! çeviri bileşeniyle ("translate" + "fallback") gider: kaynak paketi yüklüyse oyuncunun, değilse panelin dilinde.
-use crate::i18n::Lang;
+use crate::i18n::{Lang, Translator};
+use crate::util::write_atomic;
 use crate::ServerProcess;
 use regex::Regex;
 use serde_json::{json, Value};
@@ -56,6 +57,67 @@ pub fn tellraw(text: &str, lang: &Lang) -> Value {
 
 pub fn plugin_installed(server_path: &Path) -> bool {
     server_path.join("plugins").join(JAR).exists()
+}
+
+/// Panel dili -> Minecraft'ın dil dosyaları (aynı çeviri birkaç bölgeye yazılır).
+const LOCALES: [(&str, &[&str]); 16] = [
+    ("tr", &["tr_tr"]),
+    ("en", &["en_us", "en_gb", "en_ca", "en_au", "en_nz"]),
+    ("de", &["de_de", "de_at", "de_ch"]),
+    ("fr", &["fr_fr", "fr_ca"]),
+    ("es", &["es_es", "es_mx", "es_ar", "es_cl", "es_ec", "es_uy", "es_ve"]),
+    ("pt_BR", &["pt_br", "pt_pt"]),
+    ("it", &["it_it"]),
+    ("nl", &["nl_nl", "nl_be"]),
+    ("pl", &["pl_pl"]),
+    ("ru", &["ru_ru"]),
+    ("uk", &["uk_ua"]),
+    ("az", &["az_az"]),
+    ("ja", &["ja_jp"]),
+    ("ko", &["ko_kr"]),
+    ("zh_CN", &["zh_cn"]),
+    ("ar", &["ar_sa"]),
+];
+
+/// Spypaper'ın kendi eklentisi (kaynağı: `plugins/`); bot motoru da içindedir.
+static PLUGIN: &[u8] = include_bytes!("../../../../src/ui/assets/plugins/SpypaperMessages.jar");
+
+/// Eklentinin okuduğu tablo: dil, anahtar, metin. `codes`: Türkçe dışındaki diller; yerleşik olmayanlar (Language
+/// Wizard'la yapılanlar) aynı bölgede yerleşik olandan üstündür.
+fn table(codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> String {
+    let mut out: std::collections::BTreeMap<String, Translator> = std::collections::BTreeMap::new();
+    let built_in = |c: &str| LOCALES.iter().find(|(l, _)| *l == c).map(|(_, f)| *f);
+    let (own, other): (Vec<&str>, Vec<&str>) =
+        std::iter::once("tr").chain(codes.iter().map(String::as_str)).partition(|c| built_in(c).is_some());
+    for c in own.into_iter().chain(other) {
+        let t = Translator::build(c, texts);
+        match built_in(c) {
+            Some(files) => out.extend(files.iter().map(|f| ((*f).to_owned(), t.clone()))),
+            None => drop(out.insert(c.to_lowercase(), t)),
+        }
+    }
+    let plain = |s: &str| s.replace(['\n', '\t'], " ");
+    let line = |(loc, t): (&String, &Translator)| {
+        MESSAGES.iter().map(|(k, tr)| format!("{loc}\tspypaper.{k}\t{}\n", plain(t.t(tr)))).collect::<String>()
+    };
+    out.iter().map(line).collect()
+}
+
+/// Eklentiyi kurar ya da bu sürümdekine yeniler; metinlerini de yazar. Sunucu kapalıyken çağrılır.
+pub fn install_plugin(server: &Path, codes: &[String], texts: &dyn Fn(&str) -> Vec<String>) -> std::io::Result<()> {
+    let (jar, folder) = (server.join("plugins").join(JAR), server.join("plugins").join("SpypaperMessages"));
+    std::fs::create_dir_all(&folder)?;
+    if std::fs::read(&jar).ok().as_deref() != Some(PLUGIN) {
+        write_atomic(&jar, PLUGIN)?;
+    }
+    write_atomic(&folder.join("messages.tsv"), table(codes, texts).as_bytes())
+}
+
+pub fn remove_plugin(server: &Path) -> std::io::Result<()> {
+    match std::fs::remove_file(server.join("plugins").join(JAR)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
 }
 
 /// Bütün oyunculara uyarı (geri sayım vb.). Sunucu kapalıysa bir şey yapmaz.

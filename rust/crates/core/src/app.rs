@@ -1,10 +1,12 @@
 //! Tek bir sunucunun bütün servisleri ve saniyelik işleri. Arayüz (pencere, tarayıcı, komut satırı) yalnızca bununla
 //! konuşur; arayüz hiç açık olmasa da görevler, bakım ve çökme bekçisi çalışır.
+use crate::bots::Bots;
 use crate::danger::Danger;
 use crate::discord::Discord;
 use crate::error::Text;
 use crate::gamelang::{self, GameLang};
 use crate::guard::Guard;
+use crate::livemap::LiveMap;
 use crate::logtrans::LogTranslator;
 use crate::logwatch::LogWatcher;
 use crate::maintenance::Maintenance;
@@ -40,6 +42,8 @@ pub struct App {
     pub pregen: Pregen,
     pub discord: Discord,
     pub guard: Guard,
+    pub bots: Bots,
+    pub map: LiveMap,
     pub sanctions: Sanctions,
     pub scheduler: Scheduler,
     pub maintenance: Maintenance,
@@ -97,18 +101,25 @@ impl App {
         server.on_line(move |line| p.feed(line));
         let (l, p) = (lang.clone(), profile.clone());
         server.before_start(move |path| check_mods(&p, path, &l));
-        let (s2, l2) = (server.clone(), logs.clone());
+        let bots = Bots::new(&server);
+        let (s2, l2, b2) = (server.downgrade(), logs.clone(), bots.clone());
         let online = move || {
-            if !s2.is_running() {
+            if !s2.upgrade().is_some_and(|s| s.is_running()) {
                 return Vec::new();
             }
             let mut w = l2.lock().unwrap();
             w.poll();
-            w.online()
+            let all = w.online();
+            drop(w);
+            all.into_iter().filter(|n| !b2.is_bot(n)).collect()
         };
         let translator = LogTranslator::new(lang);
         let discord = Discord::new(&server, lang, &translator);
-        let (scheduler, maintenance) = (Scheduler::new(&server, lang), Maintenance::new(&server, lang, online));
+        let (scheduler, maintenance) = (Scheduler::new(&server, lang), Maintenance::new(&server, lang, online.clone()));
+        let map = LiveMap::new(&server, lang, online);
+        let guard = Guard::new(&server, lang, packs);
+        let b = bots.clone();
+        guard.set_is_bot(move |n| b.is_bot(n));
         let d = discord.clone();
         scheduler.set_notify(move |name, status| d.task(name, status));
         let d = discord.clone();
@@ -125,7 +136,9 @@ impl App {
             plugins: PluginStore::new(profile),
             pregen,
             discord,
-            guard: Guard::new(&server, lang, packs),
+            guard,
+            bots,
+            map,
             server,
             logs,
             player_locales,
@@ -183,6 +196,11 @@ impl App {
         }
     }
 
+    /// Botlar dışındaki çevrimiçi oyuncular.
+    pub fn real_players(&self) -> Vec<String> {
+        self.online_players().into_iter().filter(|n| !self.bots.is_bot(n)).collect()
+    }
+
     /// Saniyelik işleri arka planda yürütür; App bırakılınca kendiliğinden durur.
     pub fn run_in_background(self: &Arc<Self>) {
         let weak: Weak<Self> = Arc::downgrade(self);
@@ -209,7 +227,8 @@ impl App {
                 eprintln!("[performans] {}: {e}", self.profile().name());
             }
         }
-        self.pregen.tick(&self.server, || self.online_players().len());
+        self.pregen.tick(&self.server, || self.real_players().len());
+        self.map.tick(Instant::now());
         self.guard.tick();
         self.watch_crashes(Instant::now());
     }

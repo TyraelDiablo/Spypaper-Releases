@@ -79,8 +79,8 @@ fn write(path: &Path, chunks: &Chunks) -> io::Result<u64> {
     write_atomic(path, &out).map(|()| out.len() as u64)
 }
 
-fn inhabited(raw: &[u8]) -> Option<i64> {
-    const TAG: &[u8] = b"\x04\x00\x0dInhabitedTime";
+/// Chunk'ın açılmış NBT verisi; LZ4 ve ayrı dosyadaki chunk okunmaz.
+fn unpack(raw: &[u8]) -> Option<Vec<u8>> {
     let body = raw.get(5..4 + number(&raw[..4]))?;
     let mut data = Vec::new();
     match raw[4] {
@@ -89,6 +89,17 @@ fn inhabited(raw: &[u8]) -> Option<i64> {
         3 => body.take(u64::MAX).read_to_end(&mut data).ok()?,
         _ => return None,
     };
+    Some(data)
+}
+
+/// Bölge dosyasındaki okunabilen chunk'ların NBT verisi.
+pub(crate) fn chunks(path: &Path) -> impl Iterator<Item = Vec<u8>> {
+    read(path).ok().flatten().unwrap_or_default().into_values().filter_map(|(raw, _)| unpack(&raw))
+}
+
+fn inhabited(raw: &[u8]) -> Option<i64> {
+    const TAG: &[u8] = b"\x04\x00\x0dInhabitedTime";
+    let data = unpack(raw)?;
     let at = data.windows(TAG.len()).position(|w| w == TAG)? + TAG.len();
     Some(i64::from_be_bytes(data.get(at..at + 8)?.try_into().unwrap()))
 }

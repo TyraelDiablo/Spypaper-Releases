@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, create, danger, dashboard, discord, files, javas, languages, logs, mods, network, people, props, protect,
-    proxy, tasks, teams, upkeep,
+    bds, bots, create, danger, dashboard, discord, files, javas, languages, logs, map, mods, network, people, props,
+    protect, proxy, tasks, teams, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -483,6 +483,20 @@ impl Panel {
             "cf_key" => bds::cf_key(self, a),
             "cf_search" => bds::cf_search(self, a),
             "cf_install" => bds::cf_install(self, &slot, a),
+            "bots" => Ok(bots::load(&slot)),
+            "bot_install" => bots::install(self, &slot, a),
+            "bot_at" => bots::at(&slot, a),
+            "bot_save" => bots::save(self, &slot, a),
+            "bot_act" => bots::act(&slot, a),
+            "bot_delete" => bots::delete(&slot, a),
+            "bot_watch" => bots::watch(self, &slot, a),
+            "map" => Ok(map::load(&slot)),
+            "map_url" => map::set_url(p, a),
+            "map_probe" => map::probe(self, &slot),
+            "map_install" => map::install(self, &slot, a),
+            "map_accept" => map::accept(self, &slot),
+            "map_structures" => map::structures(&slot, a),
+            "map_update" => map::update(self, &slot),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),

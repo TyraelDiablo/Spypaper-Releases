@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex};
 const MAX_UPLOAD: u64 = 512 * 1024 * 1024;
 
 pub(crate) struct About {
-    modded: bool,
+    pub modded: bool,
     pub mc: String,
     kind: &'static str,
     pub loaders: Vec<&'static str>,

@@ -68,7 +68,7 @@ pub fn list(slot: &Slot, a: &Args) -> Value {
     all(slot).iter().map(row).collect()
 }
 
-fn place(p: &Place) -> Value {
+pub(crate) fn place(p: &Place) -> Value {
     json!({"dim": p.dimension, "x": p.x, "y": p.y, "z": p.z})
 }
 

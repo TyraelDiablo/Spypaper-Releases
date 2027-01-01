@@ -53,6 +53,8 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
 - [ ] **3.0.x — tünel kaydı:** hesap bağlanınca playit'in yanıtı gizli anahtarla birlikte görünen kayda yazılıyor (`core/tunnel.py`, `/claim/exchange`). Ekran görüntüsü paylaşan anahtarı da paylaşır. 3.1'de anahtar hiç yazılmaz.
 - [ ] **3.0.x — Yapılandırma:** YAML'daki `<<` birleştirmesi hata sanılıyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — Bedrock Bağlantısı:** sunucu adında `"`, `#` ya da `:` olunca Geyser'ın config.yml'si bozuluyor. 3.1'de düzeltildi.
+- [ ] **3.0.x — Botlar (Fabric/Carpet):** getirilen botun işi (vur, sağ tıkla) uygulanmıyor: komut bot girmeden gidiyor ("Can only manipulate existing players"). İşi Uygula ile çalışıyor. 3.1'de düzeltildi.
+- [ ] **3.0.x — Botlar (Fabric/Carpet):** listeden silinen bot aynı adla yeniden eklenemiyor ("gerçek bir oyuncunun adı"): Carpet kimliği küçük harfli addan üretiyor. 3.1'de düzeltildi.
 
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
@@ -67,6 +69,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] Yapılandırma, Dosyalar, Takımlar, Discord.
   - [x] Bedrock Bağlantısı (Geyser), Port Açmadan Bağlan (playit; gerçek hesapla denenmedi), Velocity Ağı, Hile Koruması.
   - [x] Bedrock sayfaları: Sunucu Ayarları, Oyuncular (LevelDB), Add-on'lar ve CurseForge (gerçek anahtarla denenmedi).
+  - [x] Canlı Harita (BlueMap, yapılar, Bedrock haritası: gerçek BlueMap/Chunker ile denenmedi) ve Botlar (gerçek Fabric 26.4.1 + Carpet ile denendi).
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

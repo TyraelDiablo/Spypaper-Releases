@@ -82,3 +82,5 @@ Bilerek farklı olanlar:
 - Bedrock dünyasının veritabanı kopyalanmadan okunur ve yalnızca oyuncuların bulunduğu bloklar açılır (Mojang'ın LevelDB'siyle karşılıklı denendi). Büyülerin adları ve zırhın doğru yuvası gösterilir.
 - Bedrock paketi kurulurken önce içindeki her şey denetlenir: biri kurulamıyorsa hiçbiri kurulmaz. Yeniden kurulan paketin sırası değişmez.
 - Bekleyen Özel yetki, oyuncuya başka yetki verilince silinir (3.0 sonradan yine uygular).
+- Getirilen Carpet botunun işi, bot sunucuya girince verilir (3.0'da komut bot girmeden gidip kayboluyor).
+- Bedrock haritası 8105 portunda yayınlanır; Java sunucusunun BlueMap'iyle (8100) aynı anda açık olabilir. Harita paneldeyken telefondan da açılır: "localhost" yerine panelin çalıştığı bilgisayarın adresi kullanılır.

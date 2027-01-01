@@ -16,15 +16,15 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `bedrock` | 181 | Bedrock Dedicated Server (BDS): Mojang'ın resmi Bedrock sunucusu. | ✅ `bedrock` (indirme/güncelleme dahil) |
 | `bedrock_addon` | 247 | İçerik Editörü -> Bedrock Dedicated Server: kendi eşyaların ve bloklarınla bir add-on. | ⬜ |
 | `bedrock_content` | 127 | İçerik Editörü -> Geyser: Bedrock oyuncuları da özel eşyaları (doku) ve müzik disklerini (ses) görsün. | ⬜ |
-| `bedrock_map` | 255 | Bedrock için harita: dünyanın kopyası Chunker (The Hive, MIT) ile Java biçimine çevrilir, çevrilen dünyayı BlueMap CLI (MIT) çizer ve kendi web sunucusuyla gösterir. | ⬜ |
+| `bedrock_map` | 255 | Bedrock için harita: dünyanın kopyası Chunker (The Hive, MIT) ile Java biçimine çevrilir, çevrilen dünyayı BlueMap CLI (MIT) çizer ve kendi web sunucusuyla gösterir. | ✅ |
 | `bedrock_packs` | 321 | Bedrock add-on'ları: davranış (behavior) ve kaynak (resource) paketleri. | ✅ |
 | `bedrock_players` | 309 | Bedrock oyuncu verileri: dünya veritabanından (LevelDB) salt okunur oyuncu bilgisi, izin listesi ve yetkiler. | ✅ |
 | `bedrock_props` | 128 | Bedrock server.properties: BDS dosyasındaki açıklamalardan (yorum satırları, "Allowed values") ayar formu üretir. | ✅ |
-| `bedrock_structures` | 120 | Bedrock: yapı yerleri dünya dosyasına yazılmaz. | ⬜ |
+| `bedrock_structures` | 120 | Bedrock: yapı yerleri dünya dosyasına yazılmaz. | ✅ |
 | `blame` | 126 | Çökme ya da açılış hatasında suçlu eklenti/mod tahmini. | ⬜ |
-| `bluemap` | 190 | BlueMap: algılama, Modrinth'ten otomatik kurulum ve yapılandırma. | ⬜ |
-| `bots` | 274 | Bot oyuncular: panelden sunucuya sahte oyuncu (fake player) koymak. | ⬜ |
-| `botwatch` | 99 | Bot izleme: çalışan sunucudaki bir botun canlı durumu. | ⬜ |
+| `bluemap` | 190 | BlueMap: algılama, Modrinth'ten otomatik kurulum ve yapılandırma. | ✅ |
+| `bots` | 274 | Bot oyuncular: panelden sunucuya sahte oyuncu (fake player) koymak. | ✅ |
+| `botwatch` | 99 | Bot izleme: çalışan sunucudaki bir botun canlı durumu. | ✅ |
 | `clone` | 146 | Sunucu klonlama: bir sunucunun klasörünü kopyalar ve yeni bir profil olarak ekler. | ⬜ |
 | `commands` | 457 | Konsol komut önerileri: Minecraft (Java) sunucu komutlarının sözdizimi ve tamamlama motoru. | ⬜ |
 | `config` | 446 | Uygulama ayarları ve kayıtlı sunucu profilleri (config.json). | ✅ `settings`, `detect` |
@@ -91,8 +91,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `spymods` | 271 | Spypaper Modları: Spypaper'ın hazır, tek tıkla kurulan küçük veri ve kaynak paketleri. | ⬜ |
 | `spymods_rp` | 88 | Spypaper Modları için kaynak paketi parçaları (görseller burada üretilir, Mojang dosyası kullanılmaz). | ⬜ |
 | `srvtemplate` | 196 | Sunucu şablonu (.spytemplate): bir sunucunun ayarlarını başka bir sunucuya taşımak için. | ⬜ |
-| `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ⬜ |
-| `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ⬜ |
+| `structure_icons` | 39 | Yapı işaretleri için Spypaper'ın kendi çizdiği simgeler (32x32 SVG rozet: grup rengi + beyaz şekil). | ✅ |
+| `structures` | 230 | Oluşmuş yapıları (köy, kale, antik şehir…) Java dünyasının bölge dosyalarından okuyup BlueMap'e işaret olarak yazar. | ✅ |
 | `switch` | 111 | Sunucu yazılımını değiştirirken (ör. | ⬜ |
 | `teams` | 172 | Takımlar (/team): <dünya>/data/scoreboard.dat'tan okur, değişiklikleri komutla yapar. | ✅ `teams` |
 | `texture_templates` | 310 | Doku tasarım ekranının hazır şablonları (Spypaper'a ait basit 16×16 silüetler; oyunun dokuları kopyalanmaz). | ⬜ |

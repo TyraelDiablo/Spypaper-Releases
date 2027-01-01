@@ -65,3 +65,10 @@ pub fn hide_file(path: &Path, on: bool, system: bool) {
 
 #[cfg(not(windows))]
 pub fn hide_file(_path: &Path, _on: bool, _system: bool) {}
+
+/// Windows'ta komut penceresi açılmasın.
+pub fn no_window(cmd: &mut std::process::Command) -> &mut std::process::Command {
+    #[cfg(windows)]
+    std::os::windows::process::CommandExt::creation_flags(cmd, 0x0800_0000);
+    cmd
+}

@@ -5,6 +5,7 @@
 //! kilit, PIN ve güvenli mod denetimi burada olduğu için ikisinde de aynıdır.
 pub mod assets;
 mod bds;
+mod bots;
 mod bus;
 mod call;
 mod create;
@@ -15,6 +16,7 @@ mod files;
 mod javas;
 mod jobs;
 mod logs;
+mod map;
 mod mods;
 mod network;
 mod people;
@@ -31,11 +33,12 @@ pub use bus::BusEvent;
 use serde_json::{json, Value};
 use slot::{Console, Slot, Usage};
 use spypaper_core::auth::{Limiter, PanelAuth};
+use spypaper_core::bedrock_map::MapWeb;
 use spypaper_core::i18n::{Translator, LANGUAGES};
 use spypaper_core::net::Net;
 use spypaper_core::packhost::{self, PackHost};
 use spypaper_core::tunnel::{Game, Tunnel};
-use spypaper_core::{App, Error, Lang, ServerProfile, Settings};
+use spypaper_core::{playermsg, App, Error, Lang, ServerProfile, Settings};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -78,6 +81,7 @@ struct Inner {
     jobs: jobs::Jobs,
     /// Kaynak paketi paylaşımı ve playit tüneli bütün sunucular için ortaktır.
     packs: PackHost,
+    map_web: MapWeb,
     tunnel: Tunnel,
     /// Sunucu -> oyunculara verilecek tünel adresleri.
     addresses: Mutex<HashMap<String, Vec<(Game, String)>>>,
@@ -94,6 +98,7 @@ impl Panel {
             lang: Lang::new(translator(&text_of(&settings, "language"), &base)),
             tunnel: Tunnel::new(&base),
             packs: PackHost::default(),
+            map_web: MapWeb::default(),
             addresses: Mutex::default(),
             base,
             settings,
@@ -209,6 +214,7 @@ impl Panel {
             thread::sleep(Duration::from_millis(100));
         }
         self.0.tunnel.stop();
+        self.0.map_web.stop();
         // "Sunucu kapandı" bildirimi yola çıkmadan program kapanmasın
         let end = Instant::now() + Duration::from_secs(5);
         for s in self.slots() {
@@ -265,6 +271,15 @@ impl Panel {
                 eprintln!("[paket] {}: {e}", profile.name());
             }
         });
+        // eklenti kuruluysa bu sürümdeki hâline ve güncel metinlere getirilir
+        let base = self.0.base.clone();
+        app.server.before_start(move |path| {
+            if !playermsg::plugin_installed(path) {
+                return Vec::new();
+            }
+            message_plugin(&base, path).err().map(|e| e.to_string()).into_iter().collect()
+        });
+        app.map.set_base(&self.0.base);
         app.load_game_lang(&self.0.base);
         let s3 = slot.clone();
         let limit = self.0.console_limit();
@@ -400,11 +415,20 @@ fn text_of(s: &Settings, key: &str) -> String {
 }
 
 /// Gömülü çeviri, üzerine Spypaper klasöründeki Languages/<kod>.json.
+fn locale_texts(base: &Path, code: &str) -> Vec<String> {
+    let own = fs::read_to_string(base.join("Languages").join(format!("{code}.json"))).ok();
+    assets::locale(code).map(str::to_owned).into_iter().chain(own).collect()
+}
+
 pub fn translator(lang: &str, base: &Path) -> Translator {
-    Translator::build(lang, &|code| {
-        let own = fs::read_to_string(base.join("Languages").join(format!("{code}.json"))).ok();
-        assets::locale(code).map(str::to_owned).into_iter().chain(own).collect()
-    })
+    Translator::build(lang, &|code| locale_texts(base, code))
+}
+
+/// SpypaperMessages eklentisini (oyunculara kendi dillerinde ileti, bot motoru) kurar ya da yeniler.
+fn message_plugin(base: &Path, server: &Path) -> Result<(), Error> {
+    let codes: Vec<String> = languages(base).into_iter().map(|(c, _)| c).filter(|c| c != "tr").collect();
+    playermsg::install_plugin(server, &codes, &|c| locale_texts(base, c))
+        .map_err(|e| Error::new("İşlem başarısız: {e}").with("e", e))
 }
 
 /// (kod, ad): yerleşik diller ve Languages/ klasöründeki ekler (`_name` anahtarı dilin adıdır).

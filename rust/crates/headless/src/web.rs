@@ -23,7 +23,7 @@ const BODY: u64 = 8 * 1024 * 1024;
 const LOGIN_BODY: u64 = 1024;
 const BUSY: usize = 64;
 const POLICY: &str =
-    "default-src 'self'; img-src 'self' data: https://cdn.modrinth.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+    "default-src 'self'; img-src 'self' data: https://cdn.modrinth.com; frame-src http: https:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
 
 pub struct Web {
     panel: Panel,
