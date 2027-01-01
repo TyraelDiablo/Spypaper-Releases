@@ -27,9 +27,11 @@ DIMENSIONS = ("overworld", "nether", "end")
 
 def level_name(props):
     name = (props.load().get("level-name") if props.exists else "") or "world"
-    if os.path.isabs(name) or ".." in name.replace("\\", "/").split("/"):
+    parts = [p for p in name.replace("\\", "/").split("/") if p not in ("", ".")]
+    # parts boşsa ("." gibi) ad sunucu klasörünün kendisidir: o "dünyayı" silmek bütün sunucuyu silerdi
+    if os.path.isabs(name) or not parts or ".." in parts:
         raise DangerError(N_("level-name geçersiz: {name}"), name=name)
-    return name
+    return "/".join(parts)
 
 
 def dimension_dirs(server_path, level, dim):
@@ -112,6 +114,16 @@ def _safe_members(z, root):
     return out
 
 
+def _verify(z, zip_name):
+    """Yedeğin bütün dosyaları sağlam mı? Dünyaya dokunulmadan önce bakılır: bozuk yedek yüzünden sağlam dünya gitmesin."""
+    try:
+        bad = z.testzip()
+    except Exception:
+        bad = True
+    if bad:
+        raise DangerError(N_("Yedek dosyası bozuk: {name}"), name=zip_name)
+
+
 def backup_tops(zip_path):
     with zipfile.ZipFile(zip_path) as z:
         return sorted({m.filename.replace("\\", "/").split("/")[0] for m in z.infolist() if m.filename.strip("/")})
@@ -138,6 +150,7 @@ def restore_backup(app, zip_name, safety_backup=True, progress=None):
                or ("." in t and t not in (lv, lv + "_nether", lv + "_the_end"))]
         if bad:
             raise DangerError(N_("Bu bir dünya yedeği değil: {name}"), name=zip_name)
+        _verify(z, zip_name)
         bk = None
         if safety_backup:
             try:
@@ -307,6 +320,7 @@ def restore_partial(app, zip_name, parts, players=None, area=None, safety_backup
                 chosen.append(m)
         if not chosen:
             raise DangerError(N_("Yedekte seçilen parçalara ait dosya yok."))
+        _verify(z, zip_name)
         bk = None
         if safety_backup:
             try:

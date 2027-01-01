@@ -16,11 +16,13 @@ Zamanlayıcıyı arayüz katmanı çalıştırır (her saniye tick()).
 """
 import json
 import os
+import shutil
 import threading
 from datetime import datetime, timedelta
 
 from . import playermsg
 from .config import N_
+from .server import ServerError
 
 MOTD_LINES = (N_("Sunucu şu an bakımda."), N_("Lütfen daha sonra tekrar dene."))
 DEFAULT_MOTD = "A Minecraft Server"
@@ -194,6 +196,20 @@ class Maintenance:
         except (OSError, ValueError):
             return default
 
+    def _read_list(self, path):
+        """Dosya yoksa boş liste. Var ama okunamıyorsa hata: boş sanılıp üzerine yazılırsa whitelist kaybolurdu."""
+        if not os.path.exists(path):
+            return []
+        try:
+            with open(path, "r", encoding="utf-8-sig") as f:
+                text = f.read()
+            data = json.loads(text) if text.strip() else []
+            if not isinstance(data, list):
+                raise ValueError("[]")
+            return data
+        except (OSError, ValueError) as e:
+            raise ServerError(N_("{file} okunamadı: {e}"), file=os.path.basename(path), e=e)
+
     def _write_json(self, path, data):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         tmp = path + ".tmp"
@@ -229,7 +245,7 @@ class Maintenance:
             cur = self.props.load()
             st["motd"] = cur.get(self._k["motd"], "")
             st["whitelist_was_on"] = cur.get(self._k["prop"], "false").lower() == "true"
-        entries = self._read_json(self._wl_file, [])
+        entries = self._read_list(self._wl_file)
         st["whitelist"] = entries
         try:                                           # durum diske yazılmadan whitelist'e dokunulmaz
             self._write_json(self._wl_backup, entries)
@@ -275,7 +291,14 @@ class Maintenance:
         old = st.get("whitelist")
         if old is None:
             old = self._read_json(self._wl_backup, [])
-        now = self._read_json(self._wl_file, [])      # bakımda elle eklenenler de kalsın
+        try:
+            now = self._read_list(self._wl_file)      # bakımda elle eklenenler de kalsın
+        except ServerError:                           # bakım yine de bitmeli; okunamayan dosyanın kopyası kalır
+            now = []
+            try:
+                shutil.copyfile(self._wl_file, self._wl_file + ".bozuk")
+            except OSError:
+                pass
         seen = {str(e.get("uuid") or e.get("xuid") or e.get("name", "")).lower() for e in old if isinstance(e, dict)}
         merged = list(old) + [e for e in now if isinstance(e, dict)
                               and str(e.get("uuid") or e.get("xuid") or e.get("name", "")).lower() not in seen]

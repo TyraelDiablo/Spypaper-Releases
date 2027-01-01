@@ -17,6 +17,7 @@ Languages/
 build/
 dist/
 *.spec
+rust/target/
 *.zip
 
 # Python

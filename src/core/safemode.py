@@ -35,7 +35,7 @@ MASS_SELECTOR = re.compile(r"@[ae]\b")
 
 def command_root(cmd):
     c = cmd.strip().lstrip("/").split()
-    return c[0].lower().removeprefix("minecraft:") if c else ""
+    return c[0].lower().rsplit(":", 1)[-1] if c else ""      # minecraft:stop, bukkit:reload …
 
 
 def is_dangerous(cmd):

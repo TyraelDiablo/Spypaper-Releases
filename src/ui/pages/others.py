@@ -16,7 +16,7 @@ from core import N_, ServerError, modrinth as M, motd as MOTD
 from core.config import detect_version
 from core.files import read_name_list
 from ..i18n import t
-from ..widgets import Card, Page, button, color, fill_table, human_size, label, row, segmented, table
+from ..widgets import Card, Page, button, color, err_text, fill_table, human_size, label, row, segmented, table
 
 
 def open_folder(path):
@@ -1004,7 +1004,11 @@ class MaintenancePage(Page):
             return
         if not self.confirm("Bakım modu başlatılsın mı?\nWhitelist boşaltılacak, OP olmayan oyuncular atılacak ve yedek alınacak."):
             return
-        path = self.app.maintenance.enable()
+        try:
+            path = self.app.maintenance.enable()
+        except ServerError as e:                     # ör. whitelist.json bozuk: bakım başlamadı, dosyaya dokunulmadı
+            self.error(err_text(e))
+            return
         self._tick()
         self.on_show()
         self.info(t("Bakım modu aktif.") + "\n" + (t("Yedek: {file}", file=os.path.basename(path)) if path else t("Yedek alınamadı.")))
