@@ -1,5 +1,6 @@
 //! Spypaper kapalıyken açık kalan sunucuya yeniden bağlanma (core/attach.py): süreç çalışma klasöründen bulunur,
 //! konsol logs/latest.log'dan izlenir, komutlar RCON ile gönderilir.
+use crate::clock;
 use crate::logline;
 use crate::properties::Properties;
 use crate::rcon::Rcon;
@@ -11,7 +12,7 @@ use std::io::{Read, Seek, SeekFrom};
 use std::net::{Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
-use sysinfo::{Pid, ProcessRefreshKind, ProcessStatus, ProcessesToUpdate, System, UpdateKind};
+use sysinfo::{Pid, Process, ProcessRefreshKind, ProcessStatus, ProcessesToUpdate, System, UpdateKind};
 
 const RCON_PORT_OFFSET: u16 = 10;
 
@@ -71,18 +72,19 @@ pub fn find_process(server_path: &Path) -> Option<Found> {
                 && p.status() != ProcessStatus::Zombie
                 && p.cwd().is_some_and(|c| same_dir(c, server_path))
         })
-        .map(|(pid, p)| Found { pid: pid.as_u32(), started: p.start_time() })
+        .map(|(pid, p)| Found { pid: pid.as_u32(), started: clock::process_start(&sys, p) })
 }
 
 impl Found {
     pub fn alive(&self, sys: &mut System) -> bool {
         let pid = Pid::from_u32(self.pid);
         sys.refresh_processes_specifics(
-            ProcessesToUpdate::Some(&[pid]),
+            ProcessesToUpdate::Some(&clock::needed(pid)),
             true,
             ProcessRefreshKind::nothing().without_tasks(),
         );
-        sys.process(pid).is_some_and(|p| p.start_time() == self.started && p.status() != ProcessStatus::Zombie)
+        let same = |p: &Process| clock::process_start(sys, p).abs_diff(self.started) <= 1;
+        sys.process(pid).is_some_and(|p| same(p) && p.status() != ProcessStatus::Zombie)
     }
 }
 

@@ -60,6 +60,8 @@ ANDROID_DATA=/data ANDROID_ROOT=/system LD_PRELOAD=$usr/lib/libtermux-exec.so $u
 }
 running() { termux "pgrep -f '^\\./spypaper-headless serve'" > /dev/null; }
 
+adb shell cmd alarm set-timezone Europe/Istanbul
+adb shell 'getprop ro.build.version.release; getprop persist.sys.timezone; ls -R /apex/com.android.tzdata/etc/tz' || true
 adb install "$apk"
 launch
 see "Install Termux first"
@@ -117,6 +119,13 @@ tap Allow
 sleep 2
 shot panel
 running || fail "program çalışmıyor"
+saat=$(termux '~/spypaper-headless now' | tr -d '\r')
+echo "saat: $saat"
+[[ "$saat" == *+03:00 ]] || fail "saat dilimi yanlış"
+cat > /tmp/Saat.java <<'P'
+class Saat { public static void main(String[] a) { System.out.println(java.time.ZoneId.systemDefault()); } }
+P
+termux "cd ~ && echo $(base64 -w 0 /tmp/Saat.java) | base64 -d > Saat.java && java Saat.java && TZ=Europe/Istanbul java Saat.java; rm Saat.java" || true
 
 adb shell input keyevent HOME
 sleep 2

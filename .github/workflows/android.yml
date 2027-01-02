@@ -57,7 +57,7 @@ jobs:
           SHOTS: ${{ runner.temp }}/shots
           SHOTS_LOG: 1
         with:
-          api-level: 34
+          api-level: 35
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M

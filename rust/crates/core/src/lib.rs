@@ -23,6 +23,7 @@ pub mod bedrock_props;
 pub mod blame;
 pub mod bluemap;
 pub mod bots;
+pub mod clock;
 pub mod clone;
 pub mod commands;
 pub mod configs;

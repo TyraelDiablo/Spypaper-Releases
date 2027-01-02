@@ -1,4 +1,5 @@
 //! Sunucu sürecinin RAM / işlemci kullanımı.
+use crate::clock;
 use std::time::{Duration, Instant, SystemTime};
 use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 
@@ -25,7 +26,7 @@ impl Metrics {
     pub fn sample(&mut self, pid: u32) -> Option<Sample> {
         let id = Pid::from_u32(pid);
         let what = ProcessRefreshKind::nothing().with_memory().with_cpu().without_tasks();
-        self.sys.refresh_processes_specifics(ProcessesToUpdate::Some(&[id]), true, what);
+        self.sys.refresh_processes_specifics(ProcessesToUpdate::Some(&clock::needed(id)), true, what);
         let p = self.sys.process(id)?;
         let (now, used) = (Instant::now(), p.accumulated_cpu_time());
         // sysinfo'nun kendi yüzdesi bütün işlemcilerin de okunmasını ister; süreden hesaplamak yeterli
@@ -45,7 +46,7 @@ impl Metrics {
         Some(Sample {
             ram_bytes: p.memory(),
             cpu: self.cpu,
-            started: SystemTime::UNIX_EPOCH + Duration::from_secs(p.start_time()),
+            started: SystemTime::UNIX_EPOCH + Duration::from_secs(clock::process_start(&self.sys, p)),
         })
     }
 }

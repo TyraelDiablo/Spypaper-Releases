@@ -35,6 +35,7 @@ SUNUCU: listedeki ad ya da kimlik. --config verilmezse programın yanındaki aya
 type Res<T> = Result<T, String>;
 
 fn main() -> ExitCode {
+    spypaper_core::clock::init();
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let mut config = None;
     if let Some(i) = args.iter().position(|a| a == "--config") {
@@ -47,6 +48,10 @@ fn main() -> ExitCode {
     }
     let words: Vec<&str> = args.iter().map(String::as_str).collect();
     let done = match words.as_slice() {
+        ["now"] => {
+            println!("{}", spypaper_core::clock::describe()); // saat dilimi sorunlarını denetlemek için
+            Ok(())
+        }
         ["detect", dir] => {
             detect_dir(Path::new(dir));
             Ok(())
