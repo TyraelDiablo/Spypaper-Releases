@@ -121,7 +121,7 @@ pub enum Latest {
 }
 
 /// Sürümler sayı sayı karşılaştırılır; sayı olmayan parça sayıdan küçüktür (3.4.0-SNAPSHOT < 3.4.0-1).
-fn version_key(v: &str) -> Vec<i64> {
+pub(crate) fn version_key(v: &str) -> Vec<i64> {
     v.split(['.', '-']).map(|x| x.parse().unwrap_or(-1)).collect()
 }
 

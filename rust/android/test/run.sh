@@ -174,12 +174,14 @@ for _ in $(seq 30); do running && break; sleep 1; done
 sleep 4
 step bagli
 termux "pkill -9 -f 'jar server.jar'"
-# geçici: gerçek Paper'ın telefondaki kaydı
-cat > /tmp/q.xml <<'P'
-<?xml version="1.0" encoding="UTF-8"?>
-<Configuration><Loggers><Logger name="net.minecraft.SystemReport" level="off"/><Logger name="oshi" level="off"/></Loggers></Configuration>
-P
-termux "echo $(base64 -w 0 /tmp/q.xml) | base64 -d > ~/q.xml"
-termux "cd ~ && for k in paper vanilla; do mkdir -p ~/r-\$k; ./spypaper-headless --config p.json add ~/r-\$k r-\$k; ./spypaper-headless --config p.json install r-\$k \$k 26.3 < /dev/null; cd ~/r-\$k; ls; (timeout 200 java -Xmx1500M -jar *.jar nogui > ~/\$k.out 2>&1 < /dev/null; true); (timeout 200 java -Dlog4j.configurationFile=classpath:log4j2.xml,\$HOME/q.xml -Xmx1500M -jar *.jar nogui > ~/\$k-2.out 2>&1 < /dev/null; true); cd ~; done" || true
-for k in paper paper-2 vanilla vanilla-2; do echo "### $k"; termux "head -c 40000 ~/$k.out" || true; echo; done; echo "### son"
+# Gerçek sunucu yazılımları (EULA kabul edilmez, açılışın başında kendileri kapanır): log donanım hatalarıyla dolmasın
+for k in paper vanilla fabric; do
+  termux "cd ~ && mkdir -p s-$k && ./spypaper-headless --config p.json add ~/s-$k s-$k > /dev/null && ./spypaper-headless --config p.json install s-$k $k 26.3 < /dev/null | tail -n 1"
+  termux "cd ~ && timeout 200 ./spypaper-headless --config p.json run s-$k < /dev/null 2>&1" > /tmp/out.txt || true
+  termux "cat ~/s-$k/logs/latest.log" > /tmp/latest.txt || true
+  echo "### $k"; tail -n 30 /tmp/out.txt
+  grep -q "agree to the EULA" /tmp/out.txt || fail "$k açılmadı"
+  grep -q "agree to the EULA" /tmp/latest.txt || fail "$k latest.log yazmadı"
+  if grep -qiE "oshi|SystemReport|retrieving info|udev" /tmp/out.txt /tmp/latest.txt; then fail "$k donanım hatası yazdı"; fi
+done
 echo "TAMAM"

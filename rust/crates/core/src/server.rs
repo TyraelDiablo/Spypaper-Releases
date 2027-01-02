@@ -6,7 +6,7 @@ use crate::attach::{self, LogTail};
 use crate::bedrock;
 use crate::logline::{self, Phase};
 use crate::rcon::Rcon;
-use crate::{javaargs, Error, Result, ServerProfile};
+use crate::{detect, javaargs, Error, Result, ServerProfile};
 use std::collections::VecDeque;
 use std::ffi::OsString;
 use std::fs::{self, File};
@@ -410,7 +410,11 @@ impl ServerProcess {
             "-Duser.language=en",
             "-Duser.country=US",
         ]);
-        cmd.args(javaargs::parse(&p.text("java_args"))?);
+        let own = javaargs::parse(&p.text("java_args"))?;
+        if cfg!(target_os = "android") && !own.iter().any(|a| a.contains("log4j.configuration")) {
+            cmd.args(quiet_hardware(path, &detect::software(path)));
+        }
+        cmd.args(own);
         if jar.ends_with("_args.txt") {
             // Forge 1.17+ / NeoForge: jar yok, argüman dosyalarıyla başlatılır
             if path.join("user_jvm_args.txt").exists() {
@@ -655,6 +659,27 @@ fn snapshot<T: Clone>(list: &RwLock<Vec<T>>) -> Vec<T> {
     list.read().unwrap().clone()
 }
 
+/// Minecraft 1.18+ açılırken donanım bilgisini oshi kitaplığıyla okur; Android'de kitaplık çalışmaz ve log'a 100
+/// satırdan çok zararsız hata yazar. Sunucunun kendi log ayarına yalnızca bu kaynağı susturan bir dosya eklenir.
+/// Ayarı denenmemiş yazılımlara dokunulmaz.
+fn quiet_hardware(path: &Path, sw: &detect::Software) -> Option<String> {
+    const FILE: &str = ".spypaper-log4j.xml";
+    const TEXT: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Loggers>
+    <Logger name="net.minecraft.SystemReport" level="off"/>
+    <Logger name="oshi" level="off"/>
+  </Loggers>
+</Configuration>
+"#;
+    let known = ["Paper", "Purpur", "Folia", "Vanilla", "Fabric"].contains(&sw.name.as_str());
+    if !known || crate::software::version_key(&sw.version) < vec![1, 18] {
+        return None;
+    }
+    std::fs::write(path.join(FILE), TEXT).ok()?;
+    Some(format!("-Dlog4j.configurationFile=classpath:log4j2.xml,{FILE}"))
+}
+
 fn bedrock_command(path: &Path) -> Command {
     let mut cmd = Command::new(path.join(bedrock::exe_name()));
     if !cfg!(windows) {
@@ -696,4 +721,26 @@ fn detach(cmd: &mut Command) {
 fn detach(cmd: &mut Command) {
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
     std::os::windows::process::CommandExt::creation_flags(cmd, CREATE_NO_WINDOW);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hardware_errors_are_silenced_only_where_tried() {
+        let d = tempfile::tempdir().unwrap();
+        let arg = |name: &str, version: &str| {
+            quiet_hardware(d.path(), &detect::Software { version: version.into(), name: name.into() })
+        };
+        for (n, v) in [("Forge", "26.3"), ("Velocity", "3.5"), ("Paper", "1.17.1"), ("Paper", ""), ("", "26.3")] {
+            assert_eq!(arg(n, v), None, "{n} {v}");
+        }
+        assert!(!d.path().join(".spypaper-log4j.xml").exists());
+        assert!(
+            arg("Paper", "26.3").unwrap().ends_with("log4j2.xml,.spypaper-log4j.xml")
+                && arg("Vanilla", "1.18").is_some()
+        );
+        assert!(d.path().join(".spypaper-log4j.xml").exists());
+    }
 }
