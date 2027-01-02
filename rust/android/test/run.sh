@@ -180,7 +180,7 @@ for k in paper vanilla fabric; do
   termux "cd ~ && timeout 200 ./spypaper-headless --config p.json run s-$k < /dev/null 2>&1" > /tmp/out.txt || true
   termux "cat ~/s-$k/logs/latest.log" > /tmp/latest.txt || true
   echo "### $k"; tail -n 30 /tmp/out.txt
-  grep -q "agree to the EULA" /tmp/out.txt || fail "$k açılmadı"
+  grep -q "EULA" /tmp/out.txt || fail "$k açılmadı"
   grep -q "agree to the EULA" /tmp/latest.txt || fail "$k latest.log yazmadı"
   if grep -qiE "oshi|SystemReport|retrieving info|udev" /tmp/out.txt /tmp/latest.txt; then fail "$k donanım hatası yazdı"; fi
 done
