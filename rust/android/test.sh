@@ -106,6 +106,10 @@ for _ in $(seq 60); do
 done
 [ "$(termux "grep -c '#k=' ~/.spypaper-serve.log" | tr -d '\r')" = 2 ] || fail "panele giriş yapılmadı"
 sleep 6
+see "run in background" # termux-wake-lock, pil kısıtlamasını kaldırmayı sorar
+shot pil
+tap Allow
+sleep 2
 shot panel
 running || fail "program çalışmıyor"
 
