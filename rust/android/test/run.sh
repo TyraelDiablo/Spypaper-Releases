@@ -175,6 +175,11 @@ sleep 4
 step bagli
 termux "pkill -9 -f 'jar server.jar'"
 # geçici: gerçek Paper'ın telefondaki kaydı
-termux "mkdir -p ~/paper && cd ~ && ./spypaper-headless --config p.json add ~/paper paper && ./spypaper-headless --config p.json install paper paper && cd paper && ls && (timeout 240 java -Xmx1500M -jar *.jar nogui > ~/paper.out 2>&1 < /dev/null; true)" || true
-echo "### paper"; termux "head -c 60000 ~/paper.out"; echo; echo "### son"
+cat > /tmp/q.xml <<'P'
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration><Loggers><Logger name="net.minecraft.SystemReport" level="off"/><Logger name="oshi" level="off"/></Loggers></Configuration>
+P
+termux "echo $(base64 -w 0 /tmp/q.xml) | base64 -d > ~/q.xml"
+termux "cd ~ && for k in paper vanilla; do mkdir -p ~/r-\$k; ./spypaper-headless --config p.json add ~/r-\$k r-\$k; ./spypaper-headless --config p.json install r-\$k \$k 26.3 < /dev/null; cd ~/r-\$k; ls; (timeout 200 java -Xmx1500M -jar server.jar nogui > ~/\$k.out 2>&1 < /dev/null; true); (timeout 200 java -Dlog4j.configurationFile=classpath:log4j2.xml,\$HOME/q.xml -Xmx1500M -jar server.jar nogui > ~/\$k-2.out 2>&1 < /dev/null; true); cd ~; done" || true
+for k in paper paper-2 vanilla vanilla-2; do echo "### $k"; termux "head -c 40000 ~/$k.out" || true; echo; done; echo "### son"
 echo "TAMAM"
