@@ -90,7 +90,7 @@ jobs:
           disk-size: 8G
           disable-animations: true
           working-directory: rust
-          script: android/test.sh Spypaper-x86_64.apk
+          script: android/test/run.sh Spypaper-x86_64.apk
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -1,7 +1,7 @@
 //! Gösterge panelinin sayıları ve grafikleri (ui/pages/dashboard.py'nin hesap kısmı). Renk ve biçim arayüzdedir.
 use crate::slot::Slot;
 use crate::Inner;
-use chrono::{Datelike, Duration, Local, NaiveDateTime, NaiveTime};
+use chrono::{DateTime, Datelike, Duration, Local, NaiveDateTime, NaiveTime};
 use serde_json::{json, Value};
 use spypaper_core::logwatch::{self, Kind, LogEvent};
 use spypaper_core::perfhist::{self, Values};
@@ -11,6 +11,11 @@ const FEED: usize = 60;
 
 fn hours(t: NaiveTime) -> f64 {
     (t - NaiveTime::MIN).num_seconds() as f64 / 3600.0
+}
+
+/// Açık kalan oturumlar nereye kadar sayılır: sunucu kapalıysa log'un son satırına kadar.
+fn sessions_end(running: bool, now: NaiveDateTime, todays: &[&LogEvent]) -> NaiveDateTime {
+    todays.last().filter(|_| !running).map_or(now, |e| e.time)
 }
 
 pub fn event_text(p: &Inner, app: &App, e: &LogEvent) -> String {
@@ -43,7 +48,12 @@ pub fn today(p: &Inner, slot: &Slot) -> Value {
     };
     let todays: Vec<&LogEvent> = events.iter().filter(|e| e.time.date() == day).collect();
     let count = |k: Kind| todays.iter().filter(|e| e.kind == k).count();
-    let (timeline, online) = logwatch::online_timeline(&events);
+    // log değil sunucunun kendisi belirler: öldürülen ya da çöken sunucu log'a kapanış yazmaz
+    let running = app.server.is_running();
+    let (timeline, mut online) = logwatch::online_timeline(&events);
+    if !running {
+        online.clear();
+    }
 
     // bugün 00:00'dan şimdiye, saat cinsinden
     let before = timeline.iter().take_while(|(t, _)| t.date() < day).last().map_or(0, |(_, n)| *n);
@@ -54,10 +64,11 @@ pub fn today(p: &Inner, slot: &Slot) -> Value {
 
     let joined: std::collections::HashSet<&str> =
         todays.iter().filter(|e| e.kind == Kind::Join).map(|e| e.player.as_str()).collect();
-    // açılışla aynı saniyede kapanmış olabilir: saate değil sıraya bakılır
-    let started = events.iter().rposition(|e| e.kind == Kind::Start);
-    let ended = started.is_some_and(|i| events[i..].iter().any(|e| e.kind == Kind::Stop));
-    let up = started.map(|i| events[i].time).filter(|_| app.server.is_running() || !ended);
+    // sürecin kendi başlangıcı; okunamazsa log'daki açılış
+    let started = || events.iter().rev().find(|e| e.kind == Kind::Start).map(|e| e.time);
+    let process = || app.metrics.lock().unwrap().sample(app.server.pid()?);
+    let up =
+        running.then(|| process().map(|u| DateTime::<Local>::from(u.started).naive_local()).or_else(started)).flatten();
 
     let shown =
         [Kind::Join, Kind::Leave, Kind::Chat, Kind::Death, Kind::Adv, Kind::Cmd, Kind::Start, Kind::Stop, Kind::Error];
@@ -69,8 +80,9 @@ pub fn today(p: &Inner, slot: &Slot) -> Value {
         .map(|e| json!([e.time.format("%H:%M").to_string(), e.kind.as_str(), e.kind.label(), event_text(p, app, e)]))
         .collect();
 
+    let until = sessions_end(running, now, &todays);
     let own: Vec<LogEvent> = todays.iter().map(|e| (*e).clone()).collect();
-    let mut top: Vec<(String, f64)> = logwatch::sessions(&own, now).into_iter().collect();
+    let mut top: Vec<(String, f64)> = logwatch::sessions(&own, until).into_iter().collect();
     top.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
     top.truncate(5);
 

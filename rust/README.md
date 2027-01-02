@@ -33,7 +33,7 @@ Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk aç�
 
 **Uygulamayla (`android/`):** Actions sayfasındaki `Spypaper-3.1-deneme-android` APK'sı Spypaper'ı Termux'ta başlatır ve panelini gösterir. Programı içinde
 taşır, Termux'un ev klasörüne kopyalar; ayarlar ve sunucular orada kalır. Termux'tan komut çalıştırma iznini kullanıcı verir. `android/build.sh` Android SDK'nın
-kendi araçlarıyla derler (Gradle yok), `android/test.sh` sanal telefonda gerçek Termux ile dener. Kalıcı imza için depo gizli değerleri: `ANDROID_KEY`
+kendi araçlarıyla derler (Gradle yok), `android/test/run.sh` sanal telefonda gerçek Termux ile dener. Kalıcı imza için depo gizli değerleri: `ANDROID_KEY`
 (base64 anahtar deposu) ve `ANDROID_KEY_PASS`; yoksa her derleme geçici anahtarla imzalanır ve öncekinin üstüne kurulmaz.
 
 **Elle:**

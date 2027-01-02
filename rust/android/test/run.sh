@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sanal telefonda gerçek Termux ile: kurulum adımları, başlatma, giriş, bildirimden durdurma, yeniden başlatma.
-# Kullanım: test.sh Spypaper-x86_64.apk   (ekran görüntüleri SHOTS klasörüne; SHOTS_LOG=1 ise günlüğe de)
+# Kullanım (rust klasöründe): android/test/run.sh Spypaper-x86_64.apk   (ekran görüntüleri SHOTS klasörüne; SHOTS_LOG=1 ise günlüğe de)
 set -euo pipefail
 apk=$1
 app=io.github.tyraeldiablo.spypaper
@@ -123,10 +123,6 @@ running || fail "program çalışmıyor"
 saat=$(termux '~/spypaper-headless now' | tr -d '\r')
 echo "saat: $saat"
 [[ "$saat" == *+03:00 ]] || fail "saat dilimi yanlış"
-cat > /tmp/Saat.java <<'P'
-class Saat { public static void main(String[] a) { System.out.println(java.time.ZoneId.systemDefault()); } }
-P
-termux "cd ~ && echo $(base64 -w 0 /tmp/Saat.java) | base64 -d > Saat.java && java Saat.java && TZ=Europe/Istanbul java Saat.java; rm Saat.java" || true
 
 adb shell input keyevent HOME
 sleep 2
@@ -149,4 +145,32 @@ for _ in $(seq 30); do running && break; sleep 1; done
 sleep 8
 shot yeniden
 [ "$(termux "grep -c '#k=' ~/.spypaper-serve.log" | tr -d '\r')" = 1 ] || fail "oturum hatırlanmadı"
+
+# Sunucu açıp kapatma: süre, çevrimiçi sayısı, öldürülen sunucu, açık sunucuya yeniden bağlanma
+mkdir -p /tmp/fake
+javac -Xlint:-options --release 11 -d /tmp/fake android/test/Fake.java
+printf 'Main-Class: Fake\n' > /tmp/fake/m
+jar cfm /tmp/server.jar /tmp/fake/m -C /tmp/fake Fake.class
+termux "mkdir -p ~/deneme && cd ~/deneme && echo $(base64 -w 0 /tmp/server.jar) | base64 -d > server.jar && echo eula=true > eula.txt && touch server.properties"
+adb forward tcp:18767 tcp:8767
+step() {
+  local code
+  code=$(termux "grep -o '#k=[A-Z0-9-]*' ~/.spypaper-serve.log | tail -n 1 | cut -c4-" | tr -d '\r')
+  python3 android/test/server.py http://127.0.0.1:18767 "$code" /data/data/com.termux/files/home/deneme "$1" || fail "sunucu: $1"
+}
+step ilk
+termux "pkill -9 -f 'jar server.jar'"
+sleep 3
+step olduruldu
+launch
+sleep 4
+shot sunucu
+termux "pkill -9 -f '^\./spypaper-headless serve'"
+see "Spypaper has stopped"
+termux "pgrep -f 'jar server.jar'" > /dev/null || fail "sunucu da kapandı"
+tap Start
+for _ in $(seq 30); do running && break; sleep 1; done
+sleep 4
+step bagli
+termux "pkill -9 -f 'jar server.jar'"
 echo "TAMAM"

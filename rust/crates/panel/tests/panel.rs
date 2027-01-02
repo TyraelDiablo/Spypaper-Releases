@@ -889,3 +889,20 @@ fn own_maps_can_be_sent_and_shared() {
     assert!(r["moved"][0].as_str().unwrap().starts_with("world-yedek-"), "{r}");
     assert!(dir.join("world/level.dat").is_file());
 }
+
+/// Öldürülen sunucu log'a kapanış yazmaz: süre, çevrimiçi sayısı ve oynama süresi yine de durmalı.
+#[test]
+fn a_killed_server_is_not_shown_as_running() {
+    let e = env();
+    let dir = e.folder("a");
+    fs::create_dir_all(Path::new(&dir).join("logs")).unwrap();
+    let start = (chrono::Local::now() - chrono::TimeDelta::seconds(5)).format("%H:%M:%S");
+    let log = ["Starting minecraft server version 26.3", "Done (1.0s)! For help, type \"help\"", "Ali joined the game"]
+        .map(|m| format!("[{start}] [Server thread/INFO]: {m}\n"));
+    fs::write(Path::new(&dir).join("logs/latest.log"), log.concat()).unwrap();
+    let id = e.ok("add", json!({"path": dir, "name": "a"}))["id"].clone();
+    let d = e.ok("server.dashboard", json!({"server": id}));
+    assert_eq!((&d["up_since"], &d["up_seconds"], &d["online"]), (&Value::Null, &Value::Null, &json!(0)));
+    assert_eq!((&d["joins"], &d["peak"]), (&json!(1), &json!(1)));
+    assert!(d["top"].as_array().unwrap().iter().all(|t| t[1].as_f64().unwrap() < 1.0), "{}", d["top"]);
+}
