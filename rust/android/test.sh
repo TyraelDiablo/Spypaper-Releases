@@ -52,11 +52,11 @@ for node in re.findall(r"<node [^>]*>", s):
   sleep 1
 }
 launch() { adb shell am start -W -n "$app/.Main" > /dev/null; }
-# Termux'ın kendi kullanıcısıyla
+# Termux'ın kendi kullanıcısıyla (komut, tırnaklar bozulmasın diye base64 gider)
 termux() {
-  adb shell "run-as com.termux /data/data/com.termux/files/usr/bin/env -i HOME=/data/data/com.termux/files/home PREFIX=/data/data/com.termux/files/usr \
-PATH=/data/data/com.termux/files/usr/bin:/system/bin TMPDIR=/data/data/com.termux/files/usr/tmp LANG=en_US.UTF-8 ANDROID_DATA=/data ANDROID_ROOT=/system \
-LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec.so /data/data/com.termux/files/usr/bin/bash -c $(printf %q "$(printf %q "$1")" | sed 's/^/ /')"
+  local home=/data/data/com.termux/files/home usr=/data/data/com.termux/files/usr
+  adb shell "run-as com.termux $usr/bin/env -i HOME=$home PREFIX=$usr PATH=$usr/bin:/system/bin TMPDIR=$usr/tmp LANG=en_US.UTF-8 \
+ANDROID_DATA=/data ANDROID_ROOT=/system LD_PRELOAD=$usr/lib/libtermux-exec.so $usr/bin/bash -c 'eval \"\$(echo $(base64 -w 0 <<< "$1") | base64 -d)\"'" < /dev/null
 }
 running() { adb shell 'ps -A -o ARGS' | grep -q '^\./spypaper-headless serve'; }
 

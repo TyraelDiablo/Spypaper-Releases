@@ -468,6 +468,8 @@ public final class Main extends Activity {
         first.setBackgroundTintList(getColorStateList(R.color.accent));
         first.setTextColor(getColor(R.color.bg));
         second = new Button(this);
+        second.setBackgroundTintList(getColorStateList(R.color.field));
+        second.setTextColor(getColor(R.color.text));
         box.addView(first, margin(LayoutParams.MATCH_PARENT));
         more = label(box, 14, R.color.muted);
         box.addView(second, margin(LayoutParams.MATCH_PARENT));
