@@ -46,6 +46,16 @@ out = ["# Üçüncü Taraf Bildirimleri / Third-Party Notices", "",
        "Spypaper is open-source software licensed under the GNU GPL v3 and uses the following open-source components. Each is subject to its own license. Packages under MPL-2.0 are used unmodified; their source code is available at the addresses below. Where a package offers a choice that includes Apache-2.0, Spypaper uses it under Apache-2.0.", "",
        "## Arayüz / User interface", "", "| Bileşen / Component | Lisans / License | Kaynak / Source |", "|---|---|---|"]
 out += [f"| {n} | {lic} | {url} |" for n, lic, url in UI]
+ANDROID = [("libdatachannel-java", "MPL-2.0", "https://github.com/opencollab-incubator/libdatachannel-java"), ("libdatachannel", "MPL-2.0", "https://github.com/opencollab-incubator/libdatachannel"),
+           ("libjuice", "MPL-2.0", "https://github.com/paullouisageneau/libjuice"), ("usrsctp", "BSD-3-Clause", "https://github.com/sctplab/usrsctp"), ("libsrtp", "BSD-3-Clause", "https://github.com/cisco/libsrtp"),
+           ("plog", "MIT", "https://github.com/SergiusTheBest/plog"), ("OpenSSL", "Apache-2.0", "https://github.com/openssl/openssl"), ("LLVM libc++", "Apache-2.0 WITH LLVM-exception", "https://github.com/llvm/llvm-project")]
+commit = re.search(r"^COMMIT=(\w+)", open(os.path.join(HERE, "android", "webrtc", "build.sh"), encoding="utf-8").read(), re.M)[1]
+out += ["", "## Yalnızca Android / Android only", "",
+        f"Geyser'ın NetherNet kitaplığı. Değiştirilmeden derlenir / built unmodified from commit `{commit}` (`rust/android/webrtc/build.sh`).", "",
+        "| Bileşen / Component | Lisans / License | Kaynak / Source |", "|---|---|---|"]
+out += [f"| {n} | {lic} | {url} |" for n, lic, url in ANDROID]
+with open(os.path.join(HERE, "legal", "android.txt"), encoding="utf-8") as f:
+    out += ["", "```", f.read().replace("```", "'''").strip(), "```"]
 out += ["", "## Rust", "", "| Paket / Package | Lisans / License | Kaynak / Source |", "|---|---|---|"]
 out += [f"| {p['name']} {p['version']} | {p['license']} | {p['repository'] or 'https://crates.io/crates/' + p['name']} |" for p in crates]
 with open(os.path.join(HERE, "ui", "vendor", "LICENSE.txt"), encoding="utf-8") as f:
