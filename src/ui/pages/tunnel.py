@@ -180,7 +180,7 @@ class TunnelPage(Page):
     def tunnels(self):
         ports = T.local_ports(self.path, self._soft())
         self._log(f"ports: {ports}")
-        self._run("tunnels", lambda: T.ensure_tunnels(T.read_secret(), ports, log=self._log))
+        self._run("tunnels", lambda: T.open_tunnels(ports, log=self._log))
 
     def _start(self):
         try:
