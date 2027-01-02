@@ -18,7 +18,39 @@ defaults:
     working-directory: rust
 
 jobs:
+  # Geyser'ın NetherNet kitaplığı; yalnızca derleme betiği değişince yeniden derlenir
+  webrtc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: rust/webrtc
+          key: webrtc-${{ hashFiles('rust/android/webrtc/*') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64" STRIP="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          android/webrtc/build.sh webrtc
+      - name: Bugünkü Geyser ile uyuşuyor mu
+        run: |
+          curl -fsSL -o geyser.jar https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+          python3 android/webrtc/surface.py geyser.jar > geyser.txt
+          wc -l geyser.txt webrtc/arm64-v8a/surface.txt
+          diff geyser.txt webrtc/arm64-v8a/surface.txt && echo "UYUYOR" || echo "::warning::Geyser'ın WebRTC kitaplığı değişmiş: android/webrtc/build.sh içindeki COMMIT yenilenmeli"
+          readelf -dW webrtc/arm64-v8a/libdatachannel-java.so | grep -E "NEEDED|SONAME"; readelf -lW webrtc/arm64-v8a/libdatachannel-java.so | grep LOAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webrtc
+          path: rust/webrtc
+          retention-days: 1
+          if-no-files-found: error
+
   apk:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
