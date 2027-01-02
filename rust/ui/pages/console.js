@@ -230,7 +230,7 @@ export function ConsolePage({ s }) {
   return html`<div class="console-page">
     <div class="console" ref=${box} role="log" aria-live="off" aria-label=${t('Canlı Konsol')} tabindex="0"></div>
     ${find && html`<${Find} box=${box} version=${version} close=${() => { setFind(false); input.current.focus(); }} />`}
-    <form class="row console-line" onSubmit=${submit}>${!s.proxy && help.view}<input class="grow mono" ref=${input} onKeyDown=${history} onInput=${help.ask} onBlur=${help.hide} autocomplete="off" autocapitalize="off" spellcheck=${false}
+    <form class="row console-line full-only" onSubmit=${submit}>${!s.proxy && help.view}<input class="grow mono" ref=${input} onKeyDown=${history} onInput=${help.ask} onBlur=${help.hide} autocomplete="off" autocapitalize="off" spellcheck=${false}
         aria-label=${t('Komut')} placeholder=${t('Komut yaz (örn. say merhaba, time set day)')} />
       <${Button} kind="primary" type="submit">${t('Gönder')}</${Button}>
       ${!s.proxy && html`<${MenuButton} up items=${weather} title=${t('Havayı değiştir')}>${t('Hava ▾')}</${MenuButton}>`}

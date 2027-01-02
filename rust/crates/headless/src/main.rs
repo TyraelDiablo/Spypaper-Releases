@@ -1,6 +1,4 @@
 //! Spypaper'ın penceresiz sürümü: paneli tarayıcıda açar (`serve`) ya da tek tek komut çalıştırır.
-mod web;
-
 use spypaper_core::java::{self, JavaManager};
 use spypaper_core::net::Net;
 use spypaper_core::software::{self, Kind, Latest};
@@ -126,7 +124,7 @@ fn serve(s: Settings, host: &str, port: u16) -> Res<()> {
     };
     let panel = spypaper_panel::Panel::new(s);
     panel.start();
-    let web = web::Web::new(panel.clone(), format!("http://{shown}:{port}"));
+    let web = spypaper_panel::web::Web::new(panel.clone(), format!("http://{shown}:{port}"));
     println!("Spypaper çalışıyor. Tarayıcıda aç:\n  {}", web.invite());
     if !ip.is_loopback() {
         println!(

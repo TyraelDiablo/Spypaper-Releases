@@ -3,6 +3,7 @@
 use crate::call::{clean_path, fail, Args, Res};
 use crate::{locale_texts, Panel, Session};
 use serde_json::{json, Map, Value};
+use spypaper_core::ai::{self, Message};
 use spypaper_core::auth::{self, Method, PanelAuth};
 use spypaper_core::error::Error;
 use spypaper_core::{appupdate, autostart, langwizard, uninstall, VERSION};
@@ -12,6 +13,13 @@ use std::time::{Duration, Instant};
 
 /// Doğrulama ayarlarını değiştirirken şifre bu süre boyunca yeniden sorulmaz.
 const TRUST: Duration = Duration::from_secs(300);
+
+/// QR kodu (SVG).
+pub(crate) fn qr(text: &str) -> Option<String> {
+    let svg = qrcode::QrCode::new(text.as_bytes()).ok()?;
+    let svg = svg.render::<qrcode::render::svg::Color>().min_dimensions(200, 200).build();
+    Some(svg[svg.find("<svg").unwrap_or(0)..].to_owned())
+}
 
 // ------------------------------------------------------------------ Panel Doğrulaması
 pub(crate) fn lock_info(auth: &PanelAuth, asleep: bool) -> Value {
@@ -65,11 +73,7 @@ pub fn auth_set(p: &Panel, session: &Mutex<Session>, a: &Args) -> Res {
         "totp" => {
             let secret = auth::new_secret();
             let uri = auth::otpauth_uri(&secret, "Spypaper");
-            let qr = qrcode::QrCode::new(uri.as_bytes()).ok().map(|q| {
-                let svg = q.render::<qrcode::render::svg::Color>().min_dimensions(200, 200).build();
-                svg[svg.find("<svg").unwrap_or(0)..].to_owned()
-            });
-            out = json!({"secret": secret, "qr": qr});
+            out = json!({"secret": secret, "qr": qr(&uri)});
             session.lock().unwrap().totp = secret;
         }
         "totp_code" => {
@@ -247,17 +251,33 @@ pub fn wizard_save(p: &Panel, a: &Args) -> Res {
     Ok(json!({"file": file, "languages": crate::languages(p.base())}))
 }
 
+/// Metinleri yapay zekâyla çevirir (bir seferde en çok `BATCH`): `{anahtar: çeviri}`.
+pub fn wizard_translate(p: &Panel, a: &Args) -> Value {
+    let keys: Vec<&str> = a.0["keys"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+    let items: Vec<(String, String)> =
+        source().into_iter().filter(|(k, _)| keys.contains(&k.as_str())).take(langwizard::BATCH).collect();
+    let system = langwizard::prompt(a.text("language"));
+    p.job(move |p, _| {
+        let numbered: Map<String, Value> =
+            items.iter().enumerate().map(|(i, (_, en))| (i.to_string(), en.as_str().into())).collect();
+        let ask = [Message::user(Value::Object(numbered).to_string())];
+        let reply = ai::chat(&p.net(), p.settings(), &system, &ask, 4000)?.0;
+        let got = langwizard::read_reply(&items, &reply)?;
+        Ok(Value::Object(got.into_iter().map(|(k, v)| (k, v.into())).collect()))
+    })
+}
+
 // ------------------------------------------------------------------ Lisans ve Gizlilik
 pub fn legal(p: &Panel) -> Value {
     let privacy = if p.lang().get().lang() == "tr" {
-        include_str!("../../../../src/legal/GIZLILIK.md")
+        include_str!("../../../legal/GIZLILIK.md")
     } else {
-        include_str!("../../../../src/legal/PRIVACY_EN.md")
+        include_str!("../../../legal/PRIVACY_EN.md")
     };
     json!({
         "license": include_str!("../../../../src/legal/LICENSE.txt"),
         "privacy": privacy,
-        "third": include_str!("../../../../src/legal/UCUNCU_TARAF.md"),
+        "third": include_str!("../../../legal/UCUNCU_TARAF.md"),
     })
 }
 

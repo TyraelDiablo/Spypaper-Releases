@@ -1,5 +1,6 @@
 // Sunucu panelinin sekmeleri. Adlar 3.0'ın ayarlarıyla aynıdır (page_order, hidden_pages… oradan gelir).
 import { t } from './i18n.js';
+import { S, limited } from './state.js';
 
 // [anahtar, başlık, [[sayfa, başlık, açıklama], …]]
 export const GROUPS = [
@@ -86,6 +87,9 @@ export const pageTitle = (page, settings, srv) => settings.page_names?.[page] ||
 export const pageDesc = (page, settings) => settings.page_descs?.[page] || defaultDesc(page);
 export const groupOf = (page) => INFO[page].group;
 
+// Yetkisi sınırlı uzak cihazın görebildikleri (crates/panel/src/role.rs ile birlikte değişir)
+const WATCH = ['DashboardPage', 'ConsolePage', 'LogsPage', 'PlayersPage', 'BedrockPlayersPage', 'MapPage'];
+
 /** Bu sunucunun kenar çubuğu: gruplar, her sayfanın alt sekmeleri ve ilk sayfa. */
 export function serverNav(srv, settings) {
   const { groups, hidden } = pageOrder(settings);
@@ -93,6 +97,7 @@ export function serverNav(srv, settings) {
   const drop = srv.bedrock ? NOT_BEDROCK : srv.proxy ? NOT_PROXY : NOT_JAVA;
   drop.forEach((p) => off.add(p));
   if (srv.software === 'Vanilla') ['PluginsPage', 'ModTransPage'].forEach((p) => off.add(p));
+  if (limited()) PAGES.filter((p) => !(WATCH.includes(p) || (S.boot.role === 'control' && p === 'MaintenancePage'))).forEach((p) => off.add(p));
   const tabs = {};
   const inTabs = new Set();
   for (const b of srv.bedrock ? BEDROCK_BUNDLES : BUNDLES) {

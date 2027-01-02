@@ -51,6 +51,8 @@ export function usePoll(method, params, every, events = []) {
 }
 
 export const server = (id) => S.servers.find((s) => s.id === id);
+/** Spypaper Remote ile girmiş, yetkisi sınırlı cihaz mı? Yetki: view | control | full */
+export const limited = () => (S.boot?.role ?? 'full') !== 'full';
 export const running = (s) => s && s.state !== 'stopped';
 
 export async function loadServers() {
@@ -70,6 +72,7 @@ export async function setSetting(key, value) {
     applyTheme(S.settings);
   };
   put(value);
+  if (limited()) return; // yalnızca bu cihazda, sayfa yenilenene kadar
   try {
     await call('set', { key, value });
     if (key === 'language') {

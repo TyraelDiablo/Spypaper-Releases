@@ -104,7 +104,7 @@ function SafeMode({ s }) {
       const pin = await prompt(t('PIN gerekli'), t('Güvenli mod seviyesini düşürmek için PIN gerekli.'), { type: 'password', mode: 'numeric' });
       if (pin !== null) await call('server.safe_mode', { server: s.id, level, pin }).catch(error);
     });
-  return html`<${MenuButton} kind="flat" class="safe ${color}" icon="shield" title=${t('Güvenli mod seviyesi')}
+  return html`<${MenuButton} kind="flat" class="safe full-only ${color}" icon="shield" title=${t('Güvenli mod seviyesi')}
     items=${all.map((l) => ({ text: l.name, hint: l.info, checked: l.value === s.safe_mode, onClick: () => l.value !== s.safe_mode && set(l.value) }))}>
     <span class="wide-only">${t('Güvenli mod: {lvl}', { lvl: all[s.safe_mode].name })}</span></${MenuButton}>`;
 }
@@ -168,9 +168,9 @@ export function ServerPanel({ id, page: asked }) {
         <h1>${title}</h1><${IconButton} icon="circle-help" class="wide-only" label=${t('Kullanım Kılavuzu')} onClick=${() => guide(page)} /><span class="grow"></span>
         <${SafeMode} s=${s} />
         <${StateBadge} state=${s.state} />
-        ${on ? html`<${IconButton} kind="ghost" icon="rotate-ccw" label=${t('Yeniden Başlat') + ' (Ctrl+Shift+R)'} onClick=${restart} />`
-          : html`<${IconButton} kind="primary" icon="play" label=${t('Başlat')} disabled=${s.state !== 'stopped'} onClick=${start} />`}
-        <${IconButton} kind="danger" icon="square" label=${t('Durdur')} disabled=${!running(s) || s.state === 'stopping'} onClick=${stop} />
+        ${on ? html`<${IconButton} kind="ghost" class="control-only" icon="rotate-ccw" label=${t('Yeniden Başlat') + ' (Ctrl+Shift+R)'} onClick=${restart} />`
+          : html`<${IconButton} kind="primary" class="control-only" icon="play" label=${t('Başlat')} disabled=${s.state !== 'stopped'} onClick=${start} />`}
+        <${IconButton} kind="danger" class="control-only" icon="square" label=${t('Durdur')} disabled=${!running(s) || s.state === 'stopping'} onClick=${stop} />
       </header>
       ${tabs.length > 1 && html`<${Tabs} kind="subtabs" label=${title} value=${page} onChange=${(p) => go(id, p)} items=${tabs.map((p) => [p, pageTitle(p, settings, s)])} />`}
       <main class="page fade" key=${id + page + language()}><${View} s=${s} /></main>

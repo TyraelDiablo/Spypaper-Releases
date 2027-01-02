@@ -2,7 +2,7 @@
 import { html, render, useEffect, useLayoutEffect, useRef, useState } from './vendor/preact.js';
 import { call, desktop, listen, login, native, on } from './api.js';
 import { greeting, setStrings, t } from './i18n.js';
-import { S, go, loadLanguage, loadServers, readRoute, server, update, useS } from './state.js';
+import { S, go, limited, loadLanguage, loadServers, readRoute, server, update, useS } from './state.js';
 import { applyTheme } from './theme.js';
 import { Button } from './widgets.js';
 import { Dialogs, dialogOpen, error, info, warn } from './dialogs.js';
@@ -106,6 +106,7 @@ export async function begin() {
     const boot = await call('boot');
     setStrings(boot.language, await call('strings'));
     applyTheme(boot.settings ?? { theme: boot.theme });
+    document.documentElement.dataset.role = boot.role;
     if (boot.locked) return update({ boot, stage: null });
     if (!listening) {
       listening = true;
@@ -117,7 +118,7 @@ export async function begin() {
     if (boot.broken_config) {
       warn('config.json', t('Ayar dosyası (config.json) okunamadı, bu yüzden sunucu listen boş görünüyor. Dosyan silinmedi, kopyası burada:\n{path}\n\nDosyadaki hatayı düzeltip ☰ → "Ayarları içe aktar" ile geri yükleyebilirsin. Sunucu klasörlerine dokunulmadı.', { path: boot.broken_config }));
     }
-    if (!started) {
+    if (!started && !limited()) {
       started = true;
       firstRun().then(() => checkUpdate(true)).catch(() => {}); // denetlenemezse sessizce geçilir
     }

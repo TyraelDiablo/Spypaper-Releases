@@ -3,7 +3,7 @@ import { gameFiles } from './gamefiles.js';
 import { html, useEffect, useRef, useState } from './vendor/preact.js';
 import { call, desktop, emit, native, openLink } from './api.js';
 import { t } from './i18n.js';
-import { S, go, running, setSetting, update, useS } from './state.js';
+import { S, go, limited, running, setSetting, update, useS } from './state.js';
 import { Icon, IconButton, Select, Toggle } from './widgets.js';
 import { PRESETS } from './theme.js';
 import { dialogOpen, error, info } from './dialogs.js';
@@ -15,6 +15,7 @@ import { guide, legal } from './guide.js';
 import { authSetup } from './authsetup.js';
 import { languageWizard } from './wizard.js';
 import { aiSettings } from './ai.js';
+import { remoteForm } from './remote.js';
 import { checkUpdate, exportConfig, importConfig, uninstall } from './program.js';
 
 const LINKS = [['Paper belgeleri', 'https://docs.papermc.io/paper'], ['Fabric belgeleri', 'https://docs.fabricmc.net/'],
@@ -61,10 +62,12 @@ export function Drawer() {
       <div class="drawer-body">
         <h4>${t('Gezinme')}</h4>
         <${Item} icon="house" onClick=${() => { close(); go(); }}>${t('Ana Ekran')}</${Item}>
-        <${Item} icon="circle-plus" onClick=${() => { close(); newServer(); }}>${t('Yeni Sunucu Oluştur')}</${Item}>
-        <${Item} icon="folder-open" onClick=${() => { close(); addServer(); }}>${t('Var Olanı Ekle')}</${Item}>
+        ${!limited() && html`<${Item} icon="circle-plus" onClick=${() => { close(); newServer(); }}>${t('Yeni Sunucu Oluştur')}</${Item}>
+        <${Item} icon="folder-open" onClick=${() => { close(); addServer(); }}>${t('Var Olanı Ekle')}</${Item}>`}
         ${recent.map((x) => html`<${Item} key=${x.id} icon=${html`<i class="dot ${running(x) ? 'accent' : 'muted-c'}"></i>`} onClick=${() => { close(); openServer(x); }}>${x.name}</${Item}>`)}
 
+        ${limited() && html`<p class="muted">${t("İzinler bilgisayardaki Spypaper'dan verilir: ☰ → Spypaper Remote → Eşli cihazlar.")}</p>`}
+        <div class="full-only">
         <h4>${t('Dil')}</h4>
         <${Select} aria-label=${t('Dil')} value=${s.language} options=${boot.languages} onChange=${save('language')} />
         <p class="muted">${t('Çeviri eksikse İngilizce gösterilir. Languages klasörüne JSON ekleyerek dil ekleyebilirsin.')}</p>
@@ -99,6 +102,7 @@ export function Drawer() {
         <${Item} icon="circle-help" onClick=${run(guide)}>${t('Kullanım Kılavuzu')}</${Item}>
         ${desktop && html`<${Item} icon="folder-open" onClick=${() => native('open_folder', { path: me.base }).catch(error)}>${t('Panel klasörünü aç')}</${Item}>`}
         ${LINKS.map(([text, url]) => html`<${Item} key=${url} icon="external-link" onClick=${() => openLink(url)}>${t(text)}</${Item}>`)}
+        <${Item} icon="smartphone" onClick=${run(remoteForm)}>Spypaper Remote</${Item}>
         <${Item} icon="sparkles" onClick=${run(aiSettings)}>${t('Yapay Zeka Ayarları')}</${Item}>
         <${Item} icon="package" onClick=${run(gameFiles, servers[0]?.id)}>${t('Oyun Dosyaları (dil ve ikon)')}</${Item}>
         <${Item} icon="save" onClick=${run(exportConfig)}>${t('Ayarları dışa aktar (config.json)')}</${Item}>
@@ -110,6 +114,7 @@ export function Drawer() {
         <${Item} icon="info" onClick=${about}>${t('Hakkında')}</${Item}>
         ${desktop && html`<${Item} icon="x" onClick=${() => native('ask_quit')}>${t("Spypaper'ı Kapat")}</${Item}>`}
         ${me.uninstall && html`<${Item} icon="circle-x" onClick=${run(uninstall, me.base)}>${t("Spypaper'ı kaldır")}</${Item}>`}
+        </div>
         <p class="muted">Spypaper v${boot.version}</p>
       </div></aside></div>`;
 }

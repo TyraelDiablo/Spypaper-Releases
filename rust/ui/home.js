@@ -54,13 +54,13 @@ function ServerCard({ s, i }) {
   return html`<article class="server-card" style=${{ '--i': i }} onDblClick=${() => s.exists && openServer(s)}>
     <div class="server-top"><div class="server-icon">${s.icon ? html`<img src=${s.icon} alt="" />` : (s.name[0] ?? '?').toUpperCase()}</div>
       <div class="grow"><h3 title=${s.name}>${s.name}</h3><p class="muted path" title=${s.path}><bdi>${s.path}</bdi></p></div>
-      <${MenuButton} kind="flat" class="dots" items=${menu} title=${t('Diğer işlemler')} aria-label=${t('Diğer işlemler')}>•••</${MenuButton}></div>
+      <${MenuButton} kind="flat" class="dots full-only" items=${menu} title=${t('Diğer işlemler')} aria-label=${t('Diğer işlemler')}>•••</${MenuButton}></div>
     <div class="row wrap"><${StateBadge} state=${s.state} quiet />
       ${(s.software || s.version) && html`<span class="badge info">${[s.software, s.version].filter(Boolean).join(' ')}</span>`}
       ${s.pin && html`<span class="badge muted-c">PIN</span>`}
       ${!s.exists && html`<span class="badge danger">${t('Klasör yok')}</span>`}</div>
     <footer class="row"><span class="muted grow">${t('Son açılış: {when}', { when: ago(s.last_opened) })}</span>
-      <${IconButton} kind="ghost" icon=${on ? 'square' : 'play'} label=${on ? t('Durdur') : t('Başlat')} disabled=${!s.exists || s.state === 'stopping'} onClick=${quick} />
+      <${IconButton} kind="ghost" class="control-only" icon=${on ? 'square' : 'play'} label=${on ? t('Durdur') : t('Başlat')} disabled=${!s.exists || s.state === 'stopping'} onClick=${quick} />
       <${Button} kind="primary" disabled=${!s.exists} onClick=${() => openServer(s)}>${t('Aç')}</${Button}></footer>
   </article>`;
 }
@@ -84,8 +84,8 @@ export function Home() {
   return html`<div class="screen">
     <header class="topbar"><${IconButton} icon="menu" size=${20} label=${t('Menü ve ayarlar (Ctrl+,)')} onClick=${() => update({ drawer: true })} />
       <img src="logo.svg" width="28" height="28" alt="" /><h1 class="grow">Spypaper</h1>
-      <${Button} class="wide-only" title=${t('Var olan bir sunucu klasörünü ekle')} onClick=${addServer}>${t('Var Olanı Ekle')}</${Button}>
-      <${Button} kind="primary" title=${t('Sunucu yazılımını indirip sıfırdan bir sunucu kur')} onClick=${newServer}>${t('Yeni Sunucu Oluştur')}</${Button}></header>
+      <${Button} class="wide-only full-only" title=${t('Var olan bir sunucu klasörünü ekle')} onClick=${addServer}>${t('Var Olanı Ekle')}</${Button}>
+      <${Button} kind="primary" class="full-only" title=${t('Sunucu yazılımını indirip sıfırdan bir sunucu kur')} onClick=${newServer}>${t('Yeni Sunucu Oluştur')}</${Button}></header>
     <main class="home">
       <h2 class="hello">${greeting()}</h2>
       <p class="muted">${list.length ? t('{n} kayıtlı sunucu · {on} çalışıyor', { n: list.length, on: list.filter(running).length })
@@ -93,7 +93,7 @@ export function Home() {
       <${Tabs} value=${tab} onChange=${setTab} items=${[['servers', t('Sunucular')], ['themes', t('Panel Tasarımları')]]} />
       <div class="cards fade" key=${tab}>${tab === 'servers'
         ? html`${list.map((s, i) => html`<${ServerCard} key=${s.id} s=${s} i=${i} />`)}
-          <button type="button" class="add-card" style=${{ '--i': list.length }} onClick=${addServer}><b>+</b><h3>${t('Sunucu Ekle')}</h3>
+          <button type="button" class="add-card full-only" style=${{ '--i': list.length }} onClick=${addServer}><b>+</b><h3>${t('Sunucu Ekle')}</h3>
             <span class="muted">${t('Var olan bir sunucu klasörünü ekle')}</span></button>`
         : Object.keys(PRESETS).map((id, i) => html`<${ThemeCard} key=${id} id=${id} i=${i} />`)}</div>
       <p class="muted tip">${t('İpucu: Dil, yazı boyutu ve erişilebilirlik ayarları için sol üstteki ☰ menüsünü kullan.')}</p>

@@ -29,12 +29,15 @@ mod people;
 mod props;
 mod protect;
 mod proxy;
+mod remote;
+mod role;
 mod slot;
 mod system;
 mod tasks;
 mod teams;
 mod upgrade;
 mod upkeep;
+pub mod web;
 
 use bus::Bus;
 pub use bus::BusEvent;
@@ -59,6 +62,7 @@ use std::time::{Duration, Instant};
 
 pub use call::{Code, Fail};
 pub use mods::decode;
+pub use role::Role;
 pub use system::own_folder;
 
 /// Kaynak grafiğinin uzunluğu: 2 saniye × 300 = 10 dakika.
@@ -71,6 +75,8 @@ const LINE_BATCH: Duration = Duration::from_millis(40);
 #[derive(Default)]
 pub struct Session {
     unlocked: bool,
+    /// Uzak cihazın yetkisi; masaüstünde ve konsol koduyla girende tam.
+    pub(crate) role: Role,
     /// Uyku modunda: PIN ya da panel doğrulaması girilene kadar hiçbir şey gösterilmez.
     asleep: bool,
     /// Doğrulama ayarlarını değiştirebilir (şifre az önce girildi).
@@ -102,6 +108,7 @@ struct Inner {
     tunnel: Tunnel,
     /// Google Drive bağlantısı bütün sunucular için ortaktır.
     drive: Drive,
+    remote: Mutex<Option<remote::Running>>,
     /// En son alınan hazır harita listesi; kurulurken adres ve özet buradan okunur.
     maps: Mutex<Vec<Value>>,
     /// Masaüstü penceresinde mi çalışıyor?
@@ -121,6 +128,7 @@ impl Panel {
             lang: Lang::new(translator(&text_of(&settings, "language"), &base)),
             tunnel: Tunnel::new(&base),
             drive: Drive::new(&base),
+            remote: Mutex::default(),
             packs: PackHost::default(),
             map_web: MapWeb::default(),
             maps: Mutex::default(),
@@ -173,6 +181,7 @@ impl Panel {
         for p in self.0.settings.servers() {
             self.slot(&p);
         }
+        remote::resume(self);
     }
 
     pub fn settings(&self) -> &Settings {
@@ -243,6 +252,7 @@ impl Panel {
         }
         self.0.tunnel.stop();
         self.0.map_web.stop();
+        remote::close(self);
         // "Sunucu kapandı" bildirimi yola çıkmadan program kapanmasın
         let end = Instant::now() + Duration::from_secs(5);
         for s in self.slots() {

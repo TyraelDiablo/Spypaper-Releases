@@ -2,7 +2,7 @@
 import { html, useEffect, useState } from '../vendor/preact.js';
 import { call, desktop, native, watch } from '../api.js';
 import { duration, t } from '../i18n.js';
-import { running, usePoll } from '../state.js';
+import { limited, running, usePoll } from '../state.js';
 import { Button, Card, Empty, Progress, Select, Toggle } from '../widgets.js';
 import { ask, error, info, warn } from '../dialogs.js';
 import { command, copy } from '../actions.js';
@@ -147,6 +147,7 @@ export function MaintenancePage({ s }) {
   const [d, setD] = useState(null);
   useEffect(() => { if (live) setD(live); }, [live]);
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
+  if (limited()) return html`<${Status} ...${{ s, d, setD }} />`;
   return html`<div class="stack"><div class="halves"><div class="stack"><${Status} ...${{ s, d, setD }} /><${PlanCard} ...${{ s, d, setD }} /></div><div class="stack"><${Backups} ...${{ s, d, load }} /><${Cloud} s=${s} /></div></div>
     ${!d.bedrock && s.software !== 'Vanilla' && html`<${Pregen} ...${{ s, d, load }} />`}
   </div>`;

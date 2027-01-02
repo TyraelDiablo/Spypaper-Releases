@@ -148,9 +148,9 @@ function Homes({ s, p, up, setHomes }) {
     && call('server.home_remove', { ...args, name: h.name }).then(setHomes, error);
   return html`${p.homes.length ? html`<div class="table-box"><table class="table"><thead><tr><th>${t('Ev')}</th><th>${t('Boyut')}</th><th>X</th><th>Y</th><th>Z</th><th></th></tr></thead><tbody>
       ${p.homes.map((h) => html`<tr key=${h.name}><td>${h.name}</td><td>${DIMENSIONS[h.dim] ? t(DIMENSIONS[h.dim]) : h.dim}</td><td>${h.x}</td><td>${h.y}</td><td>${h.z}</td>
-        <td><div class="row end"><${Button} kind="info" disabled=${!up} onClick=${() => command(s, 'server.player_act', { uuid: p.uuid, action: 'home', name: h.name })}>${t('Işınla')}</${Button}>
+        <td><div class="row end full-only"><${Button} kind="info" disabled=${!up} onClick=${() => command(s, 'server.player_act', { uuid: p.uuid, action: 'home', name: h.name })}>${t('Işınla')}</${Button}>
           <${Button} kind="danger" onClick=${() => remove(h)}>${t('Sil')}</${Button}></div></td></tr>`)}</tbody></table></div>` : html`<p class="muted none">${t('Henüz ev yok')}</p>`}
-    <form class="row wrap home-form" onSubmit=${add}><input class="grow" value=${f.name} maxlength="32" placeholder=${t('Ev adı')} aria-label=${t('Ev adı')} onInput=${put('name')} />
+    <form class="full-only row wrap home-form" onSubmit=${add}><input class="grow" value=${f.name} maxlength="32" placeholder=${t('Ev adı')} aria-label=${t('Ev adı')} onInput=${put('name')} />
       <${Select} value=${f.dim} options=${dims} onChange=${put('dim')} aria-label=${t('Boyut')} />
       ${['x', 'y', 'z'].map((k) => html`<input key=${k} class="xyz" inputmode="decimal" value=${f[k]} placeholder=${k.toUpperCase()} aria-label=${k.toUpperCase()} onInput=${put(k)} />`)}
       <${Button} title=${t('Oyuncunun son kaydedilen konumunu kutulara yazar')} onClick=${here}>${t('Şu Anki Konum')}</${Button}><${Button} kind="primary" type="submit">${t('Ev Ekle')}</${Button}></form>
@@ -241,7 +241,7 @@ export function PlayersPage({ s }) {
           <p class="muted facts"><b class=${p.online ? 'accent' : ''}>${p.online ? '● ' + t('Çevrimiçi') : '○ ' + t('Çevrimdışı')}</b>${MODES[d?.gamemode] && html` · <b class="info">${t(MODES[d.gamemode])}</b>`}
             ${account && html` · <b class=${account[0]} title=${account[2]}>${account[1]}</b>`} · <span class="mono">${p.uuid}</span></p></div></div>
         ${d && html`<${Hud} s=${s} d=${d} />`}</${Card}>
-      <${Card} title=${t('İşlemler')} sub=${t('Sunucu açıkken seçili oyuncuya uygulanır')}><div class="row wrap">
+      <${Card} class="full-only" title=${t('İşlemler')} sub=${t('Sunucu açıkken seçili oyuncuya uygulanır')}><div class="row wrap">
         ${ACTIONS.map(([key, text, kind]) => html`<${Button} key=${key} kind=${kind} disabled=${!up} onClick=${() => act(key)}>${t(text)}</${Button}>`)}
         <${Button} onClick=${() => skinForm(s, p)}>${t('Skin Değiştir')}</${Button}>
         <${Button} disabled=${!up} onClick=${resetPassword}>${t('Şifresini Sıfırla')}</${Button}>

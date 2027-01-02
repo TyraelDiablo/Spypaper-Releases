@@ -54,9 +54,10 @@ pub fn today(p: &Inner, slot: &Slot) -> Value {
 
     let joined: std::collections::HashSet<&str> =
         todays.iter().filter(|e| e.kind == Kind::Join).map(|e| e.player.as_str()).collect();
-    let started = events.iter().rev().find(|e| e.kind == Kind::Start).map(|e| e.time);
-    let ended = events.iter().any(|e| e.kind == Kind::Stop && Some(e.time) > started);
-    let up = started.filter(|_| app.server.is_running() || !ended);
+    // açılışla aynı saniyede kapanmış olabilir: saate değil sıraya bakılır
+    let started = events.iter().rposition(|e| e.kind == Kind::Start);
+    let ended = started.is_some_and(|i| events[i..].iter().any(|e| e.kind == Kind::Stop));
+    let up = started.map(|i| events[i].time).filter(|_| app.server.is_running() || !ended);
 
     let shown =
         [Kind::Join, Kind::Leave, Kind::Chat, Kind::Death, Kind::Adv, Kind::Cmd, Kind::Start, Kind::Stop, Kind::Error];

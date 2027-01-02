@@ -3450,12 +3450,9 @@ name = "spypaper-headless"
 version = "3.1.0-dev.1"
 dependencies = [
  "ctrlc",
- "getrandom 0.3.4",
  "serde_json",
- "sha2 0.10.9",
  "spypaper-core",
  "spypaper-panel",
- "tempfile",
  "tiny_http",
 ]
 
@@ -3466,13 +3463,16 @@ dependencies = [
  "base64 0.22.1",
  "chrono",
  "flate2",
+ "getrandom 0.3.4",
  "include_dir",
  "qrcode",
  "regex",
  "serde_json",
  "sha1",
+ "sha2 0.10.9",
  "spypaper-core",
  "tempfile",
+ "tiny_http",
  "zip",
 ]
 

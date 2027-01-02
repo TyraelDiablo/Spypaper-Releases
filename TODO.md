@@ -75,12 +75,13 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] Canlı Harita (BlueMap, yapılar, Bedrock haritası: gerçek BlueMap/Chunker ile denenmedi) ve Botlar (gerçek Fabric 26.4.1 + Carpet ile denendi).
   - [x] Yapı yüksekliği, lisanssız oyuncu girişi, skin, spark, çökme suçlusu, yazılım güncelleme/değiştirme (kopyada deneme), uyku modu
   - [x] Konsol önerileri, sunucu kopyası ve şablonu, panel doğrulaması kurulumu, ayar dosyası dışa/içe aktarma, güncelleme, açılışta başlatma, kaldırma, Language Wizard (yapay zekâ düğmeleri Esplora ile), kılavuz, tur, yenilikler, yasal metinler
-  - [ ] Yayından önce: 3.1'in üçüncü taraf bildirimi (Rust paketleri, Preact, htm) ve gizlilik metni güncellenecek
+  - [x] Yayından önce: 3.1'in üçüncü taraf bildirimi (Rust paketleri, Preact, htm) ve gizlilik metni güncellenecek
   - [x] İçerik Editörü (doku ve 3B tasarım ekranı, ses dönüştürme, Java paketleri ve Bedrock add-on), Kaynak Paketi ve Spypaper Modları sekmeleri
   - [x] Mod Dil Dosyaları sayfası ve Oyun Dosyaları penceresi (dil dosyaları, 3B modelden çizilen ikonlar)
   - [x] Google Drive yedeği (bağlama, kaldığı yerden süren yükleme, eski yedekleri silme)
   - [x] Hazır haritalar: yeni sunucuda ve Tehlikeli Bölge'de seçme, kendi haritanı içe/dışa aktarma, harita yazılarının çevirisi
   - [x] Esplora: sohbet, veri izinleri, yetenekler, geçmiş, rapor, yapay zeka ayarları; oyun içi yapay zeka; konsoldan ve spark raporundan sorma
+  - [x] Spypaper Remote: telefonda aynı arayüz, cihaz başına yetki; Language Wizard yapay zekâ düğmeleri; 3.1 gizlilik metni ve üçüncü taraf bildirimi (rust/legal, tools/notices.py)
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

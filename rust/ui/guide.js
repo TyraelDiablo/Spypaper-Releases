@@ -72,8 +72,17 @@ export async function firstRun() {
 
 /** Yasal metinlerin kullandığı kadar Markdown: başlık, liste, tablo, kalın, bağlantı. */
 function Markdown({ text }) {
-  const inline = (s) => s.split(/(\*\*.+?\*\*|`.+?`|https?:\/\/[^\s)>|]+)/).map((p) => (p.startsWith('**') ? html`<b>${p.slice(2, -2)}</b>` : p.startsWith('`') ? html`<code>${p.slice(1, -1)}</code>`
-    : /^https?:/.test(p) ? html`<a href=${p} onClick=${(e) => { e.preventDefault(); openLink(p); }}>${p}</a>` : p.replace(/\[([^\]]+)\]\(([^)]*)\)/g, '$1').replace(/[[\]]\(?$/, '')));
+  const link = (url, name = url) => html`<a href=${url} onClick=${(e) => { e.preventDefault(); openLink(url); }}>${name}</a>`;
+  const one = (p) => {
+    const named = p.match(/^\[([^\]]+)\]\(([^)]*)\)$/);
+    if (named) return /^https?:/.test(named[2]) ? link(named[2], named[1]) : named[1];
+    return p.startsWith('**') ? html`<b>${p.slice(2, -2)}</b>` : p.startsWith('`') ? html`<code>${p.slice(1, -1)}</code>` : /^https?:/.test(p) ? link(p)
+      : p.length > 2 && p.startsWith('*') ? html`<i>${p.slice(1, -1)}</i>` : p;
+  };
+  const inline = (s) => s.split(/(\[[^\]]+\]\([^)]*\)|\*\*.+?\*\*|\*[^*\s][^*]*\*|`.+?`|https?:\/\/[^\s)>|]+)/).map(one);
+  // ``` arasındaki lisans metinleri olduğu gibi gösterilir
+  const parts = text.split(/^```.*$/m);
+  if (parts.length > 2) return parts.map((p, i) => (i % 2 ? html`<pre dir="ltr">${p.trim()}</pre>` : html`<${Markdown} text=${p} />`));
   return text.split(/\n{2,}/).map((b) => {
     const lines = b.trim().split('\n');
     const head = lines[0].match(/^(#+)\s+(.*)/);

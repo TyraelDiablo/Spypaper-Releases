@@ -112,9 +112,9 @@ export function MapPage({ s }) {
           : !d.java.accepted ? [t('Bir adım kaldı'), textures, allow] : [t('Web sunucusu kapalı'), t("BlueMap'in webserver.conf dosyasında web sunucusu kapatılmış (enabled: false).")];
   const shown = ready && live && !job;
   return html`<div class="stack tall"><div class="row wrap"><span class="grow muted mono">${ready && url}</span>
-      <${Button} disabled=${!!job || d.busy || !(be ? be.tools : d.java.configured)} title=${t('Oluşmuş yapıları (köy, kale, antik şehir…) haritada işaretle')} onClick=${structures}>${t('Yapılar')}</${Button}>
+      <${Button} class="full-only" disabled=${!!job || d.busy || !(be ? be.tools : d.java.configured)} title=${t('Oluşmuş yapıları (köy, kale, antik şehir…) haritada işaretle')} onClick=${structures}>${t('Yapılar')}</${Button}>
       ${be?.drawn && html`<${Button} disabled=${!!job || d.busy} title=${t('Bedrock dünyasını yeniden çevirip haritayı çizer')} onClick=${draw}>${t('Haritayı Güncelle')}</${Button}>`}
-      <${Button} title=${t('BlueMap adresi')} onClick=${address}>${t('Adres')}</${Button}><${Button} onClick=${() => { load(); setLive(null); setTurn((n) => n + 1); }}>${t('Yenile')}</${Button}><${Button} icon="external-link" disabled=${!ready} onClick=${() => openLink(url)}>${t('Tarayıcıda Aç')}</${Button}></div>
+      <${Button} class="full-only" title=${t('BlueMap adresi')} onClick=${address}>${t('Adres')}</${Button}><${Button} onClick=${() => { load(); setLive(null); setTurn((n) => n + 1); }}>${t('Yenile')}</${Button}><${Button} icon="external-link" disabled=${!ready} onClick=${() => openLink(url)}>${t('Tarayıcıda Aç')}</${Button}></div>
     ${shown ? html`<iframe key=${turn} class="map" src=${url} title=${title()} allow="fullscreen"></iframe>`
       : html`<div class="center"><${Card}><p class="big">${job ? t('Bekleniyor…') : head}</p>${job ? html`<${Progress} ...${job} /><p class="muted map-log">${job.log}</p>` : html`<p class="muted">${text}</p>`}${!job && action && html`<div class="row">${action}</div>`}</${Card}></div>`}</div>`;
 }

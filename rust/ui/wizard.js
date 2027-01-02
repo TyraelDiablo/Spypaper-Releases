@@ -1,12 +1,14 @@
 // Spypaper Language Wizard: arayüzü başka bir dile çevirme.
 import { html, useEffect, useMemo, useRef, useState } from './vendor/preact.js';
-import { call, desktop, native } from './api.js';
+import { call, desktop, native, watch } from './api.js';
+import { aiSettings } from './ai.js';
 import { fold, t } from './i18n.js';
 import { S, update } from './state.js';
-import { Button, Select, Tabs } from './widgets.js';
+import { Button, Progress, Select, Tabs } from './widgets.js';
 import { gameFiles } from './gamefiles.js';
 import { Frame, ask, error, open } from './dialogs.js';
 
+const BATCH = 40; // bir istekte yapay zekâya gönderilen metin
 const SHOWN = 300; // listede aynı anda çizilen satır
 /** Spypaper dil kodu -> Minecraft dil kodu: de_AT -> de_at, ja -> ja_jp */
 const mcCode = (c) => (!c || c.includes('_') ? c : `${c}_${{ ja: 'jp', ko: 'kr', uk: 'ua', ar: 'sa', en: 'us' }[c] ?? c}`);
@@ -25,6 +27,8 @@ function Wizard({ d, done }) {
   const [q, setQ] = useState('');
   const [cur, setCur] = useState(0);
   const [msg, setMsg] = useState(null);
+  const [job, setJob] = useState(null);
+  const going = useRef(false);
   const box = useRef();
   const changed = Object.keys(dirty).length > 0;
 
@@ -73,7 +77,27 @@ function Wizard({ d, done }) {
       return false;
     }
   };
+  const translate = async (keys) => {
+    if (!code.trim()) return setMsg(['danger', t('Önce dil kodunu yaz, ör. de_AT.')]);
+    going.current = true;
+    setMsg(null);
+    try {
+      for (let i = 0; i < keys.length && going.current; i += BATCH) {
+        setJob({ got: i, total: keys.length, files: true });
+        const got = await watch(await call('wizard_translate', { language: name.trim() || code.trim(), keys: keys.slice(i, i + BATCH) }), () => {});
+        setText((o) => ({ ...o, ...got }));
+        setDirty((o) => ({ ...o, ...Object.fromEntries(Object.keys(got).map((k) => [k, 1])) }));
+      }
+    } catch (e) {
+      setMsg(['danger', e.message]);
+    }
+    going.current = false;
+    setJob(null);
+  };
+  const missing = rows.filter(([k]) => !text[k]).map(([k]) => k);
+  const translateAll = async () => (await ask(t('Onay'), t('{n} metin yapay zekâyla {lang} diline çevrilecek. Devam edilsin mi?', { n: missing.length, lang: name.trim() || code.trim() }))) && translate(missing);
   const close = async () => {
+    going.current = false;
     if (changed && (await ask(t('Kaydet'), t('Değişiklikler kaydedilsin mi?'))) && !(await save())) return;
     done();
   };
@@ -96,8 +120,11 @@ function Wizard({ d, done }) {
       ${row && html`<div class="stack" onKeyDown=${keys}><h3>${t('Kaynak metin (İngilizce)')}</h3><p class="source pre select" dir="ltr">${row[1]}</p>${row[0] !== row[1] && html`<p class="muted">${t('Türkçe kaynak: {src}', { src: row[0] })}</p>`}
         <h3>${t('Çeviri')}</h3><textarea ref=${box} rows="5" dir="auto" value=${text[row[0]] ?? ''} onInput=${(e) => edit(e.target.value)}></textarea>
         ${bad && html`<p class="danger">${t('Yer tutucular ({…}) kaynaktakiyle aynı olmalı.')}</p>`}
-        <div class="row wrap"><${Button} icon="chevron-left" disabled=${cur === 0} onClick=${() => step(-1)}>${t('Önceki')}</${Button}><${Button} onClick=${() => edit(row[1])}>${t('Kaynağı Kopyala')}</${Button}><span class="grow"></span><${Button} kind="primary" disabled=${cur >= list.length - 1} onClick=${() => step(1)}>${t('Sonraki')}</${Button}></div>
+        <div class="row wrap"><${Button} icon="chevron-left" disabled=${cur === 0} onClick=${() => step(-1)}>${t('Önceki')}</${Button}><${Button} onClick=${() => edit(row[1])}>${t('Kaynağı Kopyala')}</${Button}><${Button} icon="sparkles" disabled=${!!job} onClick=${() => translate([row[0]])}>${t('Bunu Yapay Zekâyla Çevir')}</${Button}><span class="grow"></span><${Button} kind="primary" disabled=${cur >= list.length - 1} onClick=${() => step(1)}>${t('Sonraki')}</${Button}></div>
         <p class="muted">${t('Ctrl+Enter: kaydet ve sonraki · Ctrl+S: dosyayı kaydet')}</p></div>`}</div>
+    ${job ? html`<div class="row"><div class="grow"><${Progress} ...${job} /></div><${Button} kind="danger" onClick=${() => { going.current = false; }}>${t('Durdur')}</${Button}></div>`
+      : html`<div class="row wrap"><${Button} icon="sparkles" disabled=${!missing.length} onClick=${translateAll}>${t('Eksiklerin Hepsini Yapay Zekâyla Çevir')}</${Button}><${Button} onClick=${aiSettings}>${t('Yapay Zeka Ayarları')}</${Button}>
+        <span class="muted grow">${t("Yapay zekâ Esplora'nın API anahtarını kullanır; metinler seçtiğin dile sorgusuz çevrilir. Yer tutucusu bozulan çeviriler alınmaz. Gözden geçirmeyi unutma.")}</span></div>`}
   </${Frame}>`;
 }
 

@@ -74,10 +74,10 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
 | `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
 | `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
-| `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ✅ |
+| `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | — Remote'un tüneli; 3.1'de yok (oyun tüneli: `tunnel`) |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ✅ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ✅ `pregen` |
-| `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ⬜ |
+| `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ✅ `web`, `remote`, `role` (UPnP ve tünel bilerek yok) |
 | `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ✅ |
 | `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ✅ `safemode` |
 | `sanctions` | 100 | Uyarı ve ceza kaydı (sicil): uyarı, atma, ban, süreli ban ve ban kaldırma nedenleriyle profilde saklanır. | ✅ |
@@ -110,9 +110,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `modrinth_view`, `new_server_dialog`, `access_dialog`, `ai_dialog`, `chat_history_dialog`, `knowledge_dialog`, `skill_dialog`, `clone_dialog`, `langwizard_dialog` (yapay zekâ düğmeleri hariç), `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
-- Kısmen: `motion` (sayfa geçişi var, kayan gösterge yok), `drawer` (Remote düğmesi yok), `langwizard_dialog` (yapay zekâ düğmeleri hariç).
-- Gerisi 3. ve 4. aşamada.
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `modrinth_view`, `new_server_dialog`, `access_dialog`, `ai_dialog`, `chat_history_dialog`, `knowledge_dialog`, `skill_dialog`, `clone_dialog`, `langwizard_dialog`, `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
+- Kısmen: `motion` (sayfa geçişi var, kayan gösterge yok).
 
 | Python | Satır | Ne yapıyor |
 |---|---:|---|

@@ -98,3 +98,4 @@ Bilerek farklı olanlar:
 - Harita değiştirilirken yeni dünya tamamen hazır olmadan eskisine dokunulmaz. İçe aktarılan zip tarayıcıdan gönderilebilir (en çok 512 MB) ya da panelin bilgisayarındaki klasör seçilir.
 - Yapay zeka isteklerinde `temperature` gönderilmez (yeni Claude modelleri 400 verir).
 - Esplora'nın ayar önerisi yalnızca sohbette gerçekten önerilen değerle uygulanır. Hiçbir pakete bağlı değildir: Anthropic, Gemini ve OpenAI uyumlu servislere doğrudan istek yapılır.
+- Spypaper Remote ayrı bir telefon sayfası değil, panelin kendisidir; cihazın yetkisi (izler / başlatır, durdurur, bakıma alır / tam) eşlenirken seçilir ve sonra değiştirilebilir. Sınırlı cihaza IP adresi, ayar dosyası, not ve Esplora sohbeti gitmez. 3.0'daki UPnP ve Cloudflare/playit tüneli yoktur: bağlantı şifresiz olduğu için dışarıdan Tailscale önerilir.

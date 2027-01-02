@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
     bds, bots, content, copies, create, danger, dashboard, discord, esplora, extras, files, game, javas, languages,
-    logs, map, maps, mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
+    logs, map, maps, mods, network, people, props, protect, proxy, remote, role, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -163,7 +163,17 @@ impl Panel {
         let auth = PanelAuth::new(&self.0.settings);
         let locked = !self.is_open(session);
         match method {
-            "boot" => return Ok(self.boot(&auth, locked, session.lock().unwrap().asleep)),
+            "boot" => {
+                return Ok({
+                    let (asleep, role) = {
+                        let s = session.lock().unwrap();
+                        (s.asleep, s.role)
+                    };
+                    let mut b = self.boot(&auth, locked, asleep);
+                    b["role"] = role.key().into();
+                    b
+                })
+            }
             "strings" => return Ok(json!(self.0.lang.get().table())),
             "unlock" => {
                 self.guess(|| auth.check(a.text("password"), a.text("answer"), a.text("code")))?;
@@ -177,6 +187,7 @@ impl Panel {
                 return Ok(Value::Null);
             }
             _ if locked => return Err(Fail { code: Code::Locked, text: Error::new("Panel kilitli.") }),
+            _ if !session.lock().unwrap().role.allows(method) => return Err(role::denied()),
             _ => {}
         }
         if let Some(name) = method.strip_prefix("server.") {
@@ -197,6 +208,7 @@ impl Panel {
             "update_install" => system::update_install(self),
             "uninstall" => system::remove_program(self, a),
             "wizard" => system::wizard(self, a),
+            "wizard_translate" => Ok(system::wizard_translate(self, a)),
             "wizard_save" => system::wizard_save(self, a),
             "maps" => maps::list(self),
             "map_image" => Ok(maps::image(self, a)),
@@ -210,6 +222,10 @@ impl Panel {
             "skill_save" => esplora::skill_save(self, a),
             "skill_delete" => esplora::skill_delete(self, a),
             "skill_read" => esplora::skill_read(a),
+            "remote" => Ok(remote::load(self)),
+            "remote_set" => remote::set(self, a),
+            "remote_code" => remote::code(self, a),
+            "remote_device" => remote::device(self, a),
             "gamefiles" => Ok(game::files(self, a)),
             "gamefiles_make" => game::make(self, a),
             "legal" => Ok(system::legal(self)),
