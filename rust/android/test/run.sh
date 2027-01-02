@@ -61,6 +61,7 @@ ANDROID_DATA=/data ANDROID_ROOT=/system LD_PRELOAD=$usr/lib/libtermux-exec.so $u
 running() { termux "pgrep -f '^\\./spypaper-headless serve'" > /dev/null; }
 
 adb shell settings put global hide_error_dialogs 1 # sanal telefonun kendi uyarıları ekranı örtmesin
+adb shell settings put global auto_time_zone 0 # yoksa sanal telefon ağdan GMT alıyor
 adb shell cmd alarm set-timezone Europe/Istanbul
 adb shell 'getprop ro.build.version.release; getprop persist.sys.timezone; ls -R /apex/com.android.tzdata/etc/tz' || true
 adb install "$apk"
@@ -121,7 +122,7 @@ sleep 2
 shot panel
 running || fail "program çalışmıyor"
 saat=$(termux '~/spypaper-headless now' | tr -d '\r')
-echo "saat: $saat"
+echo "saat: $saat ($(adb shell getprop persist.sys.timezone))"
 [[ "$saat" == *+03:00 ]] || fail "saat dilimi yanlış"
 
 adb shell input keyevent HOME
@@ -173,4 +174,7 @@ for _ in $(seq 30); do running && break; sleep 1; done
 sleep 4
 step bagli
 termux "pkill -9 -f 'jar server.jar'"
+# geçici: gerçek Paper'ın telefondaki kaydı
+termux "mkdir -p ~/paper && cd ~ && ./spypaper-headless --config p.json add ~/paper paper && ./spypaper-headless --config p.json install paper paper && cd paper && ls && (timeout 240 java -Xmx1500M -jar *.jar nogui > ~/paper.out 2>&1 < /dev/null; true)" || true
+echo "### paper"; termux "head -c 60000 ~/paper.out"; echo; echo "### son"
 echo "TAMAM"
