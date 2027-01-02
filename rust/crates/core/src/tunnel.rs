@@ -11,10 +11,11 @@ use serde_json::{json, Value};
 use std::collections::VecDeque;
 use std::env;
 use std::fs;
-use std::io::{BufRead, BufReader};
+use std::io::{self, BufRead, BufReader, Read, Write};
+use std::net::{TcpListener, TcpStream, ToSocketAddrs};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -24,6 +25,8 @@ const AGENT: &str = "Spypaper";
 const LOG: usize = 300;
 /// Kullanıcının tarayıcıda onaylaması için.
 const CLAIM_LIMIT: Duration = Duration::from_secs(600);
+/// Programın playit'e ilk kez bağlanması için.
+const READY_LIMIT: Duration = Duration::from_secs(45);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Game {
@@ -59,6 +62,9 @@ fn asset() -> Option<&'static str> {
 
 /// Bilgisayarda kurulu playit (Windows hizmeti ya da PATH).
 fn service() -> Option<PathBuf> {
+    if cfg!(target_os = "android") {
+        return None; // Termux'ta arka plan hizmeti yok; oradaki paketin sürümü de eski
+    }
     let name = if cfg!(windows) { "playit.exe" } else { "playit" };
     let on_path =
         env::split_paths(&env::var_os("PATH").unwrap_or_default()).map(|d| d.join(name)).find(|p| p.is_file());
@@ -90,6 +96,10 @@ fn parse_secret(text: &str) -> Option<String> {
 }
 
 fn secret() -> Option<String> {
+    secret_file().map(|(_, key)| key)
+}
+
+fn secret_file() -> Option<(PathBuf, String)> {
     let mut all = Vec::new();
     if let Some(s) = service() {
         let out = quiet(&mut Command::new(s)).arg("secret-path").stdin(Stdio::null()).output();
@@ -99,7 +109,10 @@ fn secret() -> Option<String> {
     all.extend(env::var_os("PROGRAMDATA").map(|d| PathBuf::from(d).join("playit_gg").join("playit.toml")));
     all.push(own_secret());
     all.push("/etc/playit/playit.toml".into());
-    all.iter().find_map(|p| parse_secret(&fs::read_to_string(p).ok()?))
+    all.into_iter().find_map(|p| {
+        let key = parse_secret(&fs::read_to_string(&p).ok()?)?;
+        Some((p, key))
+    })
 }
 
 #[cfg(windows)]
@@ -126,6 +139,8 @@ pub struct State {
 struct Inner {
     child: Mutex<Option<Child>>,
     log: Mutex<VecDeque<String>>,
+    /// Android'deki ara bağlantının portu
+    relay: OnceLock<u16>,
 }
 
 /// Bütün sunucular için ortak tek ajan.
@@ -158,7 +173,17 @@ impl Tunnel {
     }
 
     fn running(&self) -> bool {
-        self.inner.child.lock().unwrap().as_mut().is_some_and(|c| matches!(c.try_wait(), Ok(None)))
+        let mut child = self.inner.child.lock().unwrap();
+        match child.as_mut().map(Child::try_wait) {
+            Some(Ok(None)) => true,
+            Some(Ok(Some(status))) => {
+                *child = None;
+                drop(child);
+                self.note(format!("playit: {status}")); // kendi kendine kapandı
+                false
+            }
+            _ => false,
+        }
     }
 
     pub fn log(&self) -> Vec<String> {
@@ -300,9 +325,11 @@ impl Tunnel {
         })
     }
 
-    /// Her oyun için bir tünel bulur ya da oluşturur; oyunculara verilecek adresler (henüz atanmadıysa boş).
+    /// Programı başlatır, sonra her oyun için bir tünel bulur ya da oluşturur; oyunculara verilecek adresler
+    /// (henüz atanmadıysa boş).
     pub fn prepare(&self, net: &Net, games: &[(Game, u16)]) -> Result<Vec<(Game, String)>> {
         let key = secret().ok_or_else(|| Error::new("playit hesabı bağlı değil."))?;
+        self.start()?;
         self.prepare_with(net, &key, games)
     }
 
@@ -314,7 +341,8 @@ impl Tunnel {
         let all = list()?;
         for (g, port) in games {
             let Some(t) = pick(&all, *g, &agent) else {
-                self.create(net, key, &agent, *g, *port)?;
+                let up = || self.running() || service().is_some();
+                when_ready(|| self.create(net, key, &agent, *g, *port), up, READY_LIMIT, Duration::from_secs(3))?;
                 continue;
             };
             let o = origin(t);
@@ -364,21 +392,42 @@ impl Tunnel {
         if !self.program().is_file() {
             return Err(Error::new("playit programı kurulu değil."));
         }
-        if secret().is_none() {
-            return Err(Error::new("playit hesabı bağlı değil."));
-        }
+        let (file, _) = secret_file().ok_or_else(|| Error::new("playit hesabı bağlı değil."))?;
         let fail = |e: std::io::Error| Error::new("playit başlatılamadı: {e}").with("e", e);
         let mut cmd = Command::new(self.program());
-        cmd.arg("-s").current_dir(&self.dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+        cmd.current_dir(&self.dir).stdout(Stdio::piped()).stderr(Stdio::piped());
+        if cfg!(windows) {
+            cmd.arg("-s").stdin(Stdio::null());
+        } else {
+            // Linux'taki dosya playit'in arka plan programıdır (playitd), `-s` bilmez. `stdio`: root isteyen
+            // /run/playit'e dokunmaz, Spypaper kapanınca (girdi kapanınca) kendisi de durur.
+            cmd.arg("--secret-path").arg(file).args(["--ipc", "stdio"]).stdin(Stdio::piped());
+        }
+        if cfg!(target_os = "android") {
+            let port = self.relay().map_err(fail)?;
+            cmd.env("HTTPS_PROXY", format!("http://127.0.0.1:{port}"));
+        }
         let mut child = quiet(&mut cmd).spawn().map_err(fail)?;
         let pipes: [Option<Box<dyn std::io::Read + Send>>; 2] =
             [child.stdout.take().map(|p| Box::new(p) as _), child.stderr.take().map(|p| Box::new(p) as _)];
         for pipe in pipes.into_iter().flatten() {
             let me = self.clone();
-            thread::spawn(move || BufReader::new(pipe).lines().map_while(std::io::Result::ok).for_each(|l| me.note(l)));
+            thread::spawn(move || {
+                let lines = BufReader::new(pipe).lines().map_while(std::io::Result::ok);
+                // `stdio`da standart çıktı programlar arası iletilerdir; kayıt hata çıktısındadır
+                lines.filter(|l| !l.starts_with("{\"message_kind\"")).for_each(|l| me.note(l));
+            });
         }
         *self.inner.child.lock().unwrap() = Some(child);
         Ok(())
+    }
+
+    fn relay(&self) -> io::Result<u16> {
+        if let Some(p) = self.inner.relay.get() {
+            return Ok(*p);
+        }
+        let port = relay(API.trim_start_matches("https://").to_owned() + ":443")?;
+        Ok(*self.inner.relay.get_or_init(|| port))
     }
 
     pub fn stop(&self) {
@@ -387,6 +436,71 @@ impl Tunnel {
             let _ = c.wait();
         }
     }
+}
+
+/// playit, sürümünü ancak program ilk kez bağlanınca öğrenir; o zamana kadar tünel isteğini `AgentVersionTooOld`
+/// ("sürüm çok eski") ile geri çevirir. Program bağlanana kadar yinelenir.
+fn when_ready(create: impl Fn() -> Result<()>, up: impl Fn() -> bool, limit: Duration, step: Duration) -> Result<()> {
+    let end = Instant::now() + limit;
+    loop {
+        match create() {
+            Err(e) if e.to_string().contains("AgentVersionTooOld") => {}
+            r => return r,
+        }
+        if !up() {
+            return Err(Error::new("playit programı açılmadı ya da hemen kapandı. Nedeni Tünel kaydında yazıyor."));
+        }
+        if Instant::now() > end {
+            return Err(Error::new(
+                "playit programı kendi sunucusuna bağlanamadı. Ağın UDP trafiğini engelliyor olabilir; biraz sonra yeniden dene.",
+            ));
+        }
+        thread::sleep(step);
+    }
+}
+
+/// Android'de /etc/resolv.conf yoktur: playit'in Linux programı playit.gg'nin adresini çözemez. Programın tek
+/// alan adı bağlantısı (`to`) buradan geçer, adı Spypaper çözer. Başka yere bağlanmaz, içeriği (TLS) göremez.
+fn relay(to: String) -> io::Result<u16> {
+    let l = TcpListener::bind(("127.0.0.1", 0))?;
+    let port = l.local_addr()?.port();
+    thread::spawn(move || {
+        for c in l.incoming().flatten() {
+            let to = to.clone();
+            thread::spawn(move || relay_one(c, &to));
+        }
+    });
+    Ok(port)
+}
+
+fn relay_one(mut from: TcpStream, to: &str) -> io::Result<()> {
+    from.set_read_timeout(Some(Duration::from_secs(10)))?;
+    let (mut head, mut b) = (Vec::new(), [0]);
+    while !head.ends_with(b"\r\n\r\n") {
+        from.read_exact(&mut b)?;
+        head.push(b[0]);
+        if head.len() > 4096 {
+            return Ok(());
+        }
+    }
+    if !head.starts_with(format!("CONNECT {to} ").as_bytes()) {
+        return from.write_all(b"HTTP/1.1 403 Forbidden\r\n\r\n");
+    }
+    let mut all = to.to_socket_addrs().into_iter().flatten();
+    let Some(mut out) = all.find_map(|a| TcpStream::connect_timeout(&a, Duration::from_secs(8)).ok()) else {
+        return from.write_all(b"HTTP/1.1 502 Bad Gateway\r\n\r\n");
+    };
+    from.set_read_timeout(None)?;
+    from.write_all(b"HTTP/1.1 200 OK\r\n\r\n")?;
+    let (mut from2, mut out2) = (from.try_clone()?, out.try_clone()?);
+    let back = thread::spawn(move || {
+        let _ = io::copy(&mut out2, &mut from2);
+        let _ = from2.shutdown(std::net::Shutdown::Write);
+    });
+    let _ = io::copy(&mut from, &mut out);
+    let _ = out.shutdown(std::net::Shutdown::Write);
+    let _ = back.join();
+    Ok(())
 }
 
 fn save_secret(text: &str) -> Result<()> {
@@ -443,4 +557,55 @@ fn address(t: &Value) -> Option<String> {
         Some((rank(&a["type"]), port.map_or(host.to_owned(), |p| format!("{host}:{p}"))))
     });
     all.min_by_key(|(r, _)| *r).map(|(_, a)| a)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tunnel_waits_until_playit_knows_the_program() {
+        let old = || Error::new("Playit hatası: {e}").with("e", "\"AgentVersionTooOld\"");
+        let n = std::cell::Cell::new(0);
+        let third = || {
+            n.set(n.get() + 1);
+            if n.get() < 3 {
+                Err(old())
+            } else {
+                Ok(())
+            }
+        };
+        let (long, none) = (Duration::from_secs(60), Duration::ZERO);
+        when_ready(third, || true, long, none).unwrap();
+        assert_eq!(n.get(), 3);
+        let e = when_ready(|| Err(old()), || false, long, none).unwrap_err().to_string();
+        assert!(e.contains("hemen kapandı"), "{e}");
+        let e = when_ready(|| Err(old()), || true, none, Duration::from_millis(5)).unwrap_err().to_string();
+        assert!(e.contains("UDP"), "{e}");
+        let e = when_ready(|| Err(Error::new("Hesap bağlanamadı.")), || true, long, none).unwrap_err().to_string();
+        assert_eq!(e, "Hesap bağlanamadı.");
+    }
+
+    #[test]
+    fn relay_only_reaches_its_target() {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let to = l.local_addr().unwrap().to_string();
+        thread::spawn(move || {
+            let (mut c, _) = l.accept().unwrap();
+            let mut b = [0; 4];
+            c.read_exact(&mut b).unwrap();
+            c.write_all(&[b"re:", &b[..]].concat()).unwrap();
+        });
+        let port = relay(to.clone()).unwrap();
+        let ask = |host: &str, body: &[u8]| {
+            let mut c = TcpStream::connect(("127.0.0.1", port)).unwrap();
+            c.write_all(format!("CONNECT {host} HTTP/1.1\r\nHost: {host}\r\n\r\n").as_bytes()).unwrap();
+            c.write_all(body).unwrap();
+            let mut s = String::new();
+            let _ = c.read_to_string(&mut s);
+            s
+        };
+        assert!(ask("example.com:443", b"").starts_with("HTTP/1.1 403"));
+        assert_eq!(ask(&to, b"ping"), "HTTP/1.1 200 OK\r\n\r\nre:ping");
+    }
 }

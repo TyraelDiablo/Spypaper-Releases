@@ -56,6 +56,7 @@
 - [x] **Mod Dil Dosyaları:** YAML'da sayı ya da `yes`/`on` gibi bir anahtar varsa kaydetme hata veriyor; sayı ve evet/hayır değerleri de çeviri dosyasından düşüyor. 3.1'de düzeltildi.
 - [x] **Botlar (Fabric/Carpet):** getirilen botun işi (vur, sağ tıkla) uygulanmıyor: komut bot girmeden gidiyor ("Can only manipulate existing players"). İşi Uygula ile çalışıyor. 3.1'de düzeltildi.
 - [x] **Botlar (Fabric/Carpet):** listeden silinen bot aynı adla yeniden eklenemiyor ("gerçek bir oyuncunun adı"): Carpet kimliği küçük harfli addan üretiyor. 3.1'de düzeltildi.
+- [x] **Port Açmadan Bağlan:** playit, programı hiç bağlanmamış hesaba tünel vermiyor (AgentVersionTooOld); artık önce program başlıyor. 3.1'de ayrıca Linux/Termux'taki program yanlış seçenekle (`-s`) başlatıldığı için hiç çalışmıyordu; Android'de playit.gg adresini Spypaper çözüyor.
 - [ ] Gerçek Anthropic anahtarıyla Esplora'yı dene (400 hatası yalnızca belgelerden biliniyor).
 
 ## 3.1 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)

@@ -168,7 +168,7 @@ pub fn tunnel_claim(p: &Panel, profile: &ServerProfile) -> Res {
     }))
 }
 
-/// Tünelleri bulur ya da oluşturur, sonra programı başlatır.
+/// Programı başlatır, tünelleri bulur ya da oluşturur.
 pub fn tunnel_prepare(p: &Panel, slot: &Slot) -> Res {
     let profile = slot.app.profile().clone();
     writable(&profile)?;
@@ -178,7 +178,6 @@ pub fn tunnel_prepare(p: &Panel, slot: &Slot) -> Res {
     Ok(p.job(move |p, _| {
         let found = p.0.tunnel.prepare(&p.net(), &games)?;
         p.0.addresses.lock().unwrap().insert(profile.id().to_owned(), found);
-        p.0.tunnel.start()?;
         Ok(Value::Null)
     }))
 }

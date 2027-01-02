@@ -34,14 +34,15 @@ Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk aç�
 Sunucunun kendisi de telefonda çalışır. Termux'ı F-Droid ya da GitHub'dan kur (Play Store'daki eski), sonra:
 
 ```
-pkg update && pkg install openjdk-21
+pkg upgrade -y
+pkg install -y openjdk-25
 chmod +x spypaper-headless        # Actions sayfasındaki Spypaper-3.1-deneme-termux (64 bit ARM)
 termux-wake-lock                  # ekran kapanınca durmasın
 ./spypaper-headless serve         # ekrana yazılan adresi telefonun tarayıcısında aç
 ```
 
-Minecraft 26.x Java 25 ister; Termux deposundaki en yeni `openjdk` paketini kur. Kendin derlemek istersen: `pkg install rust clang git` ve
-`cargo build --release -p spypaper-headless`.
+Satırları tek tek yapıştır. Kendin derlemek istersen: `pkg install -y rust clang git`, sonra `rust` klasöründe
+`CARGO_PROFILE_RELEASE_LTO=off cargo build --release -j 2 -p spypaper-headless` (gerçek telefonda denendi).
 
 ## Tarayıcı sürümünün güvenliği (`serve`)
 
