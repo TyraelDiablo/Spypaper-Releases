@@ -384,7 +384,8 @@ fn run(s: &Settings, who: &str) -> Res<()> {
         }
     }
     if server.crashed() && !external {
-        return Err(format!("Sunucu beklenmedik şekilde kapandı (kod {:?})", server.exit_code()));
+        let code = server.exit_code().map_or("?".to_owned(), |c| c.to_string());
+        return Err(format!("Sunucu beklenmedik şekilde kapandı (kod {code})"));
     }
     println!("[Spypaper] Sunucu kapandı.");
     Ok(())

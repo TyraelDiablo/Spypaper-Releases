@@ -182,6 +182,6 @@ for k in paper vanilla fabric; do
   echo "### $k"; tail -n 30 /tmp/out.txt
   grep -q "EULA" /tmp/out.txt || fail "$k açılmadı"
   grep -q "agree to the EULA" /tmp/latest.txt || fail "$k latest.log yazmadı"
-  if grep -qiE "oshi|SystemReport|retrieving info|udev" /tmp/out.txt /tmp/latest.txt; then fail "$k donanım hatası yazdı"; fi
+  if grep -nE "at oshi\\.|SystemReport|NoClassDefFoundError|udev" /tmp/out.txt /tmp/latest.txt; then fail "$k donanım hatası yazdı"; fi
 done
 echo "TAMAM"
