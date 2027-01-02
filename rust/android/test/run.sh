@@ -180,6 +180,6 @@ cat > /tmp/q.xml <<'P'
 <Configuration><Loggers><Logger name="net.minecraft.SystemReport" level="off"/><Logger name="oshi" level="off"/></Loggers></Configuration>
 P
 termux "echo $(base64 -w 0 /tmp/q.xml) | base64 -d > ~/q.xml"
-termux "cd ~ && for k in paper vanilla; do mkdir -p ~/r-\$k; ./spypaper-headless --config p.json add ~/r-\$k r-\$k; ./spypaper-headless --config p.json install r-\$k \$k 26.3 < /dev/null; cd ~/r-\$k; ls; (timeout 200 java -Xmx1500M -jar server.jar nogui > ~/\$k.out 2>&1 < /dev/null; true); (timeout 200 java -Dlog4j.configurationFile=classpath:log4j2.xml,\$HOME/q.xml -Xmx1500M -jar server.jar nogui > ~/\$k-2.out 2>&1 < /dev/null; true); cd ~; done" || true
+termux "cd ~ && for k in paper vanilla; do mkdir -p ~/r-\$k; ./spypaper-headless --config p.json add ~/r-\$k r-\$k; ./spypaper-headless --config p.json install r-\$k \$k 26.3 < /dev/null; cd ~/r-\$k; ls; (timeout 200 java -Xmx1500M -jar *.jar nogui > ~/\$k.out 2>&1 < /dev/null; true); (timeout 200 java -Dlog4j.configurationFile=classpath:log4j2.xml,\$HOME/q.xml -Xmx1500M -jar *.jar nogui > ~/\$k-2.out 2>&1 < /dev/null; true); cd ~; done" || true
 for k in paper paper-2 vanilla vanilla-2; do echo "### $k"; termux "head -c 40000 ~/$k.out" || true; echo; done; echo "### son"
 echo "TAMAM"
