@@ -7,7 +7,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 | Python | Satır | Ne yapıyor | Rust |
 |---|---:|---|---|
-| `__init__` | 188 | Spypaper çekirdek katmanı — arayüzden bağımsız iş mantığı. | 🟡 `app`: servisler, saniyelik işler, çökme bekçisi |
+| `__init__` | 188 | Spypaper çekirdek katmanı — arayüzden bağımsız iş mantığı. | ✅ `app` |
 | `ai` | 209 | Yapay zeka sağlayıcıları (Esplora). | ✅ |
 | `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ✅ |
 | `attach` | 257 | Spypaper dışında (ya da Spypaper kapanıp yeniden açılınca) hâlâ çalışan sunucuya yeniden bağlanma. | ✅ `attach`, `rcon` |
@@ -66,14 +66,14 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `modrinth` | 299 | Modrinth: mod, eklenti ve kaynak paketi arama / indirme (https://api.modrinth.com/v2, giriş gerekmez). | ✅ |
 | `modtrans` | 399 | Mod ve eklenti dil dosyaları: jar'ların içindeki İngilizce dil dosyalarını bulur, çeviriyi elle yapmak için yan yana açar ve kaydedilen çeviriyi jar'ın içine hedef dil do | ✅ |
 | `motd` | 67 | MOTD yaş etiketi: sunucu listesinde açıklamanın başına "[13+]" gibi renkli bir etiket koyar. | ✅ |
-| `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | 🟡 `nbt` iki bayt sırasını da okur; level.dat yazma kaldı |
+| `nbt_le` | 116 | Küçük-uçlu (little-endian) NBT okuyucu: Bedrock'un level.dat ve veritabanı kayıtları için. | ✅ `nbt` (iki bayt sırası, `patch_le`) |
 | `newgrounds` | 78 | Newgrounds Audio Portal: ID'den parça adı, sanatçı ve MP3 indirme. | ✅ |
 | `offline_auth` | 91 | Lisanssız (korsan) oyuncular için giriş sistemi: sunucu online-mode=false çalışırken her oyuncu /register ve /login ile şifre koyar. | ✅ |
 | `packhost` | 102 | Kaynak paketi paylaşımı: içerik editörünün ürettiği paketi oyunculara Spypaper'ın kendisi sunar. | ✅ |
 | `perf` | 226 | TPS / MSPT ölçümü. | ✅ `perf` |
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
-| `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
-| `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
+| `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | ✅ |
+| `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | ✅ `players`, `gamelang`, `iconrender` |
 | `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | — Remote'un tüneli; 3.1'de yok (oyun tüneli: `tunnel`) |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ✅ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ✅ `pregen` |

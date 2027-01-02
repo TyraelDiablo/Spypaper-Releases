@@ -41,23 +41,27 @@
 - [x] Sohbetteki "Stopping server" sunucu durumunu değiştiriyordu.
 - [ ] Kullanıcılardan gelecek hatalar.
 
+## 3.0.2 (dal: feature/3.0.2)
+
+- [x] **Esplora + Anthropic (ÖNEMLİ):** varsayılan `claude-sonnet-5-5` ve sonrası, varsayılandan farklı `temperature` gönderilince 400 hatası veriyor; `core/ai.py` her istekte 0.4 gönderiyor. Çözüm: `temperature` hiç gönderilmesin. 3.1'de düzeltildi.
+- [x] **dünya sınırı:** merkez tam sayı gönderildiği için Minecraft yarım blok kaydırıyor ("0" -> 0.5; "0.0" yazılmalı) ve 26.x'te kayıtlı sınır okunamıyor (`dimensions/minecraft/overworld/data/minecraft/world_border.dat`). 3.1'de düzeltildi.
+- [x] **iletişim bilgisi:** "yalnızca PaperMC'ye gönderilir" deniyor ama `updater.user_agent(contact)` Mojang, Purpur, Forge, Fabric ve Adoptium isteklerinde de kullanılıyor. 3.1'de düzeltildi.
+- [x] **süreli ban:** süreli bandan sonra verilen kalıcı ban, ilk süre dolunca kalkıyor (`core/sanctions.py` eski kaydı kapatmıyor). 3.1'de düzeltildi.
+- [x] **dünya temizliği:** 26.x'te doğma noktası `spawn.pos`'a taşındığı için okunamıyor, sessizce 0,0 çevresi korunuyor; doğma noktası uzaktaysa orası silinebilir. 3.1'de düzeltildi (okunamazsa temizlik yapılmaz).
+- [x] **görev tablosu:** "Açık" sütunu diğer dillerde açık tema anlamında çevriliyor (Light, Hell…); `Etkin` kullanılmalı. 3.1'de düzeltildi.
+- [x] **tünel kaydı:** hesap bağlanınca playit'in yanıtı gizli anahtarla birlikte görünen kayda yazılıyor (`core/tunnel.py`, `/claim/exchange`). Ekran görüntüsü paylaşan anahtarı da paylaşır. 3.1'de anahtar hiç yazılmaz.
+- [x] **Yapılandırma:** YAML'daki `<<` birleştirmesi hata sanılıyor. 3.1'de düzeltildi.
+- [x] **Bedrock Bağlantısı:** sunucu adında `"`, `#` ya da `:` olunca Geyser'ın config.yml'si bozuluyor. 3.1'de düzeltildi.
+- [x] **İçerik Editörü, canlı ekleme:** Fabric, NeoForge ve vanilla'da `minecraft:reload` diye bir komut yok (yalnızca Bukkit tanır); yeni içerik "canlı eklendi" denmesine rağmen yeniden başlatana kadar gelmiyor. `reload` gönderilmeli. 3.1'de düzeltildi.
+- [x] **Mod Dil Dosyaları:** YAML'da sayı ya da `yes`/`on` gibi bir anahtar varsa kaydetme hata veriyor; sayı ve evet/hayır değerleri de çeviri dosyasından düşüyor. 3.1'de düzeltildi.
+- [x] **Botlar (Fabric/Carpet):** getirilen botun işi (vur, sağ tıkla) uygulanmıyor: komut bot girmeden gidiyor ("Can only manipulate existing players"). İşi Uygula ile çalışıyor. 3.1'de düzeltildi.
+- [x] **Botlar (Fabric/Carpet):** listeden silinen bot aynı adla yeniden eklenemiyor ("gerçek bir oyuncunun adı"): Carpet kimliği küçük harfli addan üretiyor. 3.1'de düzeltildi.
+- [ ] Gerçek Anthropic anahtarıyla Esplora'yı dene (400 hatası yalnızca belgelerden biliniyor).
+
 ## 3.1 — Rust ile yeniden yazım (3.0 yayınlandıktan sonra)
 
 Karar (8 Aralık; 1 Ocak'ta 4.0 yerine 3.1 oldu): 3.0 Python'da bitirilip yayınlanır; 3.1 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
 Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.0.x'i (Python) kullanır; hata düzeltmeleri 3.0.1, 3.0.2… olarak çıkar.
-- [ ] **3.0.x — Esplora + Anthropic (ÖNEMLİ):** varsayılan `claude-sonnet-5-5` ve sonrası, varsayılandan farklı `temperature` gönderilince 400 hatası veriyor; `core/ai.py` her istekte 0.4 gönderiyor. Çözüm: `temperature` hiç gönderilmesin. 3.1'de düzeltildi.
-- [ ] **3.0.x — dünya sınırı:** merkez tam sayı gönderildiği için Minecraft yarım blok kaydırıyor ("0" -> 0.5; "0.0" yazılmalı) ve 26.x'te kayıtlı sınır okunamıyor (`dimensions/minecraft/overworld/data/minecraft/world_border.dat`). 3.1'de düzeltildi.
-- [ ] **3.0.x — iletişim bilgisi:** "yalnızca PaperMC'ye gönderilir" deniyor ama `updater.user_agent(contact)` Mojang, Purpur, Forge, Fabric ve Adoptium isteklerinde de kullanılıyor. 3.1'de düzeltildi.
-- [ ] **3.0.x — süreli ban:** süreli bandan sonra verilen kalıcı ban, ilk süre dolunca kalkıyor (`core/sanctions.py` eski kaydı kapatmıyor). 3.1'de düzeltildi.
-- [ ] **3.0.x — dünya temizliği:** 26.x'te doğma noktası `spawn.pos`'a taşındığı için okunamıyor, sessizce 0,0 çevresi korunuyor; doğma noktası uzaktaysa orası silinebilir. 3.1'de düzeltildi (okunamazsa temizlik yapılmaz).
-- [ ] **3.0.x — görev tablosu:** "Açık" sütunu diğer dillerde açık tema anlamında çevriliyor (Light, Hell…); `Etkin` kullanılmalı. 3.1'de düzeltildi.
-- [ ] **3.0.x — tünel kaydı:** hesap bağlanınca playit'in yanıtı gizli anahtarla birlikte görünen kayda yazılıyor (`core/tunnel.py`, `/claim/exchange`). Ekran görüntüsü paylaşan anahtarı da paylaşır. 3.1'de anahtar hiç yazılmaz.
-- [ ] **3.0.x — Yapılandırma:** YAML'daki `<<` birleştirmesi hata sanılıyor. 3.1'de düzeltildi.
-- [ ] **3.0.x — Bedrock Bağlantısı:** sunucu adında `"`, `#` ya da `:` olunca Geyser'ın config.yml'si bozuluyor. 3.1'de düzeltildi.
-- [ ] **3.0.x — İçerik Editörü, canlı ekleme:** Fabric, NeoForge ve vanilla'da `minecraft:reload` diye bir komut yok (yalnızca Bukkit tanır); yeni içerik "canlı eklendi" denmesine rağmen yeniden başlatana kadar gelmiyor. `reload` gönderilmeli. 3.1'de düzeltildi.
-- [ ] **3.0.x — Mod Dil Dosyaları:** YAML'da sayı ya da `yes`/`on` gibi bir anahtar varsa kaydetme hata veriyor; sayı ve evet/hayır değerleri de çeviri dosyasından düşüyor. 3.1'de düzeltildi.
-- [ ] **3.0.x — Botlar (Fabric/Carpet):** getirilen botun işi (vur, sağ tıkla) uygulanmıyor: komut bot girmeden gidiyor ("Can only manipulate existing players"). İşi Uygula ile çalışıyor. 3.1'de düzeltildi.
-- [ ] **3.0.x — Botlar (Fabric/Carpet):** listeden silinen bot aynı adla yeniden eklenemiyor ("gerçek bir oyuncunun adı"): Carpet kimliği küçük harfli addan üretiyor. 3.1'de düzeltildi.
 
 - [x] Hazırlık: 3.0'ın özellik listesi (rust/OZELLIKLER.md) ve Python'la karşılaştırma testleri (rust/tools/parity.py).
 - [~] Aşama 1 — çekirdek (dal: feature/3.1, klasör: rust/):
