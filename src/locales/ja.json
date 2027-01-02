@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "ワールドへの変更を再開しました。",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "ワールド内の MOD のブロック、アイテム、モブは新しいソフトウェアで失われます。",
   "Dünyalar kaydediliyor": "ワールドを保存中",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "ワールドの初期スポーン地点を読み取れませんでした (level.dat)。クリーンアップは行われていません。",
   "Dünyanın doğma noktasını ayarlar": "ワールドのスポーン地点を設定する",
   "Dünyanın genel doğma noktası seçiliyor...": "ワールドの共通スポーン地点を選択中...",
   "Dünyanın seed'ini gösterir": "ワールドのシードを表示する",

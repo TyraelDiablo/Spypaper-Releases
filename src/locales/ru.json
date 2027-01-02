@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "Изменения мира возобновлены.",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "Блоки, предметы и мобы из модов в мире будут потеряны на новом ПО.",
   "Dünyalar kaydediliyor": "Сохранение миров",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "Не удалось прочитать точку появления мира (level.dat); очистка не выполнена.",
   "Dünyanın doğma noktasını ayarlar": "Задаёт точку появления мира",
   "Dünyanın genel doğma noktası seçiliyor...": "Выбор общей точки появления...",
   "Dünyanın seed'ini gösterir": "Показывает сид мира",

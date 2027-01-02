@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "Les modifications du monde reprennent.",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "Les blocs, objets et créatures moddés du monde seront perdus avec le nouveau logiciel.",
   "Dünyalar kaydediliyor": "Sauvegarde des mondes",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "Impossible de lire le point d'apparition du monde (level.dat) ; aucun nettoyage effectué.",
   "Dünyanın doğma noktasını ayarlar": "Règle le point d'apparition du monde",
   "Dünyanın genel doğma noktası seçiliyor...": "Sélection du point d'apparition global...",
   "Dünyanın seed'ini gösterir": "Affiche la seed du monde",

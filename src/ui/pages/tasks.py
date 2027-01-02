@@ -250,7 +250,7 @@ class TasksPage(Page):
         self.btn_add = button("Görev Ekle", "primary", self._add_menu)
         self.btn_add.setIcon(icons.icon("plus", None, 16))
         card.header_actions.addWidget(self.btn_add)
-        self.table = table(["Açık", "Görev", "Zaman", "Sonraki çalışma", "Son durum"], stretch_col=4)
+        self.table = table(["Etkin", "Görev", "Zaman", "Sonraki çalışma", "Son durum"], stretch_col=4)
         self.table.itemChanged.connect(self._toggled)
         self.table.itemDoubleClicked.connect(lambda _it: self.edit())
         self.table.itemSelectionChanged.connect(self._sel)

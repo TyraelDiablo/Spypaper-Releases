@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "已恢复对世界的更改。",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "世界中的模组方块、物品和生物在新软件中会丢失。",
   "Dünyalar kaydediliyor": "正在保存世界",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "无法读取世界出生点 (level.dat)，未执行清理。",
   "Dünyanın doğma noktasını ayarlar": "设置世界出生点",
   "Dünyanın genel doğma noktası seçiliyor...": "正在选择世界出生点...",
   "Dünyanın seed'ini gösterir": "显示世界种子",

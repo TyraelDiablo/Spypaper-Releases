@@ -137,10 +137,28 @@ def _mod_name(z, fallback):
     return fallback, ""
 
 
+def _yaml(raw):
+    """Anahtarlar hep metin kalır (404, yes, on… sayıya ya da evet/hayıra dönmesin)."""
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node, deep=False):
+        loader.flatten_mapping(node)
+        return {(k.value if isinstance(k, yaml.ScalarNode) else str(loader.construct_object(k, deep=True))):
+                loader.construct_object(v, deep=True) for k, v in node.value}
+
+    def build_map(loader, node):
+        data = {}
+        yield data
+        data.update(mapping(loader, node))
+    Loader.add_constructor("tag:yaml.org,2002:map", build_map)
+    return yaml.load(raw, Loader=Loader)
+
+
 def _parse(raw, fmt):
     raw = raw.decode("utf-8-sig", "ignore") if isinstance(raw, bytes) else raw
     if fmt == "yaml":
-        return yaml.safe_load(raw) or {}
+        return _yaml(raw) or {}
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
@@ -174,6 +192,17 @@ def _set_path(root, en_root, key, value):
     last = parts[-1]
     en_val = en_node.get(last) if isinstance(en_node, dict) else None
     node[last] = value.split("\n") if isinstance(en_val, list) else value
+
+
+def _others(root, en_root):
+    """Çevrilmeyen değerleri (sayı, evet/hayır, boş) İngilizce dosyadaki sırasıyla geri koyar."""
+    out = {}
+    for k, v in en_root.items():
+        if isinstance(v, dict):
+            out[k] = _others(root.get(k) or {}, v)
+        else:
+            out[k] = root[k] if k in root else v
+    return out
 
 
 def _split_key(en_root, key):
@@ -331,7 +360,7 @@ def build(info, index, translations, en=None):
     root = {}
     for k, v in en.items():
         _set_path(root, en_root, k, translations.get(k) or v)
-    return _dump(root, lf.fmt), sum(1 for k in en if translations.get(k))
+    return _dump(_others(root, en_root), lf.fmt), sum(1 for k in en if translations.get(k))
 
 
 def save(info, index, translations, en=None):

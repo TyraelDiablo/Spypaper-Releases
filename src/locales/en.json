@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "Changes to the world are resumed.",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "Modded blocks, items and mobs in the world will be lost on the new software.",
   "Dünyalar kaydediliyor": "Saving worlds",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "The world's spawn point could not be read (level.dat); nothing was cleaned.",
   "Dünyanın doğma noktasını ayarlar": "Sets the world spawn",
   "Dünyanın genel doğma noktası seçiliyor...": "Selecting the global world spawn...",
   "Dünyanın seed'ini gösterir": "Shows the world seed",

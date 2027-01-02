@@ -1066,7 +1066,10 @@ class ContentPage(Page):
             if (self.app.config.get("content_share") or {}).get("enabled"):
                 live_rp = bool(self.apply_share(quiet=True))
         if self.app.server.is_running:                       # canlı ekleme: veri paketi hemen yeniden yüklenir
-            self.app.server.try_send("minecraft:reload")
+            # "minecraft:reload" yalnızca Bukkit'te var (orada düz reload eklentileri de yükler); diğerlerinde "reload"
+            from core.bots import BUKKIT
+            bukkit = detect_version(self.app.config.server_path)[1] in BUKKIT
+            self.app.server.try_send("minecraft:reload" if bukkit else "reload")
             self.app.server.try_send('datapack enable "file/spypaper_content"')
             msg.append(t("Canlı eklendi: aletler, yiyecekler, tarifler ve HUD sunucu kapanmadan geldi."))
             if live_rp:

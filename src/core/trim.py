@@ -88,6 +88,17 @@ def _region_dirs(level_dir):
             yield root
 
 
+def spawn(level_dir):
+    """Dünyanın doğma noktası (x, z): 26.x'te spawn.pos, öncekilerde SpawnX/SpawnZ. Okunamazsa None."""
+    from .players import _get, _val, read_nbt
+    data = _get(read_nbt(os.path.join(level_dir, "level.dat")), "Data")
+    pos = _get(_get(data, "spawn"), "pos")
+    if pos is not None and len(pos) >= 3:
+        return int(pos[0]), int(pos[2])
+    x, z = _get(data, "SpawnX"), _get(data, "SpawnZ")
+    return None if x is None or z is None else (int(_val(x)), int(_val(z)))
+
+
 def plan(server_path, levels, min_minutes=5, keep=(0, 0, 512)):
     """Silinecek chunk'ları bulur, hiçbir şeyi değiştirmez.
     levels: dünya klasörleri (ör. world, world_nether, world_the_end). keep: (merkez_x, merkez_z, yarıçap) korunur.

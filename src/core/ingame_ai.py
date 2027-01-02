@@ -157,7 +157,7 @@ class IngameAI:
         if self._chat:
             return self._chat(system, msgs)
         from . import ai
-        return ai.chat_auto(self.settings, system, msgs, max_tokens=300, temperature=0.6)[0]
+        return ai.chat_auto(self.settings, system, msgs, max_tokens=300)[0]
 
     def _work(self, player, kind, bot, q, s):
         try:

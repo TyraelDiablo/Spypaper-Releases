@@ -114,7 +114,7 @@ class BedrockAddonsPage(Page):
                 notes.append(t("Oyunun kendi paketi"))
             enabled = p["uuid"] in on[p["kind"]]
             rows.append((p["name"], t(KIND_NAMES[p["kind"]]), BP.ver_text(p["version"]),
-                         (t("Açık") + f" #{on[p['kind']].index(p['uuid']) + 1}") if enabled else t("Kapalı"),
+                         (t("Etkin") + f" #{on[p['kind']].index(p['uuid']) + 1}") if enabled else t("Kapalı"),
                          ", ".join(notes)))
         fill_table(self.tbl, rows, align_center=(1, 2, 3))
         for r, p in enumerate(self.packs):

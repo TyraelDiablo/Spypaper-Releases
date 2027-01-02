@@ -109,7 +109,7 @@ class VelocityPage(Page):
             running = bool(app and app.server.is_running)
             players = ", ".join(sorted(app.online_players())) if running else ""
             vals = [name, prof.name if prof is not None else t("(Spypaper dışında)"),
-                    t("Açık") if running else (t("Kapalı") if prof is not None else "?"), players]
+                    t("Çalışıyor") if running else (t("Kapalı") if prof is not None else "?"), players]
             for c, v in enumerate(vals):
                 it = QTableWidgetItem(v)
                 if c == 2:

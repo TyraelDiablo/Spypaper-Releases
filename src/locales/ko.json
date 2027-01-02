@@ -875,6 +875,7 @@
   "Dünyadaki değişiklikler sürdürülüyor.": "월드 변경이 재개되었습니다.",
   "Dünyadaki mod blokları, eşyaları ve yaratıkları yeni yazılımda kaybolur.": "월드의 모드 블록, 아이템, 몹은 새 소프트웨어에서 사라집니다.",
   "Dünyalar kaydediliyor": "월드 저장 중",
+  "Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.": "월드의 스폰 지점을 읽을 수 없어 (level.dat) 정리하지 않았습니다.",
   "Dünyanın doğma noktasını ayarlar": "월드 스폰 지점을 설정합니다",
   "Dünyanın genel doğma noktası seçiliyor...": "월드 공통 스폰 지점 선택 중...",
   "Dünyanın seed'ini gösterir": "월드 시드를 보여줍니다",
