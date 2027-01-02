@@ -114,6 +114,7 @@ function Skill({ skill, done }) {
   const write = async () => {
     try {
       const r = await call('skill_read', { md: toMd(k) });
+      if (window.SpypaperApp) return window.SpypaperApp.save('SKILL.md', r.md); // Android uygulaması
       const url = URL.createObjectURL(new Blob([r.md], { type: 'text/markdown' }));
       Object.assign(document.createElement('a'), { href: url, download: 'SKILL.md' }).click();
       setTimeout(() => URL.revokeObjectURL(url), 10000);

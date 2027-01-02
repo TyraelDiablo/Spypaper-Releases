@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Sanal telefonda gerçek Termux ile: kurulum adımları, başlatma, giriş, bildirimden durdurma, yeniden başlatma.
+# Kullanım: test.sh Spypaper-x86_64.apk   (ekran görüntüleri SHOTS klasörüne; SHOTS_LOG=1 ise günlüğe de)
+set -euo pipefail
+apk=$1
+app=io.github.tyraeldiablo.spypaper
+shots=${SHOTS:-shots}
+termux=https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3+github-debug_x86_64.apk
+mkdir -p "$shots"
+n=0
+
+shot() {
+  n=$((n + 1))
+  adb exec-out screencap -p > "$shots/$n-$1.png"
+  if [ -n "${SHOTS_LOG:-}" ]; then
+    echo "@@@ $n-$1"
+    convert "$shots/$n-$1.png" -resize 360x -quality 55 jpg:- | base64 -w 0
+    echo; echo "@@@"
+  fi
+}
+screen() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 && adb shell cat /sdcard/ui.xml || true; }
+fail() {
+  echo "HATA: $1"
+  shot hata
+  screen | grep -o 'text="[^"]\+"' || true
+  adb logcat -d -t 400 | grep -iE "spypaper|AndroidRuntime|termux|RunCommand|ActivityManager: .*Background" | tail -n 60 || true
+  termux 'tail -n 20 ~/.spypaper-serve.log; ls -la ~' || true
+  exit 1
+}
+# "metin" ekranda görünene kadar bekler
+see() {
+  for _ in $(seq "${2:-20}"); do
+    if grep -qF "$1" <<< "$(screen)"; then echo "görüldü: $1"; return; fi
+    sleep 1
+  done
+  fail "ekranda yok: $1"
+}
+tap() {
+  see "$1"
+  read -r x y <<< "$(screen | python3 -c '
+import re, sys
+s, want = sys.stdin.read(), sys.argv[1]
+for node in re.findall(r"<node [^>]*>", s):
+    t = re.search(r" text=\"([^\"]*)\"", node)
+    b = re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", node)
+    if t and b and t[1].lower() == want.lower():
+        a = list(map(int, b.groups()))
+        print((a[0] + a[2]) // 2, (a[1] + a[3]) // 2)
+        break
+' "$1")"
+  adb shell input tap "$x" "$y"
+  sleep 1
+}
+launch() { adb shell am start -W -n "$app/.Main" > /dev/null; }
+# Termux'ın kendi kullanıcısıyla
+termux() {
+  adb shell "run-as com.termux /data/data/com.termux/files/usr/bin/env -i HOME=/data/data/com.termux/files/home PREFIX=/data/data/com.termux/files/usr \
+PATH=/data/data/com.termux/files/usr/bin:/system/bin TMPDIR=/data/data/com.termux/files/usr/tmp LANG=en_US.UTF-8 ANDROID_DATA=/data ANDROID_ROOT=/system \
+LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec.so /data/data/com.termux/files/usr/bin/bash -c $(printf %q "$(printf %q "$1")" | sed 's/^/ /')"
+}
+running() { adb shell 'ps -A -o ARGS' | grep -q '^\./spypaper-headless serve'; }
+
+adb install "$apk"
+launch
+see "Install Termux first"
+shot termux-yok
+
+curl -fsSL -o /tmp/termux.apk "$termux"
+adb install /tmp/termux.apk
+launch
+see "Allow access to Termux"
+shot izin
+tap Allow
+sleep 1
+shot izin-penceresi
+# sırayla iki izin: Termux ve bildirim
+for _ in 1 2; do
+  if screen | grep -qi 'text="Allow"' && ! screen | grep -qF "Allow access to Termux"; then tap Allow; fi
+done
+see "Set up Termux" 30
+shot hazirlik
+
+adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+for _ in $(seq 90); do
+  adb shell run-as com.termux ls files/usr/bin/login > /dev/null 2>&1 && break
+  sleep 1
+done
+sleep 5
+shot termux
+setup=$(python3 - <<'P'
+import pathlib, re
+s = pathlib.Path("android/src/io/github/tyraeldiablo/spypaper/Termux.java").read_text("utf-8")
+body = re.search(r"String SETUP = (.*?);\n", s, re.S)[1]
+print("".join(re.findall(r'"([^"]*)"', body)))
+P
+)
+echo "kurulum: $setup"
+termux "$setup" > /tmp/setup.log 2>&1 || { tail -n 40 /tmp/setup.log; fail "Termux kurulumu"; }
+tail -n 3 /tmp/setup.log
+termux 'java -version' 2>&1 | head -n 2
+
+launch
+for _ in $(seq 60); do
+  [ "$(termux "grep -c '#k=' ~/.spypaper-serve.log" 2> /dev/null | tr -d '\r')" = 2 ] && break
+  sleep 1
+done
+[ "$(termux "grep -c '#k=' ~/.spypaper-serve.log" | tr -d '\r')" = 2 ] || fail "panele giriş yapılmadı"
+sleep 6
+shot panel
+running || fail "program çalışmıyor"
+
+adb shell input keyevent HOME
+sleep 2
+launch
+sleep 3
+shot panel-geri-donus
+adb shell cmd statusbar expand-notifications
+sleep 2
+shot bildirim
+tap Stop
+for _ in $(seq 30); do running || break; sleep 1; done
+running && fail "durmadı"
+adb shell cmd statusbar collapse
+launch
+see "Spypaper has stopped"
+shot durdu
+
+tap Start
+for _ in $(seq 30); do running && break; sleep 1; done
+sleep 8
+shot yeniden
+[ "$(termux "grep -c '#k=' ~/.spypaper-serve.log" | tr -d '\r')" = 1 ] || fail "oturum hatırlanmadı"
+echo "TAMAM"

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirim simgesi: logodaki göz -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M8,6h8v2h3v2h2v4h-2v2h-3v2h-8v-2h-3v-2h-2v-4h2v-2h3z M9,9v6h6v-6z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M11,11h2v2h-2z" />
+</vector>

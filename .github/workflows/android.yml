@@ -1,0 +1,73 @@
+# Spypaper'ın Android uygulaması: paneli Termux'ta başlatır ve gösterir. Sanal telefonda gerçek Termux ile denenir.
+name: android
+on:
+  push:
+    branches: [feature/3.1]
+    paths: ["rust/**", "src/locales/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: rust
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update && rustup default stable && rustup target add aarch64-linux-android x86_64-linux-android
+      # ring kütüphanesinin C kısmı için NDK derleyicisi
+      - run: |
+          bin="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          for arch in aarch64 x86_64; do
+            up=$(tr a-z A-Z <<< "$arch")
+            export "CC_${arch}_linux_android=$bin/$arch-linux-android24-clang" "AR_${arch}_linux_android=$bin/llvm-ar"
+            export "CARGO_TARGET_${up}_LINUX_ANDROID_LINKER=$bin/$arch-linux-android24-clang"
+          done
+          cargo build --locked --release --target aarch64-linux-android --target x86_64-linux-android -p spypaper-headless
+      - env:
+          VERSION_CODE: ${{ github.run_number }}
+          ANDROID_KEY: ${{ secrets.ANDROID_KEY }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          android/build.sh arm64-v8a target/aarch64-linux-android/release/spypaper-headless Spypaper.apk
+          android/build.sh x86_64 target/x86_64-linux-android/release/spypaper-headless Spypaper-x86_64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spypaper-3.1-deneme-android
+          path: rust/Spypaper.apk
+          retention-days: 14
+          if-no-files-found: error
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          command -v convert || { sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick; }
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SHOTS: ${{ runner.temp }}/shots
+          SHOTS_LOG: 1
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 8G
+          disable-animations: true
+          working-directory: rust
+          script: android/test.sh Spypaper-x86_64.apk
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-ekran-goruntuleri
+          path: ${{ runner.temp }}/shots
+          retention-days: 7
