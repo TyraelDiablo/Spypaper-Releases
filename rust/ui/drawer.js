@@ -14,6 +14,7 @@ import { sleep } from './sleep.js';
 import { guide, legal } from './guide.js';
 import { authSetup } from './authsetup.js';
 import { languageWizard } from './wizard.js';
+import { aiSettings } from './ai.js';
 import { checkUpdate, exportConfig, importConfig, uninstall } from './program.js';
 
 const LINKS = [['Paper belgeleri', 'https://docs.papermc.io/paper'], ['Fabric belgeleri', 'https://docs.fabricmc.net/'],
@@ -98,6 +99,7 @@ export function Drawer() {
         <${Item} icon="circle-help" onClick=${run(guide)}>${t('Kullanım Kılavuzu')}</${Item}>
         ${desktop && html`<${Item} icon="folder-open" onClick=${() => native('open_folder', { path: me.base }).catch(error)}>${t('Panel klasörünü aç')}</${Item}>`}
         ${LINKS.map(([text, url]) => html`<${Item} key=${url} icon="external-link" onClick=${() => openLink(url)}>${t(text)}</${Item}>`)}
+        <${Item} icon="sparkles" onClick=${run(aiSettings)}>${t('Yapay Zeka Ayarları')}</${Item}>
         <${Item} icon="package" onClick=${run(gameFiles, servers[0]?.id)}>${t('Oyun Dosyaları (dil ve ikon)')}</${Item}>
         <${Item} icon="save" onClick=${run(exportConfig)}>${t('Ayarları dışa aktar (config.json)')}</${Item}>
         <${Item} icon="folder-open" onClick=${run(importConfig)}>${t('Ayarları içe aktar (config.json)')}</${Item}>

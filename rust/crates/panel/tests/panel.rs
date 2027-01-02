@@ -606,7 +606,6 @@ fn backups_plans_and_tasks_are_checked() {
     assert_eq!(e.ok("server.maintenance", p(json!({"on": false})))["active"], false);
 
     let d = e.ok("server.tasks", p(json!({})));
-    assert!(d["presets"].as_array().unwrap().iter().all(|x| x[1]["action"] != "report"));
     let task = |more: Value| {
         let mut t = d["blank"].clone();
         more.as_object().unwrap().iter().for_each(|(k, v)| t[k] = v.clone());
@@ -694,7 +693,7 @@ fn every_ui_text_is_translated() {
     let en: Value = serde_json::from_str(spypaper_panel::assets::locale("en").unwrap()).unwrap();
     let s = r#"(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")"#;
     let calls = Regex::new(&format!(r"\bt\({s}|\btoggle\('\w+', {s}, {s}")).unwrap();
-    let rust = Regex::new(r#"(?:Error::new|fail)\(\s*"((?:[^"\\]|\\.)*)""#).unwrap();
+    let rust = Regex::new(r#"(?:Error::new|Text::new|fail|\.t)\(\s*"((?:[^"\\]|\\.)*)""#).unwrap();
     let data = Regex::new(s).unwrap();
     let mut all = BTreeSet::new();
     let mut take = |re: &Regex, text: &str, keep: &dyn Fn(&str) -> bool| {

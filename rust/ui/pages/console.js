@@ -6,6 +6,7 @@ import { S, running } from '../state.js';
 import { Button, Icon, IconButton, MenuButton, Toggle } from '../widgets.js';
 import { error } from '../dialogs.js';
 import { sendCommand } from '../actions.js';
+import { askEsplora } from '../esplora.js';
 
 const STAMP = /^\[[^\]]*\]\s*(?:\[[^\]]*\]\s*)*:?\s*/;
 /** Yalnızca saati ve sayıları farklı olan satırlar art arda gelirse tek satırda sayılır. */
@@ -210,6 +211,18 @@ export function ConsolePage({ s }) {
     screen.current.clear();
     setVersion((x) => x + 1);
   };
+  /** Seçili satırlar; seçim yoksa son hata (ya da son satırlar) ve sonrası. */
+  const explain = () => {
+    const sel = getSelection();
+    let text = box.current.contains(sel.anchorNode) ? sel.toString().trim() : '';
+    if (!text) {
+      const rows = [...box.current.children];
+      const bad = rows.findLastIndex((r) => r.className === 'l-error');
+      text = rows.slice(bad < 0 ? -25 : bad).slice(0, 30).map((r) => r.textContent).join('\n').trim();
+    }
+    if (!text) return;
+    askEsplora(s, `${t('Konsoldaki bu satırları sade bir dille açıkla: ne oluyor, sorun mu, düzeltmek için ne yapmalıyım?')}\n\n\`\`\`\n${text.slice(0, 4000)}\n\`\`\``, t('Konsoldan: {line}', { line: text.split('\n')[0].slice(0, 80) }));
+  };
   const up = running(s);
   const weather = [['Güneşli', 'clear', 'sun'], ['Yağmurlu', 'rain', 'cloud-rain'], ['Fırtınalı', 'thunder', 'cloud-lightning']]
     .map(([text, key, icon]) => ({ text: t(text), icon, disabled: !up, onClick: () => sendCommand(s, `weather ${key}`) }));
@@ -221,5 +234,6 @@ export function ConsolePage({ s }) {
         aria-label=${t('Komut')} placeholder=${t('Komut yaz (örn. say merhaba, time set day)')} />
       <${Button} kind="primary" type="submit">${t('Gönder')}</${Button}>
       ${!s.proxy && html`<${MenuButton} up items=${weather} title=${t('Havayı değiştir')}>${t('Hava ▾')}</${MenuButton}>`}
-      <${Button} onClick=${clear}>${t('Temizle')}</${Button}></form></div>`;
+      <${Button} onClick=${clear}>${t('Temizle')}</${Button}>
+      <${Button} icon="sparkles" title=${t('Seçtiğin satırları açıklatır; seçim yoksa son hatayı')} onMouseDown=${(e) => e.preventDefault()} onClick=${explain}>${t("Esplora'ya sor")}</${Button}></form></div>`;
 }

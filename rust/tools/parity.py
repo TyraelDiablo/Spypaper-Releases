@@ -106,12 +106,14 @@ def main():
     import parity5
     import parity6
     import parity7
+    import parity8
     out.update(parity2.collect())
     out.update(parity3.collect())
     out.update(parity4.collect())
     out.update(parity5.collect())
     out.update(parity6.collect())
     out.update(parity7.collect())
+    out.update(parity8.collect())
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")

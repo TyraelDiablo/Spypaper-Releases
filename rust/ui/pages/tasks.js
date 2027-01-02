@@ -64,7 +64,7 @@ function TaskDialog({ s, task, fresh, actions, done }) {
   return html`<${Frame} title=${fresh ? t('Yeni Görev') : t('Görevi Düzenle')} onClose=${() => done(null)} footer=${html`<${Button} onClick=${() => done(null)}>${t('İptal')}</${Button}>
       <${Button} kind="primary" type="submit" form="task-form">${t('Kaydet')}</${Button}>`}>
     <form id="task-form" class="form" onSubmit=${save}>
-      <label for="tk-action">${t('İşlem')}</label><${Select} id="tk-action" value=${k.action} options=${actions.filter(([a]) => a !== 'report' || task.action === a).map(([a, n]) => [a, t(n)])} onChange=${put('action')} />
+      <label for="tk-action">${t('İşlem')}</label><${Select} id="tk-action" value=${k.action} options=${actions.map(([a, n]) => [a, t(n)])} onChange=${put('action')} />
       <label for="tk-name">${t('Ad')}</label><input id="tk-name" maxlength="60" value=${k.name} onInput=${put('name')} placeholder=${t('İsteğe bağlı, ör. Gece yeniden başlatması')} />
       <label for="tk-mode">${t('Zamanlama')}</label><${Select} id="tk-mode" value=${k.mode} options=${[['weekly', t('Belirli günlerde ve saatte')], ['interval', t('Belli aralıklarla')]]} onChange=${put('mode')} />
       ${weekly ? html`<span>${t('Günler')}</span><${Days} value=${k.days} onChange=${put('days')} />

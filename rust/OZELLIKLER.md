@@ -8,8 +8,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | Python | Satır | Ne yapıyor | Rust |
 |---|---:|---|---|
 | `__init__` | 188 | Spypaper çekirdek katmanı — arayüzden bağımsız iş mantığı. | 🟡 `app`: servisler, saniyelik işler, çökme bekçisi |
-| `ai` | 209 | Yapay zeka sağlayıcıları (Esplora). | ⬜ |
-| `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ⬜ |
+| `ai` | 209 | Yapay zeka sağlayıcıları (Esplora). | ✅ |
+| `appupdate` | 146 | Spypaper'ın kendi güncellemesi: GitHub Releases'taki en son sürümü denetler, exe'yi indirip değiştirir. | ✅ |
 | `attach` | 257 | Spypaper dışında (ya da Spypaper kapanıp yeniden açılınca) hâlâ çalışan sunucuya yeniden bağlanma. | ✅ `attach`, `rcon` |
 | `auth` | 209 | Panel doğrulaması: Spypaper'a erişim için şifre, güvenlik sorusu ve kimlik doğrulama uygulaması (TOTP). | ✅ `auth` |
 | `autostart` | 40 | Windows açılınca Spypaper'ı başlatma (HKCU\...\Run). | ✅ |
@@ -34,12 +34,12 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `curseforge` | 113 | CurseForge'dan Bedrock add-on'u arama ve indirme (resmi CurseForge API'si, kullanıcının kendi API anahtarıyla). | ✅ |
 | `danger` | 329 | Tehlikeli Bölge: geri alınamayan işlemler. | ✅ `danger` |
 | `discord` | 257 | Discord bildirimleri (webhook): sunucu açıldı/kapandı/çöktü, oyuncu girdi/çıktı/öldü, başarım, sohbet, bakım ve zamanlanmış görevler. | ✅ `discord` |
-| `esplora` | 331 | Esplora — Spypaper'ın yapay zeka asistanı. | ⬜ |
-| `esplora_access` | 348 | Esplora veri izinleri: Esplora hangi verilere ulaşabilir, hangisi için sana sorar. | ⬜ |
-| `esplora_chats` | 135 | Esplora sohbet geçmişi: sunucu başına, bu bilgisayarda JSON dosyaları. | ⬜ |
-| `esplora_guide` | 34 | Esplora'nın Spypaper'ı tanıması için kısa kullanım kılavuzu. | ⬜ |
-| `esplora_kb` | 147 | Esplora'nın uzman bilgi bankası: Minecraft (Java) sunucu yönetimi hakkında elle derlenmiş bilgiler. | ⬜ |
-| `esplora_skills` | 281 | Esplora yetenekleri (skills) ve eğik çizgi komutları, samimiyet ayarları. | ⬜ |
+| `esplora` | 331 | Esplora — Spypaper'ın yapay zeka asistanı. | ✅ |
+| `esplora_access` | 348 | Esplora veri izinleri: Esplora hangi verilere ulaşabilir, hangisi için sana sorar. | ✅ |
+| `esplora_chats` | 135 | Esplora sohbet geçmişi: sunucu başına, bu bilgisayarda JSON dosyaları. | ✅ |
+| `esplora_guide` | 34 | Esplora'nın Spypaper'ı tanıması için kısa kullanım kılavuzu. | ✅ |
+| `esplora_kb` | 147 | Esplora'nın uzman bilgi bankası: Minecraft (Java) sunucu yönetimi hakkında elle derlenmiş bilgiler. | ✅ |
+| `esplora_skills` | 281 | Esplora yetenekleri (skills) ve eğik çizgi komutları, samimiyet ayarları. | ✅ |
 | `explorer` | 171 | Dosyalar sekmesi: sunucu klasöründeki dosyaları kullanıcının düzenleyicisinde açma. | ✅ `explorer` |
 | `files` | 232 | Eklentiler, server.properties, sunucu ikonu ve dünya yedekleri. | ✅ `properties`, `backup`, `plugins` |
 | `gamefiles` | 240 | Minecraft'ın kendi dil dosyaları ve eşya ikonları (Translation/ ve Icons/ klasörleri). | ✅ |
@@ -49,7 +49,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `height` | 239 | Yapı yüksekliği: Overworld'ün alt/üst sınırını bir veri paketiyle (dimension_type) değiştirir. | ✅ |
 | `homes` | 61 | Evler: her oyuncu için en fazla 10 kayıtlı konum (yalnızca panelden). | ✅ |
 | `iconrender` | 262 | Minecraft eşya ikonlarını oyunun kendi model dosyalarından çizer (Oyun Dosyaları sırasında). | ✅ |
-| `ingame_ai` | 211 | Oyun içi yapay zeka. | ⬜ |
+| `ingame_ai` | 211 | Oyun içi yapay zeka. | ✅ |
 | `itemtex` | 66 | Oyundan Al: kullanıcının kendi Minecraft Java kurulumundan eşya dokusu okuma. | ✅ |
 | `javaargs` | 56 | Kullanıcının sunucu için yazdığı ek Java parametreleri (profil: java_args). | ✅ `javaargs` |
 | `javamgr` | 325 | Java yöneticisi: bilgisayardaki Java kurulumlarını bulur, sunucunun Minecraft sürümüne uygun olanı önerir ve gerekirse Eclipse Temurin'i (Adoptium) indirir. | ✅ `java` |
@@ -74,11 +74,11 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 | `perfhist` | 120 | Performans geçmişi: TPS, MSPT, RAM, CPU ve çevrimiçi oyuncu sayısı dakikada bir diske yazılır. | ✅ `perfhist` |
 | `playermsg` | 197 | Oyunculara giden Spypaper mesajları, oyuncunun kendi oyun dilinde. | 🟡 iletiler, uyarı, atma (eklentinin kurulumu ve dil dosyaları kaldı) |
 | `players` | 708 | Oyuncu verileri: UUID çözümleme, NBT okuma, envanter, istatistik. | 🟡 `players`, `gamelang` (eşya ikonu dosyaları arayüzle gelecek) |
-| `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ⬜ |
+| `playit` | 271 | Dış erişim: Playit.gg (isteğe bağlı). | ✅ |
 | `portmap` | 181 | Modem port yönlendirme (UPnP IGD). | ✅ |
 | `pregen` | 109 | Dünya ön yükleme: Chunky eklentisi/modu ile bölgeleri önceden oluşturur. | ✅ `pregen` |
 | `remote` | 988 | Spypaper Remote: telefondan sunucuları izleme ve başlat/durdur. | ⬜ |
-| `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ⬜ |
+| `report` | 179 | Esplora raporu: sunucunun belli bir dönemdeki durumunun kısa özeti (performans, oyuncular, sicil, yedekler, disk). | ✅ |
 | `safemode` | 75 | Güvenli mod: kullanıcının (ve Esplora'nın) gönderdiği komutları seviyeye göre denetler. | ✅ `safemode` |
 | `sanctions` | 100 | Uyarı ve ceza kaydı (sicil): uyarı, atma, ban, süreli ban ve ban kaldırma nedenleriyle profilde saklanır. | ✅ |
 | `scheduler` | 363 | Zamanlanmış görevler: belirli gün ve saatte ya da belli aralıklarla yeniden başlatma, durdurma, başlatma, yedek, komut ve duyuru. | ✅ `scheduler` (rapor içeriği `report` ile gelecek) |
@@ -110,8 +110,8 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `clone_dialog`, `langwizard_dialog` (yapay zekâ düğmeleri hariç), `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
-- Kısmen: Eklentiler/Modlar (`modrinth_view` ile kurma ve güncelleme var; Kaynak Paketi ve Spypaper Modları yok), `new_server_dialog` (hazır haritalar ve harita içe aktarma yok), `motion` (sayfa geçişi var, kayan gösterge yok), `drawer` (Oyun Dosyaları, Yapay Zeka Ayarları ve Remote düğmeleri yok).
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `modrinth_view`, `new_server_dialog`, `access_dialog`, `ai_dialog`, `chat_history_dialog`, `knowledge_dialog`, `skill_dialog`, `clone_dialog`, `langwizard_dialog` (yapay zekâ düğmeleri hariç), `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
+- Kısmen: `motion` (sayfa geçişi var, kayan gösterge yok), `drawer` (Remote düğmesi yok), `langwizard_dialog` (yapay zekâ düğmeleri hariç).
 - Gerisi 3. ve 4. aşamada.
 
 | Python | Satır | Ne yapıyor |

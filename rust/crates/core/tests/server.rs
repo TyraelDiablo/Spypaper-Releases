@@ -29,7 +29,7 @@ fn main() {
     if args.iter().any(|a| a == "uyu") {
         return std::thread::sleep(Duration::from_secs(20));
     }
-    let tests: [(&str, fn()); 16] = [
+    let tests: [(&str, fn()); 17] = [
         ("lifecycle", lifecycle),
         ("chat_cannot_change_state", chat_cannot_change_state),
         ("crash_is_reported", crash_is_reported),
@@ -44,6 +44,7 @@ fn main() {
         ("maintenance_kicks_and_restores", maintenance_kicks_and_restores),
         ("watchdog_restarts_after_a_crash", watchdog_restarts_after_a_crash),
         ("tps_is_measured_quietly", tps_is_measured_quietly),
+        ("players_can_ask_in_chat", players_can_ask_in_chat),
         ("loader_is_installed", loader_is_installed),
         ("updates_are_tried_on_a_copy", updates_are_tried_on_a_copy),
     ];
@@ -119,6 +120,7 @@ fn fake_server(args: &[String]) {
                 say("Target tick rate: 20.0 per second.");
                 say("Average time per tick: 62.5ms (Target: 50.0ms)");
             }
+            l if l.starts_with("sohbet ") => say(&format!("<Ali> {}", &l[7..])),
             l => say(&format!("KOMUT {l}")),
         }
     }
@@ -639,6 +641,38 @@ fn tps_is_measured_quietly() {
     srv.profile().set("perf_monitor", false).unwrap();
     tick(60);
     assert_eq!(perf.status(), Status::Off);
+    srv.stop().unwrap();
+    until("kapanma", || !srv.is_running());
+}
+
+/// Yapay zekanın yanıtı yalnızca sohbet metnine ve sabit bot komutlarına dönüşür.
+fn players_can_ask_in_chat() {
+    let e = setup("");
+    let path = e.path();
+    fs::create_dir(path.join("mods")).unwrap();
+    fs::write(path.join("mods/fabric-carpet-1.jar"), "").unwrap();
+    fs::create_dir(path.join(".fabric")).unwrap();
+    fs::write(path.join("fabric-server-launch.jar"), "").unwrap();
+    let app = app_of(&e);
+    let on = serde_json::json!({"enabled": true, "bots": true, "cooldown": 0});
+    app.profile().set("ingame_ai", on).unwrap();
+    app.bots.put(spypaper_core::bots::Bot { name: "FarmBot".into(), ..Default::default() }).unwrap();
+    app.ingame.connect(Arc::new(|system, question| {
+        assert!(question.starts_with("Ali: "));
+        Ok(if system.contains("You are FarmBot") { "Geldim!\nACTION: come" } else { "**Kaz**\n/op Ali\nACTION: op" }
+            .into())
+    }));
+    let srv = &app.server;
+    srv.start().unwrap();
+    until("açılma", || srv.state() == State::Running);
+    srv.send("sohbet @esplora elmas nerede?").unwrap();
+    srv.send("sohbet merhaba FarmBot").unwrap();
+    srv.send("sohbet FarmBot, gel").unwrap();
+    until("bot komutu", || commands(srv).contains(&"tp FarmBot Ali".to_string()));
+    until("yanıt", || commands(srv).iter().any(|c| c.contains("Kaz /op Ali")));
+    let all = commands(srv);
+    assert_eq!(all.len(), 3, "{all:?}");
+    assert_eq!(all.iter().filter(|c| c.starts_with("tellraw @a ")).count(), 2, "{all:?}");
     srv.stop().unwrap();
     until("kapanma", || !srv.is_running());
 }

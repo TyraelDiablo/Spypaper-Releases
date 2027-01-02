@@ -7,6 +7,7 @@ import { Button, Card, Progress, Tabs, Toggle } from '../widgets.js';
 import { BarChart, LineChart } from '../charts.js';
 import { error, info } from '../dialogs.js';
 import { copy } from '../actions.js';
+import { askEsplora } from '../esplora.js';
 
 /** Panel Düzeni'nde gizlenebilen kartlar. */
 export const CARDS = [
@@ -75,11 +76,14 @@ function Spark({ s }) {
     }
     setJob(null);
   };
+  const explain = () => askEsplora(s, t("Sunucum kasıyor mu, kasıyorsa neden? Aşağıda spark'ın 'spark health' çıktısı var. Sade bir dille açıkla: TPS/MSPT sağlıklı mı, CPU ve bellek nasıl, en olası neden ne, ilk olarak neyi denemeliyim? Ayrıntılı döküm için şu rapora bakacağım: {url}", { url: r.url || '-' })
+    + `\n\n\`\`\`\n${r.health.join('\n').slice(-3500)}\n\`\`\``, t('Kasma analizi'));
   return html`<${Card} title=${title} sub=${t("Sunucu neden kasıyor? spark 60 saniye ölçer; hangi mod, eklenti, varlık ya da chunk'ın zaman yediğini gösteren bir rapor bağlantısı verir.")}>
     <p class=${r.failed ? 'warn' : 'muted'} role="status">${text}</p>${job && html`<${Progress} ...${job} />`}
     ${d?.supported && html`<div class="row wrap">${d.installed ? html`<${Button} kind="primary" disabled=${!up || r.busy} onClick=${() => call('server.spark_run', { server: s.id }).then(reload, error)}>${t('Kasmayı Ölç (60 sn)')}</${Button}>`
       : html`<${Button} kind="primary" disabled=${!!job} onClick=${install}>${t("spark'ı Kur")}</${Button}>`}
-      ${r.url && html`<${Button} onClick=${() => openLink(r.url)}>${t('Raporu Aç')}</${Button}><${Button} onClick=${() => copy(r.url)}>${t('Bağlantıyı Kopyala')}</${Button}>`}</div>`}
+      ${r.url && html`<${Button} onClick=${() => openLink(r.url)}>${t('Raporu Aç')}</${Button}><${Button} onClick=${() => copy(r.url)}>${t('Bağlantıyı Kopyala')}</${Button}>`}
+      ${r.health?.length > 0 && html`<${Button} icon="sparkles" onClick=${explain}>${t("Esplora'ya Yorumlat")}</${Button}>`}</div>`}
     ${r.health?.length > 0 && html`<details><summary>spark health</summary><pre class="mono">${r.health.join('\n')}</pre></details>`}
     <p class="muted">${t("Not: spark raporu spark.lucko.me'ye yüklenir; bağlantıyı bilen görebilir. Raporda oyuncu verisi değil, yalnızca performans verisi bulunur.")}</p></${Card}>`;
 }

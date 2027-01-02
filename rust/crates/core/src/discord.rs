@@ -228,6 +228,13 @@ impl Discord {
         self.event("task", "⏰", &title, |_| status.to_owned());
     }
 
+    pub(crate) fn report(&self, r: &crate::report::Report) {
+        if self.active("report") {
+            let title = format!("📋 {}", r.title);
+            self.push(&Message { kind: "report", title, text: r.plain(), author: String::new() });
+        }
+    }
+
     fn event(&self, kind: &'static str, icon: &str, title: &Text, text: impl FnOnce(&Self) -> String) {
         if self.active(kind) {
             let title = format!("{icon} {}", self.0.lang.text(title));

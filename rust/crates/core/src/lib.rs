@@ -6,6 +6,7 @@
 //!
 //! Davranış kaynağı Python sürümüdür (src/core). Bilerek farklı yapılan yerler rust/README.md'de listelidir.
 
+pub mod ai;
 pub mod app;
 pub mod appupdate;
 pub mod attach;
@@ -32,6 +33,7 @@ pub mod danger;
 pub mod detect;
 pub mod discord;
 pub mod error;
+pub mod esplora;
 pub mod explorer;
 pub mod gamefiles;
 pub mod gamelang;
@@ -43,6 +45,7 @@ pub mod homes;
 pub mod i18n;
 pub mod iconrender;
 pub mod image;
+pub mod ingame_ai;
 pub mod itemtex;
 pub mod java;
 pub mod javaargs;
@@ -72,6 +75,7 @@ pub mod plugins;
 pub mod pregen;
 pub mod properties;
 pub mod rcon;
+pub mod report;
 pub mod respack;
 pub mod safemode;
 pub mod sanctions;

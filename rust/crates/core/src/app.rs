@@ -3,9 +3,10 @@
 use crate::bots::Bots;
 use crate::danger::Danger;
 use crate::discord::Discord;
-use crate::error::Text;
+use crate::error::{Result, Text};
 use crate::gamelang::{self, GameLang};
 use crate::guard::Guard;
+use crate::ingame_ai::IngameAi;
 use crate::livemap::LiveMap;
 use crate::logtrans::LogTranslator;
 use crate::logwatch::LogWatcher;
@@ -17,6 +18,7 @@ use crate::perfhist::{PerfHistory, Values};
 use crate::players::Players;
 use crate::plugins::PluginStore;
 use crate::pregen::Pregen;
+use crate::report::{self, Report};
 use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
@@ -44,6 +46,8 @@ pub struct App {
     pub discord: Discord,
     pub guard: Guard,
     pub bots: Bots,
+    /// Oyun içi yapay zeka; soruları panelin bağladığı sağlayıcıya sorar.
+    pub ingame: IngameAi,
     pub map: LiveMap,
     pub spark: Spark,
     pub sanctions: Sanctions,
@@ -133,7 +137,8 @@ impl App {
         scheduler.set_notify(move |name, status| d.task(name, status));
         let d = discord.clone();
         maintenance.set_notify(move |c| d.maintenance(c));
-        Arc::new(Self {
+        let app = Arc::new(Self {
+            ingame: IngameAi::new(&server, &bots, lang),
             sanctions: Sanctions::new(profile.clone()),
             scheduler,
             maintenance,
@@ -154,7 +159,21 @@ impl App {
             player_locales,
             lang: lang.clone(),
             watchdog: Mutex::default(),
-        })
+        });
+        let me = Arc::downgrade(&app);
+        app.scheduler.set_reporter(move |hours| {
+            let Some(app) = me.upgrade() else { return Ok(()) };
+            app.report(hours).map(drop)
+        });
+        app
+    }
+
+    /// Dönemin raporunu hazırlar, kaydeder ve açıksa Discord'a gönderir.
+    pub fn report(&self, hours: i64) -> Result<Report> {
+        let r = report::build(self, hours, local_now());
+        report::save(&self.profile().path(), &r, local_now())?;
+        self.discord.report(&r);
+        Ok(r)
     }
 
     pub fn lang(&self) -> &Lang {

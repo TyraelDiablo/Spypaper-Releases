@@ -14,6 +14,7 @@ mod create;
 mod danger;
 mod dashboard;
 mod discord;
+mod esplora;
 mod extras;
 mod files;
 mod game;
@@ -314,6 +315,7 @@ impl Panel {
             }
             message_plugin(&base, path).err().map(|e| e.to_string()).into_iter().collect()
         });
+        esplora::connect(self, &slot);
         app.map.set_base(&self.0.base);
         app.load_game_lang(&self.0.base);
         let s3 = slot.clone();

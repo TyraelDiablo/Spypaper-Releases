@@ -96,3 +96,5 @@ Bilerek farklı olanlar:
 - Oyun Dosyaları: dosyaların özeti (SHA-1) denetlenir, iptal edilebilir; bitince açık sunucular yeni adları hemen kullanır.
 - Google Drive: kopan yükleme kaldığı yerden sürer. Panel telefondan ya da başka bir bilgisayardan kullanılırken girişin sonundaki adres yapıştırılarak bağlanılır. İstemci bilgileri depoda yoktur: derlerken src/gdrive_client.json programa eklenir, dosya programın yanında da durabilir.
 - Harita değiştirilirken yeni dünya tamamen hazır olmadan eskisine dokunulmaz. İçe aktarılan zip tarayıcıdan gönderilebilir (en çok 512 MB) ya da panelin bilgisayarındaki klasör seçilir.
+- Yapay zeka isteklerinde `temperature` gönderilmez (yeni Claude modelleri 400 verir).
+- Esplora'nın ayar önerisi yalnızca sohbette gerçekten önerilen değerle uygulanır. Hiçbir pakete bağlı değildir: Anthropic, Gemini ve OpenAI uyumlu servislere doğrudan istek yapılır.

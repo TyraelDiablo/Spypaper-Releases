@@ -45,6 +45,7 @@
 
 Karar (8 Aralık; 1 Ocak'ta 4.0 yerine 3.1 oldu): 3.0 Python'da bitirilip yayınlanır; 3.1 ayrı bir dalda Rust + Tauri 2 ile (ADRİM'deki gibi) yazılır.
 Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.0.x'i (Python) kullanır; hata düzeltmeleri 3.0.1, 3.0.2… olarak çıkar.
+- [ ] **3.0.x — Esplora + Anthropic (ÖNEMLİ):** varsayılan `claude-sonnet-5-5` ve sonrası, varsayılandan farklı `temperature` gönderilince 400 hatası veriyor; `core/ai.py` her istekte 0.4 gönderiyor. Çözüm: `temperature` hiç gönderilmesin. 3.1'de düzeltildi.
 - [ ] **3.0.x — dünya sınırı:** merkez tam sayı gönderildiği için Minecraft yarım blok kaydırıyor ("0" -> 0.5; "0.0" yazılmalı) ve 26.x'te kayıtlı sınır okunamıyor (`dimensions/minecraft/overworld/data/minecraft/world_border.dat`). 3.1'de düzeltildi.
 - [ ] **3.0.x — iletişim bilgisi:** "yalnızca PaperMC'ye gönderilir" deniyor ama `updater.user_agent(contact)` Mojang, Purpur, Forge, Fabric ve Adoptium isteklerinde de kullanılıyor. 3.1'de düzeltildi.
 - [ ] **3.0.x — süreli ban:** süreli bandan sonra verilen kalıcı ban, ilk süre dolunca kalkıyor (`core/sanctions.py` eski kaydı kapatmıyor). 3.1'de düzeltildi.
@@ -79,6 +80,7 @@ Rust sürümü Python sürümüyle aynı seviyeye gelene kadar kullanıcılar 3.
   - [x] Mod Dil Dosyaları sayfası ve Oyun Dosyaları penceresi (dil dosyaları, 3B modelden çizilen ikonlar)
   - [x] Google Drive yedeği (bağlama, kaldığı yerden süren yükleme, eski yedekleri silme)
   - [x] Hazır haritalar: yeni sunucuda ve Tehlikeli Bölge'de seçme, kendi haritanı içe/dışa aktarma, harita yazılarının çevirisi
+  - [x] Esplora: sohbet, veri izinleri, yetenekler, geçmiş, rapor, yapay zeka ayarları; oyun içi yapay zeka; konsoldan ve spark raporundan sorma
 - [ ] Aşama 4 — zor parçalar: NBT (fastnbt), Bedrock LevelDB (Mojang'ın zlib'li sürümü), botlar, Geyser/içerik paketi, BlueMap/Bedrock haritası, tünel, Google Drive, Esplora, Remote.
 - [ ] **Telefonda çalışma (Termux) / penceresiz mod:** çekirdek arayüzden ayrı bir program olarak da derlensin (`spypaper --headless` gibi); panel tarayıcıdan açılır (Tauri arayüzüyle aynı web arayüzü, telefonda dar ekran düzeni). Ekransız Linux sunucularda da aynı mod. Aşama 1'den itibaren çekirdek pencereye bağımlı yazılmasın. Erişim yalnızca eşleştirme/şifreyle, varsayılan olarak yalnızca cihazın kendisinden. Derleme hedefi: aarch64 Android (Termux) + Linux. Bakılacak: Termux'ta Java 25, Android'in arka plan programlarını kapatması (wake lock, düzgün kapanış, sık yedek), RAM önerisi. Telefonda yok: Bedrock Dedicated Server (ARM sürümü yok).
 - [ ] Linux ve macOS sürümleri (Tauri zaten üç sistemde çalışır; Python sürümünde yapılmayacak). Dikkat: Windows'a özgü yerler — playit.exe/servis, Java bulma, %APPDATA%, Bedrock Dedicated Server (macOS sürümü yok), kısayollar, kaldırıcı.

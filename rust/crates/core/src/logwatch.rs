@@ -171,6 +171,12 @@ pub(crate) fn message(line: &str) -> &str {
     SYS.find(msg).map_or(msg, |m| &msg[m.end()..])
 }
 
+/// Konsol satırı oyuncu sohbetiyse (oyuncu, metin).
+pub(crate) fn chat(line: &str) -> Option<(&str, &str)> {
+    let c = CHAT.captures(message(line))?;
+    Some((c.get(1)?.as_str().trim(), c.get(2)?.as_str().trim()))
+}
+
 /// (tür, oyuncu, metin). Ölüm iletisi yalnızca daha önce girdiği görülen oyuncular için tanınır.
 fn classify<'a>(level: &str, msg: &'a str, known: &mut HashSet<String>) -> (Kind, &'a str, &'a str) {
     let msg = SYS.find(msg).map_or(msg, |m| &msg[m.end()..]);
@@ -482,7 +488,7 @@ impl LogWatcher {
     }
 
     /// `first` gününden (bir gün pay ile) bugüne arşiv + latest.log olayları.
-    fn since(&mut self, first: NaiveDate) -> Vec<LogEvent> {
+    pub(crate) fn since(&mut self, first: NaiveDate) -> Vec<LogEvent> {
         let mut out = Vec::new();
         for (path, d) in self.archives() {
             if d < first - Duration::days(1) {

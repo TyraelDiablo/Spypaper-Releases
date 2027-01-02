@@ -7,6 +7,12 @@ use sha2::Sha256;
 use std::sync::LazyLock;
 
 pub const LEVELS: [&str; 4] = ["Devre dışı", "Düşük", "Orta", "Yüksek"];
+pub const LEVEL_INFO: [&str; 4] = [
+    "Tüm komutlar serbest.",
+    "Tehlikeli komutlar onay ister.",
+    "Tehlikeli komutlar engellenir, diğer komutlar onay ister.",
+    "Salt okunur: komut gönderilemez, eklenti ve ayarlar değiştirilemez.",
+];
 
 /// Sunucuyu, dünyayı ya da yetkileri kalıcı etkileyen komutlar.
 const DANGEROUS: [&str; 37] = [

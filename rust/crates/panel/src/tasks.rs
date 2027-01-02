@@ -32,8 +32,7 @@ pub fn list(slot: &Slot) -> Value {
         let next = t.next_run(now).map(|n| when(slot, n, now));
         json!({"task": t.to_value(), "title": sch.title(t), "next": next, "last": last})
     };
-    // rapor, Esplora sayfasıyla birlikte gelecek
-    let presets = presets().into_iter().filter(|(_, t)| t.action != Action::Report).map(|(name, mut t)| {
+    let presets = presets().into_iter().map(|(name, mut t)| {
         t.message = lang.t(&t.message);
         json!([name, t.to_value()])
     });

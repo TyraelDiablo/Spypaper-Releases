@@ -1,4 +1,5 @@
 //! Açık panelin bir sunucu için tuttukları: servisler, numaralı konsol satırları, son 10 dakikanın kaynak kullanımı.
+use crate::esplora::Chat;
 use spypaper_core::logline::{self, Kind};
 use spypaper_core::App;
 use std::collections::VecDeque;
@@ -43,10 +44,17 @@ pub struct Slot {
     pub usage: Mutex<VecDeque<Usage>>,
     /// Son bildirilen olay sayısı ve log nesli: değişince arayüze haber verilir.
     pub seen: Mutex<(u32, usize)>,
+    pub esplora: Mutex<Chat>,
 }
 
 impl Slot {
     pub fn new(app: Arc<App>) -> Arc<Self> {
-        Arc::new(Self { app, console: Mutex::default(), usage: Mutex::default(), seen: Mutex::default() })
+        Arc::new(Self {
+            app,
+            console: Mutex::default(),
+            usage: Mutex::default(),
+            seen: Mutex::default(),
+            esplora: Mutex::default(),
+        })
     }
 }

@@ -300,6 +300,22 @@ impl Bots {
         Ok(action_commands(self.ready()?, b))
     }
 
+    /// Sohbetten verilen iş (oyun içi yapay zeka): sabit komutlar; `what` come, stop, attack, use ya da sneak.
+    pub(crate) fn obey(&self, b: &Bot, what: &str, player: &str) -> Result<Vec<String>> {
+        let engine = self.ready()?;
+        if !valid_name(player) {
+            return Ok(Vec::new());
+        }
+        if what == "come" {
+            return Ok(vec![match engine {
+                Engine::Carpet => format!("tp {} {player}", b.name),
+                Engine::Spypaper => format!("spypaper-bot come {} {player}", b.name),
+            }]);
+        }
+        let action = if what == "stop" { "none" } else { what }.to_owned();
+        Ok(action_commands(engine, &Bot { action, ..b.clone() }))
+    }
+
     pub fn remove(&self, name: &str) -> Result<String> {
         Ok(remove_command(self.ready()?, name))
     }

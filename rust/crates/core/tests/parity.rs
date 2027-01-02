@@ -151,9 +151,16 @@ fn every_message_is_translated() {
     let two = regex::Regex::new(&format!(r"Text::new\(if \w+ \{{ {text} \}} else \{{ {text} \}}")).unwrap();
     let fold = regex::Regex::new(r"\\\r?\n\s*").unwrap();
     let (mut seen, mut missing) = (0, Vec::new());
-    for f in fs::read_dir(root.join("src")).unwrap().flatten() {
+    let direct = regex::Regex::new(&format!(r"\.t\({text}\)")).unwrap();
+    for t in spypaper_core::esplora::texts() {
+        if en.english(&t).is_none() {
+            missing.push(t);
+        }
+    }
+    let files = walkdir::WalkDir::new(root.join("src")).into_iter().flatten();
+    for f in files.filter(|f| f.path().extension().is_some_and(|x| x == "rs")) {
         let code = fs::read_to_string(f.path()).unwrap();
-        for c in one.captures_iter(&code).chain(two.captures_iter(&code)) {
+        for c in one.captures_iter(&code).chain(two.captures_iter(&code)).chain(direct.captures_iter(&code)) {
             for m in c.iter().skip(1).flatten() {
                 let msg = fold.replace_all(m.as_str(), "").replace("\\n", "\n").replace("\\\"", "\"");
                 seen += 1;

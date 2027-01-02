@@ -7,6 +7,7 @@ import { Button, Card, Empty, Icon, Progress, Select, Toggle } from '../widgets.
 import { ask, error, info } from '../dialogs.js';
 import { command } from '../actions.js';
 import { mapAddress } from './map.js';
+import { aiSettings } from '../ai.js';
 
 const DIMS = { 'minecraft:overworld': 'Overworld', 'minecraft:the_nether': 'Nether', 'minecraft:the_end': 'End' };
 const ACTIONS = [['none', "Sadece dursun (chunk'ları yüklü tutar)"], ['attack', 'Vursun (mob farmı)'], ['use', 'Sağ tıklasın (balık, ekin, sandık…)'], ['sneak', 'Eğilsin']];
@@ -94,6 +95,23 @@ function Watch({ s, b, load }) {
     <p class="muted">${t('Komut botun konumunda ve botun kendisi olarak çalışır (@s = bot). Komut kullanma yetkisi gerekmez; sunucu konsolundan gönderilir.')}</p></${Card}>`;
 }
 
+/** Oyuncular sohbetten Esplora'ya soru sorar, botlarla konuşur. */
+function Ingame({ s, bots }) {
+  const [d, setD] = useState(null);
+  const load = () => call('server.ingame', { server: s.id }).then(setD, error);
+  useEffect(() => { load(); }, [s.id]);
+  if (!d) return null;
+  const save = (key) => (v) => call('server.ingame_save', { server: s.id, [key]: v }).then(setD, error);
+  const number = (key, max) => html`<input type="number" min=${key === 'cooldown' ? 0 : 1} max=${max} value=${d[key]} onChange=${(e) => save(key)(Math.max(key === 'cooldown' ? 0 : 1, Math.min(max, Math.round(Number(e.target.value)) || 0)))} />`;
+  return html`<${Card} title=${t('Oyun İçi Yapay Zeka')} sub=${t("Oyuncular sohbetten Esplora'ya soru sorar, botlarla konuşur")}>
+    <p class="muted">${t("Esplora'nın yapay zeka ayarlarını (☰ → Yapay Zeka Ayarları) kullanır. Her soru bir API çağrısıdır ve ücretli olabilir; aşağıdaki sınırlar maliyeti tutar. Yapay zeka sunucuya komut gönderemez, botlar yalnızca gel, dur, vur, sağ tıkla ve eğil işlerini yapabilir.")}</p>
+    <div class="row wrap"><${Toggle} label=${t('Asistan: oyuncular sohbete şunu yazarak soru sorar:')} checked=${d.enabled} onChange=${save('enabled')} /><input class="mono" size="12" maxlength="24" spellcheck=${false} aria-label=${t('Asistan: oyuncular sohbete şunu yazarak soru sorar:')} value=${d.trigger} onChange=${(e) => save('trigger')(e.target.value)} /><span class="muted">${t('<soru>')}</span></div>
+    ${bots && html`<${Toggle} label=${t("Konuşan botlar: '@BotAdı mesaj' ya da 'BotAdı, mesaj' yazılınca bot cevap verir")} checked=${d.bots} onChange=${save('bots')} />
+    <${Toggle} label=${t('Botlar sohbetle iş değiştirebilsin (gel, dur, vur, sağ tıkla, eğil)')} checked=${d.bot_actions} disabled=${!d.bots} onChange=${save('bot_actions')} />`}
+    <div class="fields"><label class="field">${t('Oyuncu başına bekleme')} (${t('sn')})${number('cooldown', 3600)}</label><label class="field">${t('Oyuncu başına günlük')}${number('daily', 1000)}</label><label class="field">${t('Sunucu geneli dakikada en çok')}${number('per_minute', 120)}</label></div>
+    ${!d.ready && (d.enabled || d.bots) && html`<div class="row wrap"><p class="warn">${t("API anahtarı ayarlanmamış. ☰ menüsünden Yapay Zeka Ayarları'nı aç.")}</p><${Button} kind="primary" onClick=${() => aiSettings().then(load)}>${t('Yapay Zeka Ayarları')}</${Button}></div>`}</${Card}>`;
+}
+
 export function BotsPage({ s }) {
   const [d, setD] = useState(null);
   const [f, setF] = useState(EMPTY);
@@ -104,7 +122,7 @@ export function BotsPage({ s }) {
   useEvent('log', (e) => e.s === s.id && load(), [s.id]);
   useEvent('state', (e) => e.s === s.id && load(), [s.id]);
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
-  if (!d.engine) return html`<${Empty} icon="users" title=${title()}>${t('Bu sunucu türünde bot desteklenmiyor. Paper, Purpur ya da Fabric gerekir.')}</${Empty}>`;
+  if (!d.engine) return html`<div class="stack"><${Empty} icon="users" title=${title()}>${t('Bu sunucu türünde bot desteklenmiyor. Paper, Purpur ya da Fabric gerekir.')}</${Empty}><${Ingame} s=${s} /></div>`;
   const engine = d.engine === 'carpet' ? 'Carpet' : t('Spypaper bot motoru');
   const install = async (any) => {
     setJob({});
@@ -144,5 +162,5 @@ export function BotsPage({ s }) {
       <div class="row wrap"><${Button} kind="primary" disabled=${!b || !up} onClick=${() => act(s, name, 'spawn')}>${t('Getir')}</${Button}><${Button} disabled=${!b?.online || !up} onClick=${() => act(s, name, 'act')}>${t('İşi Uygula')}</${Button}>
         <${Button} kind="warn" disabled=${!b?.online || !up} onClick=${() => act(s, name, 'remove')}>${t('Sunucudan Çıkar')}</${Button}><span class="grow"></span><${Button} kind="danger" disabled=${!b} onClick=${remove}>${t('Listeden Sil')}</${Button}></div></${Card}>
     ${b && html`<${Watch} key=${b.name} ...${{ s, b, load }} />`}
-    <p class="muted">${t('Sonraki derlemelerde gelecek: {list}', { list: t('Oyun İçi Yapay Zeka') })}</p></div>`;
+    <${Ingame} s=${s} bots /></div>`;
 }

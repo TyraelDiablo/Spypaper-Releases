@@ -1,7 +1,7 @@
 //! Arayüzün istekleri. Yöntem adları rust/ui/api.js'tekilerle aynıdır.
 use crate::{
-    bds, bots, content, copies, create, danger, dashboard, discord, extras, files, game, javas, languages, logs, map,
-    maps, mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
+    bds, bots, content, copies, create, danger, dashboard, discord, esplora, extras, files, game, javas, languages,
+    logs, map, maps, mods, network, people, props, protect, proxy, system, tasks, teams, upgrade, upkeep,
 };
 use crate::{Panel, Session, Slot};
 use base64::{engine::general_purpose::STANDARD, Engine};
@@ -74,7 +74,12 @@ impl Args<'_> {
 }
 
 /// Arayüzden okunup değiştirilebilen ayarlar. Şifre özetleri, API anahtarları ve sunucu listesi burada değildir.
-const SETTINGS: [&str; 27] = [
+const SETTINGS: [&str; 32] = [
+    "esplora_save_chats",
+    "esplora_tone",
+    "esplora_length",
+    "esplora_emoji",
+    "esplora_user_name",
     "skip_version",
     "file_editor",
     "language",
@@ -197,6 +202,14 @@ impl Panel {
             "map_image" => Ok(maps::image(self, a)),
             "map_own" => maps::own(a),
             "map_upload" => Ok(Value::Null),
+            "ai" => Ok(esplora::ai_state(self)),
+            "ai_save" => esplora::ai_save(self, a),
+            "ai_test" => Ok(esplora::ai_test(self)),
+            "ai_models" => Ok(esplora::ai_models(self)),
+            "skills" => Ok(esplora::skill_list(self)),
+            "skill_save" => esplora::skill_save(self, a),
+            "skill_delete" => esplora::skill_delete(self, a),
+            "skill_read" => esplora::skill_read(a),
             "gamefiles" => Ok(game::files(self, a)),
             "gamefiles_make" => game::make(self, a),
             "legal" => Ok(system::legal(self)),
@@ -608,6 +621,24 @@ impl Panel {
             "modlang_restore" => game::restore(&slot, a),
             "modlang_export" => game::export(&slot, a),
             "modlang_read" => game::read(a),
+            "esplora" => Ok(esplora::load(self, &slot)),
+            "esplora_image" => Ok(esplora::image(&slot, a)),
+            "esplora_ask" => esplora::ask(self, &slot, a),
+            "esplora_decide" => esplora::decide(self, &slot, a),
+            "esplora_stop" => Ok(esplora::stop(self, &slot)),
+            "esplora_retry" => Ok(esplora::retry(self, &slot, a)),
+            "esplora_reset" => Ok(esplora::reset(self, &slot)),
+            "esplora_run" => Ok(esplora::run(self, &slot, a)),
+            "esplora_apply" => esplora::apply(self, &slot, a),
+            "esplora_attach" => esplora::attach(a),
+            "esplora_chats" => Ok(esplora::history(self, &slot)),
+            "esplora_open" => esplora::history_open(self, &slot, a),
+            "esplora_delete" => Ok(esplora::history_delete(self, &slot, a)),
+            "esplora_access" => esplora::permissions(&slot, a),
+            "esplora_knowledge" => esplora::knowledge(&slot, a),
+            "esplora_report" => Ok(esplora::last_report(&slot, a)),
+            "ingame" => Ok(esplora::ingame(self, &slot)),
+            "ingame_save" => esplora::ingame_save(self, &slot, a),
             "danger" => Ok(danger::load(session, p, &slot)),
             "danger_unlock" => danger::unlock(self, session, p, a),
             "danger_lock" => danger::lock(session, p),
