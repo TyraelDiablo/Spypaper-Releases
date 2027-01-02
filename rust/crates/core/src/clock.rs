@@ -1,7 +1,7 @@
 //! Android'in saat farkları. Başka sistemlerde bir şey yapmaz.
 //!
-//! - Saat dilimi bilgisi Android 15'ten beri sürüm numaralı klasörde durur; chrono onu bulamayınca sessizce UTC kullanır
-//!   (Türkiye'de her saat 3 saat geri kalır, görevler geç çalışır).
+//! - Saat dilimi dosyasının yeri ortam değişkeninden okunur ve sürüme göre değişir; chrono onu bulamayınca sessizce UTC
+//!   kullanır (Türkiye'de her saat 3 saat geri kalır, görevler geç çalışır). Termux'taki Java da `TZ` yoksa GMT sayar.
 //! - Uygulamalar /proc/stat'ı okuyamaz; sysinfo bu yüzden süreçlerin başlama zamanını yanlış hesaplar.
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
