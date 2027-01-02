@@ -17,12 +17,11 @@ pub enum Role {
 }
 
 /// İzleyen cihazın okuyabildikleri. Ayar dosyaları, notlar, parolalar ve Esplora sohbetleri burada değildir.
-const VIEW: [&str; 31] = [
+const VIEW: [&str; 30] = [
     "strings",
     "servers",
     "program",
     "legal",
-    "job",
     "server.unlock",
     "server.open",
     "server.lock",

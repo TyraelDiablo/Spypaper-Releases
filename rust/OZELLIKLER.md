@@ -110,8 +110,7 @@ karşılaştırılıp testi yazılınca ✅ olur. Rust sürümü bu listenin tam
 
 Tauri penceresi ve tarayıcı aynı web arayüzünü kullanır (`rust/ui`).
 
-- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `modrinth_view`, `new_server_dialog`, `access_dialog`, `ai_dialog`, `chat_history_dialog`, `knowledge_dialog`, `skill_dialog`, `clone_dialog`, `langwizard_dialog`, `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `home`.
-- Kısmen: `motion` (sayfa geçişi var, kayan gösterge yok).
+- Bitti ✅: `i18n`, `theme`, `icons`, `charts`, `findbar`, `intro`, `layout_dialog`, `msgbox`, `foreground`; `java_dialog`, `borderbox`, `units`; `heads`, `hud`; sayfalar: Dashboard, Canlı Konsol, Günlük, Notlar, Whitelist & Ban, Bakım & Yedek, Zamanlanmış Görevler, Tehlikeli Bölge, Yapılandırma, Dosyalar, Takımlar, Discord, Bedrock Bağlantısı, Port Açmadan Bağlan, Velocity Ağı, Hile Koruması, Bedrock: Sunucu Ayarları, Oyuncular, Add-on'lar, Oyuncular, Sunucu Ayarları; `heightbox`, `offline_auth_card`, `playermsgbox`, `skin_dialog`, `spark_card`, `sleep`, `update_dialog`, `modrinth_view`, `new_server_dialog`, `access_dialog`, `ai_dialog`, `chat_history_dialog`, `knowledge_dialog`, `skill_dialog`, `clone_dialog`, `langwizard_dialog`, `auth_dialog`, `guide`, `news`, `legal_dialog`, `uninstall_dialog`, `splash`, `motion`, `home`.
 
 | Python | Satır | Ne yapıyor |
 |---|---:|---|

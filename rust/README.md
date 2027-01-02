@@ -1,6 +1,6 @@
 # Spypaper 3.1 (Rust)
 
-Spypaper'ın Rust ile yeniden yazımı. **Henüz kullanıma hazır değil**; yayındaki sürüm Python ile yazılan 3.0.x'tir (`../src`).
+Spypaper'ın Rust ile yeniden yazımı. Özellikleri 3.0 ile eşit; **gerçek bilgisayarlarda deneniyor, henüz yayınlanmadı**. Yayındaki sürüm Python ile yazılan 3.0.x'tir (`../src`).
 
 | Crate | Ne |
 |---|---|
@@ -29,10 +29,25 @@ Linux'ta pencere için: `apt install libwebkit2gtk-4.1-dev librsvg2-dev`. Arayü
 
 Geliştirme sürümü 3.0'ın `config.json`'ına yazmaz: yanında varsa ilk açılışta kopyasını alır (`config-3.1-dev.json`) ve onunla çalışır.
 
+## Telefonda (Termux)
+
+Sunucunun kendisi de telefonda çalışır. Termux'ı F-Droid ya da GitHub'dan kur (Play Store'daki eski), sonra:
+
+```
+pkg update && pkg install openjdk-21
+chmod +x spypaper-headless        # Actions sayfasındaki Spypaper-3.1-deneme-termux (64 bit ARM)
+termux-wake-lock                  # ekran kapanınca durmasın
+./spypaper-headless serve         # ekrana yazılan adresi telefonun tarayıcısında aç
+```
+
+Minecraft 26.x Java 25 ister; Termux deposundaki en yeni `openjdk` paketini kur. Kendin derlemek istersen: `pkg install rust clang git` ve
+`cargo build --release -p spypaper-headless`.
+
 ## Tarayıcı sürümünün güvenliği (`serve`)
 
 - Varsayılan olarak yalnızca aynı cihazdan erişilir (127.0.0.1:8767). `--host 0.0.0.0` ev ağına açar; bağlantı şifresizdir, internete açma.
 - Her tarayıcı, programın ekrana yazdığı tek kullanımlık kodla bir kez giriş yapar; oturum 30 gün sürer. Ayarlarda çerezin kendisi değil özeti durur.
+- Bilgisayardaki **Spypaper Remote** (☰) aynı sunucuyu 8765'te açar; kodu iki dakika geçerlidir ve her cihazın yetkisi ayrıdır.
 - Panel Doğrulaması kuruluysa her açılışta ayrıca sorulur. PIN'li sunucunun konsolu, PIN'i girmemiş oturuma gönderilmez.
 
 ## Python sürümüyle aynı davranış
