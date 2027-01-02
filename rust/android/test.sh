@@ -58,7 +58,7 @@ termux() {
   adb shell "run-as com.termux $usr/bin/env -i HOME=$home PREFIX=$usr PATH=$usr/bin:/system/bin TMPDIR=$usr/tmp LANG=en_US.UTF-8 \
 ANDROID_DATA=/data ANDROID_ROOT=/system LD_PRELOAD=$usr/lib/libtermux-exec.so $usr/bin/bash -c 'eval \"\$(echo $(base64 -w 0 <<< "$1") | base64 -d)\"'" < /dev/null
 }
-running() { adb shell 'ps -A -o ARGS' | grep -q '^\./spypaper-headless serve'; }
+running() { termux "pgrep -f '^\\./spypaper-headless serve'" > /dev/null; }
 
 adb install "$apk"
 launch
