@@ -95,7 +95,12 @@ print("".join(re.findall(r'"([^"]*)"', body)))
 P
 )
 echo "kurulum: $setup"
-termux "$setup" > /tmp/setup.log 2>&1 || { tail -n 40 /tmp/setup.log; fail "Termux kurulumu"; }
+ok=
+for _ in 1 2 3 4; do # rastgele seçilen indirme sunucusu bozuk olabiliyor; satır yeniden yapıştırılınca başkası seçilir
+  if termux "$setup" > /tmp/setup.log 2>&1; then ok=1; break; fi
+  grep -E "^(Picking|Err|E:)" /tmp/setup.log | tail -n 4
+done
+[ -n "$ok" ] || { tail -n 40 /tmp/setup.log; fail "Termux kurulumu"; }
 tail -n 3 /tmp/setup.log
 termux 'java -version' 2>&1 | head -n 2
 

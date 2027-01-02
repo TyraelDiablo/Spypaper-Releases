@@ -17,7 +17,7 @@ final class Termux {
 
     /** Termux'a bir kez yapıştırılır: dışarıdan komuta izin verir, Java'yı kurar. */
     static final String SETUP = "mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties; "
-            + "pkg upgrade -y -o Dpkg::Options::=--force-confold && pkg install -y openjdk-25";
+            + "pkg --check-mirror upgrade -y -o Dpkg::Options::=--force-confold && pkg install -y openjdk-25";
 
     /** $1: APK'daki program, $2: APK'nın kimliği. APK yenilenince program da yenilenir; ayarlar ve sunucular yanında durur. */
     private static final String SERVE_SH = String.join("\n",
