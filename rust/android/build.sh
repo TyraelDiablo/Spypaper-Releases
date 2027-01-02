@@ -7,7 +7,7 @@ set -euo pipefail
 abi=$1 program=$(realpath "$2") out=$(realpath -m "$3")
 cd "$(dirname "$0")"
 sdk=${ANDROID_HOME:?Android SDK klasörü}
-tools=$(ls -d "$sdk"/build-tools/* | grep -v -- - | sort -V | tail -n 1)
+tools=$(ls -d "$sdk"/build-tools/* | grep -v -- -rc | sort -V | tail -n 1)
 jar=$(ls "$sdk"/platforms/android-*/android.jar | grep -E 'android-[0-9]+/' | sort -V | tail -n 1)
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' ../Cargo.toml | head -n 1)
 t=$(mktemp -d)
