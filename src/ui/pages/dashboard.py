@@ -188,6 +188,7 @@ class DashboardPage(Page):
                 w.setProperty("user_hidden", True)
 
         bridge.events.connect(self.on_events)
+        bridge.state.connect(lambda *_: self.on_events(None))        # kapanınca süre ve oyuncular hemen sıfırlanır
         self.mtimer = QTimer(self)
         self.mtimer.timeout.connect(self.sample_metrics)
         self.mtimer.start(2000)
@@ -218,7 +219,11 @@ class DashboardPage(Page):
         now = datetime.now()
         todays = [e for e in evs if e.time.date() == today]
 
+        # log değil sunucunun kendisi belirler: öldürülen ya da çöken sunucu log'a kapanış yazmaz
+        running = self.app.server.is_running
         tl, online = online_timeline(evs)
+        if not running:
+            online = set()
         peak = max([c for tm, c in tl if tm.date() == today] + [len(online)])
         self.c_online.set(len(online), t("Bugün en yüksek: {n}", n=peak))
         joined = {e.player for e in todays if e.kind == "join"}
@@ -228,7 +233,6 @@ class DashboardPage(Page):
         lags = [e for e in todays if e.kind == "lag"]
         self.c_lag.set(len(lags), t("son: {time}", time=f"{lags[-1].time:%H:%M}") if lags else t("sorun yok"))
         starts = [e for e in evs if e.kind == "start"]
-        running = self.app.server.is_running or (starts and not any(e.kind == "stop" and e.time > starts[-1].time for e in evs))
         if running and starts:
             self.c_uptime.set(fmt_dur((now - starts[-1].time).total_seconds()), t("başlangıç {time}", time=f"{starts[-1].time:%H:%M}"))
         else:
@@ -266,7 +270,7 @@ class DashboardPage(Page):
             self.feed.takeItem(self.feed.count() - 1)
 
         # en çok oynayanlar (bugün)
-        top = sorted(sessions(todays, now).items(), key=lambda x: -x[1])[:5]
+        top = sorted(sessions(todays, now if running or not todays else todays[-1].time).items(), key=lambda x: -x[1])[:5]
         if top:
             parts = [f'<b style="color:{TOKENS["text"]}">{n}</b> {fmt_dur(s)}' for n, s in top]
             self.top_lbl.setText(t("En çok oynayanlar (bugün):") + "  " + "   ·   ".join(parts))
