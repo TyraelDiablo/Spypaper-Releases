@@ -6,7 +6,7 @@ use crate::attach::{self, LogTail};
 use crate::bedrock;
 use crate::logline::{self, Phase};
 use crate::rcon::Rcon;
-use crate::{detect, javaargs, Error, Result, ServerProfile};
+use crate::{detect, javaargs, webrtc, Error, Result, ServerProfile};
 use std::collections::VecDeque;
 use std::ffi::OsString;
 use std::fs::{self, File};
@@ -413,6 +413,9 @@ impl ServerProcess {
         let own = javaargs::parse(&p.text("java_args"))?;
         if cfg!(target_os = "android") && !own.iter().any(|a| a.contains("log4j.configuration")) {
             cmd.args(quiet_hardware(path, &detect::software(path)));
+        }
+        if !own.iter().any(|a| a.contains("libdatachannel.native")) {
+            cmd.args(webrtc::argument(path).ok().flatten()); // olmazsa nedenini App konsola yazar
         }
         cmd.args(own);
         if jar.ends_with("_args.txt") {

@@ -102,6 +102,7 @@ pub mod upnp;
 mod util;
 pub mod velocity;
 pub mod voxel;
+pub mod webrtc;
 pub mod worldborder;
 
 pub use app::App;

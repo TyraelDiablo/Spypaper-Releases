@@ -1185,6 +1185,7 @@
   "Geyser ve Floodgate zaten güncel.": "Geyser e Floodgate sono già aggiornati.",
   "Geyser ve Floodgate'i tek tıkla kur; telefon, konsol ve Windows'taki Bedrock oyuncuları Java sunucuna girebilsin. Bedrock portu (19132/UDP), giriş yöntemi ve isim öneki buradan ayarlanır.": "Installa Geyser e Floodgate con un clic così i giocatori Bedrock su telefono, console e Windows possono entrare nel tuo server Java. Qui imposti porta Bedrock (19132/UDP), accesso e prefisso.",
   "Geyser'ı Kur": "Installa Geyser",
+  "Geyser'ın bu sürümünün yeni bağlantı yöntemi (NetherNet) telefonda açılamaz. Spypaper'ı güncelle.": "Il nuovo metodo di connessione (NetherNet) di questa versione di Geyser non può avviarsi sul telefono. Aggiorna Spypaper.",
   "Geyser: {e}": "Geyser: {e}",
   "GeyserMC, telefon, konsol ve Windows'taki Bedrock oyuncularının Java sunucusuna bağlanmasını sağlar. Floodgate ile Bedrock oyuncuları Java hesabı olmadan, Xbox hesaplarıyla girer.": "GeyserMC permette ai giocatori Bedrock su telefono, console e Windows di entrare in questo server Java. Con Floodgate entrano con l'account Xbox, senza account Java.",
   "Gezinme": "Navigazione",

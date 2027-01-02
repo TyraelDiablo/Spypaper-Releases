@@ -50,7 +50,7 @@ jobs:
           if-no-files-found: error
 
   apk:
-    if: false
+    needs: webrtc
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -58,6 +58,10 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup update stable --no-self-update && rustup default stable && rustup target add aarch64-linux-android x86_64-linux-android
+      - uses: actions/download-artifact@v4
+        with:
+          name: webrtc
+          path: rust/webrtc
       # ring kütüphanesinin C kısmı için NDK derleyicisi
       - run: |
           bin="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
@@ -66,7 +70,8 @@ jobs:
             export "CC_${arch}_linux_android=$bin/$arch-linux-android24-clang" "AR_${arch}_linux_android=$bin/llvm-ar"
             export "CARGO_TARGET_${up}_LINUX_ANDROID_LINKER=$bin/$arch-linux-android24-clang"
           done
-          cargo build --locked --release --target aarch64-linux-android --target x86_64-linux-android -p spypaper-headless
+          SPYPAPER_WEBRTC="$PWD/webrtc/arm64-v8a" cargo build --locked --release --target aarch64-linux-android -p spypaper-headless
+          SPYPAPER_WEBRTC="$PWD/webrtc/x86_64" cargo build --locked --release --target x86_64-linux-android -p spypaper-headless
       - env:
           VERSION_CODE: ${{ github.run_number }}
           ANDROID_KEY: ${{ secrets.ANDROID_KEY }}

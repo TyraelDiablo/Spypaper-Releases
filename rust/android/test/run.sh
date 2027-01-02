@@ -184,4 +184,14 @@ for k in paper vanilla fabric; do
   grep -q "agree to the EULA" /tmp/latest.txt || fail "$k latest.log yazmadı"
   if grep -nE "at oshi\\.|SystemReport|NoClassDefFoundError|udev" /tmp/out.txt /tmp/latest.txt; then fail "$k donanım hatası yazdı"; fi
 done
+
+# NetherNet: Geyser'ın WebRTC kitaplığı Termux'ta açılmalı (Velocity üzerinde: EULA gerektirmez)
+termux "cd ~ && mkdir -p v/plugins && ./spypaper-headless --config p.json add ~/v v > /dev/null && ./spypaper-headless --config p.json install v velocity < /dev/null | tail -n 1"
+termux "curl -fsSL -o ~/v/plugins/Geyser-Velocity.jar https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity"
+geyser() {
+  termux "cd ~ && (sleep 45; echo) | timeout 60 ./spypaper-headless --config p.json run v 2>&1" > /tmp/out.txt || true
+  echo "### $1"; grep -iE "geyser|nether|webrtc|signal|datachannel|Error|Link" /tmp/out.txt | cut -c1-250 | tail -n 40
+}
+geyser ilk
+termux "ls ~/v/plugins ~/v/plugins/[Gg]eyser*/ ; grep -n 'transport\\|webrtc-port' ~/v/plugins/[Gg]eyser*/config.yml ; ls -la ~/.cache/spypaper-webrtc" || true
 echo "TAMAM"

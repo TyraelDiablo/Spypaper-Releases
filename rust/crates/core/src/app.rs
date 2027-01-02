@@ -23,6 +23,7 @@ use crate::sanctions::Sanctions;
 use crate::scheduler::{local_now, Scheduler};
 use crate::settings::truthy;
 use crate::spark::Spark;
+use crate::webrtc;
 use crate::{
     backup::Backups, bedrock_players, blame, detect, height, maps, modcompat, playermsg, properties::Properties,
     software, velocity, Lang, ServerProcess, ServerProfile, State,
@@ -114,6 +115,8 @@ impl App {
         server.on_line(move |line| p.feed(line));
         let (l, p) = (lang.clone(), profile.clone());
         server.before_start(move |path| check_mods(&p, path, &l));
+        let l = lang.clone();
+        server.before_start(move |path| webrtc::argument(path).err().map(|e| l.text(&e)).into_iter().collect());
         let bots = Bots::new(&server);
         let (s2, l2, b2) = (server.downgrade(), logs.clone(), bots.clone());
         let online = move || {

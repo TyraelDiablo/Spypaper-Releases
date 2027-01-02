@@ -123,7 +123,7 @@ export function BotsPage({ s }) {
   useEvent('state', (e) => e.s === s.id && load(), [s.id]);
   if (!d) return html`<${Empty} icon="clock" title=${t('Yükleniyor…')} />`;
   if (!d.engine) return html`<div class="stack"><${Empty} icon="users" title=${title()}>${t('Bu sunucu türünde bot desteklenmiyor. Paper, Purpur ya da Fabric gerekir.')}</${Empty}><${Ingame} s=${s} /></div>`;
-  const engine = d.engine === 'carpet' ? 'Carpet' : t('Spypaper bot motoru');
+  const engine = d.engine === 'carpet' ? 'Carpet' : 'Origami';
   const install = async (any) => {
     setJob({});
     let file;
@@ -151,7 +151,7 @@ export function BotsPage({ s }) {
   };
   return html`<div class="stack"><${Card} title=${title()} sub=${t('Oyuncuların yerine AFK farmlarda duran sahte oyuncular; gece nöbetine gerek kalmaz')}>
       <p class="muted">${t("Bot gerçek bir oyuncu gibi sunucuya girer, verdiğin yerde durur ve çevresindeki chunk'ları yüklü tutar; istersen sürekli ya da aralıklı vurur veya sağ tıklar. Hile koruması ve bakım modu botları atmaz, oyuncu sayılarında ve raporlarda ayrı tutulurlar.")}</p>
-      <div class="row wrap"><p class="grow">${t('Bot altyapısı: {name} ({state})', { name: engine, state: d.installed ? t('kurulu') : t('kurulu değil') })}</p>${!d.installed && html`<${Button} kind="primary" disabled=${!!job || s.state !== 'stopped'} onClick=${() => install()}>${t('Kur')}</${Button}>`}</div>
+      <div class="row wrap"><p class="grow" title=${d.engine === 'carpet' ? '' : t('Spypaper bot motoru')}>${t('Bot altyapısı: {name} ({state})', { name: engine, state: d.installed ? t('kurulu') : t('kurulu değil') })}</p>${!d.installed && html`<${Button} kind="primary" disabled=${!!job || s.state !== 'stopped'} onClick=${() => install()}>${t('Kur')}</${Button}>`}</div>
       ${!d.installed && s.state !== 'stopped' && html`<p class="muted">${t('Kurmak, güncellemek ya da kaldırmak için önce sunucuyu durdur.')}</p>`}${job && html`<${Progress} ...${job} />`}</${Card}>
     <${Form} ...${{ s, d, f, setF, load }} />
     <${Card} title=${t('Bot Listesi')} sub=${t('Seçili botla işlem yap')}>
