@@ -58,6 +58,15 @@ jobs:
             rust/target/release/spypaper-headless.exe
           retention-days: 14
           if-no-files-found: error
+      - if: runner.os != 'Windows'
+        run: tar -czf "$RUNNER_TEMP/spypaper.tar.gz" -C target/release Spypaper spypaper-headless
+      - if: runner.os != 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Spypaper-3.1-deneme-${{ runner.os == 'Linux' && 'linux' || 'macos' }}
+          path: ${{ runner.temp }}/spypaper.tar.gz
+          retention-days: 14
+          if-no-files-found: error
 
   # Gerçek indirme siteleri hâlâ beklenen biçimde mi yanıt veriyor? Bir sitenin o an kapalı olması derlemeyi kırmaz.
   sites:
@@ -83,4 +92,11 @@ jobs:
       - run: |
           bin="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
           export CC_aarch64_linux_android="$bin/aarch64-linux-android24-clang" AR_aarch64_linux_android="$bin/llvm-ar"
-          cargo check --locked --target aarch64-linux-android
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$CC_aarch64_linux_android"
+          cargo build --locked --release --target aarch64-linux-android -p spypaper-headless
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spypaper-3.1-deneme-termux
+          path: rust/target/aarch64-linux-android/release/spypaper-headless
+          retention-days: 14
+          if-no-files-found: error
