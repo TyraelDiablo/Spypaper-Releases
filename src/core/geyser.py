@@ -143,11 +143,38 @@ def uninstall(server_path, software_key):
 
 
 # ------------------------------------------------------------------ ayarlar (girintiye bakan basit YAML düzenleyici)
+# tırnak içindeki "#" yorum değildir
+_VALUE = r"""\"(?:[^"\\]|\\.)*\"|'(?:[^']|'')*'|.*?"""
+
+
+def _unquote(v):
+    if len(v) > 1 and v[0] == v[-1] == "'":
+        return v[1:-1].replace("''", "'")
+    if len(v) > 1 and v[0] == v[-1] == '"':
+        try:
+            return json.loads(v)
+        except ValueError:
+            return v[1:-1]
+    return v
+
+
+def _quote(value, old):
+    """Değeri dosyadaki tırnak biçimiyle yazar; düz yazılamayan ("a: b", "#", tırnak…) tırnağa alınır."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    value = str(value)
+    if old[:1] == "'":
+        return "'" + value.replace("'", "''") + "'"
+    if old[:1] != '"' and re.match(r"^[A-Za-z0-9][A-Za-z0-9_./-]*$", value):
+        return value
+    return json.dumps(value, ensure_ascii=False)
+
+
 def _yaml_get(text, path):
     lines = text.splitlines()
     want, depth, indent_stack = path.split("."), 0, [-1]
     for ln in lines:
-        m = re.match(r"^(\s*)([A-Za-z0-9_-]+)\s*:\s*(.*?)\s*(#.*)?$", ln)
+        m = re.match(r"^(\s*)([A-Za-z0-9_-]+)\s*:\s*(" + _VALUE + r")(\s*#.*)?\s*$", ln)
         if not m or ln.lstrip().startswith("#"):
             continue
         ind = len(m.group(1))
@@ -156,7 +183,7 @@ def _yaml_get(text, path):
             depth -= 1
         if m.group(2) == want[depth]:
             if depth == len(want) - 1:
-                return m.group(3).strip().strip("'\"")
+                return _unquote(m.group(3).strip())
             indent_stack.append(ind)
             depth += 1
     return None
@@ -166,7 +193,7 @@ def _yaml_set(text, path, value):
     lines = text.splitlines(keepends=True)
     want, depth, indent_stack = path.split("."), 0, [-1]
     for i, ln in enumerate(lines):
-        m = re.match(r"^(\s*)([A-Za-z0-9_-]+)\s*:\s*(.*?)(\s*#.*)?(\r?\n)?$", ln)
+        m = re.match(r"^(\s*)([A-Za-z0-9_-]+)\s*:\s*(" + _VALUE + r")(\s*#.*)?(\r?\n)?$", ln)
         if not m or ln.lstrip().startswith("#"):
             continue
         ind = len(m.group(1))
@@ -175,9 +202,9 @@ def _yaml_set(text, path, value):
             depth -= 1
         if m.group(2) == want[depth]:
             if depth == len(want) - 1:
-                old = m.group(3)
-                q = old[:1] if old[:1] in "'\"" else ""
-                lines[i] = f"{m.group(1)}{m.group(2)}: {q}{value}{q}{m.group(4) or ''}{m.group(5) or ''}"
+                if _unquote(m.group(3).strip()) == str(value):
+                    return text, False
+                lines[i] = f"{m.group(1)}{m.group(2)}: {_quote(value, m.group(3))}{m.group(4) or ''}{m.group(5) or ''}"
                 return "".join(lines), True
             indent_stack.append(ind)
             depth += 1

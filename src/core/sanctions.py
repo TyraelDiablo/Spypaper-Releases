@@ -31,7 +31,7 @@ class Sanctions:
             e["until"] = (now + timedelta(seconds=seconds)).isoformat(timespec="seconds")
             e["active"] = True
         lst = self.entries()
-        if kind == "pardon":                     # elle ban kaldırılınca bekleyen süreli ban da biter
+        if kind in ("pardon", "ban", "tempban"):  # yeni ban öncekinin süresini geçersiz kılar; elle kaldırma da bitirir
             for x in lst:
                 if x.get("kind") == "tempban" and x.get("active") and x["player"].lower() == player.lower():
                     x["active"] = False

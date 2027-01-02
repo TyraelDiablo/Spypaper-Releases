@@ -33,7 +33,7 @@ def _get(url, contact):
 
 
 def _get_text(url, contact, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": updater.user_agent(contact)})
+    req = urllib.request.Request(url, headers={"User-Agent": updater.user_agent(contact, url)})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", "replace")

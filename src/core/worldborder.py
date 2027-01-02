@@ -26,6 +26,11 @@ def num(v):
     return str(int(v)) if v == int(v) else str(v)
 
 
+def _arg(v):
+    """Komuttaki sayı hep ondalıklı: Minecraft tam sayı merkezi blok ortasına kaydırır ("0" -> 0.5)."""
+    return f"{round(float(v), 1) + 0.0:.1f}"
+
+
 def from_corners(x1, z1, x2, z2):
     """(merkez_x, merkez_z, boyut, kare_mi)"""
     dx, dz = abs(float(x2) - float(x1)), abs(float(z2) - float(z1))
@@ -49,7 +54,7 @@ def commands(cx, cz, size, dimension="minecraft:overworld", seconds=0):
     if dimension not in DIMENSIONS:
         raise BorderError(N_("Bilinmeyen boyut."))
     pre = "" if dimension == "minecraft:overworld" else f"execute in {dimension} run "
-    out = [f"{pre}worldborder center {num(cx)} {num(cz)}", f"{pre}worldborder set {num(size)}"]
+    out = [f"{pre}worldborder center {_arg(cx)} {_arg(cz)}", f"{pre}worldborder set {_arg(size)}"]
     if int(seconds or 0) > 0:
         out[1] += f" {int(seconds)}"
     return out
@@ -57,7 +62,7 @@ def commands(cx, cz, size, dimension="minecraft:overworld", seconds=0):
 
 def remove_commands(dimension="minecraft:overworld"):
     pre = "" if dimension == "minecraft:overworld" else f"execute in {dimension} run "
-    return [f"{pre}worldborder center 0 0", f"{pre}worldborder set {MAX_SIZE}"]
+    return [f"{pre}worldborder center 0.0 0.0", f"{pre}worldborder set {MAX_SIZE}"]
 
 
 def edges(cx, cz, size):
@@ -67,17 +72,20 @@ def edges(cx, cz, size):
 
 
 def saved(server_path, level="world"):
-    """level.dat'taki son kaydedilen sınır: (merkez_x, merkez_z, boyut) ya da None."""
+    """Son kaydedilen Overworld sınırı: (merkez_x, merkez_z, boyut) ya da None. 26.x'te ayrı dosyada, öncekilerde
+    level.dat'ta."""
     from .players import _get, _val, read_nbt
-    root = read_nbt(os.path.join(server_path, level or "world", "level.dat"))
+    world = os.path.join(server_path, level or "world")
+    own = os.path.join(world, "dimensions", "minecraft", "overworld", "data", "minecraft", "world_border.dat")
+    root = read_nbt(own if os.path.isfile(own) else os.path.join(world, "level.dat"))
     data = _get(root, "Data") if root is not None else None
     if data is None:
         return None
     cx, cz, size = _get(data, "BorderCenterX"), _get(data, "BorderCenterZ"), _get(data, "BorderSize")
     if size is None:                                   # yeni sürümlerde ayrı bir bölümde olabilir
         wb = _get(data, "world_border", "WorldBorder")
-        if wb is not None:
-            cx, cz, size = _get(wb, "center_x", "CenterX"), _get(wb, "center_z", "CenterZ"), _get(wb, "size", "Size")
+        wb = data if wb is None else wb
+        cx, cz, size = _get(wb, "center_x", "CenterX"), _get(wb, "center_z", "CenterZ"), _get(wb, "size")
     if size is None:
         return None
     try:

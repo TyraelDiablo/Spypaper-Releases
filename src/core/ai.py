@@ -102,16 +102,19 @@ def _gemini_parts(content):
             for p in _parts(content)]
 
 
-def chat(cfg, system, messages, max_tokens=1500, temperature=0.4):
+def chat(cfg, system, messages, max_tokens=1500):
     """messages: [{"role": "user"|"assistant", "content": metin | parça listesi}] -> yanıt metni.
-    Parça listesi görsel içerebilir (bkz. _parts); görseli desteklemeyen model hata döndürür."""
+    Parça listesi görsel içerebilir (bkz. _parts); görseli desteklemeyen model hata döndürür.
+    temperature gönderilmez: yeni Claude modelleri (Sonnet 5 ve sonrası) onu 400 hatasıyla reddeder."""
+    # düşünen modeller düşünme jetonlarını da bu sınırdan harcar; dar sınırda yanıt boş ya da yarım kalır
+    room = max(max_tokens * 4, 4096)
     key = api_key(cfg)
     if not key and cfg["provider"] in ("anthropic", "gemini"):
         raise AIError(N_("API anahtarı ayarlanmamış. ☰ menüsünden Yapay Zeka Ayarları'nı aç."))
     if cfg["provider"] == "anthropic":
         data = _post("https://api.anthropic.com/v1/messages",
                      {"x-api-key": key, "anthropic-version": "2023-06-01"},
-                     {"model": cfg["model"], "max_tokens": max_tokens, "temperature": temperature,
+                     {"model": cfg["model"], "max_tokens": room,
                       "system": system,
                       "messages": [{"role": m["role"], "content": _anthropic_content(m["content"])} for m in messages]})
         return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text").strip()
@@ -122,8 +125,7 @@ def chat(cfg, system, messages, max_tokens=1500, temperature=0.4):
         data = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{cfg['model']}:generateContent",
                      {"x-goog-api-key": key},
                      {"systemInstruction": {"parts": [{"text": system}]}, "contents": contents,
-                      # düşünen modeller düşünme jetonlarını da bu sınırdan harcar
-                      "generationConfig": {"maxOutputTokens": max(max_tokens * 3, 2048), "temperature": temperature}})
+                      "generationConfig": {"maxOutputTokens": room}})
         try:
             cand = data["candidates"][0]
         except (KeyError, IndexError, TypeError):
@@ -135,8 +137,9 @@ def chat(cfg, system, messages, max_tokens=1500, temperature=0.4):
         return text.strip()
     base = (cfg.get("base_url") or "https://api.openai.com/v1").rstrip("/")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
+    limit = "max_completion_tokens" if "api.openai.com" in base else "max_tokens"     # yeni OpenAI modelleri eskisini reddeder
     data = _post(f"{base}/chat/completions", headers,
-                 {"model": cfg["model"], "max_tokens": max_tokens, "temperature": temperature,
+                 {"model": cfg["model"], limit: room,
                   "messages": [{"role": "system", "content": system}] +
                               [{"role": m["role"], "content": _openai_content(m["content"])} for m in messages]})
     try:

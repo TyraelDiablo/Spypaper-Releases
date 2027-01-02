@@ -151,7 +151,7 @@ def _parse(reply):
 def ai_translate(settings, lang_name, items, chat=None):
     """items: [(anahtar, ingilizce)] -> {anahtar: çeviri}. Yer tutucusu bozulanlar atlanır."""
     from . import ai
-    chat = chat or (lambda system, msgs: ai.chat_auto(settings, system, msgs, max_tokens=8000, temperature=0.2)[0])
+    chat = chat or (lambda system, msgs: ai.chat_auto(settings, system, msgs, max_tokens=4000)[0])
     out = {}
     for start in range(0, len(items), BATCH):
         part = items[start:start + BATCH]

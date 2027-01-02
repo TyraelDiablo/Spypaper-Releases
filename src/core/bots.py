@@ -14,6 +14,7 @@ ama sunucunun içinden bağlanan (giriş satırında IP yerine "local") oyuncula
 """
 import os
 import re
+import threading
 
 from .config import N_
 
@@ -68,7 +69,9 @@ def known_player(server_path, name):
     try:
         with open(os.path.join(server_path, "usercache.json"), encoding="utf-8") as f:
             for e in json.load(f):
-                if str(e.get("name", "")).lower() == n and str(e.get("uuid", "")).lower() != offline_uuid(e["name"]):
+                # botun kendisi de çevrimdışı kimliğiyle yazılır; Carpet kimliği küçük harfli addan üretir
+                own = (offline_uuid(e["name"]), offline_uuid(n))
+                if str(e.get("name", "")).lower() == n and str(e.get("uuid", "")).lower() not in own:
                     return "usercache.json"
     except (OSError, ValueError, AttributeError, KeyError):
         pass
@@ -204,6 +207,7 @@ class Bots:
     def __init__(self, config, server):
         self.config, self.server = config, server
         self.local = set()                 # bu oturumda "local" bağlanan oyuncular (küçük harf)
+        self.waiting = {}                  # Carpet botu girince yapılacak iş: küçük harfli ad -> komutlar
         server.line_filters.append(self._line)
 
     # liste
@@ -239,6 +243,11 @@ class Bots:
         m = LOCAL_JOIN.search(line)
         if m:
             self.local.add(m.group(1).lower())
+            todo = self.waiting.pop(m.group(1).lower(), None)
+            if todo:                       # bot girmeden gönderilen iş "Can only manipulate existing players" der
+                t = threading.Timer(1, lambda: [self.server.try_send(c) for c in todo])
+                t.daemon = True
+                t.start()
         return False                       # yalnızca izler, satırı gizlemez
 
     def spawn(self, bot, software, level):
@@ -248,7 +257,11 @@ class Bots:
         if not installed(self.config.server_path, prov):
             raise BotError(N_("{name} kurulu değil; önce Kur'a bas ve sunucuyu yeniden başlat."),
                            name=PROVIDERS[prov]["name"])
-        for c in spawn_commands(prov, bot, software, level) + action_commands(prov, bot):
+        todo = action_commands(prov, bot)
+        if prov == "carpet":
+            self.waiting[bot["name"].lower()] = todo
+            todo = []
+        for c in spawn_commands(prov, bot, software, level) + todo:
             self.server.send(c)
 
     def act(self, bot, software):

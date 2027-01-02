@@ -18,7 +18,7 @@ from datetime import datetime
 from .config import N_
 
 API = "https://fill.papermc.io/v3/projects/paper"
-VERSION = "3.0.1"
+VERSION = "3.0.2"
 
 
 class UpdateError(Exception):
@@ -31,8 +31,11 @@ class NoStableBuild(UpdateError):
     """Bu Minecraft sürümü için yalnızca deneysel (ALPHA/BETA) build var; arayüz deneysel kurulumu önerebilir."""
 
 
-def user_agent(contact=""):
-    return f"Spypaper/{VERSION.replace(' ', '-')} (Minecraft server panel; contact: {contact or 'not set'})"
+def user_agent(contact="", url=""):
+    """İletişim bilgisi yalnızca PaperMC'ye (ister) gönderilir; başka siteler onu görmez."""
+    host = urllib.parse.urlparse(url).hostname or ""
+    note = f"; contact: {contact or 'not set'}" if host == "papermc.io" or host.endswith(".papermc.io") else ""
+    return f"Spypaper/{VERSION.replace(' ', '-')} (Minecraft server panel{note})"
 
 
 def net_reason(e):
@@ -54,7 +57,7 @@ def whole(r, got):
 
 
 def _get_json(url, contact):
-    req = urllib.request.Request(url, headers={"User-Agent": user_agent(contact), "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent(contact, url), "Accept": "application/json"})
     host = urllib.parse.urlparse(url).netloc
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -136,7 +139,7 @@ def download(info, server_path, old_jar, contact="", progress=None):
     algo = "sha256" if info.get("sha256") else "sha1" if info.get("sha1") else ""
     h = hashlib.new(algo) if algo else hashlib.sha256()
     try:
-        req = urllib.request.Request(info["url"], headers={"User-Agent": user_agent(contact)})
+        req = urllib.request.Request(info["url"], headers={"User-Agent": user_agent(contact, info["url"])})
         with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
             total = int(r.headers.get("Content-Length") or info.get("size") or 0)
             got = 0

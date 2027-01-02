@@ -484,21 +484,19 @@ class DangerPage(Page):
 
     def _trim_args(self):
         lv = danger.level_name(self.app.properties)
-        spawn = (0, 0)
-        try:
-            from core.players import _get, _val, read_nbt
-            root = read_nbt(os.path.join(self.app.config.server_path, lv, "level.dat"))
-            data = _get(root, "Data")
-            sx, sz = _get(data, "SpawnX"), _get(data, "SpawnZ")
-            if sx is not None:
-                spawn = (int(_val(sx)), int(_val(sz)))
-        except Exception:
-            pass
+        from core import trim
+        spawn = trim.spawn(os.path.join(self.app.config.server_path, lv))
+        if spawn is None:                                  # yanlış yeri korumaktansa hiç silme
+            self.error("Dünyanın doğma noktası okunamadı (level.dat); temizlik yapılmadı.")
+            return None
         return [lv, lv + "_nether", lv + "_the_end"], (spawn[0], spawn[1], self.trim_keep.value())
 
     def trim_preview(self):
         from core import trim
-        levels, keep = self._trim_args()
+        args = self._trim_args()
+        if args is None:
+            return
+        levels, keep = args
         mins = self.trim_min.value()
         self._trim_plan = None
         self._bg("trim_plan", lambda: trim.plan(self.app.config.server_path, levels, mins, keep))

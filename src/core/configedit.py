@@ -199,6 +199,8 @@ def _yaml_loader():
     def construct_mapping(loader, node, deep=False):
         seen = {}
         for key_node, _ in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":      # "<<: *ad" birden çok olabilir
+                continue
             key = loader.construct_object(key_node, deep=deep)
             try:
                 hash(key)
@@ -208,7 +210,7 @@ def _yaml_loader():
                 raise yaml.constructor.ConstructorError(
                     None, None, f"duplicate key {key!r} (first at line {seen[key] + 1})", key_node.start_mark)
             seen[key] = key_node.start_mark.line
-        return yaml.SafeLoader.construct_mapping(loader, node, deep)
+        return yaml.SafeLoader.construct_mapping(loader, node, deep)      # "<<" burada açılır
 
     Loader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping)
     return Loader

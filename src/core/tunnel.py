@@ -107,7 +107,8 @@ def call(path, body=None, key=None, log=None):
     except OSError as e:
         raise TunnelError(str(e))
     if log:
-        log(f"playit {path}: {txt[:400]}")
+        # /claim/exchange yanıtı hesabın gizli anahtarıdır: kayda yazılmaz
+        log(f"playit {path}: {'(gizli)' if path == '/claim/exchange' else txt[:400]}")
     try:
         res = json.loads(txt)
     except ValueError:
