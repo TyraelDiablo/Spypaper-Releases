@@ -5,8 +5,8 @@ Akış (playit-agent 2.x kaynağına göre):
   2. Hesap bağlama: rastgele claim kodu -> POST /claim/setup -> kullanıcı https://playit.gg/claim/<kod> sayfasında
      playit hesabıyla onaylar (playit'in şartlarını orada kendisi kabul eder) -> POST /claim/exchange -> gizli anahtar.
   3. Anahtar %LOCALAPPDATA%\\playit_gg\\playit.toml dosyasına yazılır (bağımsız programın okuduğu yer).
-  4. Tüneller API ile oluşturulur: Java (minecraft-java, TCP) ve Geyser varsa Bedrock (minecraft-bedrock, UDP).
-  5. Program arka planda (-s, pencere yok) çalışır; oyunculara verilecek adres /v1/tunnels/list'ten okunur.
+  4. Program arka planda (-s, pencere yok) başlatılır: playit sürümü ondan öğrenir, yoksa tünel oluşturmaz.
+  5. Tüneller API ile oluşturulur: Java (minecraft-java, TCP) ve Geyser varsa Bedrock (minecraft-bedrock, UDP); oyunculara verilecek adres /v1/tunnels/list'ten okunur.
 Yanıt zarfı: {"status": "success" | "fail" | "error", "data": ...}.
 """
 import json
@@ -16,6 +16,7 @@ import secrets
 import subprocess
 import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 
@@ -236,6 +237,33 @@ def _create(key, aid, kind, port, log=None):
     raise err
 
 
+READY_LIMIT = 45         # sn
+
+
+def _create_ready(key, aid, kind, port, log=None, interval=3.0):
+    """playit, sürümünü ancak program ilk kez bağlanınca öğrenir; o zamana kadar tünel isteğini AgentVersionTooOld
+    ("sürüm çok eski") ile geri çevirir. Program bağlanana kadar yinelenir."""
+    end = time.monotonic() + READY_LIMIT
+    while True:
+        try:
+            return _create(key, aid, kind, port, log)
+        except TunnelError as e:
+            if "AgentVersionTooOld" not in str(e):
+                raise
+            if not agent.running() and not service_binary():
+                raise TunnelError(N_("playit programı açılmadı ya da hemen kapandı. Nedeni Tünel kaydında yazıyor."))
+            if time.monotonic() > end:
+                raise TunnelError(N_("playit programı kendi sunucusuna bağlanamadı. Ağın UDP trafiğini engelliyor "
+                                     "olabilir; biraz sonra yeniden dene."))
+        time.sleep(interval)
+
+
+def open_tunnels(ports, log=None):
+    """Programı başlatır (kurulu hizmet varsa ona dokunmaz), sonra tünelleri bulur ya da oluşturur."""
+    agent.start(log)
+    return ensure_tunnels(read_secret(), ports, log=log)
+
+
 def ensure_tunnels(key, ports, log=None):
     """ports: {"java": 25565, "bedrock": 19132 ya da None}. Bu ajanda o türde tünel varsa (adı ne olursa olsun) onu
     kullanır, yoksa oluşturur; yerel portu değişeni günceller. {"java": adres, "bedrock": adres} döndürür."""
@@ -256,7 +284,7 @@ def ensure_tunnels(key, ports, log=None):
             continue
         t = pick(tunnels, kind)
         if t is None:
-            _create(key, aid, kind, port, log)
+            _create_ready(key, aid, kind, port, log)
             continue
         if log:
             log(f"using existing playit tunnel '{t.get('name')}' for {kind}")
