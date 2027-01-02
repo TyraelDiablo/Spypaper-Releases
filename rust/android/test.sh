@@ -60,6 +60,7 @@ ANDROID_DATA=/data ANDROID_ROOT=/system LD_PRELOAD=$usr/lib/libtermux-exec.so $u
 }
 running() { termux "pgrep -f '^\\./spypaper-headless serve'" > /dev/null; }
 
+adb shell settings put global hide_error_dialogs 1 # sanal telefonun kendi uyarıları ekranı örtmesin
 adb shell cmd alarm set-timezone Europe/Istanbul
 adb shell 'getprop ro.build.version.release; getprop persist.sys.timezone; ls -R /apex/com.android.tzdata/etc/tz' || true
 adb install "$apk"

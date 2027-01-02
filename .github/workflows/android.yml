@@ -48,6 +48,31 @@ jobs:
           path: rust/Spypaper.apk
           retention-days: 14
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-deneme-x86_64
+          path: rust/Spypaper-x86_64.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  emulator:
+    needs: apk
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, target: default }
+          - { api: 36, target: google_apis }
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-deneme-x86_64
+          path: rust
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -57,7 +82,8 @@ jobs:
           SHOTS: ${{ runner.temp }}/shots
           SHOTS_LOG: 1
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
@@ -68,6 +94,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: android-ekran-goruntuleri
+          name: android-${{ matrix.api }}-ekran-goruntuleri
           path: ${{ runner.temp }}/shots
           retention-days: 7
